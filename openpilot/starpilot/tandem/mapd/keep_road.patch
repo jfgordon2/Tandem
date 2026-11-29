@@ -1,0 +1,258 @@
+diff --git a/cereal/gps.go b/cereal/gps.go
+index b774c37b5d..ca2d202e7c 100644
+--- a/cereal/gps.go
++++ b/cereal/gps.go
+@@ -15,14 +15,14 @@ import (
+ )
+ 
+ const (
+-	externalFixMaxAge     = 500_000_000   // 10 Hz source: 500 ms
+-	internalFixMaxAge     = 2_000_000_000 // 1 Hz source: 2 s
+-	carFixMaxAge          = 2_500_000_000 // Optional CAN observation: 2.5 s
++	externalFixMaxAge     = 500_000_000    // 10 Hz source: 500 ms
++	internalFixMaxAge     = 2_000_000_000  // 1 Hz source: 2 s
++	carFixMaxAge          = 2_500_000_000  // Optional CAN observation: 2.5 s
+ 	phoneFixMaxAge        = 10_000_000_000 // Companion app in the background sends sparsely: 10 s
+-	gpsModeRefresh        = 1_000_000_000 // Galaxy navigation setting reread interval
+-	maxHorizontalAccuracy = 50.0          // input sanity ceiling, not road-match qualification
+-	maxClockPairSkew      = 1_000_000     // an interrupted pair cannot date a source event
+-	maxClockOffsetDrift   = 1_000_000     // a larger BOOTTIME/MONOTONIC step fences queued fixes
++	gpsModeRefresh        = 1_000_000_000  // Galaxy navigation setting reread interval
++	maxHorizontalAccuracy = 50.0           // input sanity ceiling, not road-match qualification
++	maxClockPairSkew      = 1_000_000      // an interrupted pair cannot date a source event
++	maxClockOffsetDrift   = 1_000_000      // a larger BOOTTIME/MONOTONIC step fences queued fixes
+ )
+ 
+ type clockSample struct {
+@@ -31,10 +31,29 @@ type clockSample struct {
+ 	monoAfter  uint64
+ }
+ 
++// clockPairAttempts bounds how often one loop re-reads an interrupted clock
++// pair. A preempted read (the shadow runs at nice 10 beside openpilot's busy
++// processes) otherwise fails clockReady, which drops every cached fix and
++// resets road evidence for a fix that was still fresh.
++const clockPairAttempts = 4
++
+ func pairedClockSample() clockSample {
+-	before := GetMonotonicTime()
+-	boot := GetTime()
+-	return clockSample{before, boot, GetMonotonicTime()}
++	return pairedClockSampleFrom(GetMonotonicTime, GetTime)
++}
++
++// pairedClockSampleFrom returns the first uninterrupted pair, or the last
++// attempt when every pair was interrupted, so clockReady still rejects it.
++func pairedClockSampleFrom(mono, boot func() uint64) clockSample {
++	var sample clockSample
++	for range clockPairAttempts {
++		before := mono()
++		bootTime := boot()
++		sample = clockSample{before, bootTime, mono()}
++		if sample.monoAfter >= sample.monoBefore && sample.monoAfter-sample.monoBefore <= maxClockPairSkew {
++			break
++		}
++	}
++	return sample
+ }
+ 
+ type GpsSource uint8
+diff --git a/cereal/gps_clock_retry_test.go b/cereal/gps_clock_retry_test.go
+new file mode 100644
+index 0000000000..d380206a7e
+--- /dev/null
++++ b/cereal/gps_clock_retry_test.go
+@@ -0,0 +1,55 @@
++package cereal
++
++import "testing"
++
++// scriptedClock returns its readings in order, one per call.
++func scriptedClock(t *testing.T, readings ...uint64) func() uint64 {
++	t.Helper()
++	return func() uint64 {
++		if len(readings) == 0 {
++			t.Fatal("clock read more often than scripted")
++		}
++		value := readings[0]
++		readings = readings[1:]
++		return value
++	}
++}
++
++func TestInterruptedClockPairIsReadAgain(t *testing.T) {
++	// The first pair spans 3 ms (a preempted read); the second is clean.
++	mono := scriptedClock(t, 10_000_000_000, 10_003_000_000, 10_003_100_000, 10_003_100_500)
++	boot := scriptedClock(t, 13_001_000_000, 13_003_100_200)
++	sample := pairedClockSampleFrom(mono, boot)
++	if sample != (clockSample{10_003_100_000, 13_003_100_200, 10_003_100_500}) {
++		t.Fatalf("interrupted pair was not re-read: %+v", sample)
++	}
++	var s GpsSub
++	if !s.clockReady(sample) {
++		t.Fatal("clean re-read pair was rejected")
++	}
++}
++
++func TestCleanClockPairIsReadOnce(t *testing.T) {
++	mono := scriptedClock(t, 10_000_000_000, 10_000_000_400)
++	boot := scriptedClock(t, 13_000_000_200)
++	if sample := pairedClockSampleFrom(mono, boot); sample != (clockSample{10_000_000_000, 13_000_000_200, 10_000_000_400}) {
++		t.Fatalf("clean pair changed: %+v", sample)
++	}
++}
++
++func TestPersistentlyInterruptedClockStillFailsClosed(t *testing.T) {
++	var monos, boots []uint64
++	for i := range uint64(clockPairAttempts) {
++		start := 10_000_000_000 + i*10_000_000
++		monos = append(monos, start, start+2_000_000)
++		boots = append(boots, start+3_000_000_000)
++	}
++	sample := pairedClockSampleFrom(scriptedClock(t, monos...), scriptedClock(t, boots...))
++	if sample.monoAfter-sample.monoBefore != 2_000_000 {
++		t.Fatalf("expected the last interrupted pair: %+v", sample)
++	}
++	var s GpsSub
++	if s.clockReady(sample) {
++		t.Fatal("an interrupted pair must still be rejected")
++	}
++}
+diff --git a/road_crossing_test.go b/road_crossing_test.go
+new file mode 100644
+index 0000000000..609970f100
+--- /dev/null
++++ b/road_crossing_test.go
+@@ -0,0 +1,68 @@
++package main
++
++import (
++	"testing"
++	"time"
++
++	"pfeifer.dev/mapd/cereal/custom"
++	"pfeifer.dev/mapd/maps"
++	m "pfeifer.dev/mapd/math"
++)
++
++// A matched road, then a tile where a second road also fits the same fix.
++func roadThenRival(t *testing.T, rival syntheticWay, bearing float32) (*State, custom.MapdOut, bool) {
++	t.Helper()
++	local := syntheticWay{1, 8, 35.1, -97.9, 35.2, -97.9, false, 2}
++	first := packedRoadTile(t, []syntheticWay{local})
++	s := &State{}
++	s.Init()
++	boot := uint64(10_100_000_000)
++	s.bootNow = func() uint64 { return boot }
++	s.ProcessGps(ambiguitySample(t, 10_000_000_000, true), true, func(m.Position) (maps.Offline, error) { return first, nil }, time.Unix(0, 0))
++	if !s.RoadMatched() {
++		t.Fatal("initial road did not match")
++	}
++	s.Data = packedRoadTile(t, []syntheticWay{local, rival})
++	boot += 100_000_000
++	sample := ambiguitySample(t, 10_100_000_000, false)
++	sample.NewFix = true
++	sample.Location.SetBearingDeg(bearing)
++	s.ProcessGps(sample, true, nil, time.Unix(0, 100_000_000))
++	event, out := decodedOutput(t, s)
++	return s, out, event.Valid()
++}
++
++func TestCurrentRoadKeptThroughCrossStreet(t *testing.T) {
++	crossing := syntheticWay{2, 30, 35.15, -97.95, 35.15, -97.85, false, 6}
++	s, out, valid := roadThenRival(t, crossing, 0)
++	if !valid || out.RoadStatus() != custom.MapdOut_SampleStatus_matchedLimit || out.WayId() != 1 || out.SpeedLimit() != 8 ||
++		s.CurrentWay.SelectionType != custom.WaySelectionType_current {
++		t.Fatalf("cross street dropped the current road: valid=%v status=%v way=%d limit=%f", valid, out.RoadStatus(), out.WayId(), out.SpeedLimit())
++	}
++}
++
++func TestParallelRoadStillAmbiguousWithCurrentRoad(t *testing.T) {
++	parallel := syntheticWay{2, 30, 35.1, -97.8999, 35.2, -97.8999, false, 6}
++	_, out, valid := roadThenRival(t, parallel, 0)
++	if valid || out.RoadStatus() != custom.MapdOut_SampleStatus_unknown || out.SpeedLimit() != 0 {
++		t.Fatalf("parallel road did not stay ambiguous: valid=%v status=%v", valid, out.RoadStatus())
++	}
++}
++
++func TestTurningOntoCrossStreetIsNotHeldOnOldRoad(t *testing.T) {
++	// Heading along the cross street: the current road no longer follows the car.
++	crossing := syntheticWay{2, 30, 35.15, -97.95, 35.15, -97.85, false, 6}
++	_, out, valid := roadThenRival(t, crossing, 90)
++	if valid || out.RoadStatus() != custom.MapdOut_SampleStatus_unknown || out.WayId() != 0 {
++		t.Fatalf("old road held while turning: valid=%v status=%v way=%d", valid, out.RoadStatus(), out.WayId())
++	}
++}
++
++func TestDiagonalRoadIsNotTreatedAsCrossing(t *testing.T) {
++	// About 27 degrees off the car's heading: beside the road, not across it.
++	diagonal := syntheticWay{2, 30, 35.1, -97.925, 35.2, -97.875, false, 6}
++	_, out, valid := roadThenRival(t, diagonal, 0)
++	if valid || out.RoadStatus() != custom.MapdOut_SampleStatus_unknown {
++		t.Fatalf("shallow rival treated as crossing: valid=%v status=%v", valid, out.RoadStatus())
++	}
++}
+diff --git a/way.go b/way.go
+index 9f1b768246..550a27c323 100644
+--- a/way.go
++++ b/way.go
+@@ -102,13 +102,58 @@ func plausibleLoadedWays(offlineMaps *maps.Offline, location log.GpsLocationData
+ 	return ways
+ }
+ 
++// crossingAlignment is the smallest |sin| between the car's heading and a
++// rival road for that rival to count as crossing rather than running beside
++// the current road: 0.7 is about 45 degrees. The heading must follow the
++// current road within followingAlignment (about 30 degrees), so a slow or
++// noisy GPS heading can't make a parallel road look like a crossing one.
++const (
++	crossingAlignment  = 0.7
++	followingAlignment = 0.5
++)
++
++// currentThroughCrossings keeps the current road while the car still fits it
++// on the narrow sticky test, away from its ends, heading along it, and every other plausible
++// road crosses the car's heading (a cross street, an alley, a driveway). A
++// rival running beside it (a frontage road, a parallel street) still leaves
++// the fix ambiguous, as does any fix without a current road.
++func currentThroughCrossings(currentWay CurrentWay, candidates []maps.Way, location log.GpsLocationData) (maps.Way, bool) {
++	if currentWay.Way.Nodes.Len() < 2 {
++		return maps.Way{}, false
++	}
++	var kept maps.Way
++	found := false
++	for _, way := range candidates {
++		if way.Id() == currentWay.Way.Id() {
++			narrow, err := way.OnWay(location, way.DistanceMultiplier())
++			if err != nil || !narrow.OnWay || narrow.Distance.LinePosition.T == 0 || narrow.Distance.LinePosition.T == 1 {
++				return maps.Way{}, false
++			}
++			if alignment, err := way.BearingAlignment(location); err != nil || alignment > followingAlignment {
++				return maps.Way{}, false
++			}
++			kept, found = way, true
++			continue
++		}
++		alignment, err := way.BearingAlignment(location)
++		if err != nil || alignment < crossingAlignment {
++			return maps.Way{}, false
++		}
++	}
++	return kept, found
++}
++
+ func GetCurrentWay(currentWay CurrentWay, nextWays []maps.NextWayResult, offlineMaps *maps.Offline, location log.GpsLocationData) (CurrentWay, error) {
+ 	candidates := plausibleLoadedWays(offlineMaps, location)
+ 	if len(candidates) == 0 {
+ 		return CurrentWay{SelectionType: custom.WaySelectionType_fail}, errors.New("no plausible loaded-tile way")
+ 	}
+ 	if len(candidates) > 1 {
+-		return CurrentWay{SelectionType: custom.WaySelectionType_fail}, ErrAmbiguousWay
++		kept, ok := currentThroughCrossings(currentWay, candidates, location)
++		if !ok {
++			return CurrentWay{SelectionType: custom.WaySelectionType_fail}, ErrAmbiguousWay
++		}
++		candidates = []maps.Way{kept}
+ 	}
+ 	// Use the loaded tile's representation, even when a prior sticky way has the
+ 	// same ID. This prevents an old tile's geometry/limit from being republished.

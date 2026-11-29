@@ -15,14 +15,14 @@ import (
 )
 
 const (
-	externalFixMaxAge     = 500_000_000   // 10 Hz source: 500 ms
-	internalFixMaxAge     = 2_000_000_000 // 1 Hz source: 2 s
-	carFixMaxAge          = 2_500_000_000 // Optional CAN observation: 2.5 s
+	externalFixMaxAge     = 500_000_000    // 10 Hz source: 500 ms
+	internalFixMaxAge     = 2_000_000_000  // 1 Hz source: 2 s
+	carFixMaxAge          = 2_500_000_000  // Optional CAN observation: 2.5 s
 	phoneFixMaxAge        = 10_000_000_000 // Companion app in the background sends sparsely: 10 s
-	gpsModeRefresh        = 1_000_000_000 // Galaxy navigation setting reread interval
-	maxHorizontalAccuracy = 50.0          // input sanity ceiling, not road-match qualification
-	maxClockPairSkew      = 1_000_000     // an interrupted pair cannot date a source event
-	maxClockOffsetDrift   = 1_000_000     // a larger BOOTTIME/MONOTONIC step fences queued fixes
+	gpsModeRefresh        = 1_000_000_000  // Galaxy navigation setting reread interval
+	maxHorizontalAccuracy = 50.0           // input sanity ceiling, not road-match qualification
+	maxClockPairSkew      = 1_000_000      // an interrupted pair cannot date a source event
+	maxClockOffsetDrift   = 1_000_000      // a larger BOOTTIME/MONOTONIC step fences queued fixes
 )
 
 type clockSample struct {
@@ -31,10 +31,29 @@ type clockSample struct {
 	monoAfter  uint64
 }
 
+// clockPairAttempts bounds how often one loop re-reads an interrupted clock
+// pair. A preempted read (the shadow runs at nice 10 beside openpilot's busy
+// processes) otherwise fails clockReady, which drops every cached fix and
+// resets road evidence for a fix that was still fresh.
+const clockPairAttempts = 4
+
 func pairedClockSample() clockSample {
-	before := GetMonotonicTime()
-	boot := GetTime()
-	return clockSample{before, boot, GetMonotonicTime()}
+	return pairedClockSampleFrom(GetMonotonicTime, GetTime)
+}
+
+// pairedClockSampleFrom returns the first uninterrupted pair, or the last
+// attempt when every pair was interrupted, so clockReady still rejects it.
+func pairedClockSampleFrom(mono, boot func() uint64) clockSample {
+	var sample clockSample
+	for range clockPairAttempts {
+		before := mono()
+		bootTime := boot()
+		sample = clockSample{before, bootTime, mono()}
+		if sample.monoAfter >= sample.monoBefore && sample.monoAfter-sample.monoBefore <= maxClockPairSkew {
+			break
+		}
+	}
+	return sample
 }
 
 type GpsSource uint8
