@@ -25,9 +25,11 @@ stage 2 is done, `development` boots as stock StarPilot 7.0.
   `profile:global_braking`).
 - **Smart Slowdowns:** on = Driving Mode Automatic and the Curve Speed Controller on; off = Chill and the controller off.
 - **MAX follows limits stays:** when it's on and the car is engaged on StarPilot's own cruise, each newly accepted limit
-  is adopted once through StarPilot's adopt action (`SlcActionKind.ADOPT`), which moves SET to the adjusted limit. Where the
-  car's cruise owns SET, StarPilot can't move it, and the row says so. StarPilot 7 already keeps the car under each
-  accepted limit plus offset whatever SET is.
+  is adopted once through StarPilot's adopt action (`SlcActionKind.ADOPT`), and SET then moves to the accepted limit plus
+  offset through StarPilot's `cruiseSet` request. ADOPT alone only accepts the limit: StarPilot 7 writes SET itself only
+  on a Tesla, so a higher limit stayed capped by the old SET until a 2026-11-29 fix. Where the car's cruise owns SET,
+  StarPilot can't move it, and the row says so. StarPilot 7 already keeps the car under each accepted limit plus offset
+  whatever SET is.
 - **Gone with StarPilot 7:** Vehicle Profile's EV and Towing (truck tuning is GM-only and shows with that car's options),
   Weather's driving presets (Weather heads-up stays).
 - **Languages:** Tandem's picker is StarPilot 7's list plus Arabic. Every language, Vietnamese included, is translated
@@ -521,10 +523,12 @@ WarningImmediateVolume WarningSoftVolume
 ## Stage 4: MAX follows limits
 
 - `onroad/limits.py` adopts each new posted limit once through StarPilot 7's `SlcActionKind.ADOPT` (what its "Match the
-  speed limit" wheel action sends), so StarPilot sets MAX from the limit and offset. It runs only with the switch on,
-  engaged, where StarPilot sets MAX (`not CP.pcmCruise`), outside Safe Mode and replay. ADOPT is refused while a limit
-  is pending, so a higher limit is followed after the driver accepts it. `tests/test_limit_follower.py` is rewritten for
-  this; release's checked MAX values Tandem worked out itself.
+  speed limit" wheel action sends). ADOPT accepts the limit but doesn't move MAX outside a Tesla, so `MaxFollower` then
+  sets MAX to StarPilot's accepted adjusted limit through `cruise_action.CruiseActionPublisher` (`cruiseSet`), as
+  release set it: down for a lower limit when MAX is above it, up for a higher one when MAX is below it, once per
+  change, retried until it's sent. It runs only with the switch on, engaged, where StarPilot sets MAX
+  (`not CP.pcmCruise`), outside Safe Mode and replay. ADOPT is refused while a limit is pending, so a higher limit is
+  followed after the driver accepts it.
 
 ## Stage 4: lead tag and Developer View
 

@@ -22,7 +22,7 @@ from openpilot.selfdrive.ui.tandem.onroad import developer, extras
 from openpilot.selfdrive.ui.tandem.onroad.lead import (LEAD_BRAKING_INK, LEAD_FAINT, LEAD_INK, GapTagState, GapTracker, adjacent_chevron,
                                                        detailed_tag_on, draw_lead_bar, lead_anchor, lead_bar_rect, read_lead_sample)
 from openpilot.selfdrive.ui.tandem.onroad.layers import bar_height, bar_margin
-from openpilot.selfdrive.ui.tandem.onroad.limits import LimitFollower
+from openpilot.selfdrive.ui.tandem.onroad.limits import LimitFollower, MaxFollower
 from openpilot.selfdrive.ui.tandem.forecast import Announcer, ForecastService, heads_up, now_conditions, shared_service, wall_clock
 from openpilot.selfdrive.ui.tandem.prefs import LEAD_TAG, MAX_FOLLOWS_LIMIT, TURN_SIGNAL, WEATHER_CHIME, WEATHER_HEADS_UP
 from openpilot.selfdrive.ui.tandem.onroad.binding import (driving_alert, lane_change, matching_limit, proposal, steering_held,
@@ -69,6 +69,7 @@ class EssentialsOnroad(AugmentedRoadView):
     self._display = DriveDisplay()
     self._compass = DriveCompass()
     self._follower = LimitFollower()
+    self._max_follower = MaxFollower()
     self._failed: set[str] = set()   # extras that failed once (_safely)
     self._pedals = extras.Pedals()
     self._help_steer = False         # the Help steer warning was up last frame (its chime, starpilot/tandem/headroom.py)
@@ -485,16 +486,23 @@ class EssentialsOnroad(AugmentedRoadView):
     return (strip.y if strip is not None else inner.y + inner.height - bar_margin() - bar_height()) - developer.strip_gap()
 
   def _follow_limit(self, state: OnroadState, allowed: bool) -> None:
-    """MAX follows limits: adopt each new posted limit once through StarPilot's ADOPT, where StarPilot sets MAX."""
+    """MAX follows limits: adopt each new posted limit once through StarPilot's ADOPT, then set MAX to StarPilot's
+    accepted limit with its offset, where StarPilot sets MAX."""
     obs, cp = state.speed_limit, ui_state.CP
     pending = obs.pending_speed_limit_mps is not None or obs.automatic_adoption_pending
     valid = obs.kind == ObservationKind.VALID and obs.source != "none"
-    if not self._follower.update(obs.speed_limit_mps, valid, pending, bool(state.engaged)):
-      return
-    if (allowed and MAX_FOLLOWS_LIMIT.get() and cp is not None and not cp.pcmCruise and ui_state.replay_clock is None and
+    owns = bool(MAX_FOLLOWS_LIMIT.get() and cp is not None and not cp.pcmCruise and ui_state.replay_clock is None)
+    if (self._follower.update(obs.speed_limit_mps, valid, pending, bool(state.engaged)) and allowed and owns and
         obs.session_id and obs.decision_id is not None and obs.presentation_id and obs.speed_limit_mps):
       self._limit_actions.dispatch(SlcUiRequest(SlcActionKind.ADOPT, obs.session_id, obs.decision_id, obs.presentation_id,
                                                 obs.speed_limit_mps))
+    accepted = obs.accepted_speed_limit_mps if obs.accepted_source != "none" else None
+    set_speed = (state.cruise_kph or 0.0) / 3.6
+    target = self._max_follower.update(accepted, obs.accepted_adjusted_limit_mps, set_speed, bool(state.engaged))
+    if (target is not None and accepted is not None and allowed and owns and
+        self._cruise_actions.dispatch(target > set_speed, ui_state.sm, cp, self._publisher, now_ns=time.monotonic_ns(),
+                                      target_mps=target)):
+      self._max_follower.done(accepted)
 
   def requires_full_view(self) -> bool:
     """MainLayout asks before drawing: a critical alert takes the whole screen, so the sidebar closes."""

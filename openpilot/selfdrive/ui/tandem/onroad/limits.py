@@ -1,11 +1,13 @@
-"""MAX follows limits (prefs.MAX_FOLLOWS_LIMIT): when the posted limit changes, StarPilot sets MAX from it.
+"""MAX follows limits (prefs.MAX_FOLLOWS_LIMIT): when the posted limit changes, MAX becomes the limit plus the offset.
 
-StarPilot otherwise coasts down to a lower limit under an unchanged MAX, which can take a minute or more. With this on,
-each new limit is adopted once through StarPilot's own ADOPT action (the one its "Match the speed limit" wheel button
-sends), so StarPilot sets MAX to the limit plus the driver's offset and slows as it does for a lower MAX. A higher limit
-that StarPilot asks about is adopted only after the driver accepts it, as ADOPT is refused while a limit is pending. Only
-a change adopts, so a MAX the driver sets afterwards stays until the next limit. It applies only where StarPilot sets
-MAX (not the car's own cruise), while engaged.
+StarPilot otherwise coasts down to a lower limit under an unchanged MAX, which can take a minute or more, and never
+goes above MAX for a higher one. With this on, two steps follow each change. LimitFollower adopts the new limit once
+through StarPilot's own ADOPT action (the one its "Match the speed limit" wheel button sends); a higher limit that
+StarPilot asks about is adopted only after the driver accepts it, as ADOPT is refused while a limit is pending. ADOPT
+only accepts the limit: StarPilot 7 writes MAX itself only on a Tesla. So MaxFollower then sets MAX to StarPilot's
+accepted limit with its offset, through StarPilot's cruiseSet request, as release's Tandem set it. Only a change moves
+MAX, so a MAX the driver sets afterwards stays until the next limit. It applies only where StarPilot sets MAX (not the
+car's own cruise), while engaged.
 """
 from __future__ import annotations
 
@@ -43,3 +45,33 @@ class LimitFollower:
       return False                        # unchanged, or wait until the driver answers
     self.limit = limit
     return engaged
+
+
+@dataclass
+class MaxFollower:
+  """Which accepted limit MAX last followed (m/s), so each change moves MAX once: down for a lower limit when MAX is
+  above it, up for a higher one when MAX is below it."""
+  limit: float = 0.0
+
+  def update(self, limit: float | None, target: float | None, set_speed: float, engaged: bool) -> float | None:
+    """The MAX to set for StarPilot's accepted limit, or None to leave MAX alone. Call done() once it's sent.
+
+    Args:
+      limit: StarPilot's accepted limit in m/s, if any.
+      target: The accepted limit with the driver's offset, in m/s: the MAX to set.
+      set_speed: The current MAX in m/s.
+      engaged: openpilot is engaged.
+    """
+    if limit is None or limit <= 1 or target is None or target <= 1:
+      return None
+    if self.limit <= 1 or same(limit, self.limit):
+      self.limit = limit                  # the first accepted limit, or no change: follow from here on
+      return None
+    if engaged and set_speed > 0 and (target < set_speed - 0.3 if limit < self.limit else target > set_speed + 0.3):
+      return target                       # kept until done(), so a request that wasn't sent is tried again
+    self.limit = limit                    # disengaged, or MAX is already where the limit would put it
+    return None
+
+  def done(self, limit: float) -> None:
+    """The request for this accepted limit was sent."""
+    self.limit = limit
