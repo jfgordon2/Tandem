@@ -7,7 +7,7 @@
 <body>
 <!-- Text Size: Larger. Everything is 30% larger, as on the driving screen: the screen is drawn at the Standard
      sizes in a 1/1.3 frame and zoomed 1.3x, so each number here is the Standard value the code multiplies.
-     Base mock: driving.html. A narrower sidebar; rows grow, and a control that doesn't fit beside its label moves under it. The list scrolls. -->
+     Base mock: driving.html. A narrower sidebar; rows grow, and a control that doesn't fit beside its label moves to a line under it, still on the right. The list scrolls. -->
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@ a{color:#5AAAF8}a:hover{color:#8CC4FA}
           <span style="font-size: 19px; font-weight: 600;">Driving Style</span>
           <span style="font-size: 14px; color: #AEB6C2;">Sets following gap, acceleration and braking together</span>
         </div>
-        <div role="radiogroup" aria-label="Driving style" style="display: flex; background: #23272E; border-radius: 13px; padding: 4px;">
+        <div role="radiogroup" aria-label="Driving style" style="margin-left: auto; display: flex; background: #23272E; border-radius: 13px; padding: 4px;">
           <button type="button" role="radio" aria-checked="false" style="font-family: inherit; border: 0; background: transparent; color: #C9D0DA; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 16px; font-weight: 600;">Relaxed</button>
           <button type="button" role="radio" aria-checked="true" style="font-family: inherit; border: 0; background: #5AAAF8; color: #0B1A2B; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 16px; font-weight: 700;">Standard</button>
           <button type="button" role="radio" aria-checked="false" style="font-family: inherit; border: 0; background: transparent; color: #C9D0DA; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 16px; font-weight: 600;">Sport</button>
@@ -52,7 +52,7 @@ a{color:#5AAAF8}a:hover{color:#8CC4FA}
           <span style="font-size: 19px; font-weight: 600;">Speed Limits</span>
           <span style="font-size: 14px; color: #AEB6C2;">Match sets cruise to the posted limit</span>
         </div>
-        <div role="radiogroup" aria-label="Speed limits" style="display: flex; background: #23272E; border-radius: 13px; padding: 4px;">
+        <div role="radiogroup" aria-label="Speed limits" style="margin-left: auto; display: flex; background: #23272E; border-radius: 13px; padding: 4px;">
           <button type="button" role="radio" aria-checked="false" style="font-family: inherit; border: 0; background: transparent; color: #C9D0DA; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 16px; font-weight: 600;">Off</button>
           <button type="button" role="radio" aria-checked="false" style="font-family: inherit; border: 0; background: transparent; color: #C9D0DA; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 16px; font-weight: 600;">Show</button>
           <button type="button" role="radio" aria-checked="true" style="font-family: inherit; border: 0; background: #5AAAF8; color: #0B1A2B; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 16px; font-weight: 700;">Match</button>
@@ -63,7 +63,7 @@ a{color:#5AAAF8}a:hover{color:#8CC4FA}
           <span style="font-size: 17px; font-weight: 600;">Offset</span>
           <span style="font-size: 14px; color: #AEB6C2;">Added to every matched limit</span>
         </div>
-        <div style="display: flex; align-items: center; gap: 4px; background: #23272E; border-radius: 13px; padding: 4px;">
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 4px; background: #23272E; border-radius: 13px; padding: 4px;">
           <button type="button" aria-label="Decrease offset" style="font-family: inherit; width: 44px; height: 40px; border: 0; background: transparent; color: #F2F5F9; font-size: 22px;">−</button>
           <span style="width: 74px; text-align: center; font-size: 17px; font-weight: 700;">+3 mph</span>
           <button type="button" aria-label="Increase offset" style="font-family: inherit; width: 44px; height: 40px; border: 0; background: transparent; color: #F2F5F9; font-size: 22px;">+</button>
@@ -74,7 +74,7 @@ a{color:#5AAAF8}a:hover{color:#8CC4FA}
           <span style="font-size: 17px; font-weight: 600;">Higher limits</span>
           <span style="font-size: 14px; color: #AEB6C2;">When a posted limit goes up</span>
         </div>
-        <div role="radiogroup" aria-label="Higher limits" style="display: flex; background: #23272E; border-radius: 12px; padding: 3px;">
+        <div role="radiogroup" aria-label="Higher limits" style="margin-left: auto; display: flex; background: #23272E; border-radius: 12px; padding: 3px;">
           <button type="button" role="radio" aria-checked="false" style="font-family: inherit; border: 0; background: transparent; color: #C9D0DA; height: 36px; padding: 0 14px; border-radius: 9px; font-size: 15px; font-weight: 600;">Update automatically</button>
           <button type="button" role="radio" aria-checked="true" style="font-family: inherit; border: 0; background: #5AAAF8; color: #0B1A2B; height: 36px; padding: 0 14px; border-radius: 9px; font-size: 15px; font-weight: 700;">Tap to confirm</button>
         </div>
@@ -84,7 +84,7 @@ a{color:#5AAAF8}a:hover{color:#8CC4FA}
           <span style="font-size: 17px; font-weight: 600;">Lower limits</span>
           <span style="font-size: 14px; color: #AEB6C2;">When a posted limit goes down</span>
         </div>
-        <div role="radiogroup" aria-label="Lower limits" style="display: flex; background: #23272E; border-radius: 12px; padding: 3px;">
+        <div role="radiogroup" aria-label="Lower limits" style="margin-left: auto; display: flex; background: #23272E; border-radius: 12px; padding: 3px;">
           <button type="button" role="radio" aria-checked="true" style="font-family: inherit; border: 0; background: #5AAAF8; color: #0B1A2B; height: 36px; padding: 0 14px; border-radius: 9px; font-size: 15px; font-weight: 700;">Update automatically</button>
           <button type="button" role="radio" aria-checked="false" style="font-family: inherit; border: 0; background: transparent; color: #C9D0DA; height: 36px; padding: 0 14px; border-radius: 9px; font-size: 15px; font-weight: 600;">Tap to confirm</button>
         </div>
@@ -101,7 +101,7 @@ a{color:#5AAAF8}a:hover{color:#8CC4FA}
           <span style="font-size: 19px; font-weight: 600;">Lane Changes</span>
           <span style="font-size: 14px; color: #AEB6C2;">Auto starts one change per signal, above 25 mph</span>
         </div>
-        <div role="radiogroup" aria-label="Lane changes" style="display: flex; background: #23272E; border-radius: 13px; padding: 4px;">
+        <div role="radiogroup" aria-label="Lane changes" style="margin-left: auto; display: flex; background: #23272E; border-radius: 13px; padding: 4px;">
           <button type="button" role="radio" aria-checked="true" style="font-family: inherit; border: 0; background: #5AAAF8; color: #0B1A2B; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 16px; font-weight: 700;">Nudge</button>
           <button type="button" role="radio" aria-checked="false" style="font-family: inherit; border: 0; background: transparent; color: #C9D0DA; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 16px; font-weight: 600;">Auto</button>
         </div>

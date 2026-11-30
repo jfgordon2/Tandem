@@ -166,8 +166,8 @@ class SettingRow(Component):
     return title + T.px(3) + draw.line_height(T.SIZE_SUBTITLE) if resolve(self._subtitle) else title
 
   def _stacked(self, width: float) -> tuple[float, float] | None:
-    """At Larger text, a control that would leave its label less than STACK_LABEL goes under the label
-    (design/larger-driving-limits.html): its size there, or None to keep it beside the label."""
+    """At Larger text, a control that would leave its label less than STACK_LABEL goes on a line of its own under the
+    label, still on the right (design/larger-driving-limits.html): its size there, or None to keep it beside the label."""
     if (not T.larger() or self._height or self._control is None or not self._control.is_visible or self._leading is not None or
         isinstance(self._control, Switch)):   # a switch is small enough to stay beside a shortened label
       return None
@@ -212,7 +212,7 @@ class SettingRow(Component):
     if stacked is not None and self._control is not None:
       w, h = stacked
       body = inset(body, y=T.px(STACK_PAD))
-      self._control.set_rect(rl.Rectangle(body.x, body.y + body.height - h, w, h))
+      self._control.set_rect(rl.Rectangle(body.x + body.width - w, body.y + body.height - h, w, h))   # on the right, as in every row
       self._control_hit_rect = self._control._hit_rect
       self._control.render()
       body = rl.Rectangle(body.x, body.y, body.width, self._label_height())
