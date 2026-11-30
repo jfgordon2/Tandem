@@ -8,7 +8,7 @@ This is `development`: Tandem being ported onto StarPilot 7 (upstream's `stable`
 
 Everything outside Tandem's own files belongs to StarPilot or openpilot and changes with every upstream merge. The less of it we edit, the easier merges are.
 
-- **Ours:** `openpilot/selfdrive/ui/tandem/` (code, `design/`, `tools/`, `tests/`, `PORTING.md`), `openpilot/starpilot/tandem/`, the Figtree, JetBrains Mono and NotoSans-Fallback font files (and `NotoSans-OFL.txt`) in `openpilot/selfdrive/assets/fonts/`, `RELEASES.md`'s top entry, and this file.
+- **Ours:** `openpilot/selfdrive/ui/tandem/` (code, `design/`, `tools/`, `tests/`, `PORTING.md`), `openpilot/starpilot/tandem/`, the Figtree, JetBrains Mono and NotoSans-Fallback font files (and `NotoSans-OFL.txt`) in `openpilot/selfdrive/assets/fonts/`, `RELEASES.md`'s top entry, the root `README.md` (Tandem's, as on `release`; keep ours when a merge conflicts on it), and this file.
 - **Everything else is unowned.** Put new behavior in our files: subclass, wrap or call upstream code instead of editing it. Read upstream's state rather than adding fields to it.
 - **When an upstream edit can't be avoided,** make it the smallest hook that works: a flag that defaults to upstream's behavior, an overridable method, or one line. Don't reformat or reorganize around it.
 - **List every upstream edit** in `openpilot/selfdrive/ui/tandem/README.md` under "Keeping merges easy" › Upstream integration, so a merge knows what to reapply.
