@@ -26,7 +26,8 @@ FRAME_PATTERN = re.compile(r"turn_signal(?:_(\d+))?\.png", re.IGNORECASE)
 STYLE_PATTERN = re.compile(r"(traditional|static)_(\d+)", re.IGNORECASE)
 BLINDSPOT_FRAME = "turn_signal_blindspot.png"
 DEFAULT_FRAME_S = 0.125
-GAP = T.px(12)   # between an animation and the bar
+with T.standard():
+  GAP = T.px(12)   # between an animation and the bar
 
 
 def frame_number(path: Path) -> int:

@@ -23,7 +23,7 @@ from openpilot.selfdrive.ui.tandem.layout import FILL, Align, column, inset, pla
 from openpilot.selfdrive.ui.tandem.i18n import N_
 from openpilot.system.ui.lib.application import MousePos
 
-WIDTH = T.px(288)       # the mock's sidebar, including its 18 px margin
+WIDTH = T.px(T.pick(288, 276))   # the mock's sidebar, including its 18 px margin; narrower at Larger (larger-home.html)
 
 
 class Health(Enum):

@@ -88,7 +88,7 @@ class _TripEstimate:
 
   @classmethod
   def measure(cls, label: str, text: str) -> _TripEstimate:
-    caption = draw.text_width(label, Z.font_px(13), T.FONT_BOLD, tracking=T.CAPTION_TRACKING)
+    caption = draw.text_width(label, Z.font_px(13), T.FONT_BOLD, tracking=T.px(1.6))
     value = draw.text_width(text, Z.font_px(22), T.FONT_BOLD)
     return cls(label, text, max(caption, value))
 

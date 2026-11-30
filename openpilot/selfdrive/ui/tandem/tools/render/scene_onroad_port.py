@@ -14,6 +14,7 @@ from openpilot.selfdrive.ui.tandem.onroad.status import Chip, ChipTone
 from openpilot.starpilot.ui.raylib import rl
 
 
+@T.standard_sizes
 def mock_road(rect: rl.Rectangle) -> None:
   """Stand in for the native camera and model layer in the design mocks."""
   inner = road_rect(rect)

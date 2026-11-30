@@ -15,6 +15,7 @@ from openpilot.selfdrive.ui.tandem.onroad.state import DriveDisplay, LimitDecisi
 from openpilot.starpilot.ui.raylib import rl
 
 
+@T.standard_sizes
 def road_rect(rect: rl.Rectangle) -> rl.Rectangle:
   """The camera and overlays sit inside a rounded status border."""
   return inset(rect, T.px(16))
@@ -37,6 +38,7 @@ class OnroadOverlay(Component):
 
   grow_touch_target = False
 
+  @T.standard_sizes
   def __init__(self, state: Callable[[], DriveDisplay], menu: Callable[[], None], speed: Callable[[int], None],
                disengage: Callable[[], None], resolve: Callable[[LimitDecision, bool], None],
                clock: Callable[[], float] = time.monotonic, end_route: Callable[[], None] = lambda: None,
@@ -100,6 +102,7 @@ class OnroadOverlay(Component):
         self._limit = self._child(layers.LimitCard(offer, lambda: self._resolve(identity, True), lambda: self._resolve(identity, False)))
     return self._limit
 
+  @T.standard_sizes
   def _render(self, rect: rl.Rectangle) -> None:
     state = self._state()
     attention = state.alert

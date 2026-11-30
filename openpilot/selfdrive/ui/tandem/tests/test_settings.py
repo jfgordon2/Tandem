@@ -130,7 +130,7 @@ def test_a_result_opens_its_page_and_section(driving: tuple[SettingsWindow, Any]
   assert isinstance(window.top, SectionPage) and window.top.selected == entry.section == search.SECTIONS["speed_steering"].index("Weather")
   path = search.search("path style", tuner=False)[0]
   window.open_at(Tab(path.tab), path.section, path.page)
-  assert window.top.selected == 1 and "Path Style" in titles(window.top.current)
+  assert window.top.selected == search.SECTIONS["display"].index("Theme") and "Path Style" in titles(window.top.current)
 
 
 def test_network_test_is_found_at_its_section() -> None:

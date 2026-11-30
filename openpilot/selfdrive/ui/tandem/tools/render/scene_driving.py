@@ -170,6 +170,9 @@ def main(frame: Callable, save: Callable, out: str, tap: Callable, gui_app: Any)
     for page, mock in (("speed_steering", "driving"), ("display", "display"), ("alerts", "alerts"), ("model", "model"),
                        ("vehicle", "drivingvehicle"), ("assistance", "assistance"), ("tuner", "tuner")):
       hub.pages[page]()
+      if page == "display":
+        shot("allscreens")       # All Screens, Display's first section (design/larger-display.html at Larger)
+        window.top.select(1)     # Driving Screen (design/display.html)
       shot(mock)
       if page == "speed_steering":
         limit_sources_shots(window, owner, shot)
@@ -215,7 +218,7 @@ def theme_shots(window: SettingsWindow, hub: Any, shot: Callable[[str], None]) -
   from openpilot.selfdrive.ui.tandem.overlays import Sheet
   from openpilot.selfdrive.ui.tandem.settings.display import SignalPicker
   hub.pages["display"]()
-  window.top.select(1)   # Theme
+  window.top.select(2)   # Theme
   shot("displaytheme")
   chosen = [0]
   sheet = Sheet("Turn Signal", SignalPicker(lambda: chosen[0], lambda i: chosen.__setitem__(0, i)),

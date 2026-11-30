@@ -5,23 +5,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Source: Tandem (selfdrive/ui/tandem/tools/translations.py)\n"
 
-#: controls.py:197
+#: controls.py:200
 #: settings/android_auto.py:148
 #: settings/navigation.py:52
 msgid "On"
 msgstr "Sí"
 
-#: controls.py:197
 #: controls.py:200
+#: controls.py:203
 #: settings/android_auto.py:147
 msgid "Off"
 msgstr "No"
 
-#: controls.py:322
+#: controls.py:325
 msgid "RECOMMENDED"
 msgstr "RECOMENDADO"
 
-#: controls.py:625
+#: controls.py:628
 #: settings/tuner.py:32
 msgid "Default"
 msgstr "Predeterminado"
@@ -124,7 +124,7 @@ msgid "Search"
 msgstr "Buscar"
 
 #: destinations.py:358
-#: home.py:132
+#: home.py:133
 msgid "Where to?"
 msgstr "¿Adónde?"
 
@@ -391,18 +391,18 @@ msgstr " a {}"
 msgid "READY"
 msgstr "LISTO"
 
-#: home.py:152
+#: home.py:154
 #: home_alerts.py:161
 msgid "Update ready"
 msgstr "Actualización lista"
 
-#: home.py:152
+#: home.py:154
 #: settings/search.py:25
 #: settings/search.py:225
 msgid "Software"
 msgstr "Software"
 
-#: home.py:158
+#: home.py:160
 #: settings/software.py:108
 msgid "Restart to install"
 msgstr "Reiniciar para instalar"
@@ -431,21 +431,21 @@ msgstr "Arranca el coche para conducir"
 msgid "Forecast · updated {}"
 msgstr "Pronóstico · actualizado {}"
 
-#: home.py:135
+#: home.py:136
 msgid "Notes"
 msgstr "Notas"
 
-#: home.py:160
+#: home.py:162
 #, python-brace-format
 msgid "Up to date · {}"
 msgstr "Actualizado · {}"
 
-#: home.py:160
+#: home.py:162
 #: settings/software.py:86
 msgid "Up to date"
 msgstr "Actualizado"
 
-#: home.py:132
+#: home.py:133
 msgid "Home · Work · Recent"
 msgstr "Casa · Trabajo · Recientes"
 
@@ -531,8 +531,8 @@ msgid "Sport"
 msgstr "Deportivo"
 
 #: home_layout.py:22
-#: settings/display.py:46
-#: settings/display.py:37
+#: settings/display.py:48
+#: settings/display.py:39
 msgid "Standard"
 msgstr "Estándar"
 
@@ -688,198 +688,198 @@ msgid "speed limit source"
 msgstr "fuente del límite de velocidad"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:97
+#: onroad/developer.py:101
 msgid "idle"
 msgstr "inactivo"
 
-#: onroad/developer.py:98
-#: onroad/developer.py:152
+#: onroad/developer.py:102
+#: onroad/developer.py:157
 msgid "none"
 msgstr "Ninguno"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:102
+#: onroad/developer.py:106
 msgid "0.0 m/s²"
 msgstr "0.0 m/s²"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:103
+#: onroad/developer.py:107
 msgid "0.00 s"
 msgstr "0.00 s"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:56
+#: onroad/developer.py:60
 msgid "accel"
 msgstr "acel."
 
-#: onroad/developer.py:56
+#: onroad/developer.py:60
 msgid "Acceleration now"
 msgstr "Aceleración actual"
 
 #. Requested acceleration, not a desire; short label in Developer View. Machine draft, needs native review.
-#: onroad/developer.py:57
+#: onroad/developer.py:61
 msgid "want"
 msgstr "objetivo"
 
-#: onroad/developer.py:57
+#: onroad/developer.py:61
 msgid "Acceleration openpilot asks for"
 msgstr "Aceleración que pide openpilot"
 
 #. Lateral acceleration, not latitude; short label in Developer View. Machine draft, needs native review.
-#: onroad/developer.py:58
+#: onroad/developer.py:62
 msgid "lat"
 msgstr "lat."
 
-#: onroad/developer.py:58
+#: onroad/developer.py:62
 msgid "Lateral acceleration"
 msgstr "Aceleración lateral"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:59
+#: onroad/developer.py:63
 msgid "delay"
 msgstr "retraso"
 
-#: onroad/developer.py:59
+#: onroad/developer.py:63
 msgid "Steering delay"
 msgstr "Retraso de dirección"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:60
+#: onroad/developer.py:64
 msgid "steer"
 msgstr "dirección"
 
-#: onroad/developer.py:60
+#: onroad/developer.py:64
 msgid "Steering wheel angle"
 msgstr "Ángulo del volante"
 
-#: onroad/developer.py:61
+#: onroad/developer.py:65
 msgid "torque"
 msgstr "Par"
 
-#: onroad/developer.py:61
+#: onroad/developer.py:65
 msgid "Steering torque used"
 msgstr "Par de dirección usado"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:62
+#: onroad/developer.py:66
 msgid "ratio"
 msgstr "relación"
 
-#: onroad/developer.py:62
+#: onroad/developer.py:66
 msgid "Steer ratio"
 msgstr "Relación de dirección"
 
-#: onroad/developer.py:147
+#: onroad/developer.py:152
 msgid "Lead"
 msgstr "Delantero"
 
-#: onroad/developer.py:161
+#: onroad/developer.py:166
 #: settings/search.py:25
 #: settings/window.py:31
 msgid "Device"
 msgstr "Dispositivo"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:165
+#: onroad/developer.py:170
 msgid "FPS"
 msgstr "FPS"
 
-#: onroad/developer.py:166
+#: onroad/developer.py:171
 msgid "Controls"
 msgstr "Controles"
 
-#: onroad/developer.py:167
+#: onroad/developer.py:172
 msgid "curve spd"
 msgstr "vel. curva"
 
-#: onroad/developer.py:168
+#: onroad/developer.py:173
 msgid "limit src"
 msgstr "fuente límite"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:259
-#: onroad/lead.py:149
-#: onroad/lead.py:159
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
 #, python-brace-format
 msgid "{} m"
 msgstr "{} m"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:259
-#: onroad/lead.py:149
-#: onroad/lead.py:159
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
 #, python-brace-format
 msgid "{} ft"
 msgstr "{} ft"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:261
-#: onroad/developer.py:304
-#: onroad/lead.py:160
+#: onroad/developer.py:268
+#: onroad/developer.py:311
+#: onroad/lead.py:161
 #, python-brace-format
 msgid "{} s"
 msgstr "{} s"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:286
+#: onroad/developer.py:293
 #: settings/ram.py:32
 #: settings/storage.py:105
 #, python-brace-format
 msgid "{} GB"
 msgstr "{} GB"
 
-#: onroad/developer.py:291
+#: onroad/developer.py:298
 #, python-brace-format
 msgid "active · {} {}"
 msgstr "activo · {} {}"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:302
+#: onroad/developer.py:309
 #, python-brace-format
 msgid "{} m/s²"
 msgstr "{} m/s²"
 
-#: onroad/developer.py:150
+#: onroad/developer.py:155
 msgid "distance"
 msgstr "Distancia"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:150
+#: onroad/developer.py:155
 msgid "gap"
 msgstr "intervalo"
 
-#: onroad/developer.py:151
+#: onroad/developer.py:156
 msgid "rel speed"
 msgstr "vel. relativa"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:152
+#: onroad/developer.py:157
 msgid "source"
 msgstr "fuente"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:162
+#: onroad/developer.py:167
 msgid "CPU"
 msgstr "CPU"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:163
+#: onroad/developer.py:168
 msgid "GPU"
 msgstr "GPU"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:164
+#: onroad/developer.py:169
 #: settings/ram.py:121
 #: settings/ram.py:111
 msgid "RAM"
 msgstr "RAM"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:262
+#: onroad/developer.py:269
 msgid "radar"
 msgstr "radar"
 
-#: onroad/developer.py:262
+#: onroad/developer.py:269
 msgid "vision"
 msgstr "Visión"
 
@@ -1550,7 +1550,7 @@ msgstr "Hay otra descarga de datos de carreteras en curso. Inténtalo cuando ter
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
 #: routing_status.py:35
-#: settings/maps.py:528
+#: settings/maps.py:531
 msgid "Paused. Downloads continue when parked on Wi-Fi."
 msgstr "En pausa. Las descargas siguen con el coche aparcado y Wi-Fi."
 
@@ -1675,7 +1675,7 @@ msgid "The sounds every alert plays"
 msgstr "Los sonidos de todas las alertas"
 
 #: settings/alerts.py:259
-#: settings/driving_tab.py:207
+#: settings/driving_tab.py:208
 #: settings/search.py:26
 msgid "Alerts"
 msgstr "Alertas"
@@ -2296,7 +2296,7 @@ msgstr "Acelerador y freno"
 
 #: settings/can_recorder.py:19
 #: settings/map_source.py:169
-#: settings/maps.py:352
+#: settings/maps.py:353
 msgid "Ready"
 msgstr "Listo"
 
@@ -2924,240 +2924,266 @@ msgstr "Gestionar"
 msgid "Set Up"
 msgstr "Configurar"
 
-#: settings/display.py:46
+#: settings/display.py:254
+msgid "Every screen changes size when the screen restarts. Later, it changes the next time you start the car."
+msgstr "Todas las pantallas cambian de tamaño al reiniciar la pantalla. Con Más tarde, cambia la próxima vez que arranques el coche."
+
+#: settings/display.py:255
+msgid "Home, settings, the keyboard, alerts and the driving screen follow it. Lists scroll, and controls that don't fit go under their names."
+msgstr "Inicio, ajustes, el teclado, los avisos y la pantalla de conducción lo siguen. Las listas se desplazan y lo que no cabe pasa bajo su nombre."
+
+#: settings/display.py:48
 msgid "Larger"
 msgstr "Más grande"
 
-#: settings/display.py:166
+#: settings/display.py:169
 #: settings/search.py:117
 msgid "Side panel with system and controls data."
 msgstr "Panel lateral con datos del sistema y del control."
 
-#: settings/display.py:167
+#: settings/display.py:170
 #: settings/search.py:118
 msgid "Distance to the car ahead, and the pedals on screen."
 msgstr "Distancia al coche delantero y los pedales en pantalla."
 
-#: settings/display.py:37
+#: settings/display.py:39
 msgid "A calm blue path"
 msgstr "Una trayectoria azul tranquila"
 
-#: settings/display.py:38
+#: settings/display.py:40
 msgid "Rainbow"
 msgstr "Arcoíris"
 
-#: settings/display.py:38
+#: settings/display.py:40
 msgid "A rainbow path"
 msgstr "Una trayectoria arcoíris"
 
-#: settings/display.py:39
+#: settings/display.py:41
 msgid "Acceleration"
 msgstr "Aceleración"
 
-#: settings/display.py:39
+#: settings/display.py:41
 msgid "openpilot's path, colored by gas and braking"
 msgstr "La trayectoria de openpilot, coloreada por aceleración y frenado"
 
-#: settings/display.py:43
+#: settings/display.py:45
 msgid "Wide"
 msgstr "Amplia"
 
-#: settings/display.py:163
+#: settings/display.py:166
 #, python-brace-format
 msgid "{} path"
 msgstr "Trayectoria {}"
 
-#: settings/display.py:265
-#: settings/display.py:256
+#: settings/display.py:303
+#: settings/display.py:294
 #: settings/search.py:119
 msgid "Path Style"
 msgstr "Estilo de trayectoria"
 
-#: settings/display.py:265
-#: settings/display.py:257
+#: settings/display.py:303
+#: settings/display.py:295
 #: settings/search.py:119
 msgid "How the path ahead is drawn"
 msgstr "Cómo se dibuja la trayectoria por delante"
 
-#: settings/display.py:267
-#: settings/display.py:261
+#: settings/display.py:305
+#: settings/display.py:299
 #: settings/search.py:120
 msgid "Turn Signal"
 msgstr "Intermitente"
 
-#: settings/display.py:267
+#: settings/display.py:305
 #: settings/search.py:120
 msgid "Chevrons by the speed, or a whimsical animation"
 msgstr "Flechas junto a la velocidad o una animación divertida"
 
-#: settings/display.py:160
+#: settings/display.py:163
 msgid "Style banner shown"
 msgstr "Aviso de estilo visible"
 
-#: settings/display.py:160
+#: settings/display.py:163
 msgid "Style banner hidden"
 msgstr "Aviso de estilo oculto"
 
-#: settings/display.py:203
+#: settings/display.py:206
 msgid "Switching off turns these back off."
 msgstr "Al desactivarlo, estas también se desactivan."
 
-#: settings/display.py:212
+#: settings/display.py:215
 #, python-brace-format
 msgid "{} sets"
 msgstr "{} activa"
 
-#: settings/display.py:213
+#: settings/display.py:216
 msgid "One switch for the details most drivers never need"
 msgstr "Un interruptor para los detalles que casi nadie necesita"
 
-#: settings/display.py:250
-#: settings/driving_tab.py:177
+#: settings/display.py:251
+#: settings/driving_tab.py:178
 #: settings/search.py:29
 msgid "Driving Screen"
 msgstr "Pantalla de conducción"
 
-#: settings/display.py:250
+#: settings/display.py:251
 msgid "StarPilot changes the camera, banner and highlights only while parked."
 msgstr "StarPilot cambia la cámara, el banner y los resaltados solo con el coche aparcado."
 
-#: settings/display.py:268
-#: settings/driving_tab.py:178
+#: settings/display.py:288
+#: settings/driving_tab.py:177
+#: settings/search.py:29
+msgid "All Screens"
+msgstr "Todas las pantallas"
+
+#: settings/display.py:306
+#: settings/driving_tab.py:179
 #: settings/search.py:29
 msgid "Theme"
 msgstr "Tema"
 
-#: settings/display.py:365
+#: settings/display.py:403
 msgid "Acceleration is openpilot's own path, colored by gas and braking."
 msgstr "Aceleración es la trayectoria de openpilot, coloreada por aceleración y frenado."
 
-#: settings/display.py:495
+#: settings/display.py:533
 msgid "Whimsy animations cross the road above the bar while you signal; the chevrons by the speed stay."
 msgstr "Las animaciones divertidas cruzan la carretera sobre la barra mientras pones el intermitente; las flechas junto a la velocidad se quedan."
 
-#: settings/display.py:227
 #: settings/display.py:230
+#: settings/display.py:233
 #, python-brace-format
 msgid "Sets {} options"
 msgstr "Ajusta {} opciones"
 
-#: settings/display.py:233
-#: settings/search.py:109
-msgid "Text Size"
-msgstr "Tamaño del texto"
-
-#: settings/display.py:233
-#: settings/search.py:109
-msgid "Larger text and icons on the driving screen"
-msgstr "Texto e iconos más grandes en la pantalla de conducción"
-
-#: settings/display.py:235
+#: settings/display.py:236
 #: settings/search.py:110
 msgid "Reduce Motion"
 msgstr "Reducir movimiento"
 
-#: settings/display.py:235
+#: settings/display.py:236
 #: settings/search.py:110
 msgid "Long street names end in … instead of scrolling"
 msgstr "Los nombres de calle largos acaban en … en vez de desplazarse"
 
-#: settings/display.py:243
+#: settings/display.py:244
 #: settings/search.py:114
 msgid "Compass"
 msgstr "Brújula"
 
-#: settings/display.py:243
+#: settings/display.py:244
 #: settings/search.py:114
 msgid "Heading beside the street name, like NE"
 msgstr "Rumbo junto al nombre de la calle, como NE"
 
-#: settings/display.py:246
+#: settings/display.py:247
 #: settings/search.py:116
 msgid "Lead Car Tag"
 msgstr "Etiqueta del coche de delante"
 
-#: settings/display.py:246
+#: settings/display.py:247
 #: settings/search.py:116
 msgid "Numbers above the car ahead. Off keeps only the bar under it"
 msgstr "Números sobre el coche de delante. Apagado deja solo la barra debajo"
 
-#: settings/display.py:247
-#: settings/driving_tab.py:192
+#: settings/display.py:248
+#: settings/driving_tab.py:193
 msgid "POWER USER"
 msgstr "USUARIO AVANZADO"
 
-#: settings/display.py:413
+#: settings/display.py:283
+msgid "Restart the screen?"
+msgstr "¿Reiniciar la pantalla?"
+
+#: settings/display.py:283
+msgid "Restart now"
+msgstr "Reiniciar ahora"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Text Size"
+msgstr "Tamaño del texto"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Larger text, icons and buttons on every screen"
+msgstr "Texto, iconos y botones más grandes en todas las pantallas"
+
+#: settings/display.py:451
 msgid "No preview"
 msgstr "Sin vista previa"
 
-#: settings/display.py:475
+#: settings/display.py:513
 msgid "ESSENTIALS"
 msgstr "ESSENTIALS"
 
-#: settings/display.py:475
+#: settings/display.py:513
 msgid "WHIMSY"
 msgstr "DIVERTIDAS"
 
-#: settings/display.py:237
+#: settings/display.py:238
 #: settings/search.py:111
 msgid "Camera View"
 msgstr "Vista de la cámara"
 
-#: settings/display.py:237
+#: settings/display.py:238
 #: settings/search.py:111
 msgid "Wide shows more of the road at low speed"
 msgstr "Amplia muestra más carretera a baja velocidad"
 
-#: settings/display.py:239
+#: settings/display.py:240
 #: settings/search.py:112
 msgid "Driver Camera in Reverse"
 msgstr "Cámara del conductor en marcha atrás"
 
-#: settings/display.py:239
+#: settings/display.py:240
 #: settings/search.py:112
 msgid "Shows the inside camera while backing up"
 msgstr "Muestra la cámara interior al dar marcha atrás"
 
-#: settings/display.py:241
+#: settings/display.py:242
 #: settings/search.py:113
 msgid "Driving Style Banner"
 msgstr "Aviso de estilo de conducción"
 
-#: settings/display.py:241
+#: settings/display.py:242
 #: settings/search.py:113
 msgid "Shows the current style when it changes"
 msgstr "Muestra el estilo actual cuando cambia"
 
-#: settings/display.py:244
+#: settings/display.py:245
 #: settings/search.py:115
 msgid "Blind Spot Highlights"
 msgstr "Avisos de ángulo muerto"
 
-#: settings/display.py:244
+#: settings/display.py:245
 #: settings/search.py:115
 msgid "Colors the screen edge when a car is beside you"
 msgstr "Colorea el borde de la pantalla cuando hay un coche a tu lado"
 
-#: settings/display.py:262
+#: settings/display.py:283
+msgid "Later"
+msgstr "Más tarde"
+
+#: settings/display.py:300
 msgid "Plays beside the speed while a blinker is on"
 msgstr "Se reproduce junto a la velocidad con el intermitente puesto"
 
-#: settings/driving_tab.py:192
+#: settings/driving_tab.py:193
 msgid "Extra detail and fine tuning, each behind one switch"
 msgstr "Más detalle y ajuste fino, cada uno tras un interruptor"
 
-#: settings/driving_tab.py:204
+#: settings/driving_tab.py:205
 #: settings/search.py:25
 #: settings/window.py:31
 msgid "Driving"
 msgstr "Conducción"
 
-#: settings/driving_tab.py:204
+#: settings/driving_tab.py:205
 msgid "Good defaults are on. Change only what matters to you."
 msgstr "Los ajustes predeterminados ya son buenos. Cambia solo lo que te importe."
 
 #: settings/driving_tab.py:158
-#: settings/driving_tab.py:193
+#: settings/driving_tab.py:194
 #: settings/search.py:26
 msgid "Tuner Mode"
 msgstr "Modo afinador"
@@ -3170,31 +3196,31 @@ msgstr "VELOCIDAD Y DIRECCIÓN"
 msgid "DISPLAY"
 msgstr "PANTALLA"
 
-#: settings/driving_tab.py:205
+#: settings/driving_tab.py:206
 #: settings/search.py:26
 #: settings/search.py:81
 msgid "Speed & Steering"
 msgstr "Velocidad y dirección"
 
-#: settings/driving_tab.py:206
+#: settings/driving_tab.py:207
 #: settings/search.py:26
 #: settings/search.py:108
 msgid "Display"
 msgstr "Pantalla"
 
-#: settings/driving_tab.py:208
+#: settings/driving_tab.py:209
 #: settings/essentials.py:232
 #: settings/model.py:336
 msgid "Driving Model"
 msgstr "Modelo de conducción"
 
-#: settings/driving_tab.py:209
+#: settings/driving_tab.py:210
 #: settings/search.py:27
 #: settings/search.py:132
 msgid "Vehicle"
 msgstr "Vehículo"
 
-#: settings/driving_tab.py:210
+#: settings/driving_tab.py:211
 #: settings/search.py:27
 #: settings/search.py:137
 msgid "Assistance"
@@ -3464,8 +3490,8 @@ msgstr "Todo EE. UU."
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
 #: settings/map_source.py:181
-#: settings/maps.py:443
-#: settings/maps.py:456
+#: settings/maps.py:444
+#: settings/maps.py:457
 msgid "All maps ready"
 msgstr "Todos los mapas listos"
 
@@ -3598,21 +3624,21 @@ msgstr "{} estados"
 msgid "Remove all downloaded maps from this device. Your regions stay chosen."
 msgstr "Elimina todos los mapas descargados de este dispositivo. Tus regiones siguen elegidas."
 
-#: settings/maps.py:353
+#: settings/maps.py:354
 msgid "Pauses if you start driving or lose Wi-Fi, and picks up where it stopped. Keep the device powered."
 msgstr "Se pausa si empiezas a conducir o pierdes el wifi, y continúa donde se quedó. Mantén el dispositivo encendido."
 
-#: settings/maps.py:352
+#: settings/maps.py:353
 msgid "Prepare"
 msgstr "Preparar"
 
-#: settings/maps.py:352
+#: settings/maps.py:353
 #: settings/model.py:167
 #: settings/network_test.py:40
 msgid "Download"
 msgstr "Descargar"
 
-#: settings/maps.py:352
+#: settings/maps.py:353
 msgid "Install"
 msgstr "Instalar"
 
@@ -3652,7 +3678,7 @@ msgstr "Estados de EE. UU."
 msgid "Other countries"
 msgstr "Otros países"
 
-#: settings/maps.py:438
+#: settings/maps.py:439
 msgid "You can leave this screen. It keeps going in the background."
 msgstr "Puedes salir de esta pantalla. Sigue en segundo plano."
 
@@ -3666,23 +3692,23 @@ msgid "{} of {} files · {}. Pauses if you drive or lose the connection."
 msgstr "{} de {} archivos · {}. Se pausa si conduces o pierdes la conexión."
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:432
+#: settings/maps.py:433
 #, python-brace-format
 msgid "{} download stopped"
 msgstr "Descarga de {} detenida"
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:436
+#: settings/maps.py:437
 #, python-brace-format
 msgid "{} ready"
 msgstr "{} listo"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:466
+#: settings/maps.py:467
 msgid " · Download stopped"
 msgstr " · Descarga detenida"
 
-#: settings/maps.py:468
+#: settings/maps.py:469
 #, python-brace-format
 msgid " · about {} min left"
 msgstr " · quedan unos {} min"
@@ -3693,7 +3719,7 @@ msgid "Waiting: {}"
 msgstr "En espera: {}"
 
 #: settings/maps.py:209
-#: settings/maps.py:400
+#: settings/maps.py:401
 msgid "Cancel download"
 msgstr "Cancelar descarga"
 
@@ -3729,60 +3755,60 @@ msgid "Pick where you drive. Maps for routes, speed limits and street names."
 msgstr "Elige dónde conduces. Mapas para rutas, límites de velocidad y nombres de calles."
 
 #: settings/maps.py:309
-#: settings/maps.py:491
+#: settings/maps.py:492
 msgid "REGIONS"
 msgstr "REGIONES"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:321
+#: settings/maps.py:322
 #: settings/maps.py:243
 msgid "Road data"
 msgstr "Datos de carreteras"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:324
+#: settings/maps.py:325
 #: settings/maps.py:247
 msgid "Offline routes"
 msgstr "Rutas sin conexión"
 
-#: settings/maps.py:330
+#: settings/maps.py:331
 msgid "SELECTED"
 msgstr "ELEGIDAS"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:401
+#: settings/maps.py:402
 msgid "Retry download"
 msgstr "Reintentar la descarga"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:432
+#: settings/maps.py:433
 #, python-brace-format
 msgid "{} maps ready"
 msgstr "Mapas de {} listos"
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:453
+#: settings/maps.py:454
 msgid "Download complete · Building maps"
 msgstr "Descarga completa · Creando mapas"
 
 #. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:490
+#: settings/maps.py:491
 #, python-brace-format
 msgid "REGIONS · {} OF {} DOWNLOADED"
 msgstr "REGIONES · {} DE {} DESCARGADAS"
 
-#: settings/maps.py:501
+#: settings/maps.py:504
 #, python-brace-format
 msgid "+{} more"
 msgstr "+{} más"
 
 #. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:530
+#: settings/maps.py:533
 msgid "Maps are ready. Existing saved places stay saved."
 msgstr "Los mapas están listos. Los lugares guardados se mantienen."
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:531
+#: settings/maps.py:534
 msgid "Both map sets are ready. Existing saved places stay saved."
 msgstr "Los dos conjuntos de mapas están listos. Los lugares guardados se mantienen."
 
@@ -3797,66 +3823,66 @@ msgid "Storage"
 msgstr "Almacenamiento"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:433
+#: settings/maps.py:434
 #, python-brace-format
 msgid "Preparing {} maps"
 msgstr "Preparando mapas de {}"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:443
-#: settings/maps.py:456
+#: settings/maps.py:444
+#: settings/maps.py:457
 msgid "Both map sets ready"
 msgstr "Los dos conjuntos de mapas listos"
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:454
+#: settings/maps.py:455
 msgid "Download complete · Checking maps"
 msgstr "Descarga completa · Comprobando mapas"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:454
+#: settings/maps.py:455
 msgid "Download complete · Installing maps"
 msgstr "Descarga completa · Instalando mapas"
 
-#: settings/maps.py:491
+#: settings/maps.py:492
 #, python-brace-format
 msgid "REGIONS · {} OF {} DONE"
 msgstr "REGIONES · {} DE {} LISTAS"
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:433
+#: settings/maps.py:434
 #, python-brace-format
 msgid "Installing {}"
 msgstr "Instalando {}"
 
-#: settings/maps.py:434
+#: settings/maps.py:435
 #, python-brace-format
 msgid "Downloading {}"
 msgstr "Descargando {}"
 
 #. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:459
+#: settings/maps.py:460
 #, python-brace-format
 msgid "{} · {} of {}"
 msgstr "{} · {} de {}"
 
-#: settings/maps.py:460
-#: settings/maps.py:464
+#: settings/maps.py:461
+#: settings/maps.py:465
 msgid "Getting ready"
 msgstr "Preparando"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:462
+#: settings/maps.py:463
 #, python-brace-format
 msgid "Offline routes · {} of {} MiB"
 msgstr "Rutas sin conexión · {} de {} MiB"
 
-#: settings/maps.py:314
+#: settings/maps.py:315
 msgid "No regions available."
 msgstr "No hay regiones disponibles."
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:464
+#: settings/maps.py:465
 #, python-brace-format
 msgid "Road data · {} of {} files"
 msgstr "Datos de carreteras · {} de {} archivos"
@@ -4937,8 +4963,8 @@ msgid "The Mapbox and Google keys for search and routes"
 msgstr "Las claves de Mapbox y Google para búsqueda y rutas"
 
 #: settings/search.py:108
-msgid "The driving screen, the path and the turn signal"
-msgstr "La pantalla de conducción, la trayectoria y el intermitente"
+msgid "Text size, the driving screen, the path and the turn signal"
+msgstr "Tamaño del texto, la pantalla de conducción, la trayectoria y el intermitente"
 
 #: settings/search.py:123
 msgid "Volume and the optional chimes"

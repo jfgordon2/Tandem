@@ -5,23 +5,23 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=(0);\n"
 "X-Source: Tandem (selfdrive/ui/tandem/tools/translations.py)\n"
 
-#: controls.py:197
+#: controls.py:200
 #: settings/android_auto.py:148
 #: settings/navigation.py:52
 msgid "On"
 msgstr "Bật"
 
-#: controls.py:197
 #: controls.py:200
+#: controls.py:203
 #: settings/android_auto.py:147
 msgid "Off"
 msgstr "Tắt"
 
-#: controls.py:322
+#: controls.py:325
 msgid "RECOMMENDED"
 msgstr "ĐỀ XUẤT"
 
-#: controls.py:625
+#: controls.py:628
 #: settings/tuner.py:32
 msgid "Default"
 msgstr "Mặc định"
@@ -123,7 +123,7 @@ msgid "Search"
 msgstr "Tìm kiếm"
 
 #: destinations.py:358
-#: home.py:132
+#: home.py:133
 msgid "Where to?"
 msgstr "Đi đâu?"
 
@@ -390,18 +390,18 @@ msgstr " đến {}"
 msgid "READY"
 msgstr "SẴN SÀNG"
 
-#: home.py:152
+#: home.py:154
 #: home_alerts.py:161
 msgid "Update ready"
 msgstr "Bản cập nhật đã sẵn sàng"
 
-#: home.py:152
+#: home.py:154
 #: settings/search.py:25
 #: settings/search.py:225
 msgid "Software"
 msgstr "Phần mềm"
 
-#: home.py:158
+#: home.py:160
 #: settings/software.py:108
 msgid "Restart to install"
 msgstr "Khởi động lại để cài đặt"
@@ -429,21 +429,21 @@ msgstr "Khởi động xe để lái"
 msgid "Forecast · updated {}"
 msgstr "Dự báo · cập nhật {}"
 
-#: home.py:135
+#: home.py:136
 msgid "Notes"
 msgstr "Ghi chú"
 
-#: home.py:160
+#: home.py:162
 #, python-brace-format
 msgid "Up to date · {}"
 msgstr "Đã cập nhật · {}"
 
-#: home.py:160
+#: home.py:162
 #: settings/software.py:86
 msgid "Up to date"
 msgstr "Đã cập nhật"
 
-#: home.py:132
+#: home.py:133
 msgid "Home · Work · Recent"
 msgstr "Nhà · Nơi làm việc · Gần đây"
 
@@ -528,8 +528,8 @@ msgid "Sport"
 msgstr "Thể thao"
 
 #: home_layout.py:22
-#: settings/display.py:46
-#: settings/display.py:37
+#: settings/display.py:48
+#: settings/display.py:39
 msgid "Standard"
 msgstr "Tiêu chuẩn"
 
@@ -683,178 +683,178 @@ msgstr "bản đồ trực tuyến"
 msgid "speed limit source"
 msgstr "nguồn giới hạn tốc độ"
 
-#: onroad/developer.py:97
+#: onroad/developer.py:101
 msgid "idle"
 msgstr "nghỉ"
 
-#: onroad/developer.py:98
-#: onroad/developer.py:152
+#: onroad/developer.py:102
+#: onroad/developer.py:157
 msgid "none"
 msgstr "không có"
 
-#: onroad/developer.py:102
+#: onroad/developer.py:106
 msgid "0.0 m/s²"
 msgstr "0.0 m/s²"
 
-#: onroad/developer.py:103
+#: onroad/developer.py:107
 msgid "0.00 s"
 msgstr "0.00 s"
 
-#: onroad/developer.py:56
+#: onroad/developer.py:60
 msgid "accel"
 msgstr "gia tốc"
 
-#: onroad/developer.py:56
+#: onroad/developer.py:60
 msgid "Acceleration now"
 msgstr "Gia tốc hiện tại"
 
-#: onroad/developer.py:57
+#: onroad/developer.py:61
 msgid "want"
 msgstr "muốn"
 
-#: onroad/developer.py:57
+#: onroad/developer.py:61
 msgid "Acceleration openpilot asks for"
 msgstr "Gia tốc openpilot yêu cầu"
 
-#: onroad/developer.py:58
+#: onroad/developer.py:62
 msgid "lat"
 msgstr "ngang"
 
-#: onroad/developer.py:58
+#: onroad/developer.py:62
 msgid "Lateral acceleration"
 msgstr "Gia tốc ngang"
 
-#: onroad/developer.py:59
+#: onroad/developer.py:63
 msgid "delay"
 msgstr "trễ"
 
-#: onroad/developer.py:59
+#: onroad/developer.py:63
 msgid "Steering delay"
 msgstr "Độ trễ lái"
 
-#: onroad/developer.py:60
+#: onroad/developer.py:64
 msgid "steer"
 msgstr "lái"
 
-#: onroad/developer.py:60
+#: onroad/developer.py:64
 msgid "Steering wheel angle"
 msgstr "Góc vô lăng"
 
-#: onroad/developer.py:61
+#: onroad/developer.py:65
 msgid "torque"
 msgstr "mô-men"
 
-#: onroad/developer.py:61
+#: onroad/developer.py:65
 msgid "Steering torque used"
 msgstr "Mô-men lái đang dùng"
 
-#: onroad/developer.py:62
+#: onroad/developer.py:66
 msgid "ratio"
 msgstr "tỉ số"
 
-#: onroad/developer.py:62
+#: onroad/developer.py:66
 msgid "Steer ratio"
 msgstr "Tỉ số lái"
 
-#: onroad/developer.py:147
+#: onroad/developer.py:152
 msgid "Lead"
 msgstr "Xe phía trước"
 
-#: onroad/developer.py:161
+#: onroad/developer.py:166
 #: settings/search.py:25
 #: settings/window.py:31
 msgid "Device"
 msgstr "Thiết bị"
 
-#: onroad/developer.py:165
+#: onroad/developer.py:170
 msgid "FPS"
 msgstr "FPS"
 
-#: onroad/developer.py:166
+#: onroad/developer.py:171
 msgid "Controls"
 msgstr "Điều khiển"
 
-#: onroad/developer.py:167
+#: onroad/developer.py:172
 msgid "curve spd"
 msgstr "tốc độ cua"
 
-#: onroad/developer.py:168
+#: onroad/developer.py:173
 msgid "limit src"
 msgstr "nguồn giới hạn"
 
-#: onroad/developer.py:259
-#: onroad/lead.py:149
-#: onroad/lead.py:159
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
 #, python-brace-format
 msgid "{} m"
 msgstr "{} m"
 
-#: onroad/developer.py:259
-#: onroad/lead.py:149
-#: onroad/lead.py:159
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
 #, python-brace-format
 msgid "{} ft"
 msgstr "{} ft"
 
-#: onroad/developer.py:261
-#: onroad/developer.py:304
-#: onroad/lead.py:160
+#: onroad/developer.py:268
+#: onroad/developer.py:311
+#: onroad/lead.py:161
 #, python-brace-format
 msgid "{} s"
 msgstr "{} s"
 
-#: onroad/developer.py:286
+#: onroad/developer.py:293
 #: settings/ram.py:32
 #: settings/storage.py:105
 #, python-brace-format
 msgid "{} GB"
 msgstr "{} GB"
 
-#: onroad/developer.py:291
+#: onroad/developer.py:298
 #, python-brace-format
 msgid "active · {} {}"
 msgstr "đang chạy · {} {}"
 
-#: onroad/developer.py:302
+#: onroad/developer.py:309
 #, python-brace-format
 msgid "{} m/s²"
 msgstr "{} m/s²"
 
-#: onroad/developer.py:150
+#: onroad/developer.py:155
 msgid "distance"
 msgstr "khoảng cách"
 
-#: onroad/developer.py:150
+#: onroad/developer.py:155
 msgid "gap"
 msgstr "giãn cách"
 
-#: onroad/developer.py:151
+#: onroad/developer.py:156
 msgid "rel speed"
 msgstr "tốc độ tương đối"
 
-#: onroad/developer.py:152
+#: onroad/developer.py:157
 msgid "source"
 msgstr "nguồn"
 
-#: onroad/developer.py:162
+#: onroad/developer.py:167
 msgid "CPU"
 msgstr "CPU"
 
-#: onroad/developer.py:163
+#: onroad/developer.py:168
 msgid "GPU"
 msgstr "GPU"
 
-#: onroad/developer.py:164
+#: onroad/developer.py:169
 #: settings/ram.py:121
 #: settings/ram.py:111
 msgid "RAM"
 msgstr "RAM"
 
-#: onroad/developer.py:262
+#: onroad/developer.py:269
 msgid "radar"
 msgstr "radar"
 
-#: onroad/developer.py:262
+#: onroad/developer.py:269
 msgid "vision"
 msgstr "camera"
 
@@ -1464,7 +1464,7 @@ msgid "Another road data download is running. Try again when it finishes."
 msgstr "Đang có lượt tải dữ liệu đường khác. Hãy thử lại khi nó xong."
 
 #: routing_status.py:35
-#: settings/maps.py:528
+#: settings/maps.py:531
 msgid "Paused. Downloads continue when parked on Wi-Fi."
 msgstr "Đã tạm dừng. Việc tải tiếp tục khi đỗ xe và có Wi-Fi."
 
@@ -1586,7 +1586,7 @@ msgid "The sounds every alert plays"
 msgstr "Âm thanh của mọi cảnh báo"
 
 #: settings/alerts.py:259
-#: settings/driving_tab.py:207
+#: settings/driving_tab.py:208
 #: settings/search.py:26
 msgid "Alerts"
 msgstr "Cảnh báo"
@@ -2204,7 +2204,7 @@ msgstr "Ga và phanh"
 
 #: settings/can_recorder.py:19
 #: settings/map_source.py:169
-#: settings/maps.py:352
+#: settings/maps.py:353
 msgid "Ready"
 msgstr "Sẵn sàng"
 
@@ -2827,240 +2827,266 @@ msgstr "Quản lý"
 msgid "Set Up"
 msgstr "Thiết lập"
 
-#: settings/display.py:46
+#: settings/display.py:254
+msgid "Every screen changes size when the screen restarts. Later, it changes the next time you start the car."
+msgstr "Mọi màn hình đổi cỡ khi màn hình khởi động lại. Nếu để sau, sẽ đổi vào lần tới bạn khởi động xe."
+
+#: settings/display.py:255
+msgid "Home, settings, the keyboard, alerts and the driving screen follow it. Lists scroll, and controls that don't fit go under their names."
+msgstr "Màn hình chính, cài đặt, bàn phím, cảnh báo và màn hình lái đều theo. Danh sách cuộn được, và nút không vừa sẽ xuống dưới tên."
+
+#: settings/display.py:48
 msgid "Larger"
 msgstr "Lớn hơn"
 
-#: settings/display.py:166
+#: settings/display.py:169
 #: settings/search.py:117
 msgid "Side panel with system and controls data."
 msgstr "Bảng bên với dữ liệu hệ thống và điều khiển."
 
-#: settings/display.py:167
+#: settings/display.py:170
 #: settings/search.py:118
 msgid "Distance to the car ahead, and the pedals on screen."
 msgstr "Khoảng cách tới xe phía trước và bàn đạp trên màn hình."
 
-#: settings/display.py:37
+#: settings/display.py:39
 msgid "A calm blue path"
 msgstr "Đường đi màu xanh dịu"
 
-#: settings/display.py:38
+#: settings/display.py:40
 msgid "Rainbow"
 msgstr "Cầu vồng"
 
-#: settings/display.py:38
+#: settings/display.py:40
 msgid "A rainbow path"
 msgstr "Đường đi màu cầu vồng"
 
-#: settings/display.py:39
+#: settings/display.py:41
 msgid "Acceleration"
 msgstr "Gia tốc"
 
-#: settings/display.py:39
+#: settings/display.py:41
 msgid "openpilot's path, colored by gas and braking"
 msgstr "Đường đi của openpilot, tô màu theo ga và phanh"
 
-#: settings/display.py:43
+#: settings/display.py:45
 msgid "Wide"
 msgstr "Rộng"
 
-#: settings/display.py:163
+#: settings/display.py:166
 #, python-brace-format
 msgid "{} path"
 msgstr "Đường đi {}"
 
-#: settings/display.py:265
-#: settings/display.py:256
+#: settings/display.py:303
+#: settings/display.py:294
 #: settings/search.py:119
 msgid "Path Style"
 msgstr "Kiểu đường đi"
 
-#: settings/display.py:265
-#: settings/display.py:257
+#: settings/display.py:303
+#: settings/display.py:295
 #: settings/search.py:119
 msgid "How the path ahead is drawn"
 msgstr "Cách vẽ đường đi phía trước"
 
-#: settings/display.py:267
-#: settings/display.py:261
+#: settings/display.py:305
+#: settings/display.py:299
 #: settings/search.py:120
 msgid "Turn Signal"
 msgstr "Xi nhan"
 
-#: settings/display.py:267
+#: settings/display.py:305
 #: settings/search.py:120
 msgid "Chevrons by the speed, or a whimsical animation"
 msgstr "Mũi tên cạnh tốc độ, hoặc một hoạt ảnh vui nhộn"
 
-#: settings/display.py:160
+#: settings/display.py:163
 msgid "Style banner shown"
 msgstr "Hiện băng phong cách"
 
-#: settings/display.py:160
+#: settings/display.py:163
 msgid "Style banner hidden"
 msgstr "Ẩn băng phong cách"
 
-#: settings/display.py:203
+#: settings/display.py:206
 msgid "Switching off turns these back off."
 msgstr "Tắt công tắc sẽ tắt lại các mục này."
 
-#: settings/display.py:212
+#: settings/display.py:215
 #, python-brace-format
 msgid "{} sets"
 msgstr "Những gì {} bật"
 
-#: settings/display.py:213
+#: settings/display.py:216
 msgid "One switch for the details most drivers never need"
 msgstr "Một công tắc cho các chi tiết mà hầu hết tài xế không cần"
 
-#: settings/display.py:250
-#: settings/driving_tab.py:177
+#: settings/display.py:251
+#: settings/driving_tab.py:178
 #: settings/search.py:29
 msgid "Driving Screen"
 msgstr "Màn hình lái xe"
 
-#: settings/display.py:250
+#: settings/display.py:251
 msgid "StarPilot changes the camera, banner and highlights only while parked."
 msgstr "StarPilot chỉ thay đổi camera, băng thông báo và vùng làm nổi khi đỗ xe."
 
-#: settings/display.py:268
-#: settings/driving_tab.py:178
+#: settings/display.py:288
+#: settings/driving_tab.py:177
+#: settings/search.py:29
+msgid "All Screens"
+msgstr "Mọi màn hình"
+
+#: settings/display.py:306
+#: settings/driving_tab.py:179
 #: settings/search.py:29
 msgid "Theme"
 msgstr "Giao diện"
 
-#: settings/display.py:365
+#: settings/display.py:403
 msgid "Acceleration is openpilot's own path, colored by gas and braking."
 msgstr "Gia tốc là đường đi riêng của openpilot, tô màu theo ga và phanh."
 
-#: settings/display.py:495
+#: settings/display.py:533
 msgid "Whimsy animations cross the road above the bar while you signal; the chevrons by the speed stay."
 msgstr "Hoạt ảnh vui nhộn chạy ngang đường phía trên thanh khi bạn bật xi nhan; mũi tên cạnh tốc độ vẫn giữ nguyên."
 
-#: settings/display.py:227
 #: settings/display.py:230
+#: settings/display.py:233
 #, python-brace-format
 msgid "Sets {} options"
 msgstr "Đặt {} tùy chọn"
 
-#: settings/display.py:233
-#: settings/search.py:109
-msgid "Text Size"
-msgstr "Cỡ chữ"
-
-#: settings/display.py:233
-#: settings/search.py:109
-msgid "Larger text and icons on the driving screen"
-msgstr "Chữ và biểu tượng lớn hơn trên màn hình lái xe"
-
-#: settings/display.py:235
+#: settings/display.py:236
 #: settings/search.py:110
 msgid "Reduce Motion"
 msgstr "Giảm chuyển động"
 
-#: settings/display.py:235
+#: settings/display.py:236
 #: settings/search.py:110
 msgid "Long street names end in … instead of scrolling"
 msgstr "Tên đường dài kết thúc bằng … thay vì cuộn"
 
-#: settings/display.py:243
+#: settings/display.py:244
 #: settings/search.py:114
 msgid "Compass"
 msgstr "La bàn"
 
-#: settings/display.py:243
+#: settings/display.py:244
 #: settings/search.py:114
 msgid "Heading beside the street name, like NE"
 msgstr "Hướng đi bên cạnh tên đường, như NE"
 
-#: settings/display.py:246
+#: settings/display.py:247
 #: settings/search.py:116
 msgid "Lead Car Tag"
 msgstr "Nhãn xe phía trước"
 
-#: settings/display.py:246
+#: settings/display.py:247
 #: settings/search.py:116
 msgid "Numbers above the car ahead. Off keeps only the bar under it"
 msgstr "Số liệu phía trên xe phía trước. Khi tắt chỉ giữ thanh bên dưới"
 
-#: settings/display.py:247
-#: settings/driving_tab.py:192
+#: settings/display.py:248
+#: settings/driving_tab.py:193
 msgid "POWER USER"
 msgstr "NGƯỜI DÙNG NÂNG CAO"
 
-#: settings/display.py:413
+#: settings/display.py:283
+msgid "Restart the screen?"
+msgstr "Khởi động lại màn hình?"
+
+#: settings/display.py:283
+msgid "Restart now"
+msgstr "Khởi động lại ngay"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Text Size"
+msgstr "Cỡ chữ"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Larger text, icons and buttons on every screen"
+msgstr "Chữ, biểu tượng và nút lớn hơn trên mọi màn hình"
+
+#: settings/display.py:451
 msgid "No preview"
 msgstr "Không có bản xem trước"
 
-#: settings/display.py:475
+#: settings/display.py:513
 msgid "ESSENTIALS"
 msgstr "ESSENTIALS"
 
-#: settings/display.py:475
+#: settings/display.py:513
 msgid "WHIMSY"
 msgstr "VUI NHỘN"
 
-#: settings/display.py:237
+#: settings/display.py:238
 #: settings/search.py:111
 msgid "Camera View"
 msgstr "Góc nhìn camera"
 
-#: settings/display.py:237
+#: settings/display.py:238
 #: settings/search.py:111
 msgid "Wide shows more of the road at low speed"
 msgstr "Rộng hiển thị nhiều đường hơn ở tốc độ thấp"
 
-#: settings/display.py:239
+#: settings/display.py:240
 #: settings/search.py:112
 msgid "Driver Camera in Reverse"
 msgstr "Camera tài xế khi lùi"
 
-#: settings/display.py:239
+#: settings/display.py:240
 #: settings/search.py:112
 msgid "Shows the inside camera while backing up"
 msgstr "Hiển thị camera trong xe khi lùi"
 
-#: settings/display.py:241
+#: settings/display.py:242
 #: settings/search.py:113
 msgid "Driving Style Banner"
 msgstr "Băng phong cách lái"
 
-#: settings/display.py:241
+#: settings/display.py:242
 #: settings/search.py:113
 msgid "Shows the current style when it changes"
 msgstr "Hiển thị phong cách hiện tại khi thay đổi"
 
-#: settings/display.py:244
+#: settings/display.py:245
 #: settings/search.py:115
 msgid "Blind Spot Highlights"
 msgstr "Làm nổi điểm mù"
 
-#: settings/display.py:244
+#: settings/display.py:245
 #: settings/search.py:115
 msgid "Colors the screen edge when a car is beside you"
 msgstr "Tô màu mép màn hình khi có xe bên cạnh"
 
-#: settings/display.py:262
+#: settings/display.py:283
+msgid "Later"
+msgstr "Để sau"
+
+#: settings/display.py:300
 msgid "Plays beside the speed while a blinker is on"
 msgstr "Phát cạnh tốc độ khi đang bật xi nhan"
 
-#: settings/driving_tab.py:192
+#: settings/driving_tab.py:193
 msgid "Extra detail and fine tuning, each behind one switch"
 msgstr "Chi tiết thêm và tinh chỉnh, mỗi mục sau một công tắc"
 
-#: settings/driving_tab.py:204
+#: settings/driving_tab.py:205
 #: settings/search.py:25
 #: settings/window.py:31
 msgid "Driving"
 msgstr "Lái xe"
 
-#: settings/driving_tab.py:204
+#: settings/driving_tab.py:205
 msgid "Good defaults are on. Change only what matters to you."
 msgstr "Các mặc định tốt đã được bật. Chỉ thay đổi những gì bạn quan tâm."
 
 #: settings/driving_tab.py:158
-#: settings/driving_tab.py:193
+#: settings/driving_tab.py:194
 #: settings/search.py:26
 msgid "Tuner Mode"
 msgstr "Chế độ tinh chỉnh"
@@ -3073,31 +3099,31 @@ msgstr "TỐC ĐỘ VÀ LÁI"
 msgid "DISPLAY"
 msgstr "HIỂN THỊ"
 
-#: settings/driving_tab.py:205
+#: settings/driving_tab.py:206
 #: settings/search.py:26
 #: settings/search.py:81
 msgid "Speed & Steering"
 msgstr "Tốc độ và lái"
 
-#: settings/driving_tab.py:206
+#: settings/driving_tab.py:207
 #: settings/search.py:26
 #: settings/search.py:108
 msgid "Display"
 msgstr "Hiển thị"
 
-#: settings/driving_tab.py:208
+#: settings/driving_tab.py:209
 #: settings/essentials.py:232
 #: settings/model.py:336
 msgid "Driving Model"
 msgstr "Mô hình lái"
 
-#: settings/driving_tab.py:209
+#: settings/driving_tab.py:210
 #: settings/search.py:27
 #: settings/search.py:132
 msgid "Vehicle"
 msgstr "Xe"
 
-#: settings/driving_tab.py:210
+#: settings/driving_tab.py:211
 #: settings/search.py:27
 #: settings/search.py:137
 msgid "Assistance"
@@ -3359,8 +3385,8 @@ msgid "Whole U.S."
 msgstr "Toàn nước Mỹ"
 
 #: settings/map_source.py:181
-#: settings/maps.py:443
-#: settings/maps.py:456
+#: settings/maps.py:444
+#: settings/maps.py:457
 msgid "All maps ready"
 msgstr "Tất cả bản đồ đã sẵn sàng"
 
@@ -3473,21 +3499,21 @@ msgstr "{} bang"
 msgid "Remove all downloaded maps from this device. Your regions stay chosen."
 msgstr "Gỡ mọi bản đồ đã tải khỏi thiết bị này. Các vùng bạn chọn vẫn được giữ."
 
-#: settings/maps.py:353
+#: settings/maps.py:354
 msgid "Pauses if you start driving or lose Wi-Fi, and picks up where it stopped. Keep the device powered."
 msgstr "Tạm dừng nếu bạn bắt đầu lái hoặc mất Wi-Fi, rồi tiếp tục từ chỗ đã dừng. Hãy giữ thiết bị có nguồn."
 
-#: settings/maps.py:352
+#: settings/maps.py:353
 msgid "Prepare"
 msgstr "Chuẩn bị"
 
-#: settings/maps.py:352
+#: settings/maps.py:353
 #: settings/model.py:167
 #: settings/network_test.py:40
 msgid "Download"
 msgstr "Tải xuống"
 
-#: settings/maps.py:352
+#: settings/maps.py:353
 msgid "Install"
 msgstr "Cài đặt"
 
@@ -3526,7 +3552,7 @@ msgstr "Các bang của Mỹ"
 msgid "Other countries"
 msgstr "Quốc gia khác"
 
-#: settings/maps.py:438
+#: settings/maps.py:439
 msgid "You can leave this screen. It keeps going in the background."
 msgstr "Bạn có thể rời màn hình này. Việc tải vẫn tiếp tục chạy nền."
 
@@ -3539,21 +3565,21 @@ msgstr "Chọn ít nhất một vùng"
 msgid "{} of {} files · {}. Pauses if you drive or lose the connection."
 msgstr "{} trên {} tệp · {}. Tạm dừng nếu bạn lái xe hoặc mất kết nối."
 
-#: settings/maps.py:432
+#: settings/maps.py:433
 #, python-brace-format
 msgid "{} download stopped"
 msgstr "Đã dừng tải {}"
 
-#: settings/maps.py:436
+#: settings/maps.py:437
 #, python-brace-format
 msgid "{} ready"
 msgstr "{} đã sẵn sàng"
 
-#: settings/maps.py:466
+#: settings/maps.py:467
 msgid " · Download stopped"
 msgstr " · Đã dừng tải"
 
-#: settings/maps.py:468
+#: settings/maps.py:469
 #, python-brace-format
 msgid " · about {} min left"
 msgstr " · còn khoảng {} phút"
@@ -3564,7 +3590,7 @@ msgid "Waiting: {}"
 msgstr "Đang chờ: {}"
 
 #: settings/maps.py:209
-#: settings/maps.py:400
+#: settings/maps.py:401
 msgid "Cancel download"
 msgstr "Hủy tải"
 
@@ -3597,52 +3623,52 @@ msgid "Pick where you drive. Maps for routes, speed limits and street names."
 msgstr "Chọn nơi bạn lái xe. Bản đồ cho tuyến đường, giới hạn tốc độ và tên đường."
 
 #: settings/maps.py:309
-#: settings/maps.py:491
+#: settings/maps.py:492
 msgid "REGIONS"
 msgstr "VÙNG"
 
-#: settings/maps.py:321
+#: settings/maps.py:322
 #: settings/maps.py:243
 msgid "Road data"
 msgstr "Dữ liệu đường"
 
-#: settings/maps.py:324
+#: settings/maps.py:325
 #: settings/maps.py:247
 msgid "Offline routes"
 msgstr "Tuyến ngoại tuyến"
 
-#: settings/maps.py:330
+#: settings/maps.py:331
 msgid "SELECTED"
 msgstr "ĐÃ CHỌN"
 
-#: settings/maps.py:401
+#: settings/maps.py:402
 msgid "Retry download"
 msgstr "Thử tải lại"
 
-#: settings/maps.py:432
+#: settings/maps.py:433
 #, python-brace-format
 msgid "{} maps ready"
 msgstr "Bản đồ {} đã sẵn sàng"
 
-#: settings/maps.py:453
+#: settings/maps.py:454
 msgid "Download complete · Building maps"
 msgstr "Đã tải xong · Đang tạo bản đồ"
 
-#: settings/maps.py:490
+#: settings/maps.py:491
 #, python-brace-format
 msgid "REGIONS · {} OF {} DOWNLOADED"
 msgstr "VÙNG · ĐÃ TẢI {} TRÊN {}"
 
-#: settings/maps.py:501
+#: settings/maps.py:504
 #, python-brace-format
 msgid "+{} more"
 msgstr "+{} nữa"
 
-#: settings/maps.py:530
+#: settings/maps.py:533
 msgid "Maps are ready. Existing saved places stay saved."
 msgstr "Bản đồ đã sẵn sàng. Các địa điểm đã lưu vẫn được giữ."
 
-#: settings/maps.py:531
+#: settings/maps.py:534
 msgid "Both map sets are ready. Existing saved places stay saved."
 msgstr "Cả hai bộ bản đồ đã sẵn sàng. Các địa điểm đã lưu vẫn được giữ."
 
@@ -3655,59 +3681,59 @@ msgstr "Giới hạn tốc độ và tên đường"
 msgid "Storage"
 msgstr "Bộ nhớ"
 
-#: settings/maps.py:433
+#: settings/maps.py:434
 #, python-brace-format
 msgid "Preparing {} maps"
 msgstr "Đang chuẩn bị bản đồ {}"
 
-#: settings/maps.py:443
-#: settings/maps.py:456
+#: settings/maps.py:444
+#: settings/maps.py:457
 msgid "Both map sets ready"
 msgstr "Cả hai bộ bản đồ đã sẵn sàng"
 
-#: settings/maps.py:454
+#: settings/maps.py:455
 msgid "Download complete · Checking maps"
 msgstr "Đã tải xong · Đang kiểm tra bản đồ"
 
-#: settings/maps.py:454
+#: settings/maps.py:455
 msgid "Download complete · Installing maps"
 msgstr "Đã tải xong · Đang cài bản đồ"
 
-#: settings/maps.py:491
+#: settings/maps.py:492
 #, python-brace-format
 msgid "REGIONS · {} OF {} DONE"
 msgstr "VÙNG · XONG {} TRÊN {}"
 
-#: settings/maps.py:433
+#: settings/maps.py:434
 #, python-brace-format
 msgid "Installing {}"
 msgstr "Đang cài {}"
 
-#: settings/maps.py:434
+#: settings/maps.py:435
 #, python-brace-format
 msgid "Downloading {}"
 msgstr "Đang tải {}"
 
-#: settings/maps.py:459
+#: settings/maps.py:460
 #, python-brace-format
 msgid "{} · {} of {}"
 msgstr "{} · {} trên {}"
 
-#: settings/maps.py:460
-#: settings/maps.py:464
+#: settings/maps.py:461
+#: settings/maps.py:465
 msgid "Getting ready"
 msgstr "Đang chuẩn bị"
 
-#: settings/maps.py:462
+#: settings/maps.py:463
 #, python-brace-format
 msgid "Offline routes · {} of {} MiB"
 msgstr "Tuyến ngoại tuyến · {} trên {} MiB"
 
-#: settings/maps.py:314
+#: settings/maps.py:315
 msgid "No regions available."
 msgstr "Không có vùng nào."
 
-#: settings/maps.py:464
+#: settings/maps.py:465
 #, python-brace-format
 msgid "Road data · {} of {} files"
 msgstr "Dữ liệu đường · {} trên {} tệp"
@@ -4757,8 +4783,8 @@ msgid "The Mapbox and Google keys for search and routes"
 msgstr "Khóa Mapbox và Google cho tìm kiếm và tuyến đường"
 
 #: settings/search.py:108
-msgid "The driving screen, the path and the turn signal"
-msgstr "Màn hình lái xe, đường đi và xi nhan"
+msgid "Text size, the driving screen, the path and the turn signal"
+msgstr "Cỡ chữ, màn hình lái, đường đi và đèn xi nhan"
 
 #: settings/search.py:123
 msgid "Volume and the optional chimes"

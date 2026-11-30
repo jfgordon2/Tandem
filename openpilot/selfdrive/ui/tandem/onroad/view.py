@@ -16,6 +16,7 @@ from openpilot.cereal import messaging
 from openpilot.common.constants import CV
 from openpilot.common.swaglog import cloudlog
 from openpilot.selfdrive.ui.onroad.augmented_road_view import AugmentedRoadView
+from openpilot.selfdrive.ui.tandem import tokens as T
 from openpilot.selfdrive.ui.tandem.onroad import alerts, size as Z
 from openpilot.selfdrive.ui.tandem.onroad.compass import DriveCompass
 from openpilot.selfdrive.ui.tandem.onroad import developer, extras
@@ -63,6 +64,7 @@ def limit_offer(state: OnroadState, allowed: bool, now_ns: int) -> Proposal | No
 class EssentialsOnroad(AugmentedRoadView):
   """Use the existing camera and model layer. StarPilot still owns action admission."""
 
+  @T.standard_sizes
   def __init__(self) -> None:
     super().__init__(stock_hud=False)
     self._snapshot: RuntimeSnapshotAdapter | None = None
@@ -317,6 +319,7 @@ class EssentialsOnroad(AugmentedRoadView):
         preview = float(rates[index]) * state.speed_mps / max_lat
     return ArcState(usage, preview, active, self._headroom.stage(usage, now_ns / 1e9, active))
 
+  @T.standard_sizes
   def prepare_frame(self) -> bool:
     """Capture this frame before MainLayout decides whether the sidebar can show."""
     self._prepared = True
@@ -508,6 +511,7 @@ class EssentialsOnroad(AugmentedRoadView):
     """MainLayout asks before drawing: a critical alert takes the whole screen, so the sidebar closes."""
     return self.prepare_frame()
 
+  @T.standard_sizes
   def _render(self, rect: rl.Rectangle, *, poll_camera: bool = True) -> None:
     if not self._prepared:
       self.prepare_frame()

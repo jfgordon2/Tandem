@@ -5,23 +5,23 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Source: Tandem (selfdrive/ui/tandem/tools/translations.py)\n"
 
-#: controls.py:197
+#: controls.py:200
 #: settings/android_auto.py:148
 #: settings/navigation.py:52
 msgid "On"
 msgstr "تشغيل"
 
-#: controls.py:197
 #: controls.py:200
+#: controls.py:203
 #: settings/android_auto.py:147
 msgid "Off"
 msgstr "إيقاف"
 
-#: controls.py:322
+#: controls.py:325
 msgid "RECOMMENDED"
 msgstr "موصى به"
 
-#: controls.py:625
+#: controls.py:628
 #: settings/tuner.py:32
 msgid "Default"
 msgstr "افتراضي"
@@ -124,7 +124,7 @@ msgid "Search"
 msgstr "البحث"
 
 #: destinations.py:358
-#: home.py:132
+#: home.py:133
 msgid "Where to?"
 msgstr "إلى أين؟"
 
@@ -391,18 +391,18 @@ msgstr " إلى {}"
 msgid "READY"
 msgstr "جاهز"
 
-#: home.py:152
+#: home.py:154
 #: home_alerts.py:161
 msgid "Update ready"
 msgstr "التحديث جاهز"
 
-#: home.py:152
+#: home.py:154
 #: settings/search.py:25
 #: settings/search.py:225
 msgid "Software"
 msgstr "البرمجيات"
 
-#: home.py:158
+#: home.py:160
 #: settings/software.py:108
 msgid "Restart to install"
 msgstr "أعد التشغيل للتثبيت"
@@ -435,21 +435,21 @@ msgstr "شغل السيارة للقيادة"
 msgid "Forecast · updated {}"
 msgstr "توقعات · تحديث {}"
 
-#: home.py:135
+#: home.py:136
 msgid "Notes"
 msgstr "ملاحظات"
 
-#: home.py:160
+#: home.py:162
 #, python-brace-format
 msgid "Up to date · {}"
 msgstr "محدث · {}"
 
-#: home.py:160
+#: home.py:162
 #: settings/software.py:86
 msgid "Up to date"
 msgstr "محدث"
 
-#: home.py:132
+#: home.py:133
 msgid "Home · Work · Recent"
 msgstr "الصفحة الرئيسية · العمل · الأخيرة"
 
@@ -539,8 +539,8 @@ msgid "Sport"
 msgstr "رياضي"
 
 #: home_layout.py:22
-#: settings/display.py:46
-#: settings/display.py:37
+#: settings/display.py:48
+#: settings/display.py:39
 msgid "Standard"
 msgstr "قياسي"
 
@@ -696,198 +696,198 @@ msgid "speed limit source"
 msgstr "مصدر حد السرعة"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:97
+#: onroad/developer.py:101
 msgid "idle"
 msgstr "خامل"
 
-#: onroad/developer.py:98
-#: onroad/developer.py:152
+#: onroad/developer.py:102
+#: onroad/developer.py:157
 msgid "none"
 msgstr "لا شيء"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:102
+#: onroad/developer.py:106
 msgid "0.0 m/s²"
 msgstr "0.0 m/s²"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:103
+#: onroad/developer.py:107
 msgid "0.00 s"
 msgstr "0.00 s"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:56
+#: onroad/developer.py:60
 msgid "accel"
 msgstr "تسارع"
 
-#: onroad/developer.py:56
+#: onroad/developer.py:60
 msgid "Acceleration now"
 msgstr "تسريع الآن"
 
 #. Requested acceleration, not a desire; short label in Developer View. Machine draft, needs native review.
-#: onroad/developer.py:57
+#: onroad/developer.py:61
 msgid "want"
 msgstr "مطلوب"
 
-#: onroad/developer.py:57
+#: onroad/developer.py:61
 msgid "Acceleration openpilot asks for"
 msgstr "التسارع الذي يطلبه openpilot"
 
 #. Lateral acceleration, not latitude; short label in Developer View. Machine draft, needs native review.
-#: onroad/developer.py:58
+#: onroad/developer.py:62
 msgid "lat"
 msgstr "جانبي"
 
-#: onroad/developer.py:58
+#: onroad/developer.py:62
 msgid "Lateral acceleration"
 msgstr "التسارع الجانبي"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:59
+#: onroad/developer.py:63
 msgid "delay"
 msgstr "تأخير"
 
-#: onroad/developer.py:59
+#: onroad/developer.py:63
 msgid "Steering delay"
 msgstr "تأخر التوجيه"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:60
+#: onroad/developer.py:64
 msgid "steer"
 msgstr "توجيه"
 
-#: onroad/developer.py:60
+#: onroad/developer.py:64
 msgid "Steering wheel angle"
 msgstr "زاوية عجلة القيادة"
 
-#: onroad/developer.py:61
+#: onroad/developer.py:65
 msgid "torque"
 msgstr "عزم الدوران"
 
-#: onroad/developer.py:61
+#: onroad/developer.py:65
 msgid "Steering torque used"
 msgstr "عزم التوجيه المستخدم"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:62
+#: onroad/developer.py:66
 msgid "ratio"
 msgstr "نسبة"
 
-#: onroad/developer.py:62
+#: onroad/developer.py:66
 msgid "Steer ratio"
 msgstr "نسبة التوجيه"
 
-#: onroad/developer.py:147
+#: onroad/developer.py:152
 msgid "Lead"
 msgstr "المركبة الأمامية"
 
-#: onroad/developer.py:161
+#: onroad/developer.py:166
 #: settings/search.py:25
 #: settings/window.py:31
 msgid "Device"
 msgstr "الجهاز"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:165
+#: onroad/developer.py:170
 msgid "FPS"
 msgstr "FPS"
 
-#: onroad/developer.py:166
+#: onroad/developer.py:171
 msgid "Controls"
 msgstr "التحكم"
 
-#: onroad/developer.py:167
+#: onroad/developer.py:172
 msgid "curve spd"
 msgstr "سرعة المنعطف"
 
-#: onroad/developer.py:168
+#: onroad/developer.py:173
 msgid "limit src"
 msgstr "مصدر الحد"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:259
-#: onroad/lead.py:149
-#: onroad/lead.py:159
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
 #, python-brace-format
 msgid "{} m"
 msgstr "{} m"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:259
-#: onroad/lead.py:149
-#: onroad/lead.py:159
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
 #, python-brace-format
 msgid "{} ft"
 msgstr "{} ft"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:261
-#: onroad/developer.py:304
-#: onroad/lead.py:160
+#: onroad/developer.py:268
+#: onroad/developer.py:311
+#: onroad/lead.py:161
 #, python-brace-format
 msgid "{} s"
 msgstr "{} s"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:286
+#: onroad/developer.py:293
 #: settings/ram.py:32
 #: settings/storage.py:105
 #, python-brace-format
 msgid "{} GB"
 msgstr "{} GB"
 
-#: onroad/developer.py:291
+#: onroad/developer.py:298
 #, python-brace-format
 msgid "active · {} {}"
 msgstr "نشط · {} {}"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:302
+#: onroad/developer.py:309
 #, python-brace-format
 msgid "{} m/s²"
 msgstr "{} m/s²"
 
-#: onroad/developer.py:150
+#: onroad/developer.py:155
 msgid "distance"
 msgstr "المسافة"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:150
+#: onroad/developer.py:155
 msgid "gap"
 msgstr "فاصل"
 
-#: onroad/developer.py:151
+#: onroad/developer.py:156
 msgid "rel speed"
 msgstr "السرعة النسبية"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:152
+#: onroad/developer.py:157
 msgid "source"
 msgstr "مصدر"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:162
+#: onroad/developer.py:167
 msgid "CPU"
 msgstr "CPU"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:163
+#: onroad/developer.py:168
 msgid "GPU"
 msgstr "GPU"
 
 #. Unit notation, technical identifier, brand or US abbreviation; keep as written.
-#: onroad/developer.py:164
+#: onroad/developer.py:169
 #: settings/ram.py:121
 #: settings/ram.py:111
 msgid "RAM"
 msgstr "RAM"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:262
+#: onroad/developer.py:269
 msgid "radar"
 msgstr "رادار"
 
-#: onroad/developer.py:262
+#: onroad/developer.py:269
 msgid "vision"
 msgstr "الرؤية"
 
@@ -1558,7 +1558,7 @@ msgstr "يجري تنزيل آخر لبيانات الطرق. حاول مجدد�
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
 #: routing_status.py:35
-#: settings/maps.py:528
+#: settings/maps.py:531
 msgid "Paused. Downloads continue when parked on Wi-Fi."
 msgstr "متوقف مؤقتًا. يستمر التنزيل عند التوقف مع Wi-Fi."
 
@@ -1683,7 +1683,7 @@ msgid "The sounds every alert plays"
 msgstr "الأصوات التي تُشغّلها كل التنبيهات"
 
 #: settings/alerts.py:259
-#: settings/driving_tab.py:207
+#: settings/driving_tab.py:208
 #: settings/search.py:26
 msgid "Alerts"
 msgstr "التنبيهات"
@@ -2312,7 +2312,7 @@ msgstr "التسارع والفرملة"
 
 #: settings/can_recorder.py:19
 #: settings/map_source.py:169
-#: settings/maps.py:352
+#: settings/maps.py:353
 msgid "Ready"
 msgstr "جاهز"
 
@@ -2944,240 +2944,266 @@ msgstr "إدارة"
 msgid "Set Up"
 msgstr "إعداد"
 
-#: settings/display.py:46
+#: settings/display.py:254
+msgid "Every screen changes size when the screen restarts. Later, it changes the next time you start the car."
+msgstr "يتغير حجم كل الشاشات عند إعادة تشغيل الشاشة. إذا اخترت لاحقًا، يتغير في المرة القادمة التي تشغّل فيها السيارة."
+
+#: settings/display.py:255
+msgid "Home, settings, the keyboard, alerts and the driving screen follow it. Lists scroll, and controls that don't fit go under their names."
+msgstr "الشاشة الرئيسية والإعدادات ولوحة المفاتيح والتنبيهات وشاشة القيادة تتبعه. القوائم تُمرَّر، وما لا يتسع ينتقل تحت اسمه."
+
+#: settings/display.py:48
 msgid "Larger"
 msgstr "أكبر"
 
-#: settings/display.py:166
+#: settings/display.py:169
 #: settings/search.py:117
 msgid "Side panel with system and controls data."
 msgstr "لوحة جانبية مع بيانات النظام وعناصر التحكم."
 
-#: settings/display.py:167
+#: settings/display.py:170
 #: settings/search.py:118
 msgid "Distance to the car ahead, and the pedals on screen."
 msgstr "المسافة إلى المركبة الأمامية، والدواسات على الشاشة."
 
-#: settings/display.py:37
+#: settings/display.py:39
 msgid "A calm blue path"
 msgstr "مسار أزرق هادئ"
 
-#: settings/display.py:38
+#: settings/display.py:40
 msgid "Rainbow"
 msgstr "قوس قزح"
 
-#: settings/display.py:38
+#: settings/display.py:40
 msgid "A rainbow path"
 msgstr "مسار قوس قزح"
 
-#: settings/display.py:39
+#: settings/display.py:41
 msgid "Acceleration"
 msgstr "تسريع"
 
-#: settings/display.py:39
+#: settings/display.py:41
 msgid "openpilot's path, colored by gas and braking"
 msgstr "مسار openpilot ملوّنًا بحسب التسارع والفرملة"
 
-#: settings/display.py:43
+#: settings/display.py:45
 msgid "Wide"
 msgstr "واسعة"
 
-#: settings/display.py:163
+#: settings/display.py:166
 #, python-brace-format
 msgid "{} path"
 msgstr "مسار {}"
 
-#: settings/display.py:265
-#: settings/display.py:256
+#: settings/display.py:303
+#: settings/display.py:294
 #: settings/search.py:119
 msgid "Path Style"
 msgstr "نمط المسار"
 
-#: settings/display.py:265
-#: settings/display.py:257
+#: settings/display.py:303
+#: settings/display.py:295
 #: settings/search.py:119
 msgid "How the path ahead is drawn"
 msgstr "طريقة رسم المسار أمامك"
 
-#: settings/display.py:267
-#: settings/display.py:261
+#: settings/display.py:305
+#: settings/display.py:299
 #: settings/search.py:120
 msgid "Turn Signal"
 msgstr "إشارة الانعطاف"
 
-#: settings/display.py:267
+#: settings/display.py:305
 #: settings/search.py:120
 msgid "Chevrons by the speed, or a whimsical animation"
 msgstr "شيفرون بالسرعة، أو الرسوم المتحركة غريب الأطوار"
 
-#: settings/display.py:160
+#: settings/display.py:163
 msgid "Style banner shown"
 msgstr "تم عرض شعار النمط"
 
-#: settings/display.py:160
+#: settings/display.py:163
 msgid "Style banner hidden"
 msgstr "شعار النمط مخفي"
 
-#: settings/display.py:203
+#: settings/display.py:206
 msgid "Switching off turns these back off."
 msgstr "الإيقاف يُطفئ هذه أيضًا."
 
-#: settings/display.py:212
+#: settings/display.py:215
 #, python-brace-format
 msgid "{} sets"
 msgstr "مجموعات {}"
 
-#: settings/display.py:213
+#: settings/display.py:216
 msgid "One switch for the details most drivers never need"
 msgstr "مفتاح واحد لتفاصيل لا يحتاجها معظم السائقين"
 
-#: settings/display.py:250
-#: settings/driving_tab.py:177
+#: settings/display.py:251
+#: settings/driving_tab.py:178
 #: settings/search.py:29
 msgid "Driving Screen"
 msgstr "شاشة القيادة"
 
-#: settings/display.py:250
+#: settings/display.py:251
 msgid "StarPilot changes the camera, banner and highlights only while parked."
 msgstr "يغيّر StarPilot الكاميرا واللافتة والإبرازات أثناء التوقف فقط."
 
-#: settings/display.py:268
-#: settings/driving_tab.py:178
+#: settings/display.py:288
+#: settings/driving_tab.py:177
+#: settings/search.py:29
+msgid "All Screens"
+msgstr "كل الشاشات"
+
+#: settings/display.py:306
+#: settings/driving_tab.py:179
 #: settings/search.py:29
 msgid "Theme"
 msgstr "المظهر"
 
-#: settings/display.py:365
+#: settings/display.py:403
 msgid "Acceleration is openpilot's own path, colored by gas and braking."
 msgstr "التسارع هو مسار openpilot نفسه ملوّنًا بحسب التسارع والفرملة."
 
-#: settings/display.py:495
+#: settings/display.py:533
 msgid "Whimsy animations cross the road above the bar while you signal; the chevrons by the speed stay."
 msgstr "تعبر الرسوم المتحركة الغريبة الطريق فوق الشريط أثناء الإشارة؛ شيفرون من خلال البقاء في السرعة."
 
-#: settings/display.py:227
 #: settings/display.py:230
+#: settings/display.py:233
 #, python-brace-format
 msgid "Sets {} options"
 msgstr "يضبط خيارات {}"
 
-#: settings/display.py:233
-#: settings/search.py:109
-msgid "Text Size"
-msgstr "حجم النص"
-
-#: settings/display.py:233
-#: settings/search.py:109
-msgid "Larger text and icons on the driving screen"
-msgstr "نص وأيقونات أكبر على شاشة القيادة"
-
-#: settings/display.py:235
+#: settings/display.py:236
 #: settings/search.py:110
 msgid "Reduce Motion"
 msgstr "تقليل الحركة"
 
-#: settings/display.py:235
+#: settings/display.py:236
 #: settings/search.py:110
 msgid "Long street names end in … instead of scrolling"
 msgstr "تنتهي أسماء الشوارع الطويلة بـ … بدل التمرير"
 
-#: settings/display.py:243
+#: settings/display.py:244
 #: settings/search.py:114
 msgid "Compass"
 msgstr "بوصلة"
 
-#: settings/display.py:243
+#: settings/display.py:244
 #: settings/search.py:114
 msgid "Heading beside the street name, like NE"
 msgstr "العنوان بجوار اسم الشارع، مثل NE"
 
-#: settings/display.py:246
+#: settings/display.py:247
 #: settings/search.py:116
 msgid "Lead Car Tag"
 msgstr "بطاقة المركبة الأمامية"
 
-#: settings/display.py:246
+#: settings/display.py:247
 #: settings/search.py:116
 msgid "Numbers above the car ahead. Off keeps only the bar under it"
 msgstr "أرقام أعلى السيارة التي أمامك. إيقاف يبقي فقط الشريط تحته"
 
-#: settings/display.py:247
-#: settings/driving_tab.py:192
+#: settings/display.py:248
+#: settings/driving_tab.py:193
 msgid "POWER USER"
 msgstr "مستخدم متقدم"
 
-#: settings/display.py:413
+#: settings/display.py:283
+msgid "Restart the screen?"
+msgstr "إعادة تشغيل الشاشة؟"
+
+#: settings/display.py:283
+msgid "Restart now"
+msgstr "أعد التشغيل الآن"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Text Size"
+msgstr "حجم النص"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Larger text, icons and buttons on every screen"
+msgstr "نص وأيقونات وأزرار أكبر على كل الشاشات"
+
+#: settings/display.py:451
 msgid "No preview"
 msgstr "لا توجد معاينة"
 
-#: settings/display.py:475
+#: settings/display.py:513
 msgid "ESSENTIALS"
 msgstr "ESSENTIALS"
 
-#: settings/display.py:475
+#: settings/display.py:513
 msgid "WHIMSY"
 msgstr "مرح"
 
-#: settings/display.py:237
+#: settings/display.py:238
 #: settings/search.py:111
 msgid "Camera View"
 msgstr "عرض الكاميرا"
 
-#: settings/display.py:237
+#: settings/display.py:238
 #: settings/search.py:111
 msgid "Wide shows more of the road at low speed"
 msgstr "يظهر Wide المزيد من الطريق بسرعة منخفضة"
 
-#: settings/display.py:239
+#: settings/display.py:240
 #: settings/search.py:112
 msgid "Driver Camera in Reverse"
 msgstr "كاميرا السائق عند الرجوع"
 
-#: settings/display.py:239
+#: settings/display.py:240
 #: settings/search.py:112
 msgid "Shows the inside camera while backing up"
 msgstr "يعرض الكاميرا الداخلية أثناء النسخ الاحتياطي"
 
-#: settings/display.py:241
+#: settings/display.py:242
 #: settings/search.py:113
 msgid "Driving Style Banner"
 msgstr "لافتة أسلوب القيادة"
 
-#: settings/display.py:241
+#: settings/display.py:242
 #: settings/search.py:113
 msgid "Shows the current style when it changes"
 msgstr "يظهر النمط الحالي عندما يتغير"
 
-#: settings/display.py:244
+#: settings/display.py:245
 #: settings/search.py:115
 msgid "Blind Spot Highlights"
 msgstr "تمييز النقطة العمياء"
 
-#: settings/display.py:244
+#: settings/display.py:245
 #: settings/search.py:115
 msgid "Colors the screen edge when a car is beside you"
 msgstr "يلوّن حافة الشاشة عندما تكون سيارة بجانبك"
 
-#: settings/display.py:262
+#: settings/display.py:283
+msgid "Later"
+msgstr "لاحقًا"
+
+#: settings/display.py:300
 msgid "Plays beside the speed while a blinker is on"
 msgstr "يتم تشغيله بجانب السرعة أثناء تشغيل الضوء الوامض"
 
-#: settings/driving_tab.py:192
+#: settings/driving_tab.py:193
 msgid "Extra detail and fine tuning, each behind one switch"
 msgstr "تفاصيل إضافية وضبط دقيق، كل منها خلف مفتاح واحد"
 
-#: settings/driving_tab.py:204
+#: settings/driving_tab.py:205
 #: settings/search.py:25
 #: settings/window.py:31
 msgid "Driving"
 msgstr "القيادة"
 
-#: settings/driving_tab.py:204
+#: settings/driving_tab.py:205
 msgid "Good defaults are on. Change only what matters to you."
 msgstr "تم تشغيل الإعدادات الافتراضية الجيدة. قم بتغيير ما يهمك فقط."
 
 #: settings/driving_tab.py:158
-#: settings/driving_tab.py:193
+#: settings/driving_tab.py:194
 #: settings/search.py:26
 msgid "Tuner Mode"
 msgstr "وضع الضبط الدقيق"
@@ -3190,31 +3216,31 @@ msgstr "السرعة والتوجيه"
 msgid "DISPLAY"
 msgstr "الشاشة"
 
-#: settings/driving_tab.py:205
+#: settings/driving_tab.py:206
 #: settings/search.py:26
 #: settings/search.py:81
 msgid "Speed & Steering"
 msgstr "السرعة والتوجيه"
 
-#: settings/driving_tab.py:206
+#: settings/driving_tab.py:207
 #: settings/search.py:26
 #: settings/search.py:108
 msgid "Display"
 msgstr "الشاشة"
 
-#: settings/driving_tab.py:208
+#: settings/driving_tab.py:209
 #: settings/essentials.py:232
 #: settings/model.py:336
 msgid "Driving Model"
 msgstr "نموذج القيادة"
 
-#: settings/driving_tab.py:209
+#: settings/driving_tab.py:210
 #: settings/search.py:27
 #: settings/search.py:132
 msgid "Vehicle"
 msgstr "المركبة"
 
-#: settings/driving_tab.py:210
+#: settings/driving_tab.py:211
 #: settings/search.py:27
 #: settings/search.py:137
 msgid "Assistance"
@@ -3488,8 +3514,8 @@ msgstr "الولايات المتحدة بالكامل"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
 #: settings/map_source.py:181
-#: settings/maps.py:443
-#: settings/maps.py:456
+#: settings/maps.py:444
+#: settings/maps.py:457
 msgid "All maps ready"
 msgstr "كل الخرائط جاهزة"
 
@@ -3622,21 +3648,21 @@ msgstr "{} ولايات"
 msgid "Remove all downloaded maps from this device. Your regions stay chosen."
 msgstr "إزالة كل الخرائط المنزّلة من هذا الجهاز. تبقى مناطقك مختارة."
 
-#: settings/maps.py:353
+#: settings/maps.py:354
 msgid "Pauses if you start driving or lose Wi-Fi, and picks up where it stopped. Keep the device powered."
 msgstr "يتوقف مؤقتا إذا بدأت القيادة أو فقدت Wi-Fi، ويستأنف من حيث توقف. حافظ على تشغيل الجهاز."
 
-#: settings/maps.py:352
+#: settings/maps.py:353
 msgid "Prepare"
 msgstr "تحضير"
 
-#: settings/maps.py:352
+#: settings/maps.py:353
 #: settings/model.py:167
 #: settings/network_test.py:40
 msgid "Download"
 msgstr "تنزيل"
 
-#: settings/maps.py:352
+#: settings/maps.py:353
 msgid "Install"
 msgstr "تثبيت"
 
@@ -3676,7 +3702,7 @@ msgstr "الولايات المتحدة"
 msgid "Other countries"
 msgstr "بلدان أخرى"
 
-#: settings/maps.py:438
+#: settings/maps.py:439
 msgid "You can leave this screen. It keeps going in the background."
 msgstr "يمكنك مغادرة هذه الشاشة. ويستمر في الخلفية."
 
@@ -3690,23 +3716,23 @@ msgid "{} of {} files · {}. Pauses if you drive or lose the connection."
 msgstr "{} من ملفات {} · {}. يتوقف مؤقتا في حالة القيادة أو فقدان الاتصال."
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:432
+#: settings/maps.py:433
 #, python-brace-format
 msgid "{} download stopped"
 msgstr "توقف تنزيل {}"
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:436
+#: settings/maps.py:437
 #, python-brace-format
 msgid "{} ready"
 msgstr "{} جاهزة"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:466
+#: settings/maps.py:467
 msgid " · Download stopped"
 msgstr " · توقف التنزيل"
 
-#: settings/maps.py:468
+#: settings/maps.py:469
 #, python-brace-format
 msgid " · about {} min left"
 msgstr " · حوالي {} دقيقة متبقية"
@@ -3717,7 +3743,7 @@ msgid "Waiting: {}"
 msgstr "الانتظار: {}"
 
 #: settings/maps.py:209
-#: settings/maps.py:400
+#: settings/maps.py:401
 msgid "Cancel download"
 msgstr "إلغاء التنزيل"
 
@@ -3753,60 +3779,60 @@ msgid "Pick where you drive. Maps for routes, speed limits and street names."
 msgstr "اختر أين تقود. خرائط للمسارات وحدود السرعة وأسماء الشوارع."
 
 #: settings/maps.py:309
-#: settings/maps.py:491
+#: settings/maps.py:492
 msgid "REGIONS"
 msgstr "مناطق"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:321
+#: settings/maps.py:322
 #: settings/maps.py:243
 msgid "Road data"
 msgstr "بيانات الطرق"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:324
+#: settings/maps.py:325
 #: settings/maps.py:247
 msgid "Offline routes"
 msgstr "المسارات دون اتصال"
 
-#: settings/maps.py:330
+#: settings/maps.py:331
 msgid "SELECTED"
 msgstr "تم تحديد"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:401
+#: settings/maps.py:402
 msgid "Retry download"
 msgstr "إعادة محاولة التنزيل"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:432
+#: settings/maps.py:433
 #, python-brace-format
 msgid "{} maps ready"
 msgstr "خرائط {} جاهزة"
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:453
+#: settings/maps.py:454
 msgid "Download complete · Building maps"
 msgstr "اكتمل التنزيل · جارٍ إنشاء الخرائط"
 
 #. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:490
+#: settings/maps.py:491
 #, python-brace-format
 msgid "REGIONS · {} OF {} DOWNLOADED"
 msgstr "المناطق · تم تنزيل {} من {}"
 
-#: settings/maps.py:501
+#: settings/maps.py:504
 #, python-brace-format
 msgid "+{} more"
 msgstr "+{} المزيد"
 
 #. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:530
+#: settings/maps.py:533
 msgid "Maps are ready. Existing saved places stay saved."
 msgstr "الخرائط جاهزة. تبقى الأماكن المحفوظة كما هي."
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:531
+#: settings/maps.py:534
 msgid "Both map sets are ready. Existing saved places stay saved."
 msgstr "مجموعتا الخرائط جاهزتان. تبقى الأماكن المحفوظة كما هي."
 
@@ -3821,66 +3847,66 @@ msgid "Storage"
 msgstr "تخزين"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:433
+#: settings/maps.py:434
 #, python-brace-format
 msgid "Preparing {} maps"
 msgstr "جارٍ تجهيز خرائط {}"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:443
-#: settings/maps.py:456
+#: settings/maps.py:444
+#: settings/maps.py:457
 msgid "Both map sets ready"
 msgstr "مجموعتا الخرائط جاهزتان"
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:454
+#: settings/maps.py:455
 msgid "Download complete · Checking maps"
 msgstr "اكتمل التنزيل · جارٍ فحص الخرائط"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:454
+#: settings/maps.py:455
 msgid "Download complete · Installing maps"
 msgstr "اكتمل التنزيل · جارٍ تثبيت الخرائط"
 
-#: settings/maps.py:491
+#: settings/maps.py:492
 #, python-brace-format
 msgid "REGIONS · {} OF {} DONE"
 msgstr "مناطق · تم الانتهاء من {} من {}"
 
 #. English fallback for approved map-progress wording; translation pending.
-#: settings/maps.py:433
+#: settings/maps.py:434
 #, python-brace-format
 msgid "Installing {}"
 msgstr "جارٍ تثبيت {}"
 
-#: settings/maps.py:434
+#: settings/maps.py:435
 #, python-brace-format
 msgid "Downloading {}"
 msgstr "جار تنزيل {}"
 
 #. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:459
+#: settings/maps.py:460
 #, python-brace-format
 msgid "{} · {} of {}"
 msgstr "{} · {} من {}"
 
-#: settings/maps.py:460
-#: settings/maps.py:464
+#: settings/maps.py:461
+#: settings/maps.py:465
 msgid "Getting ready"
 msgstr "الاستعداد"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:462
+#: settings/maps.py:463
 #, python-brace-format
 msgid "Offline routes · {} of {} MiB"
 msgstr "المسارات دون اتصال · {} من {} ميبيبايت"
 
-#: settings/maps.py:314
+#: settings/maps.py:315
 msgid "No regions available."
 msgstr "لا توجد مناطق متاحة."
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: settings/maps.py:464
+#: settings/maps.py:465
 #, python-brace-format
 msgid "Road data · {} of {} files"
 msgstr "بيانات الطرق · {} من {} ملفات"
@@ -4967,8 +4993,8 @@ msgid "The Mapbox and Google keys for search and routes"
 msgstr "مفتاحا Mapbox وGoogle للبحث والمسارات"
 
 #: settings/search.py:108
-msgid "The driving screen, the path and the turn signal"
-msgstr "شاشة القيادة والمسار وإشارة الانعطاف"
+msgid "Text size, the driving screen, the path and the turn signal"
+msgstr "حجم النص وشاشة القيادة والمسار وإشارة الانعطاف"
 
 #: settings/search.py:123
 msgid "Volume and the optional chimes"

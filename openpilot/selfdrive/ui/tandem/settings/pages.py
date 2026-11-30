@@ -13,6 +13,7 @@ from openpilot.selfdrive.ui.tandem.base import Bindable, Component, resolve, siz
 from openpilot.selfdrive.ui.tandem.chrome import HubGrid, HubTile, PageHeader, Sidebar, SidebarItem
 from openpilot.selfdrive.ui.tandem.controls import Tone
 from openpilot.selfdrive.ui.tandem.layout import FILL, column, inset, row
+from openpilot.selfdrive.ui.tandem.scroll import ScrollPanel
 
 
 def can_go_back(page: Widget) -> bool:
@@ -48,21 +49,36 @@ class HubPage(Component):
       trailing: A widget at the right of the title (the Search settings button).
     """
     super().__init__()
-    self._header = self._child(PageHeader(title, subtitle, trailing=trailing, size=T.font_px(30)))
+    # At Larger text the subtitle goes, and the tiles and strip scroll under the title (design/larger-hub.html).
+    self._header = self._child(PageHeader(title, None if T.larger() else subtitle, trailing=trailing, size=T.font_px(30)))
     self._grid = self._child(HubGrid(tiles, rows=rows))
     self._strip = self._child(strip) if strip is not None else None
+    self._scroll = ScrollPanel(horizontal=False)
+    for w in (self._grid, self._strip):
+      if w is not None:
+        w.set_touch_valid_callback(self._scroll.is_touch_valid)
     self.pages: dict[str, Callable[[], None]] = {}   # each page the hub opens, by name (settings search opens them)
 
   def _render(self, rect: rl.Rectangle) -> None:
     body = inset(body_rect(rect), top=T.px(6))   # the hub's 24 px top padding, against 18 on other pages
-    sizes = [self._header.preferred_height(body.width), self._grid.preferred_height(body.width)]
+    header_h = self._header.preferred_height(body.width)
+    self._header.render(rl.Rectangle(body.x, body.y, body.width, header_h))
+    gap = T.px(14)
+    viewport = inset(body, top=header_h + gap)
+    sizes = [self._grid.preferred_height(body.width)]
     if self._strip is not None:
       sizes.append(self._strip.preferred_height(body.width))
-    header, grid, *rest = column(body, sizes, T.px(14))
-    self._header.render(header)
-    self._grid.render(grid)
-    if self._strip is not None:
-      self._strip.render(rest[0])
+    content = sum(sizes) + gap * (len(sizes) - 1)
+    offset = self._scroll.update(viewport, content) if content > viewport.height else 0.0
+    rl.begin_scissor_mode(int(viewport.x), int(viewport.y), int(viewport.width), int(viewport.height))
+    grid, *rest = column(rl.Rectangle(viewport.x, viewport.y + offset, viewport.width, content), sizes, gap)
+    for w, r in ((self._grid, grid), (self._strip, rest[0] if rest else None)):
+      if w is not None and r is not None:
+        w.set_parent_rect(viewport)
+        w.render(r)
+    rl.end_scissor_mode()
+    if content > viewport.height:
+      draw.scroll_glow(viewport, offset, content, 0.0, 0.0)
 
 
 class Strip(Component):
@@ -76,11 +92,24 @@ class Strip(Component):
     self._controls = [self._child(c) for c in controls]
 
   def preferred_size(self, max_width: float) -> tuple[float, float]:
+    if T.larger():   # the caption and line, with the controls under them (design/larger-hub.html)
+      return max_width, T.px(12) + draw.line_height(T.font_px(15)) + T.px(10) + T.BUTTON_HEIGHT + T.px(10)
     return max_width, T.px(60)
 
   def _render(self, rect: rl.Rectangle) -> None:
     draw.fill(rect, T.SURFACE_1, T.RADIUS_CARD)
     draw.stroke(rect, T.STRIP_EDGE, T.RADIUS_CARD)
+    if T.larger():
+      body = inset(rect, left=T.px(20), right=T.px(10), top=T.px(12), bottom=T.px(10))
+      line = rl.Rectangle(body.x, body.y, body.width, draw.line_height(T.font_px(15)))
+      w = draw.caption(line, self._caption, T.TEXT_MUTED)
+      draw.text(inset(line, left=w + T.px(12)), self._text, T.font_px(15), T.TEXT_TERTIARY)
+      x, y = body.x, body.y + body.height - T.BUTTON_HEIGHT
+      for control in self._controls:
+        w, h = size_of(control, body.width / len(self._controls))
+        control.render(rl.Rectangle(x, y + (T.BUTTON_HEIGHT - h) / 2, w, h))
+        x += w + T.px(12)
+      return
     body = inset(rect, left=T.px(20), right=T.px(10), y=T.px(8))
     x = body.x + body.width
     for control in reversed(self._controls):

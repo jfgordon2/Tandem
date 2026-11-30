@@ -197,7 +197,7 @@ class HubTile(Component):
                glyph: Glyph | None = None, icon: str | None = None, highlight_line: int | None = None):
     super().__init__()
     self._title = title
-    self._lines = lines
+    self._lines = lines[:1] if T.larger() else lines   # one status line at Larger text (design/larger-hub.html)
     self._glyph = glyph
     self._icon = icon
     self._highlight_line = highlight_line
@@ -227,10 +227,17 @@ class HubGrid(Component):
   """Tiles in rows. rows gives the tile count per row (e.g. [3, 2]); by default, rows of `columns`."""
   grow_touch_target = False
 
-  def __init__(self, tiles: list[HubTile], columns: int = 3, tile_height: float = T.px(128), rows: list[int] | None = None):
+  def __init__(self, tiles: list[HubTile], columns: int = 3, tile_height: float | None = None, rows: list[int] | None = None):
+    """Makes a grid of hub tiles.
+
+    At Larger text, two tiles a row, each 100 mock px tall (design/larger-hub.html), whatever rows asks.
+    """
     super().__init__()
     self._tiles = [self._child(t) for t in tiles]
+    if T.larger():
+      columns, rows = 2, None
     self._rows = rows or [min(columns, len(tiles) - i) for i in range(0, len(tiles), columns)]
+    tile_height = T.px(T.pick(128, 100)) if tile_height is None else tile_height
     assert sum(self._rows) == len(tiles)
     self._tile_height = tile_height
 

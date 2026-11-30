@@ -64,7 +64,7 @@ class Hero(Component):
 
   @staticmethod
   def _render_outlook(rect: rl.Rectangle, outlook: Outlook) -> None:
-    """The line that matters, when it was updated, then a tile an hour; hours with rain or snow tinted as the chips are."""
+    """The line that matters, when it was updated, then a tile an hour (8 at Larger text); hours with rain or snow tinted as the chips are."""
     t_size, temp_size, glyph_size = T.font_px(15), T.font_px(21), T.px(26)   # read at a glance from the driver's seat
     tile_h = T.px(10) * 2 + draw.line_height(t_size) + T.px(4) + glyph_size + T.px(4) + draw.line_height(temp_size)
     head_h = T.px(24)
@@ -75,7 +75,8 @@ class Hero(Component):
     draw.icon(icon, outlook.icon, ink, T.px(22))
     draw.text(words, outlook.summary, T.font_px(18), T.ACCENT_CHIP_TEXT if outlook.hazard else T.TEXT, T.FONT_BOLD)
     draw.text(head, t_("Forecast · updated {}", outlook.updated), T.font_px(13), T.TEXT_MUTED, T.FONT, Align.END)
-    for tile, cell in zip(outlook.tiles, row(tiles, [FILL] * len(outlook.tiles), T.px(6)), strict=True):
+    hours = outlook.tiles[:8] if T.larger() else outlook.tiles   # 8 hours at Larger text (design/larger-home.html)
+    for tile, cell in zip(hours, row(tiles, [FILL] * len(hours), T.px(6)), strict=True):
       draw.fill(cell, T.ACCENT_SURFACE if tile.hazard else T.SURFACE_4, T.px(14))
       inner = inset(cell, y=T.px(10))
       when, _, glyph, _, temp = column(inner, [draw.line_height(t_size), T.px(4), glyph_size, T.px(4), draw.line_height(temp_size)])
@@ -107,7 +108,7 @@ class Card(Component):
     draw.fill(well, T.ACCENT_SURFACE, T.px(16))
     draw.icon(well, self._glyph, T.ACCENT_TEXT, T.px(26))
     body = inset(body, left=T.ICON_WELL + T.px(18))
-    if self._button is not None:
+    if self._button is not None and self._button.is_visible:
       w, h = self._button.preferred_size(body.width / 3)
       self._button.render(place(body, w, h, Align.END))
       body = inset(body, right=w + T.px(14))
@@ -134,7 +135,8 @@ class HomeContent(Component):
     self._hero = self._child(Hero(state, on_alerts, forecast))
     notes = Button(N_("Notes"), on_notes, font_size=T.font_px(16), height=T.px(48), radius=T.px(12),
                    padding=T.px(16))
-    notes.set_visible(lambda: state().software.ready)
+    # At Larger text the card beside Where to? has no room for Notes; tapping the card opens them.
+    notes.set_visible(lambda: state().software.ready and not (T.larger() and on_where_to is not None))
     self._update = self._child(Card("download", lambda: software_title(state().software),
                                     lambda: software_line(state().software),
                                     lambda: on_notes() if state().software.ready else on_software(), notes))

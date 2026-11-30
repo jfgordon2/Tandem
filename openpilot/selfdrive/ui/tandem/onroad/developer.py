@@ -24,20 +24,24 @@ from openpilot.selfdrive.ui.tandem.layout import FILL, Align, column, inset, row
 from openpilot.selfdrive.ui.tandem.i18n import N_, t_, translate
 from openpilot.selfdrive.ui.tandem.prefs import DEVELOPER_STRIP
 
-PANEL_W = T.px(256)                 # the mock's sidebar
-WIDTH = PANEL_W + T.px(10)          # with its gap from the road view
+with T.standard():   # the driving screen's own sizes (onroad/size.py), whatever the Text Size
+  PANEL_W = T.px(256)                 # the mock's sidebar
+  WIDTH = PANEL_W + T.px(10)          # with its gap from the road view
 
 
+@T.standard_sizes
 def strip_h() -> int:
   """As onroaddev.html (was 30); larger with Text Size."""
   return Z.px(40)
 
 
+@T.standard_sizes
 def strip_gap() -> int:
   """Between the strip and the bar, and the lowest lead tag and whatever it rests on."""
   return Z.px(6)
 
 
+@T.standard_sizes
 def strip_text() -> int:
   """As onroaddev.html (13 was too small to read while driving)."""
   return Z.font_px(18)
@@ -113,7 +117,7 @@ class DevData:
 # ── Drawing ──
 
 def _caption() -> int:
-  return round(T.SIZE_CAPTION * Z.zoom())
+  return Z.font_px(13)
 
 
 def _section(rect: rl.Rectangle, y: float, title: str) -> float:
@@ -138,6 +142,7 @@ def _meter(rect: rl.Rectangle, y: float, share: float) -> float:
   return y + track.height + T.px(7)
 
 
+@T.standard_sizes
 def draw_panel(rect: rl.Rectangle, data: DevData) -> None:
   """The right-hand panel: rect is the strip beside the road view (WIDTH wide)."""
   draw.fill(rect, T.BG)
@@ -172,6 +177,7 @@ def draw_panel(rect: rl.Rectangle, data: DevData) -> None:
     y = _pair(body, y, label.lower(), value)
 
 
+@T.standard_sizes
 def draw_strip(rect: rl.Rectangle, data: DevData) -> None:
   """The picked metrics in one dark band: each gets an equal share of the width, centered in it, so fewer spread wider."""
   parts = data.strip_values()
@@ -196,6 +202,7 @@ def lead_tag_motion(progress: float) -> tuple[float, float, float]:
   return min(1.0, p / 0.25), max(0.0, min(1.0, (p - 0.15) / 0.55)), max(0.0, min(1.0, (p - 0.45) / 0.55))
 
 
+@T.standard_sizes
 def draw_lead_tag(center_x: float, top_y: float, lead: Lead, *, compact: bool = False, value: str | None = None,
                   anchored: bool = False, braking: bool = False, opacity: float = 1.0, progress: float = 1.0,
                   bounds: rl.Rectangle | None = None, floor: float | None = None) -> rl.Rectangle | None:

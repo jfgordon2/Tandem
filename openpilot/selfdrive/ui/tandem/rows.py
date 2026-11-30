@@ -12,6 +12,7 @@ from openpilot.selfdrive.ui.tandem.base import Bindable, Component, resolve, siz
 from openpilot.selfdrive.ui.tandem.layout import Align, column, inset, place
 from openpilot.system.ui.lib.application import MousePos
 from openpilot.selfdrive.ui.tandem.fonts import Face
+from openpilot.selfdrive.ui.tandem.controls import Switch
 
 
 class Text(Component):
@@ -85,6 +86,11 @@ class SectionHeader(Component):
     draw.caption(body, self._label, self._color)
 
 
+# At Larger (mock px): the least a label keeps beside its control before the control goes under it, the padding above
+# and below such a row, and the gap between its label and the control.
+STACK_LABEL, STACK_PAD, STACK_GAP = 250, 8, 8
+
+
 class SettingRow(Component):
   """Title and optional subtitle on the left, an optional control on the right.
 
@@ -150,7 +156,24 @@ class SettingRow(Component):
 
   def preferred_size(self, max_width: float) -> tuple[float, float]:
     default = T.SUB_ROW_HEIGHT if self._indent else T.ROW_HEIGHT
+    stacked = self._stacked(max_width)
+    if stacked is not None:
+      return max_width, T.px(STACK_PAD) + self._label_height() + T.px(STACK_GAP) + stacked[1] + T.px(STACK_PAD)
     return max_width, self._height or default
+
+  def _label_height(self) -> float:
+    title = draw.line_height(T.font_px(17) if self._indent else T.SIZE_ROW_TITLE)
+    return title + T.px(3) + draw.line_height(T.SIZE_SUBTITLE) if resolve(self._subtitle) else title
+
+  def _stacked(self, width: float) -> tuple[float, float] | None:
+    """At Larger text, a control that would leave its label less than STACK_LABEL goes under the label
+    (design/larger-driving-limits.html): its size there, or None to keep it beside the label."""
+    if (not T.larger() or self._height or self._control is None or not self._control.is_visible or self._leading is not None or
+        isinstance(self._control, Switch)):   # a switch is small enough to stay beside a shortened label
+      return None
+    body = width - (T.px(46) if self._indent else T.PANEL_HEADER_INSET) - T.px(16) - (T.px(28) if self._chevron else 0)
+    w, h = size_of(self._control, body)
+    return None if body - w - T.px(16) >= T.px(STACK_LABEL) else (w, h)
 
   def _on_control(self, pos: MousePos) -> bool:
     return self._control_hit_rect is not None and rl.check_collision_point_rec(pos, self._control_hit_rect)
@@ -185,7 +208,15 @@ class SettingRow(Component):
       draw.chevron(rl.Rectangle(body.x + body.width - size, body.y, size, body.height), T.TEXT_TERTIARY, size)
       body = inset(body, right=size + T.px(12))
     self._control_hit_rect = None
-    if self._control is not None and self._control.is_visible:
+    stacked = self._stacked(rect.width)
+    if stacked is not None and self._control is not None:
+      w, h = stacked
+      body = inset(body, y=T.px(STACK_PAD))
+      self._control.set_rect(rl.Rectangle(body.x, body.y + body.height - h, w, h))
+      self._control_hit_rect = self._control._hit_rect
+      self._control.render()
+      body = rl.Rectangle(body.x, body.y, body.width, self._label_height())
+    elif self._control is not None and self._control.is_visible:
       w, h = size_of(self._control, body.width * 0.6)
       self._control.set_rect(place(body, w, h, Align.END))
       # Capture before its callback runs: e.g. Forget can hide itself during this same input batch.

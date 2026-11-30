@@ -311,7 +311,8 @@ class RegionsPage(Component):
 
     def build() -> ListPanel:
       cards = [RegionCard(r, maps) for r in maps.source.regions(self._tab)]
-      return ListPanel([Grid(cards, columns=2 if self._tab == 0 else 3)] if cards else [Text(N_("No regions available."))],
+      columns = (2 if self._tab == 0 else 3) - (1 if T.larger() else 0)   # one fewer at Larger text, so names fit
+      return ListPanel([Grid(cards, columns=columns)] if cards else [Text(N_("No regions available."))],
                        background=T.BG, dividers=False)
 
     self._list = self._child(Rebuilding(lambda: self._tab, build, maps.source.tick))
@@ -491,8 +492,10 @@ class DownloadView(Component):
                  t_("REGIONS · {} OF {} DONE", finished, len(regions)) if regions else N_("REGIONS"))
     current = progress.current
     tile_w = (tiles.width - T.px(10) * (self.COLUMNS - 1)) / self.COLUMNS
-    rows = max(1, int((tiles.height + T.px(8)) // T.px(56)))
-    start, end, more = tile_window(len(regions), regions.index(current) if current is not None else None, rows * self.COLUMNS)
+    rows = int((tiles.height + T.px(8)) // T.px(56))
+    if rows == 0:   # no room for a row of tiles (Larger text): the caption and note say enough
+      regions = ()
+    start, end, more = tile_window(len(regions), regions.index(current) if current in regions else None, max(1, rows) * self.COLUMNS)
     tile_at = lambda i: rl.Rectangle(tiles.x + (i % self.COLUMNS) * (tile_w + T.px(10)), tiles.y + (i // self.COLUMNS) * T.px(56),  # noqa: E731
                                   tile_w, T.px(48))
     if more:

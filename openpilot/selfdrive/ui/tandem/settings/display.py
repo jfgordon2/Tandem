@@ -8,6 +8,7 @@ rows are gone.
 """
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -18,7 +19,8 @@ from openpilot.selfdrive.ui.tandem import draw, tokens as T
 from openpilot.selfdrive.ui.tandem.base import Component
 from openpilot.selfdrive.ui.tandem.layout import FILL, Align, column, inset, place
 from openpilot.selfdrive.ui.tandem.controls import Button, ButtonStyle, Segmented, Switch, ValueButton
-from openpilot.selfdrive.ui.tandem.overlays import Sheet
+from openpilot.selfdrive.ui.tandem.overlays import Dialog, Sheet
+from openpilot.system.ui.widgets import DialogResult
 from openpilot.selfdrive.ui.tandem.prefs import COMPASS, LARGER_TEXT, LEAD_TAG, REDUCE_MOTION, TURN_SIGNAL
 from openpilot.selfdrive.ui.tandem.rows import ListPanel, SectionHeader, SettingRow
 from openpilot.selfdrive.ui.tandem.settings.bundles import APPEARANCE, DEVELOPER_VIEW, LEAD_INSIGHTS, Bundle
@@ -121,7 +123,8 @@ class Display:
 
   @property
   def text_size(self) -> int:
-    """0 Standard, 1 Larger: about 30% larger text and icons on the driving screen (prefs.LARGER_TEXT)."""
+    """0 Standard, 1 Larger: about 30% larger text, icons and buttons on every screen (prefs.LARGER_TEXT). The driving
+    screen follows it at once (onroad/size.py); the others when the screen next starts (tokens.ZOOM)."""
     return 1 if LARGER_TEXT.get() else 0
 
   def set_text_size(self, index: int) -> None:
@@ -230,8 +233,6 @@ def driving_screen_panel(model: Display, window: SettingsWindow) -> ListPanel:
                     link=(t_("Sets {} options", len(bundle_items(LEAD_INSIGHTS))), lambda: window.present(bundle_sheet(window, 1))))
   lead.set_enabled(lambda: model.bundle_editable(LEAD_INSIGHTS))
   return ListPanel([
-    SettingRow(N_("Text Size"), N_("Larger text and icons on the driving screen"),
-               Segmented(TEXT_SIZES, lambda: model.text_size, model.set_text_size)),
     SettingRow(N_("Reduce Motion"), N_("Long street names end in … instead of scrolling"),
                Switch(lambda: model.reduce_motion, model.set_reduce_motion)),
     appearance(SettingRow(N_("Camera View"), N_("Wide shows more of the road at low speed"),
@@ -248,6 +249,43 @@ def driving_screen_panel(model: Display, window: SettingsWindow) -> ListPanel:
     developer,
     lead,
   ], title=N_("Driving Screen"), footnote=N_("StarPilot changes the camera, banner and highlights only while parked."))
+
+
+RESTART_MESSAGE = N_("Every screen changes size when the screen restarts. Later, it changes the next time you start the car.")
+ALL_SCREENS_NOTE = N_("Home, settings, the keyboard, alerts and the driving screen follow it. Lists scroll, and controls that don't fit go under their names.")
+
+
+def parked() -> bool:
+  from openpilot.selfdrive.ui.ui_state import ui_state
+  return not ui_state.started
+
+
+def restart_screen() -> None:
+  """Ends the screen's process; the manager starts it again (process_config: ui restarts on exit), at the new size."""
+  os._exit(0)
+
+
+def all_screens_panel(model: Display, window: SettingsWindow, is_parked: Callable[[], bool] = parked,
+                      restart: Callable[[], None] = restart_screen) -> ListPanel:
+  """Text Size for every screen (design/larger-display.html). Every screen but the driving screen is built at its size,
+  so while parked a change offers to restart the screen now; otherwise it applies when the screen next starts."""
+  def choose(index: int) -> None:
+    if index == model.text_size:
+      return
+    model.set_text_size(index)
+    if not is_parked():
+      return
+
+    def done(result: DialogResult) -> None:
+      window.dismiss()
+      if result == DialogResult.CONFIRM:
+        restart()
+    window.present(Dialog(N_("Restart the screen?"), RESTART_MESSAGE, N_("Restart now"), done, cancel_label=N_("Later"),
+                          glyph=lambda r, c, sz: draw.icon(r, "restart", c, sz)))
+
+  return ListPanel([
+    SettingRow(N_("Text Size"), N_("Larger text, icons and buttons on every screen"), Segmented(TEXT_SIZES, lambda: model.text_size, choose)),
+  ], title=N_("All Screens"), footnote=ALL_SCREENS_NOTE)
 
 
 def theme_panel(model: Display, window: SettingsWindow) -> ListPanel:

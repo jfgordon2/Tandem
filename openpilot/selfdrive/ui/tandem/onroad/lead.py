@@ -98,6 +98,7 @@ def detailed_tag_on(appearance: Any) -> bool:
   return bool(appearance.show_developer_sidebar or int(appearance.lead_info_mode) != 0)
 
 
+@T.standard_sizes
 def lead_anchor(chevron: list[tuple[float, float]]) -> rl.Vector2 | None:
   """Estimate the roof from StarPilot's projected ground point and marker size, without a new object detector."""
   if not chevron or len(chevron) != 3:
@@ -175,6 +176,7 @@ LEAD_OUTLINE = rl.Color(0x0B, 0x0D, 0x10, 0xB3)
 LEAD_FAINT = 0.35           # a second car ahead, and cars in the next lanes
 
 
+@T.standard_sizes
 def lead_bar_rect(chevron: list[tuple[float, float]]) -> rl.Rectangle | None:
   """The bar under a car, from StarPilot's marker for it: the marker's tip is the car's ground point and its height
   scales with distance, so the bar keeps the marker's place and size."""
@@ -188,6 +190,7 @@ def lead_bar_rect(chevron: list[tuple[float, float]]) -> rl.Rectangle | None:
   return rl.Rectangle(x - w / 2, y + sz * 0.08, w, h)
 
 
+@T.standard_sizes
 def draw_lead_bar(rect: rl.Rectangle, color: rl.Color, opacity: float = 1.0, scale: float = 1.0, outline: bool = True) -> None:
   """The bar under a car.
 

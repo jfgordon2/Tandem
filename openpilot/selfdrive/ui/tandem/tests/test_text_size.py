@@ -1,0 +1,135 @@
+"""Text Size for every screen (design/larger-*.html): tokens grow 30% at Larger, the driving screen keeps its own sizes, and
+the layouts that don't simply scale change as the larger mocks show."""
+from __future__ import annotations
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+from typing import Any
+
+import pytest
+
+from openpilot.selfdrive.ui.tandem import prefs, tokens as T
+from openpilot.selfdrive.ui.tandem.base import Component
+from openpilot.selfdrive.ui.tandem.chrome import HubGrid, HubTile
+from openpilot.selfdrive.ui.tandem.controls import Switch
+from openpilot.selfdrive.ui.tandem.rows import SettingRow
+from openpilot.selfdrive.ui.tandem.settings.display import all_screens_panel
+
+
+@contextmanager
+def larger_text() -> Iterator[None]:
+  """The screen started at Larger, as tokens.ZOOM does from the saved preference."""
+  saved = T._zoom
+  T._zoom = T.LARGER
+  T._set_sizes()
+  try:
+    yield
+  finally:
+    T._zoom = saved
+    T._set_sizes()
+
+
+class Box(Component):
+  """A control of a fixed size in mock px."""
+
+  def __init__(self, w: float, h: float) -> None:
+    super().__init__()
+    self._w, self._h = w, h
+
+  def preferred_size(self, max_width: float) -> tuple[float, float]:
+    return T.px(self._w), T.px(self._h)
+
+  def _render(self, rect: Any) -> None:
+    pass
+
+
+def test_tokens_grow_at_larger_and_the_driving_screen_keeps_standard() -> None:
+  standard = (T.px(100), T.SIZE_TITLE, T.BUTTON_HEIGHT, T.SIDEBAR_WIDTH)
+  with larger_text():
+    assert T.larger() and T.px(100) == round(100 * T.SCALE * 1.3) and T.SIZE_TITLE == T.font_px(28)
+    assert T.SIDEBAR_WIDTH == T.px(214)   # narrower than scaled (design/larger-driving.html)
+    with T.standard():
+      assert not T.larger() and (T.px(100), T.SIZE_TITLE, T.BUTTON_HEIGHT, T.SIDEBAR_WIDTH) == standard
+    assert T.larger() and T.SIZE_TITLE > standard[1]
+  assert (T.px(100), T.SIZE_TITLE, T.BUTTON_HEIGHT, T.SIDEBAR_WIDTH) == standard
+
+
+def test_the_driving_screens_buttons_are_made_at_standard_sizes() -> None:
+  from openpilot.selfdrive.ui.tandem.controls import Button
+  with larger_text():
+    with T.standard():
+      inside = Button("End route")
+    outside = Button("End route")
+  assert (inside._height, inside._font_size, inside._padding) == (T.px(44), T.font_px(16), T.px(18))
+  assert outside._height > inside._height
+
+
+def test_text_size_is_read_once_from_the_preference(monkeypatch: pytest.MonkeyPatch) -> None:
+  monkeypatch.delenv("TANDEM_TEXT_SIZE", raising=False)
+  assert T._saved_zoom() == 1.0
+  prefs.LARGER_TEXT.set(True)
+  assert T._saved_zoom() == T.LARGER
+  monkeypatch.setenv("TANDEM_TEXT_SIZE", "standard")   # renders and tests choose their own
+  assert T._saved_zoom() == 1.0
+
+
+def test_a_control_too_wide_for_its_row_goes_under_its_label_at_larger() -> None:
+  wide = SettingRow("Higher limits", "When a posted limit goes up", Box(320, 44))
+  narrow = SettingRow("Driving Style", "Sets following gap", Box(220, 50))
+  switch = SettingRow("Compass", "Heading beside the street name", Switch(lambda: True, lambda on: None))
+  width = T.px(600)
+  assert wide.preferred_size(width)[1] == T.ROW_HEIGHT and wide._stacked(width) is None   # Standard never stacks
+  with larger_text():
+    width = T.px(600)
+    assert wide._stacked(width) is not None and wide.preferred_size(width)[1] > T.ROW_HEIGHT
+    assert narrow._stacked(width) is None and narrow.preferred_size(width)[1] == T.ROW_HEIGHT
+    assert switch._stacked(T.px(300)) is None   # a switch stays beside its label
+
+
+def test_the_hub_shows_two_tiles_a_row_with_one_line_at_larger() -> None:
+  def tiles() -> list[HubTile]:
+    return [HubTile(f"Tile {i}", ["First line", "Second line"]) for i in range(6)]
+  standard = HubGrid(tiles(), rows=[3, 3])
+  assert standard._rows == [3, 3] and len(standard._tiles[0]._lines) == 2
+  with larger_text():
+    grid = HubGrid(tiles(), rows=[3, 3])
+    assert grid._rows == [2, 2, 2] and grid._tile_height == T.px(100) and len(grid._tiles[0]._lines) == 1
+
+
+class Model:
+  def __init__(self) -> None:
+    self.text_size = 0
+
+  def set_text_size(self, index: int) -> None:
+    self.text_size = index
+
+
+class Window:
+  def __init__(self) -> None:
+    self.shown: list[Any] = []
+
+  def present(self, widget: Any) -> None:
+    self.shown.append(widget)
+
+  def dismiss(self) -> None:
+    self.shown.pop()
+
+
+@pytest.mark.parametrize("parked", [True, False])
+def test_changing_text_size_offers_to_restart_the_screen_while_parked(parked: bool) -> None:
+  model, window, restarts = Model(), Window(), []
+  panel = all_screens_panel(model, window, is_parked=lambda: parked, restart=lambda: restarts.append(1))  # type: ignore[arg-type]
+  choose = panel.items[0]._control._on_change
+  choose(0)                       # already Standard: nothing happens
+  assert model.text_size == 0 and window.shown == []
+  choose(1)
+  assert model.text_size == 1
+  if not parked:                  # driving: the driving screen follows now, the rest at the next start
+    assert window.shown == [] and restarts == []
+    return
+  dialog = window.shown[-1]
+  dialog._cancel._click_callback()   # Later
+  assert window.shown == [] and restarts == []
+  choose(0)
+  window.shown[-1]._confirm._click_callback()   # Restart now
+  assert restarts == [1] and model.text_size == 0

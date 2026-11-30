@@ -1,4 +1,9 @@
+import os
+
 import pytest
+
+# Text Size is read once when tokens loads (tokens.ZOOM): tests start at Standard, whatever this machine saved.
+os.environ.setdefault("TANDEM_TEXT_SIZE", "standard")
 
 
 @pytest.fixture(autouse=True)

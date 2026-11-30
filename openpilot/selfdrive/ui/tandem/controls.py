@@ -77,9 +77,9 @@ class Button(Component):
   """A rounded button with a label and, optionally, a leading glyph or a trailing accessory such as a chevron."""
 
   def __init__(self, label: Bindable[str] = "", on_click: Callable[[], None] | None = None, style: ButtonStyle = ButtonStyle.SECONDARY,
-               glyph: Glyph | None = None, height: float = T.BUTTON_HEIGHT, width: float | None = None,
-               font_size: int = T.SIZE_BUTTON, radius: float = T.RADIUS_CONTROL, accessory: Glyph | None = None,
-               weight: Face | None = None, padding: float = T.px(18)):
+               glyph: Glyph | None = None, height: float | None = None, width: float | None = None,
+               font_size: int | None = None, radius: float | None = None, accessory: Glyph | None = None,
+               weight: Face | None = None, padding: float | None = None):
     """Makes a button.
 
     Args:
@@ -90,17 +90,20 @@ class Button(Component):
       width: A fixed width; None sizes the button to its label.
       accessory: A glyph after the label, e.g. a chevron on value buttons.
       weight: Overrides the style's weight (e.g. a bold secondary button, as Play sample is in the mock).
+
+    Sizes left out are the tokens' when the button is made, so the driving screen's buttons get standard sizes
+    (tokens.standard()) at any Text Size.
     """
     super().__init__()
     self._label = label
     self._style = style
     self._glyph = glyph
     self._accessory = accessory          # trailing glyph, e.g. a chevron on value buttons
-    self._height = height
+    self._height = T.BUTTON_HEIGHT if height is None else height
     self._width = width
-    self._font_size = font_size
-    self._radius = radius
-    self._padding = padding
+    self._font_size = T.SIZE_BUTTON if font_size is None else font_size
+    self._radius = T.RADIUS_CONTROL if radius is None else radius
+    self._padding = T.px(18) if padding is None else padding
     self._weight_override = weight
     self.set_click_callback(on_click)
 
