@@ -47,13 +47,23 @@ class LimitFollower:
     return engaged
 
 
+ENGAGE_S = 5.0   # how long after engaging MAX may move either way to the accepted limit
+
+
 @dataclass
 class MaxFollower:
   """Which accepted limit MAX last followed (m/s), so each change moves MAX once: down for a lower limit when MAX is
-  above it, up for a higher one when MAX is below it."""
-  limit: float = 0.0
+  above it, up for a higher one when MAX is below it.
 
-  def update(self, limit: float | None, target: float | None, set_speed: float, engaged: bool) -> float | None:
+  A change while disengaged waits for engagement. Engaging starts MAX from StarPilot's accepted limit, which can still
+  be an older one while the new limit waits to be accepted (a 2026-11-29 drive: accepted 35 with 45 waiting set MAX
+  38, and 45 was accepted a quarter second later). So for ENGAGE_S after engaging, MAX moves to the accepted limit in
+  either direction.
+  """
+  limit: float = 0.0
+  engaged_at: float | None = None
+
+  def update(self, limit: float | None, target: float | None, set_speed: float, engaged: bool, now: float) -> float | None:
     """The MAX to set for StarPilot's accepted limit, or None to leave MAX alone. Call done() once it's sent.
 
     Args:
@@ -61,15 +71,29 @@ class MaxFollower:
       target: The accepted limit with the driver's offset, in m/s: the MAX to set.
       set_speed: The current MAX in m/s.
       engaged: openpilot is engaged.
+      now: Monotonic seconds.
     """
+    if not engaged:
+      self.engaged_at = None
+    elif self.engaged_at is None:
+      self.engaged_at = now
     if limit is None or limit <= 1 or target is None or target <= 1:
       return None
     if self.limit <= 1 or same(limit, self.limit):
       self.limit = limit                  # the first accepted limit, or no change: follow from here on
       return None
-    if engaged and set_speed > 0 and (target < set_speed - 0.3 if limit < self.limit else target > set_speed + 0.3):
+    if not engaged:
+      return None                         # the change waits for engagement
+    if set_speed <= 0:
+      self.limit = limit
+      return None
+    if self.engaged_at is not None and now - self.engaged_at <= ENGAGE_S:
+      move = abs(target - set_speed) > 0.3
+    else:
+      move = target < set_speed - 0.3 if limit < self.limit else target > set_speed + 0.3
+    if move:
       return target                       # kept until done(), so a request that wasn't sent is tried again
-    self.limit = limit                    # disengaged, or MAX is already where the limit would put it
+    self.limit = limit                    # MAX is already where the limit would put it
     return None
 
   def done(self, limit: float) -> None:

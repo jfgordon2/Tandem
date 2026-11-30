@@ -526,7 +526,9 @@ WarningImmediateVolume WarningSoftVolume
   speed limit" wheel action sends). ADOPT accepts the limit but doesn't move MAX outside a Tesla, so `MaxFollower` then
   sets MAX to StarPilot's accepted adjusted limit through `cruise_action.CruiseActionPublisher` (`cruiseSet`), as
   release set it: down for a lower limit when MAX is above it, up for a higher one when MAX is below it, once per
-  change, retried until it's sent. It runs only with the switch on, engaged, where StarPilot sets MAX
+  change, retried until it's sent. A change while disengaged waits for engagement, and for five seconds after engaging
+  MAX moves either way: StarPilot starts MAX from its accepted limit, which can be an older one while the new limit
+  waits (a 2026-11-29 drive set MAX 38 at a posted 45). It runs only with the switch on, engaged, where StarPilot sets MAX
   (`not CP.pcmCruise`), outside Safe Mode and replay. ADOPT is refused while a limit is pending, so a higher limit is
   followed after the driver accepts it.
 

@@ -46,27 +46,52 @@ def test_changes_while_disengaged_or_without_a_live_limit_move_nothing() -> None
 
 def test_max_moves_to_each_new_accepted_limit_with_the_offset() -> None:
   follower = MaxFollower()
-  assert follower.update(45 * MPH, 50 * MPH, 60 * MPH, True) is None             # the first accepted limit
-  assert follower.update(35 * MPH, 40 * MPH, 60 * MPH, True) == 40 * MPH         # lower: MAX comes down to it
+  assert follower.update(45 * MPH, 50 * MPH, 60 * MPH, True, 0.0) is None          # the first accepted limit
+  assert follower.update(35 * MPH, 40 * MPH, 60 * MPH, True, 10.0) == 40 * MPH     # lower: MAX comes down to it
   follower.done(35 * MPH)
-  assert follower.update(35 * MPH, 40 * MPH, 40 * MPH, True) is None
-  assert follower.update(55 * MPH, 60 * MPH, 40 * MPH, True) == 60 * MPH         # higher: MAX goes up to it
+  assert follower.update(35 * MPH, 40 * MPH, 40 * MPH, True, 11.0) is None
+  assert follower.update(55 * MPH, 60 * MPH, 40 * MPH, True, 20.0) == 60 * MPH     # higher: MAX goes up to it
   follower.done(55 * MPH)
-  assert follower.update(55 * MPH, 60 * MPH, 50 * MPH, True) is None             # the driver lowered MAX: it stays
+  assert follower.update(55 * MPH, 60 * MPH, 50 * MPH, True, 21.0) is None         # the driver lowered MAX: it stays
 
 
 def test_max_only_moves_toward_the_new_limit() -> None:
   follower = MaxFollower()
-  follower.update(45 * MPH, 45 * MPH, 40 * MPH, True)
-  assert follower.update(35 * MPH, 35 * MPH, 30 * MPH, True) is None             # lower limit, MAX already below it
-  assert follower.update(55 * MPH, 55 * MPH, 70 * MPH, True) is None             # higher limit, MAX already above it
+  follower.update(45 * MPH, 45 * MPH, 40 * MPH, True, 0.0)
+  assert follower.update(35 * MPH, 35 * MPH, 30 * MPH, True, 10.0) is None         # lower limit, MAX already below it
+  assert follower.update(55 * MPH, 55 * MPH, 70 * MPH, True, 20.0) is None         # higher limit, MAX already above it
 
 
-def test_an_unsent_max_is_tried_again_and_disengaging_drops_it() -> None:
+def test_an_unsent_max_is_tried_again() -> None:
   follower = MaxFollower()
-  follower.update(45 * MPH, 45 * MPH, 45 * MPH, True)
-  assert follower.update(35 * MPH, 35 * MPH, 45 * MPH, True) == 35 * MPH
-  assert follower.update(35 * MPH, 35 * MPH, 45 * MPH, True) == 35 * MPH         # not sent: asked again
-  assert follower.update(35 * MPH, 35 * MPH, 45 * MPH, False) is None            # disengaged: becomes the baseline
-  assert follower.update(35 * MPH, 35 * MPH, 45 * MPH, True) is None
-  assert follower.update(None, None, 45 * MPH, True) is None
+  follower.update(45 * MPH, 45 * MPH, 45 * MPH, True, 0.0)
+  assert follower.update(35 * MPH, 35 * MPH, 45 * MPH, True, 10.0) == 35 * MPH
+  assert follower.update(35 * MPH, 35 * MPH, 45 * MPH, True, 10.1) == 35 * MPH     # not sent: asked again
+  assert follower.update(None, None, 45 * MPH, True, 10.2) is None
+
+
+def test_an_older_limit_used_when_engaging_is_corrected() -> None:
+  """The 2026-11-29 drive: accepted 35 while 45 waited, Set at 53 mph gave MAX 38, and 45 was accepted just after,
+  in the frame Tandem still read as disengaged."""
+  follower = MaxFollower()
+  follower.update(35 * MPH, 38 * MPH, 0.0, False, 0.0)
+  assert follower.update(45 * MPH, 48 * MPH, 38 * MPH, False, 1.00) is None         # waits for engagement
+  assert follower.update(45 * MPH, 48 * MPH, 38 * MPH, True, 1.05) == 48 * MPH
+
+
+def test_just_after_engaging_max_moves_either_way() -> None:
+  follower = MaxFollower()
+  follower.update(65 * MPH, 68 * MPH, 0.0, False, 0.0)
+  follower.update(45 * MPH, 48 * MPH, 0.0, False, 5.0)                               # changed while disengaged
+  assert follower.update(45 * MPH, 48 * MPH, 38 * MPH, True, 6.0) == 48 * MPH       # up, though the limit went down
+  follower.done(45 * MPH)
+  follower.update(45 * MPH, 48 * MPH, 48 * MPH, True, 20.0)
+  assert follower.update(55 * MPH, 58 * MPH, 70 * MPH, True, 30.0) is None          # later, the usual rule again
+
+
+def test_engaging_where_max_already_matches_moves_nothing() -> None:
+  follower = MaxFollower()
+  follower.update(35 * MPH, 38 * MPH, 0.0, False, 0.0)
+  follower.update(45 * MPH, 48 * MPH, 0.0, False, 10.0)
+  assert follower.update(45 * MPH, 48 * MPH, 48 * MPH, True, 60.0) is None
+  assert follower.update(45 * MPH, 48 * MPH, 48 * MPH, True, 61.0) is None

@@ -498,7 +498,7 @@ class EssentialsOnroad(AugmentedRoadView):
                                                 obs.speed_limit_mps))
     accepted = obs.accepted_speed_limit_mps if obs.accepted_source != "none" else None
     set_speed = (state.cruise_kph or 0.0) / 3.6
-    target = self._max_follower.update(accepted, obs.accepted_adjusted_limit_mps, set_speed, bool(state.engaged))
+    target = self._max_follower.update(accepted, obs.accepted_adjusted_limit_mps, set_speed, bool(state.engaged), time.monotonic())
     if (target is not None and accepted is not None and allowed and owns and
         self._cruise_actions.dispatch(target > set_speed, ui_state.sm, cp, self._publisher, now_ns=time.monotonic_ns(),
                                       target_mps=target)):
