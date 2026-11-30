@@ -241,6 +241,18 @@ class HubGrid(Component):
     assert sum(self._rows) == len(tiles)
     self._tile_height = tile_height
 
+  def set_touch_valid_callback(self, touch_callback: Callable[[], bool]) -> None:
+    """Passes the scroll's touch check to each tile, so a touch that scrolled the hub doesn't also open one."""
+    super().set_touch_valid_callback(touch_callback)
+    for w in self._tiles:
+      w.set_touch_valid_callback(touch_callback)
+
+  def set_parent_rect(self, parent_rect: rl.Rectangle) -> None:
+    """Clips each tile's touches to the hub's scrolling area."""
+    super().set_parent_rect(parent_rect)
+    for w in self._tiles:
+      w.set_parent_rect(parent_rect)
+
   def preferred_size(self, max_width: float) -> tuple[float, float]:
     n = len(self._rows)
     return max_width, n * self._tile_height + (n - 1) * T.px(14)

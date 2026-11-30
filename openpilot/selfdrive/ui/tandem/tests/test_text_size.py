@@ -133,3 +133,19 @@ def test_changing_text_size_offers_to_restart_the_screen_while_parked(parked: bo
   choose(0)
   window.shown[-1]._confirm._click_callback()   # Restart now
   assert restarts == [1] and model.text_size == 0
+
+
+def test_a_touch_that_scrolls_the_hub_opens_nothing() -> None:
+  """At Larger the hub scrolls: its tiles and Power user switches follow the scroll's touch check (a drag isn't a tap)."""
+  from openpilot.selfdrive.ui.tandem.settings.pages import HubPage, Strip
+  with larger_text():
+    tiles = [HubTile(f"Tile {i}", ["Line"], on_click=lambda: None) for i in range(6)]
+    switch = Switch(lambda: False, lambda on: None)
+    HubPage("Driving", "Subtitle", tiles, rows=[3, 3], strip=Strip("POWER USER", "Extra detail", [switch]))
+    page_scroll = tiles[0]._touch_valid_callback
+    assert page_scroll is not None and switch._touch_valid_callback == page_scroll
+    scroll = page_scroll.__self__
+    scroll._touch_scrolled = True
+    assert not tiles[0]._touch_valid() and not tiles[5]._touch_valid() and not switch._touch_valid()
+    scroll._touch_scrolled = False
+    assert tiles[0]._touch_valid()

@@ -91,6 +91,18 @@ class Strip(Component):
     self._text = text
     self._controls = [self._child(c) for c in controls]
 
+  def set_touch_valid_callback(self, touch_callback: Callable[[], bool]) -> None:
+    """Passes the scroll's touch check to each control, so a touch that scrolled the hub doesn't also open one."""
+    super().set_touch_valid_callback(touch_callback)
+    for w in self._controls:
+      w.set_touch_valid_callback(touch_callback)
+
+  def set_parent_rect(self, parent_rect: rl.Rectangle) -> None:
+    """Clips each control's touches to the hub's scrolling area."""
+    super().set_parent_rect(parent_rect)
+    for w in self._controls:
+      w.set_parent_rect(parent_rect)
+
   def preferred_size(self, max_width: float) -> tuple[float, float]:
     if T.larger():   # the caption and line, with the controls under them (design/larger-hub.html)
       return max_width, T.px(12) + draw.line_height(T.font_px(15)) + T.px(10) + T.BUTTON_HEIGHT + T.px(10)
