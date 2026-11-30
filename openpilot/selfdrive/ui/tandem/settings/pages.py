@@ -14,6 +14,7 @@ from openpilot.selfdrive.ui.tandem.chrome import HubGrid, HubTile, PageHeader, S
 from openpilot.selfdrive.ui.tandem.controls import Tone
 from openpilot.selfdrive.ui.tandem.layout import FILL, column, inset, row
 from openpilot.selfdrive.ui.tandem.scroll import ScrollPanel
+from openpilot.selfdrive.ui.tandem.blocks import Scrolls
 
 
 def can_go_back(page: Widget) -> bool:
@@ -233,7 +234,7 @@ class TitledPage(Component):
   def __init__(self, title: str, subtitle: str, body: Widget):
     super().__init__()
     self._header = self._child(PageHeader(title, subtitle))
-    self._body = self._child(body)
+    self._body = self._child(Scrolls(body) if T.larger() else body)   # what no longer fits at Larger text scrolls
 
   def _render(self, rect: rl.Rectangle) -> None:
     body = inset(body_rect(rect), top=T.px(2))
@@ -248,7 +249,7 @@ class FillPage(Component):
 
   def __init__(self, body: Widget):
     super().__init__()
-    self._body = self._child(body)
+    self._body = self._child(Scrolls(body) if T.larger() else body)   # what no longer fits at Larger text scrolls
 
   def _render(self, rect: rl.Rectangle) -> None:
     self._body.render(inset(body_rect(rect), top=T.px(2)))

@@ -149,3 +149,26 @@ def test_a_touch_that_scrolls_the_hub_opens_nothing() -> None:
     assert not tiles[0]._touch_valid() and not tiles[5]._touch_valid() and not switch._touch_valid()
     scroll._touch_scrolled = False
     assert tiles[0]._touch_valid()
+
+
+def test_pages_scroll_at_larger_and_a_scroll_taps_nothing_inside() -> None:
+  """A titled page (Offline Maps, Alerts ...) scrolls what doesn't fit at Larger; every widget in it, however deep, follows
+  the scroll's touch check alongside its own."""
+  from openpilot.selfdrive.ui.tandem.blocks import Columns, Scrolls, Stack
+  from openpilot.selfdrive.ui.tandem.controls import Button
+  from openpilot.selfdrive.ui.tandem.settings.pages import TitledPage
+  standard = TitledPage("Offline Maps", "Subtitle", Columns([Stack([Button("Update maps")])]))
+  assert not isinstance(standard._body, Scrolls)
+  with larger_text():
+    deep, own_ok = Button("Update maps"), [True]
+    deep.set_touch_valid_callback(lambda: own_ok[0])
+    page = TitledPage("Offline Maps", "Subtitle", Columns([Stack([Stack([deep]), Box(200, 900)])]))
+    scrolls = page._body
+    assert isinstance(scrolls, Scrolls)
+    scrolls._join(scrolls, Box(1, 1)._rect)
+    assert deep._touch_valid()
+    scrolls._scroll._touch_scrolled = True
+    assert not deep._touch_valid()   # a drag that scrolled the page
+    scrolls._scroll._touch_scrolled = False
+    own_ok[0] = False
+    assert not deep._touch_valid()   # its own check still counts

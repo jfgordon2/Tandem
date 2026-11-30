@@ -14,6 +14,7 @@ from openpilot.selfdrive.ui.tandem import draw, tokens as T
 from openpilot.selfdrive.ui.tandem.base import Bindable, Component, resolve, size_of
 from openpilot.selfdrive.ui.tandem.layout import Align, Fill, column, inset, place, row
 from openpilot.selfdrive.ui.tandem.fonts import Face
+from openpilot.selfdrive.ui.tandem.scroll import ScrollPanel
 
 SPACER: None = None   # in a Stack, takes up the space left over
 
@@ -391,3 +392,45 @@ class Rule(Component):
 
   def _render(self, rect: rl.Rectangle) -> None:
     draw.hline(rect.x, rect.y, rect.width, draw.alpha(T.CONTROL, 0.4) if resolve(self._dim) else T.CONTROL)
+
+
+class Scrolls(Component):
+  """A page body that scrolls when its content is taller than the page, as at Larger text (TitledPage, FillPage). Every
+  widget inside also checks the scroll's touch, so a drag that scrolls doesn't also tap what it started on, and touches
+  are clipped to the page."""
+  grow_touch_target = False
+
+  def __init__(self, body: Widget):
+    super().__init__()
+    self._body = self._child(body)
+    self._scroll = ScrollPanel(horizontal=False)
+    self._joined: set[int] = set()
+
+  def _join(self, widget: Widget, rect: rl.Rectangle) -> None:
+    """Gives widget and everything under it the scroll's touch check (alongside any of its own) and the page's clip.
+    Widgets built later, e.g. a section shown on first use, join on the next frame."""
+    for child in widget._children:
+      if id(child) not in self._joined:
+        self._joined.add(id(child))
+        own = child._touch_valid_callback
+
+        def check(own: Callable[[], bool] | None = own) -> bool:
+          return self._scroll.is_touch_valid() and (own is None or own())
+        Widget.set_touch_valid_callback(child, check)   # this widget only: a container's override would overwrite its items' own checks
+      if child._parent_rect is None:
+        child.set_parent_rect(rect)
+      self._join(child, rect)
+
+  def preferred_size(self, max_width: float) -> tuple[float, float]:
+    return size_of(self._body, max_width)
+
+  def _render(self, rect: rl.Rectangle) -> None:
+    content = max(rect.height, size_of(self._body, rect.width)[1])
+    scrolls = content > rect.height + 0.5
+    offset = min(0.0, max(rect.height - content, self._scroll.update(rect, content))) if scrolls else 0.0   # never past the ends
+    self._join(self, rect)
+    rl.begin_scissor_mode(int(rect.x), int(rect.y), int(rect.width), int(rect.height))
+    self._body.render(rl.Rectangle(rect.x, rect.y + offset, rect.width, content))
+    rl.end_scissor_mode()
+    if scrolls:
+      draw.scroll_glow(rect, offset, content)
