@@ -104,7 +104,8 @@ class Columns(Component):
 
   def __init__(self, items: Sequence[Widget], weights: Sequence[float] | None = None, gap: float = T.px(14)):
     super().__init__()
-    self._items = [self._child(w) for w in items]
+    # At Larger text each column scrolls on its own when it doesn't fit (a card beside a list, as on Alerts).
+    self._items = [self._child(Scrolls(w) if T.larger() else w) for w in items]
     self._weights = list(weights) if weights else [1.0] * len(items)
     self._gap = gap
 
@@ -395,7 +396,8 @@ class Rule(Component):
 
 
 class Scrolls(Component):
-  """A page body that scrolls when its content is taller than the page, as at Larger text (TitledPage, FillPage). Every
+  """A page body that scrolls when its content is taller than the page, as at Larger text (TitledPage, FillPage), unless
+  something in it already scrolls (Alerts' lists), which brings everything into reach on its own. Every
   widget inside also checks the scroll's touch, so a drag that scrolls doesn't also tap what it started on, and touches
   are clipped to the page."""
   grow_touch_target = False
@@ -424,7 +426,15 @@ class Scrolls(Component):
   def preferred_size(self, max_width: float) -> tuple[float, float]:
     return size_of(self._body, max_width)
 
+  def _scrolls_itself(self, widget: Widget) -> bool:
+    """Whether something inside already scrolls (a ListPanel, a hub): its own clip can't nest inside this one (raylib
+    has one scissor), and its list already brings everything into reach, so this page doesn't scroll as well."""
+    return any(hasattr(child, "_scroll") or self._scrolls_itself(child) for child in widget._children)
+
   def _render(self, rect: rl.Rectangle) -> None:
+    if hasattr(self._body, "_scroll") or self._scrolls_itself(self._body):
+      self._body.render(rect)
+      return
     content = max(rect.height, size_of(self._body, rect.width)[1])
     scrolls = content > rect.height + 0.5
     offset = min(0.0, max(rect.height - content, self._scroll.update(rect, content))) if scrolls else 0.0   # never past the ends

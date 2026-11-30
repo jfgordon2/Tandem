@@ -239,14 +239,15 @@ def maps_shots(window: SettingsWindow, shot: Callable[[str], None]) -> None:
   window.push(page)
   shot("valhalla2-maps-home")
   from openpilot.selfdrive.ui.tandem.blocks import Scrolls
-  stack = [page]
-  while stack:   # at Larger text the page scrolls: also shoot it scrolled to the end
+  stack, scrolled = [page], False
+  while stack:   # at Larger text the columns scroll: also shoot them scrolled to their ends
     widget = stack.pop()
     if isinstance(widget, Scrolls):
       widget._scroll._offset.y = -10_000.0
-      shot("valhalla2-maps-home-scrolled")
-      break
+      scrolled = True
     stack.extend(widget._children)
+  if scrolled:
+    shot("valhalla2-maps-home-scrolled")
   window.back()
   regions = RegionsPage(Maps(sample_maps(road_ready=frozenset({IA, IL}), route_ready=frozenset({IA, IL}))), lambda: None)
   regions._select(1)

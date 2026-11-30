@@ -263,7 +263,8 @@ def vehicle_page(vehicle: Vehicle, window: SettingsWindow, open_more: Callable[[
     *buttons(),
     SettingRow(N_("More for your car"), N_("Features specific to your make and model"), on_click=open_more),
   ], title=N_("Steering Wheel Buttons"), subtitle=N_("Preset for your car. Tap a button to change what it does."), title_size=T.font_px(20))
-  return FillPage(Columns([Stack([car, lock], gap=T.px(14), grow=0), wheel], [1, 1.35]))
+  # At Larger text the car card keeps its full height and the doors list takes what's left (it scrolls on its own).
+  return FillPage(Columns([Stack([car, lock], gap=T.px(14), grow=1 if T.larger() else 0), wheel], [1, 1.35]))
 
 
 def _is_on(vehicle: Vehicle, key: str) -> bool:

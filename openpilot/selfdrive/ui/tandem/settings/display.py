@@ -370,7 +370,12 @@ class PathStylePicker(Component):
 
   def _cards(self) -> list[rl.Rectangle]:
     w = (self._rect.width - self.GAP * (len(PATH_STYLES) - 1)) / len(PATH_STYLES)
-    return [rl.Rectangle(self._rect.x + i * (w + self.GAP), self._rect.y, w, T.px(214)) for i in range(len(PATH_STYLES))]
+    return [rl.Rectangle(self._rect.x + i * (w + self.GAP), self._rect.y, w, self._card_h()) for i in range(len(PATH_STYLES))]
+
+  def _card_h(self) -> float:
+    """214 mock px, or shorter when the sheet has less room (Larger text), so the cards don't run off the screen."""
+    room = self._rect.height - T.px(14) - draw.line_height(T.SIZE_SUBTITLE)
+    return max(T.px(120), min(T.px(214), room)) if self._rect.height > 0 else T.px(214)
 
   def _hit(self, pos: MousePos) -> int | None:
     return next((i for i, r in enumerate(self._cards()) if rl.check_collision_point_rec(pos, r)), None)
@@ -399,7 +404,7 @@ class PathStylePicker(Component):
       draw_path_preview(rl.Rectangle(body.x, body.y, body.width, body.height - label_h - T.px(12)), i)
       draw.text(rl.Rectangle(body.x, body.y + body.height - label_h, body.width, label_h), PATH_STYLES[i][0], T.font_px(18), T.TEXT,
                 T.FONT_BOLD if chosen else T.FONT_SEMIBOLD, Align.CENTER)
-    note = rl.Rectangle(rect.x, rect.y + T.px(214) + T.px(14), rect.width, draw.line_height(T.SIZE_SUBTITLE))
+    note = rl.Rectangle(rect.x, rect.y + self._card_h() + T.px(14), rect.width, draw.line_height(T.SIZE_SUBTITLE))
     draw.text(note, N_("Acceleration is openpilot's own path, colored by gas and braking."),
               T.SIZE_SUBTITLE, T.TEXT_TERTIARY)
 
@@ -487,11 +492,16 @@ class SignalPicker(Component):
   def preferred_size(self, max_width: float) -> tuple[float, float]:
     return max_width, self._label_h() + self.CARD_H + T.px(14) + draw.line_height(T.SIZE_SUBTITLE)
 
+  def _card_h(self) -> float:
+    """CARD_H, or shorter when the sheet has less room (Larger text): the cards shrink rather than run off the screen."""
+    room = self._rect.height - self._label_h() - T.px(14) - draw.line_height(T.SIZE_SUBTITLE)
+    return max(T.px(120), min(self.CARD_H, room)) if self._rect.height > 0 else self.CARD_H
+
   def _cards(self) -> list[rl.Rectangle]:
     n = len(SIGNAL_STYLES)
     w = (self._rect.width - self.GAP * (n - 1)) / n
     y = self._rect.y + self._label_h()
-    return [rl.Rectangle(self._rect.x + i * (w + self.GAP), y, w, self.CARD_H) for i in range(n)]
+    return [rl.Rectangle(self._rect.x + i * (w + self.GAP), y, w, self._card_h()) for i in range(n)]
 
   def _hit(self, pos: MousePos) -> int | None:
     return next((i for i, r in enumerate(self._cards()) if rl.check_collision_point_rec(pos, r)), None)
@@ -529,6 +539,6 @@ class SignalPicker(Component):
         self._thumbs[SIGNAL_STYLES[i][1]].draw(art)
       draw.text(rl.Rectangle(body.x, body.y + body.height - label_h, body.width, label_h), SIGNAL_STYLES[i][0], T.font_px(18), T.TEXT,
                 T.FONT_BOLD if chosen else T.FONT_SEMIBOLD, Align.CENTER)
-    note = rl.Rectangle(rect.x, cards[0].y + self.CARD_H + T.px(14), rect.width, draw.line_height(T.SIZE_SUBTITLE))
+    note = rl.Rectangle(rect.x, cards[0].y + cards[0].height + T.px(14), rect.width, draw.line_height(T.SIZE_SUBTITLE))
     draw.text(note, N_("Whimsy animations cross the road above the bar while you signal; the chevrons by the speed stay."),
               T.SIZE_SUBTITLE, T.TEXT_TERTIARY)

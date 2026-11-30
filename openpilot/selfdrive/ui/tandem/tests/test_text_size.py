@@ -172,3 +172,29 @@ def test_pages_scroll_at_larger_and_a_scroll_taps_nothing_inside() -> None:
     scrolls._scroll._touch_scrolled = False
     own_ok[0] = False
     assert not deep._touch_valid()   # its own check still counts
+
+
+def test_each_column_scrolls_at_larger_unless_it_already_scrolls() -> None:
+  """A card column (Alerts' Volume) scrolls on its own; a list column keeps its own scroll, with no second clip around it,
+  as raylib's clip doesn't nest."""
+  from openpilot.selfdrive.ui.tandem.blocks import Columns, Scrolls, Stack
+  from openpilot.selfdrive.ui.tandem.rows import ListPanel
+  card, lst = Stack([Box(200, 900)]), ListPanel([SettingRow("Green Light", "When the light turns green")])
+  assert Columns([card, lst])._items == [card, lst]
+  with larger_text():
+    columns = Columns([card, lst])
+    wrapped_card, wrapped_list = columns._items
+    assert isinstance(wrapped_card, Scrolls) and isinstance(wrapped_list, Scrolls)
+    assert not (hasattr(wrapped_card._body, "_scroll") or wrapped_card._scrolls_itself(wrapped_card._body))
+    assert hasattr(wrapped_list._body, "_scroll")   # drawn as it is, inside its own clip
+
+
+def test_the_signal_cards_shrink_to_the_sheets_room() -> None:
+  from openpilot.starpilot.ui.raylib import rl
+  from openpilot.selfdrive.ui.tandem.settings.display import SignalPicker
+  picker = SignalPicker(lambda: 0, lambda index: None)
+  roomy = picker.preferred_size(T.px(1000))[1]
+  picker._rect = rl.Rectangle(0, 0, T.px(1000), roomy)
+  assert picker._card_h() == pytest.approx(picker.CARD_H)
+  picker._rect = rl.Rectangle(0, 0, T.px(1000), roomy - T.px(60))
+  assert picker._card_h() == pytest.approx(picker.CARD_H - T.px(60))
