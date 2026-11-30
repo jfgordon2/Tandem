@@ -1,10 +1,7 @@
 name: repo maintenance
 
 on:
-  schedule:
-    - cron: "0 14 * * 1" # every Monday at 2am UTC (6am PST)
-  pull_request:
-    types: [closed]
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
   workflow_dispatch:
 
 env:

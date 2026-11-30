@@ -1,8 +1,8 @@
 name: jenkins scan
 
 on:
-  issue_comment:
-    types: [created, edited]
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
+  workflow_dispatch:
 
 jobs:
   cleanup-branches:

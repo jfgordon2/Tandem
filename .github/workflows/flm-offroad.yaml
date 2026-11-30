@@ -1,32 +1,7 @@
 name: FLM offroad contracts
 
 on:
-  push:
-    branches: [Dom, StarPilot, stable, testing, dev]
-    paths:
-      - 'openpilot/starpilot/flm/**'
-      - 'openpilot/starpilot/lateral/**'
-      - 'openpilot/starpilot/aol/**'
-      - 'openpilot/starpilot/galaxy/web/js/flm*.js'
-      - 'openpilot/starpilot/galaxy/tests/test_flm*.mjs'
-      - 'openpilot/starpilot/galaxy/drive_history.py'
-      - 'openpilot/selfdrive/controls/lib/latcontrol*'
-      - 'openpilot/selfdrive/controls/controlsd.py'
-      - 'openpilot/system/manager/process_config.py'
-      - 'openpilot/selfdrive/modeld/**'
-      - 'openpilot/system/camerad/cameras/**'
-      - 'openpilot/system/sensord/**'
-      - 'openpilot/selfdrive/locationd/**'
-      - 'msgq_repo/msgq/visionipc/**'
-      - 'rednose_repo/rednose/helpers/**'
-      - 'openpilot/starpilot/models/laboratory_runner.py'
-      - 'openpilot/starpilot/models/tests/test_laboratory_runner.py'
-      - '.github/workflows/flm-offroad.yaml'
-      - 'pyproject.toml'
-      - 'uv.lock'
-  pull_request:
-    branches: [stable]
-    types: [opened, synchronize, reopened, edited]
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
   workflow_dispatch:
     inputs:
       source_sha:

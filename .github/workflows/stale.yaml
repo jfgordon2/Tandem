@@ -1,7 +1,6 @@
 name: stale
 on:
-  schedule:
-    - cron: '30 1 * * *'
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
   workflow_dispatch:
 
 env:

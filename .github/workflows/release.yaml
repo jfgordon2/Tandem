@@ -1,7 +1,6 @@
 name: release
 on:
-  schedule:
-    - cron: '0 9 * * *'
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
   workflow_dispatch:
 
 jobs:

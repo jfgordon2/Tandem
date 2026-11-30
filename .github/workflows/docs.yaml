@@ -1,24 +1,9 @@
 name: docs
 
 on:
-  push:
-    branches:
-      - master
-      - Domathon
-      - Dom
-      - StarPilot
-      - stable
-      - testing
-      - dev
-  pull_request:
-    types: [opened, synchronize, reopened, edited]
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
   workflow_dispatch:
-  workflow_call:
-    inputs:
-      run_number:
-        default: '1'
-        required: false
-        type: string
+
 concurrency:
   group: docs-tests-ci-run-${{ inputs.run_number }}-${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && github.run_id || github.head_ref || github.ref }}-${{ github.workflow }}-${{ github.event_name }}
   cancel-in-progress: true

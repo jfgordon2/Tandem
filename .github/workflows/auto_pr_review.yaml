@@ -1,7 +1,7 @@
 name: "PR review"
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, edited]
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
+  workflow_dispatch:
 
 jobs:
   labeler:

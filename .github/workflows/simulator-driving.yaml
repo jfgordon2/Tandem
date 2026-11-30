@@ -1,6 +1,7 @@
 name: simulator driving (manual)
 
 on:
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
   workflow_dispatch:
 
 permissions:

@@ -1,8 +1,8 @@
 name: diff report
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
+  workflow_dispatch:
 
 jobs:
   comment:

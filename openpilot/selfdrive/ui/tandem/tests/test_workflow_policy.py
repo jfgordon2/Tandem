@@ -71,3 +71,18 @@ def test_update_records_hashes_and_names_files_without_a_note(tmp_path: Path) ->
   lock.write_text(json.dumps({"files": {".github/workflows/old.yaml": {"sha256": "stale", "review": "reviewed"}}}))
   assert workflow_policy.update(tmp_path, lock) == [".github/workflows/new.yaml"]
   assert workflow_policy.check(tmp_path, lock) == 2
+
+
+def test_inherited_workflows_only_run_by_hand() -> None:
+  """As on release, StarPilot's workflows start only from workflow_dispatch (and the phone-bridge check from tests.yaml), so
+  none of upstream's CI, bots or publishers runs on its own in Tandem's repository. A merge that brings back a push, PR,
+  schedule or comment trigger fails here (and the hash check)."""
+  owned = {"tandem_routing_maps.yaml"}
+  for path in sorted((workflow_policy.ROOT / ".github/workflows").glob("*.yaml")):
+    if path.name in owned:
+      continue
+    text = path.read_text()
+    block = text.split("\non:\n", 1)[1].split("\n\n", 1)[0]
+    triggers = set(re.findall(r"^  ([a-z_]+):", block, flags=re.MULTILINE))
+    allowed = {"workflow_dispatch", "workflow_call"} if path.name == "galaxy-phone-bridge.yaml" else {"workflow_dispatch"}
+    assert triggers and triggers <= allowed, (path.name, sorted(triggers))

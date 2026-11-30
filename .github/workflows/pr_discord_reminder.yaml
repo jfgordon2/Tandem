@@ -2,11 +2,7 @@ name: PR Discord reminder
 
 # Only trusted workflow code runs. Never check out or execute PR contents here.
 on:
-  pull_request_target:
-    types: [opened]
-  push:
-    branches: [stable, testing]
-    paths: [.github/workflows/pr_discord_reminder.yaml]
+  # Tandem: manual only, as on release; upstream's push, PR, schedule and comment triggers run StarPilot's CI and bots
   workflow_dispatch:
 
 permissions: {}
