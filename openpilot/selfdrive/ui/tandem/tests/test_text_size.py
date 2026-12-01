@@ -198,3 +198,24 @@ def test_the_signal_cards_shrink_to_the_sheets_room() -> None:
   assert picker._card_h() == pytest.approx(picker.CARD_H)
   picker._rect = rl.Rectangle(0, 0, T.px(1000), roomy - T.px(60))
   assert picker._card_h() == pytest.approx(picker.CARD_H - T.px(60))
+
+
+def test_sidebar_items_never_sit_under_the_footer() -> None:
+  """Four Tuner Mode sections at Larger don't fit above Reset all tuning: the items scroll above it, a tap under the
+  footer picks none, and the selected section is brought into view."""
+  from openpilot.starpilot.ui.raylib import rl
+  from openpilot.selfdrive.ui.tandem.chrome import Sidebar, SidebarItem
+  with larger_text():
+    chosen = [3]
+    picked: list[int] = []
+    items = [SidebarItem(f"Section {i}", on_select=lambda i=i: picked.append(i)) for i in range(4)]
+    bar = Sidebar("TUNER MODE", items, lambda: chosen[0], footer=[Box(200, 52)])   # Reset all tuning's size
+    rect = rl.Rectangle(0, 0, T.SIDEBAR_WIDTH, T.px(300))
+    bar._rect = rect
+    bar._scroll.update = lambda bounds, content: bar._scroll.get_offset()   # type: ignore[method-assign]  # no window to read touches
+    bar._place_items(rect)
+    footer_top = rect.height - T.px(52) - T.px(8)
+    assert bar._list.y + bar._list.height <= footer_top
+    rects = dict(bar.item_rects())
+    assert rects[3].y >= bar._list.y and rects[3].y + rects[3].height <= bar._list.y + bar._list.height + 1   # selected, in view
+    assert bar._hit(rl.Vector2(T.px(20), footer_top + T.px(20))) is None   # on the footer: no section

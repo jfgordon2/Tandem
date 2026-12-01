@@ -12,6 +12,7 @@ from openpilot.selfdrive.ui.tandem import draw, tokens as T
 from openpilot.selfdrive.ui.tandem.base import Bindable, Component, resolve, size_of
 from openpilot.selfdrive.ui.tandem.controls import Button, ButtonStyle, Glyph, Tone, back_glyph
 from openpilot.selfdrive.ui.tandem.layout import FILL, Align, column, inset, place, row
+from openpilot.selfdrive.ui.tandem.scroll import ScrollPanel
 
 
 def close_glyph(rect: rl.Rectangle, color: rl.Color, size: float) -> None:
@@ -90,7 +91,8 @@ class SidebarItem:
 
 
 class Sidebar(Component):
-  """Caption, then items; footer widgets sit at the bottom (e.g. "Advanced tuning", "Reset all")."""
+  """Caption, then items; footer widgets sit at the bottom (e.g. "Advanced tuning", "Reset all"). When the items don't fit
+  above the footer (four Tuner Mode sections at Larger text), they scroll in the space between, never under it."""
   grow_touch_target = False
 
   def __init__(self, caption: str, items: list[SidebarItem], selected: Bindable[int], tone: Tone = Tone.ACCENT,
@@ -103,6 +105,10 @@ class Sidebar(Component):
     self._footer = [self._child(w) for w in footer or []]
     self._width = width
     self._pressed_item: int | None = None
+    self._scroll = ScrollPanel(horizontal=False)
+    self._list = rl.Rectangle(0, 0, 0, 0)   # where the items are drawn, above the footer
+    self._offset = 0.0
+    self._shown_selected: int | None = None   # the selection last brought into view
 
   def preferred_size(self, max_width: float) -> tuple[float, float]:
     return self._width, self._rect.height
@@ -111,7 +117,7 @@ class Sidebar(Component):
     return [(i, item) for i, item in enumerate(self._items) if resolve(item.visible)]
 
   def item_rects(self) -> list[tuple[int, rl.Rectangle]]:
-    y = self._rect.y + T.px(8) + T.px(40)
+    y = self._rect.y + T.px(8) + T.px(40) + self._offset
     rects = []
     for i, _ in self._visible():
       rects.append((i, rl.Rectangle(self._rect.x, y, self._rect.width, T.SIDEBAR_ITEM_HEIGHT)))
@@ -119,6 +125,8 @@ class Sidebar(Component):
     return rects
 
   def _hit(self, pos: MousePos) -> int | None:
+    if self._list.height > 0 and not rl.check_collision_point_rec(pos, self._list):
+      return None   # scrolled out of view, or under the footer
     return next((i for i, r in self.item_rects() if rl.check_collision_point_rec(pos, r)), None)
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
@@ -126,16 +134,38 @@ class Sidebar(Component):
 
   def _handle_mouse_release(self, mouse_pos: MousePos) -> None:
     super()._handle_mouse_release(mouse_pos)
-    hit = self._hit(mouse_pos)
+    hit = self._hit(mouse_pos) if self._scroll.is_touch_valid() else None   # a drag that scrolled the items picks none
     on_select = self._items[hit].on_select if hit is not None else None
     if hit is not None and hit == self._pressed_item and hit != resolve(self._selected) and on_select is not None:
       on_select()
     self._pressed_item = None
 
+  def _place_items(self, rect: rl.Rectangle) -> tuple[bool, float]:
+    """Where the items go above the footer, scrolled to keep a new selection in view: whether they scroll, and their height."""
+    footer_h = sum(size_of(w, rect.width)[1] + T.px(8) for w in self._footer)
+    top = rect.y + T.px(8) + T.px(40)
+    self._list = rl.Rectangle(rect.x, top, rect.width, max(0.0, rect.y + rect.height - footer_h - T.px(2) - top))
+    n = len(self._visible())
+    content = n * T.SIDEBAR_ITEM_HEIGHT + max(0, n - 1) * T.px(6)
+    scrolls = bool(self._footer) and content > self._list.height + 0.5
+    selected_now = resolve(self._selected)
+    if scrolls and selected_now != self._shown_selected:   # a new selection (a tap, or settings search) comes into view
+      self._shown_selected = selected_now
+      index = next((k for k, (i, _) in enumerate(self._visible()) if i == selected_now), None)
+      if index is not None:
+        item_top = index * (T.SIDEBAR_ITEM_HEIGHT + T.px(6))
+        if not -self._scroll.get_offset() <= item_top <= -self._scroll.get_offset() + self._list.height - T.SIDEBAR_ITEM_HEIGHT:
+          self._scroll.set_offset(-min(item_top, content - self._list.height))
+    self._offset = min(0.0, max(self._list.height - content, self._scroll.update(self._list, content))) if scrolls else 0.0
+    return scrolls, content
+
   def _render(self, rect: rl.Rectangle) -> None:
     accent = self._tone == Tone.WARNING
     draw.caption(rl.Rectangle(rect.x + T.px(16), rect.y + T.px(8), rect.width, T.px(24)), self._caption,
                  T.WARNING if accent else T.ACCENT_TEXT)
+    scrolls, content = self._place_items(rect)
+    if scrolls:
+      rl.begin_scissor_mode(int(self._list.x), int(self._list.y), int(self._list.width), int(self._list.height))
     selected = resolve(self._selected)
     for i, r in self.item_rects():
       item = self._items[i]
@@ -154,6 +184,9 @@ class Sidebar(Component):
         w = draw.text(body, value, T.SIZE_LABEL, ink, T.FONT_SEMIBOLD if item.value_tone == Tone.WARNING else T.FONT_MEDIUM, Align.END)
         body = inset(body, right=w + T.px(10))
       draw.text(body, item.label, T.SIZE_BODY, T.TEXT if chosen else T.TEXT_SECONDARY, T.FONT_SEMIBOLD)
+    if scrolls:
+      rl.end_scissor_mode()
+      draw.scroll_glow(self._list, self._offset, content, T.RADIUS_ITEM, T.RADIUS_ITEM)
 
     y = rect.y + rect.height
     for widget in reversed(self._footer):
