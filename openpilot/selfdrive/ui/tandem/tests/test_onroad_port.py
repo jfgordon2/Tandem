@@ -291,6 +291,19 @@ def test_a_tap_on_the_road_closes_the_open_sidebar() -> None:
   assert not toggled.called
 
 
+def test_the_tap_that_opens_the_sidebar_goes_no_further(monkeypatch: pytest.MonkeyPatch) -> None:
+  """The sidebar appears in the same frame as the menu tile's tap: that tap mustn't also press its bookmark button."""
+  pytest.importorskip("openpilot.cereal.messaging", reason="needs openpilot's messaging library (a device or full build)")
+  from openpilot.system.ui.lib.application import gui_app
+  from openpilot.selfdrive.ui.tandem.onroad.view import EssentialsOnroad
+  view = EssentialsOnroad.__new__(EssentialsOnroad)
+  view._display, toggled = DriveDisplay(), Mock()
+  view._click_callback = toggled
+  monkeypatch.setattr(gui_app, "_mouse_events", [SimpleNamespace(left_released=True)])
+  view._menu()
+  assert toggled.called and gui_app.mouse_events == []
+
+
 def test_reverse_gear_is_large_centered_words_with_no_box(monkeypatch: pytest.MonkeyPatch) -> None:
   from openpilot.selfdrive.ui.tandem import draw
   fill, text = Mock(), Mock(return_value=0)
