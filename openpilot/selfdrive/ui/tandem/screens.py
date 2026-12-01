@@ -65,12 +65,50 @@ def star_input(layout: Any, big_ui: bool, environment: Mapping[str, str] = os.en
   if not essentials_ui(big_ui, environment):
     return None, None
   try:
+    keep_settings_while_parked(layout)
+  except Exception:   # Settings then leaves on the idle timeout as openpilot's does; the screens still come up
+    from openpilot.common.swaglog import cloudlog
+    cloudlog.exception("Tandem: couldn't keep Settings open while parked")
+  try:
     from openpilot.selfdrive.ui.tandem.star_input import star_input as make
     return make(layout)
   except Exception:   # the screens must come up even if StarPilot's input can't: they'd be as before
     from openpilot.common.swaglog import cloudlog
     cloudlog.exception("Tandem: StarPilot's input could not start")
     return None, None
+
+
+def keep_settings_while_parked(layout: Any, timeouts: list[Callable[[], None]] | None = None,
+                               started: Callable[[], bool] | None = None) -> bool:
+  """Settings stays open while parked: the screen's idle timeout (device.add_interactive_timeout_callback) calls
+  MainLayout._set_mode_for_state, which leaves Settings for home or the drive. Driving, that still happens; parked, it's
+  skipped while Settings is showing. Wraps MainLayout's own callback, so openpilot's layout is unchanged.
+
+  Args:
+    layout: The MainLayout ui.py made.
+    timeouts: The device's idle-timeout callbacks (device._interactive_timeout_callbacks).
+    started: Whether the car is on (ui_state.started).
+
+  Returns:
+    Whether MainLayout's callback was found and wrapped.
+  """
+  if timeouts is None or started is None:
+    from openpilot.selfdrive.ui.ui_state import device, ui_state
+  callbacks: list[Callable[[], None]] = device._interactive_timeout_callbacks if timeouts is None else timeouts
+  car_on: Callable[[], bool] = (lambda: bool(ui_state.started)) if started is None else started
+
+  def in_settings() -> bool:
+    return getattr(getattr(layout, "_current_mode", None), "name", "") == "SETTINGS"   # MainState.SETTINGS
+
+  for index, callback in enumerate(callbacks):
+    if getattr(callback, "__self__", None) is layout and getattr(callback, "__name__", "") == "_set_mode_for_state":
+      def guarded(original: Callable[[], None] = callback) -> None:
+        if not car_on() and in_settings():
+          return
+        original()
+      callbacks[index] = guarded
+      return True
+  return False
 
 
 _settings: list[Widget] = []   # Tandem's settings window, once MainLayout has made it

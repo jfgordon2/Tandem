@@ -30,7 +30,8 @@ class Tab(IntEnum):
 
 TABS = [N_("Driving"), N_("Device"), N_("Connections"), N_("Software")]
 # openpilot's PanelType names (MainLayout opens settings at one) to the tab, and section of the Device tab, holding it.
-PANEL_TABS = {"DEVICE": Tab.DEVICE, "NETWORK": Tab.CONNECTIONS, "TOGGLES": Tab.DRIVING, "SOFTWARE": Tab.SOFTWARE,
+# DEVICE is what the sidebar's Settings button opens (openpilot's first panel); Tandem's settings start on Driving.
+PANEL_TABS = {"DEVICE": Tab.DRIVING, "NETWORK": Tab.CONNECTIONS, "TOGGLES": Tab.DRIVING, "SOFTWARE": Tab.SOFTWARE,
               "FIREHOSE": Tab.DEVICE, "DEVELOPER": Tab.DEVICE}
 
 
