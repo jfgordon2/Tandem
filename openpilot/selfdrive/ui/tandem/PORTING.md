@@ -491,8 +491,9 @@ WarningImmediateVolume WarningSoftVolume
   while settings are open, and Sounds, Appearance, the path, models, the car and door locks only while parked.
 - Dropped with StarPilot 7: Boot Logo, Startup Message, Thin path, the Speed Limit
   Change chime, the volume for steering below its minimum speed, Use recommended's automatic downloads (it now means
-  StarPilot's default model), the door lock timer, and Tuner Mode's raw gas and brake values, steering controller
-  choice, cruise step and bundle overrides.
+  StarPilot's default model), the door lock timer, and Tuner Mode's raw gas and brake values, steering controller choice and cruise step. Bundle Overrides came
+  back (settings/bundle_overrides.py) with StarPilot 7's items: Developer View's sidebar and its Bar metrics picker
+  (prefs.DEVELOPER_STRIP), and Lead Insights' three items; StarPilot 6's per-metric panel switches have no StarPilot 7 setting.
 - The compass is Tandem's own now (StarPilot 7 dropped its compass): `prefs.COMPASS`, on by default, and
   `onroad/compass.py`, which reads the GPS source StarPilot selects from openpilot's UI subscriber.
 - Tuner Mode is Tandem's own preference now (StarPilot 7 has no tuning level). Developer View is StarPilot's developer
