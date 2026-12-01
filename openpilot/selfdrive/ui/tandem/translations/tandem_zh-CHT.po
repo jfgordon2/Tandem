@@ -119,7 +119,7 @@ msgid "Road data still supplies speed limits"
 msgstr "速限仍來自道路資料"
 
 #: destinations.py:218
-#: settings/search.py:294
+#: settings/search.py:301
 msgid "Search"
 msgstr "搜尋"
 
@@ -398,7 +398,7 @@ msgstr "更新已就緒"
 
 #: home.py:154
 #: settings/search.py:25
-#: settings/search.py:225
+#: settings/search.py:232
 msgid "Software"
 msgstr "軟體"
 
@@ -1346,7 +1346,7 @@ msgid "Drive logging"
 msgstr "行車紀錄"
 
 #: ram.py:57
-#: settings/search.py:190
+#: settings/search.py:197
 #: settings/storage.py:182
 msgid "Uploads"
 msgstr "上傳"
@@ -1763,12 +1763,12 @@ msgid "Tablet app"
 msgstr "平板 App"
 
 #: settings/android_auto.py:157
-#: settings/search.py:219
+#: settings/search.py:226
 msgid "StarPilot on your car's screen, through StarPort"
 msgstr "透過 StarPort 在車機螢幕上顯示 StarPilot"
 
 #: settings/android_auto.py:170
-#: settings/search.py:221
+#: settings/search.py:228
 msgid "Shows StarPilot on your car's Android Auto screen"
 msgstr "在車上的 Android Auto 螢幕顯示 StarPilot"
 
@@ -1786,7 +1786,7 @@ msgid "Set up on your phone"
 msgstr "在手機上設定"
 
 #: settings/android_auto.py:295
-#: settings/search.py:221
+#: settings/search.py:228
 msgid "StarPort"
 msgstr "StarPort"
 
@@ -2092,17 +2092,17 @@ msgstr "藍牙裝置"
 
 #: settings/bluetooth_tab.py:449
 #: settings/bluetooth_tab.py:449
-#: settings/search.py:217
+#: settings/search.py:224
 msgid "Disconnect"
 msgstr "中斷連線"
 
 #: settings/bluetooth_tab.py:449
-#: settings/search.py:217
+#: settings/search.py:224
 msgid "It reconnects the next time you choose it"
 msgstr "下次選擇時會重新連接"
 
 #: settings/bluetooth_tab.py:450
-#: settings/search.py:218
+#: settings/search.py:225
 msgid "Removes the pairing. Change it with the car off."
 msgstr "移除配對。請在車輛關閉時變更。"
 
@@ -2256,6 +2256,79 @@ msgstr "此按鈕在駕駛時的操作"
 msgid "Remove"
 msgstr "移除"
 
+#: settings/bundle_overrides.py:35
+#: settings/tuner.py:32
+#: settings/tuner.py:202
+msgid "Override"
+msgstr "覆寫"
+
+#: settings/bundle_overrides.py:36
+#: settings/search.py:158
+msgid "The side panel with lead, device and controls data"
+msgstr "顯示前車、裝置和控制資料的側邊面板"
+
+#: settings/bundle_overrides.py:37
+#: settings/search.py:161
+msgid "The marker under the car ahead"
+msgstr "前車下方的標記"
+
+#: settings/bundle_overrides.py:38
+#: settings/search.py:162
+msgid "Its distance above the marker"
+msgstr "標記上方的車距"
+
+#: settings/bundle_overrides.py:39
+#: settings/search.py:163
+msgid "The pedals beside the speed"
+msgstr "速度旁邊的踏板"
+
+#: settings/bundle_overrides.py:185
+#: settings/bundle_overrides.py:256
+#: settings/search.py:159
+msgid "Bar metrics"
+msgstr "底列指標"
+
+#: settings/bundle_overrides.py:234
+msgid "Turning Lead Insights off or on again sets all three."
+msgstr "關閉再開啟 Lead Insights 會重新設定這三項。"
+
+#: settings/bundle_overrides.py:232
+msgid "The panel's device and controls sections show whenever the sidebar is on; StarPilot 7 has no switch for each."
+msgstr "側邊面板開啟時，裝置和控制區段一律顯示；StarPilot 7 沒有個別的開關。"
+
+#: settings/bundle_overrides.py:91
+#: settings/speed_steering.py:132
+msgid "None"
+msgstr "無"
+
+#: settings/bundle_overrides.py:186
+#, python-brace-format
+msgid "{} of {} picked. They spread evenly across the bar; pick none to hide it."
+msgstr "已選 {}/{} 個。它們在底列上平均排列；不選則隱藏。"
+
+#: settings/bundle_overrides.py:217
+msgid "Bundle on"
+msgstr "套件已開"
+
+#: settings/bundle_overrides.py:217
+msgid "Bundle off"
+msgstr "套件已關"
+
+#: settings/bundle_overrides.py:235
+#, python-brace-format
+msgid "{} of {} items differs from the bundle."
+msgid_plural "{} of {} items differ from the bundle."
+msgstr[0] "{}/{} 項與套件不同。"
+
+#: settings/bundle_overrides.py:254
+msgid "Choose"
+msgstr "選擇"
+
+#: settings/bundle_overrides.py:256
+#: settings/search.py:159
+msgid "Up to five numbers in a strip above the bar"
+msgstr "底列上方一條中最多五個數字"
+
 #: settings/bundles.py:50
 #: settings/search.py:117
 msgid "Developer View"
@@ -2275,18 +2348,22 @@ msgid "Distance to the car ahead, and the pedals on screen"
 msgstr "與前車的距離，以及畫面上的踏板"
 
 #: settings/bundles.py:51
+#: settings/search.py:158
 msgid "Developer sidebar"
 msgstr "開發者側欄"
 
 #: settings/bundles.py:55
+#: settings/search.py:161
 msgid "Lead indicator"
 msgstr "前車指示"
 
 #: settings/bundles.py:56
+#: settings/search.py:162
 msgid "Lead distance"
 msgstr "與前車的距離"
 
 #: settings/bundles.py:57
+#: settings/search.py:163
 msgid "Gas and brake"
 msgstr "油門與煞車"
 
@@ -2512,7 +2589,7 @@ msgstr "行動網路"
 
 #: settings/connections.py:104
 #: settings/search.py:33
-#: settings/search.py:216
+#: settings/search.py:223
 msgid "Bluetooth Devices"
 msgstr "藍牙裝置"
 
@@ -2523,7 +2600,7 @@ msgid "Network Test"
 msgstr "網路測試"
 
 #: settings/developer.py:67
-#: settings/search.py:202
+#: settings/search.py:209
 msgid "openpilot Longitudinal (Alpha)"
 msgstr "openpilot 縱向控制（Alpha）"
 
@@ -2532,7 +2609,7 @@ msgid "Turns off the car's emergency braking. Off while engaged."
 msgstr "關閉車輛緊急煞車。啟用駕駛輔助時無法變更。"
 
 #: settings/developer.py:73
-#: settings/search.py:201
+#: settings/search.py:208
 #: selfdrive/ui/layouts/settings/developer.py:68
 msgid "Joystick Debug Mode"
 msgstr "搖桿除錯模式"
@@ -2570,7 +2647,7 @@ msgstr "GitHub 使用者名稱"
 
 #. Name, identifier, keyboard keys or command; keep as written.
 #: settings/developer.py:77
-#: settings/search.py:198
+#: settings/search.py:205
 msgid "ADB"
 msgstr "ADB"
 
@@ -2580,7 +2657,7 @@ msgstr "透過 USB 或網路連接（docs.comma.ai）。請在車輛關閉時變
 
 #. Name, identifier, keyboard keys or command; keep as written.
 #: settings/developer.py:79
-#: settings/search.py:199
+#: settings/search.py:206
 msgid "SSH"
 msgstr "SSH"
 
@@ -2589,19 +2666,19 @@ msgid "Remote shell access with the keys below"
 msgstr "使用以下金鑰遠端存取終端機"
 
 #: settings/developer.py:80
-#: settings/search.py:200
+#: settings/search.py:207
 #: selfdrive/ui/layouts/settings/developer.py:65
 msgid "SSH Keys"
 msgstr "SSH 金鑰"
 
 #: settings/developer.py:83
-#: settings/search.py:203
+#: settings/search.py:210
 #: selfdrive/ui/layouts/settings/developer.py:103
 msgid "UI Debug Mode"
 msgstr "介面除錯模式"
 
 #: settings/developer.py:83
-#: settings/search.py:203
+#: settings/search.py:210
 msgid "Shows touches and the frame rate"
 msgstr "顯示觸控與影格率"
 
@@ -2717,7 +2794,7 @@ msgstr "取消配對"
 
 #: settings/device.py:295
 #: settings/device.py:124
-#: settings/search.py:160
+#: settings/search.py:167
 msgid "Remote Access"
 msgstr "遠端存取"
 
@@ -2751,13 +2828,13 @@ msgstr "清除駕駛位於車輛哪一側的記錄"
 
 #: settings/device.py:109
 #: settings/device.py:109
-#: settings/search.py:167
+#: settings/search.py:174
 msgid "Power Off"
 msgstr "關機"
 
 #: settings/device.py:112
 #: settings/device.py:113
-#: settings/search.py:166
+#: settings/search.py:173
 msgid "Restart"
 msgstr "重新啟動"
 
@@ -2776,7 +2853,7 @@ msgstr "comma connect · 在手機上查看行程並變更設定"
 
 #: settings/device.py:258
 #: settings/device.py:131
-#: settings/search.py:163
+#: settings/search.py:170
 msgid "Regulatory"
 msgstr "法規資訊"
 
@@ -2861,22 +2938,22 @@ msgid "Your code appears here once you choose a password"
 msgstr "選擇密碼後，代碼會顯示在這裡"
 
 #: settings/device.py:121
-#: settings/search.py:159
+#: settings/search.py:166
 msgid "Phone App"
 msgstr "手機 App"
 
 #: settings/device.py:127
-#: settings/search.py:161
+#: settings/search.py:168
 msgid "Camera Calibration"
 msgstr "攝影機校正"
 
 #: settings/device.py:129
-#: settings/search.py:162
+#: settings/search.py:169
 msgid "How It Works"
 msgstr "運作方式"
 
 #: settings/device.py:129
-#: settings/search.py:162
+#: settings/search.py:169
 msgid "Rules, features and limits"
 msgstr "規則、功能與限制"
 
@@ -2885,13 +2962,13 @@ msgid "MORE"
 msgstr "更多"
 
 #: settings/device.py:132
-#: settings/search.py:164
+#: settings/search.py:171
 msgid "Device ID and Serial"
 msgstr "裝置 ID 與序號"
 
 #. Name, identifier, keyboard keys or command; keep as written.
 #: settings/device.py:133
-#: settings/search.py:165
+#: settings/search.py:172
 msgid "IMEI"
 msgstr "IMEI"
 
@@ -3036,11 +3113,11 @@ msgstr "所有螢幕"
 msgid "Theme"
 msgstr "主題"
 
-#: settings/display.py:403
+#: settings/display.py:408
 msgid "Acceleration is openpilot's own path, colored by gas and braking."
 msgstr "加速是 openpilot 自己的路徑，依加速與煞車著色。"
 
-#: settings/display.py:533
+#: settings/display.py:543
 msgid "Whimsy animations cross the road above the bar while you signal; the chevrons by the speed stay."
 msgstr "打方向燈時，趣味動畫會穿過列上方的道路，速度旁的箭頭仍保留。"
 
@@ -3103,15 +3180,15 @@ msgstr "文字大小"
 msgid "Larger text, icons and buttons on every screen"
 msgstr "所有螢幕上的文字、圖示和按鈕更大"
 
-#: settings/display.py:451
+#: settings/display.py:456
 msgid "No preview"
 msgstr "無預覽"
 
-#: settings/display.py:513
+#: settings/display.py:523
 msgid "ESSENTIALS"
 msgstr "ESSENTIALS"
 
-#: settings/display.py:513
+#: settings/display.py:523
 msgid "WHIMSY"
 msgstr "趣味"
 
@@ -3278,7 +3355,7 @@ msgstr "電源"
 
 #: settings/essentials.py:171
 #: settings/search.py:31
-#: settings/search.py:184
+#: settings/search.py:191
 msgid "Storage & Data"
 msgstr "儲存空間與資料"
 
@@ -3380,48 +3457,48 @@ msgstr "未啟用"
 
 #: settings/general.py:26
 #: settings/general.py:41
-#: settings/search.py:171
+#: settings/search.py:178
 msgid "Language"
 msgstr "語言"
 
 #: settings/general.py:37
-#: settings/search.py:169
+#: settings/search.py:176
 msgid "Units"
 msgstr "單位"
 
 #: settings/general.py:37
-#: settings/search.py:169
+#: settings/search.py:176
 msgid "Speed and distance everywhere"
 msgstr "所有位置的速度與距離單位"
 
 #: settings/general.py:39
-#: settings/search.py:170
+#: settings/search.py:177
 #: sidebar.py:271
 msgid "Temperature"
 msgstr "溫度"
 
 #: settings/general.py:39
-#: settings/search.py:170
+#: settings/search.py:177
 msgid "For the weather forecast"
 msgstr "用於天氣預報"
 
 #: settings/general.py:42
-#: settings/search.py:172
+#: settings/search.py:179
 msgid "Screen Brightness"
 msgstr "螢幕亮度"
 
 #: settings/general.py:42
-#: settings/search.py:172
+#: settings/search.py:179
 msgid "Auto follows ambient light, day and night"
 msgstr "自動模式日夜依環境亮度調整"
 
 #: settings/general.py:44
-#: settings/search.py:173
+#: settings/search.py:180
 msgid "Standby"
 msgstr "待機"
 
 #: settings/general.py:44
-#: settings/search.py:173
+#: settings/search.py:180
 msgid "Screen sleeps while driving, wakes for alerts"
 msgstr "駕駛時螢幕休眠，出現警報時喚醒"
 
@@ -4366,7 +4443,7 @@ msgstr "編輯"
 
 #: settings/network_tab.py:396
 #: settings/network_tab.py:387
-#: settings/search.py:213
+#: settings/search.py:220
 msgid "Roaming, APN and IP address"
 msgstr "漫遊、APN 與 IP 位址"
 
@@ -4386,7 +4463,7 @@ msgstr "輸入密碼"
 
 #: settings/network_tab.py:173
 #: settings/network_tab.py:383
-#: settings/search.py:210
+#: settings/search.py:217
 msgid "Hotspot name"
 msgstr "熱點名稱"
 
@@ -4395,37 +4472,37 @@ msgid "A saved network already uses this name"
 msgstr "已儲存的網路已使用此名稱"
 
 #: settings/network_tab.py:362
-#: settings/search.py:207
+#: settings/search.py:214
 msgid "Join a hidden network"
 msgstr "加入隱藏網路"
 
 #: settings/network_tab.py:382
-#: settings/search.py:209
+#: settings/search.py:216
 msgid "Hotspot"
 msgstr "熱點"
 
 #: settings/network_tab.py:382
-#: settings/search.py:209
+#: settings/search.py:216
 msgid "Share this device's connection"
 msgstr "分享此裝置的連線"
 
 #: settings/network_tab.py:385
-#: settings/search.py:211
+#: settings/search.py:218
 msgid "Hotspot Password"
 msgstr "熱點密碼"
 
 #: settings/network_tab.py:385
-#: settings/search.py:211
+#: settings/search.py:218
 msgid "For phones joining this device's hotspot"
 msgstr "供連接此裝置熱點的手機使用"
 
 #: settings/network_tab.py:386
-#: settings/search.py:212
+#: settings/search.py:219
 msgid "Save Data"
 msgstr "節省流量"
 
 #: settings/network_tab.py:386
-#: settings/search.py:212
+#: settings/search.py:219
 msgid "No large uploads on cellular or phone hotspots"
 msgstr "行動網路或手機熱點不上傳大型檔案"
 
@@ -4439,7 +4516,7 @@ msgstr "在電信業者網路以外使用行動數據"
 
 #. English fallback pending cellular-status translation.
 #: settings/network_tab.py:395
-#: settings/search.py:214
+#: settings/search.py:221
 msgid "Cellular IP address"
 msgstr "行動網路 IP 位址"
 
@@ -4603,44 +4680,44 @@ msgstr "停車時低於 {} 就關閉 comma？"
 
 #: settings/power.py:169
 #: settings/power.py:138
-#: settings/search.py:176
+#: settings/search.py:183
 msgid "Parked Power"
 msgstr "停車電源"
 
 #: settings/power.py:169
-#: settings/search.py:176
+#: settings/search.py:183
 msgid "Turn the comma off after a long park or a low battery"
 msgstr "長時間停車或電瓶電量低時關閉 comma"
 
 #: settings/power.py:172
 #: settings/power.py:173
-#: settings/search.py:177
+#: settings/search.py:184
 msgid "Maximum Parked Time"
 msgstr "最長停車時間"
 
 #: settings/power.py:172
-#: settings/search.py:177
+#: settings/search.py:184
 msgid "Then it turns off, sparing the car's battery"
 msgstr "之後關機，保護汽車電瓶"
 
 #: settings/power.py:175
 #: settings/power.py:176
-#: settings/search.py:178
+#: settings/search.py:185
 msgid "Low-Voltage Cutoff"
 msgstr "低電壓斷電"
 
 #: settings/power.py:175
-#: settings/search.py:178
+#: settings/search.py:185
 msgid "Turns off sooner if the battery drops this low"
 msgstr "電瓶降到這麼低時會更早關機"
 
 #: settings/power.py:184
-#: settings/search.py:181
+#: settings/search.py:188
 msgid "Drive State"
 msgstr "行駛狀態"
 
 #: settings/power.py:184
-#: settings/search.py:181
+#: settings/search.py:188
 msgid "Auto follows the car; force offroad or onroad for testing"
 msgstr "自動跟隨汽車；測試時可強制停車或行駛"
 
@@ -4654,12 +4731,12 @@ msgid "Turn the comma off after {} parked? Other protections can turn it off soo
 msgstr "停車 {} 後關閉 comma？其他保護可能會更早關閉它。"
 
 #: settings/power.py:180
-#: settings/search.py:179
+#: settings/search.py:186
 msgid "Aggressive Cooling"
 msgstr "強力散熱"
 
 #: settings/power.py:180
-#: settings/search.py:179
+#: settings/search.py:186
 msgid "Fan runs sooner and harder: 10 to 16 °C cooler, more noise"
 msgstr "風扇更早、更強地運轉：降溫 10 到 16 °C，噪音更大"
 
@@ -4817,6 +4894,12 @@ msgstr "油門與煞車"
 #: settings/tuner.py:309
 msgid "Following & Stops"
 msgstr "跟車與停車"
+
+#: settings/search.py:30
+#: settings/search.py:157
+#: settings/tuner.py:333
+msgid "Bundle Overrides"
+msgstr "套件單項設定"
 
 #: settings/search.py:81
 #: settings/speed_steering.py:293
@@ -5010,7 +5093,7 @@ msgstr "排入 P 檔時解鎖"
 
 #: settings/search.py:136
 #: settings/vehicle.py:264
-#: settings/vehicle.py:315
+#: settings/vehicle.py:316
 msgid "More for your car"
 msgstr "更多車輛功能"
 
@@ -5123,258 +5206,262 @@ msgstr "跟車距離"
 msgid "Relaxed, Standard, Sport and Traffic"
 msgstr "舒緩、標準、運動與塞車"
 
-#: settings/search.py:158
+#: settings/search.py:157
+msgid "Each item Developer View and Lead Insights set, on its own"
+msgstr "個別設定 Developer View 和 Lead Insights 的每一項"
+
+#: settings/search.py:165
 msgid "Pairing, remote access, calibration, restart and power"
 msgstr "配對、遠端存取、校正、重新啟動與電源"
 
-#: settings/search.py:159
+#: settings/search.py:166
 msgid "comma connect: see drives and change settings on your phone"
 msgstr "comma connect：在手機上查看行程與變更設定"
 
-#: settings/search.py:160
+#: settings/search.py:167
 msgid "Galaxy: reach this device from a web browser"
 msgstr "Galaxy：透過瀏覽器存取此裝置"
 
-#: settings/search.py:161
+#: settings/search.py:168
 msgid "How the device is mounted"
 msgstr "裝置安裝方式"
 
-#: settings/search.py:163
+#: settings/search.py:170
 msgid "Regulatory information"
 msgstr "法規資訊"
 
-#: settings/search.py:164
+#: settings/search.py:171
 msgid "This device's IDs"
 msgstr "此裝置的識別碼"
 
-#: settings/search.py:165
+#: settings/search.py:172
 msgid "The cellular modem's ID"
 msgstr "行動網路數據機識別碼"
 
-#: settings/search.py:166
+#: settings/search.py:173
 msgid "Restart the device"
 msgstr "重新啟動裝置"
 
-#: settings/search.py:167
+#: settings/search.py:174
 msgid "Turn the device off until the car starts"
 msgstr "關閉裝置，直到車輛啟動"
 
-#: settings/search.py:168
+#: settings/search.py:175
 msgid "Units, language, brightness and standby"
 msgstr "單位、語言、亮度與待機"
 
-#: settings/search.py:171
+#: settings/search.py:178
 msgid "Menus and alerts"
 msgstr "選單與警報"
 
-#: settings/search.py:174
+#: settings/search.py:181
 msgid "Parked limits for the car's battery, cooling and drive state"
 msgstr "汽車電瓶、散熱和行駛狀態的停車限制"
 
-#: settings/search.py:183
+#: settings/search.py:190
 msgid "Snapshots of your settings"
 msgstr "設定快照"
 
-#: settings/search.py:184
+#: settings/search.py:191
 msgid "What's using space, and recording and uploads"
 msgstr "空間使用、錄製與上傳"
 
-#: settings/search.py:185
+#: settings/search.py:192
 #: settings/storage.py:176
 msgid "Recorded Drives"
 msgstr "已錄製的行程"
 
-#: settings/search.py:185
+#: settings/search.py:192
 #: settings/storage.py:176
 msgid "Oldest drives are removed when space runs low"
 msgstr "空間不足時刪除最早的行程"
 
-#: settings/search.py:186
+#: settings/search.py:193
 msgid "Delete downloaded map data"
 msgstr "刪除已下載的地圖資料"
 
-#: settings/search.py:187
+#: settings/search.py:194
 #: settings/storage.py:178
 msgid "Unused Models"
 msgstr "未使用的模型"
 
-#: settings/search.py:187
+#: settings/search.py:194
 msgid "Downloaded models that aren't in use"
 msgstr "已下載但未使用的模型"
 
-#: settings/search.py:188
+#: settings/search.py:195
 #: settings/storage.py:180
 msgid "Record Driver Camera"
 msgstr "錄製駕駛攝影機"
 
-#: settings/search.py:188
+#: settings/search.py:195
 msgid "Saved and uploaded with your drives"
 msgstr "隨行程儲存並上傳"
 
-#: settings/search.py:189
+#: settings/search.py:196
 #: settings/storage.py:181
 msgid "Record Microphone"
 msgstr "錄製麥克風"
 
-#: settings/search.py:189
+#: settings/search.py:196
 msgid "Cabin audio in your drive recordings"
 msgstr "行程記錄中的車內聲音"
 
-#: settings/search.py:190
+#: settings/search.py:197
 #: settings/storage.py:182
 msgid "Drive logs and video for debugging"
 msgstr "用於除錯的行程記錄與影片"
 
-#: settings/search.py:191
+#: settings/search.py:198
 #: settings/storage.py:116
 msgid "Uploads on Cellular"
 msgstr "行動網路上傳"
 
-#: settings/search.py:191
+#: settings/search.py:198
 #: settings/storage.py:116
 msgid "Full logs and video on cellular or a metered hotspot. Uses mobile data."
 msgstr "透過行動網路或計量熱點上傳完整記錄和影片。會使用行動數據。"
 
-#: settings/search.py:193
+#: settings/search.py:200
 msgid "Upload more drives to train openpilot's driving models"
 msgstr "上傳更多行程，用於訓練 openpilot 的駕駛模型"
 
-#: settings/search.py:195
+#: settings/search.py:202
 msgid "What was using RAM on drives that ran low"
 msgstr "記憶體不足的行程中佔用記憶體的程式"
 
-#: settings/search.py:196
+#: settings/search.py:203
 msgid "Send what happened to the developers"
 msgstr "向開發者傳送問題經過"
 
-#: settings/search.py:197
+#: settings/search.py:204
 msgid "ADB, SSH and debug modes"
 msgstr "ADB、SSH 與除錯模式"
 
-#: settings/search.py:198
+#: settings/search.py:205
 msgid "Connect over USB or the network"
 msgstr "透過 USB 或網路連接"
 
-#: settings/search.py:199
+#: settings/search.py:206
 msgid "Remote shell access"
 msgstr "遠端終端機存取"
 
-#: settings/search.py:200
+#: settings/search.py:207
 msgid "Adds every public key in a GitHub account"
 msgstr "新增 GitHub 帳號中的所有公開金鑰"
 
-#: settings/search.py:201
+#: settings/search.py:208
 msgid "Drive openpilot's controls from a joystick"
 msgstr "透過搖桿控制 openpilot"
 
-#: settings/search.py:202
+#: settings/search.py:209
 msgid "Turns off the car's emergency braking"
 msgstr "關閉車輛緊急煞車"
 
-#: settings/search.py:205
+#: settings/search.py:212
 msgid "Networks nearby, and joining one"
 msgstr "附近網路與連接"
 
-#: settings/search.py:206
+#: settings/search.py:213
 msgid "IP Address"
 msgstr "IP 位址"
 
-#: settings/search.py:206
+#: settings/search.py:213
 msgid "This device's local address, beside the connected network"
 msgstr "此裝置的區域位址，顯示於已連接網路旁"
 
-#: settings/search.py:207
+#: settings/search.py:214
 msgid "Enter its name and password"
 msgstr "輸入其名稱與密碼"
 
 #. English fallback pending cellular-status translation.
-#: settings/search.py:208
+#: settings/search.py:215
 msgid "Connection status, hotspot, data use, roaming and APN"
 msgstr "連線狀態、熱點、數據用量、漫遊與 APN"
 
-#: settings/search.py:210
+#: settings/search.py:217
 msgid "The name phones see when joining this device"
 msgstr "手機連接此裝置時顯示的名稱"
 
 #. English fallback pending cellular-status translation.
-#: settings/search.py:213
+#: settings/search.py:220
 msgid "Roaming, APN and the cellular IP address"
 msgstr "漫遊、APN 與行動網路 IP 位址"
 
 #. English fallback pending cellular-status translation.
-#: settings/search.py:214
+#: settings/search.py:221
 msgid "The modem's mobile data address"
 msgstr "數據機的行動數據位址"
 
-#: settings/search.py:215
+#: settings/search.py:222
 msgid "A wheel remote's buttons and what they do"
 msgstr "方向盤遙控器的按鈕及其操作"
 
-#: settings/search.py:216
+#: settings/search.py:223
 msgid "Pair and connect phones, speakers and remotes"
 msgstr "配對並連接手機、喇叭與遙控器"
 
-#: settings/search.py:222
+#: settings/search.py:229
 msgid "Download speed, upload speed and ping of this device's connection"
 msgstr "此裝置連線的下載速度、上傳速度和 Ping"
 
-#: settings/search.py:225
+#: settings/search.py:232
 msgid "Updates and the release notes"
 msgstr "更新與版本說明"
 
-#: settings/search.py:226
+#: settings/search.py:233
 #: settings/software.py:205
 msgid "Automatic Updates"
 msgstr "自動更新"
 
-#: settings/search.py:226
+#: settings/search.py:233
 msgid "Download while parked, install when you turn off the car"
 msgstr "停車時下載，關閉車輛時安裝"
 
-#: settings/search.py:227
+#: settings/search.py:234
 #: settings/software.py:202
 msgid "Release Channel"
 msgstr "更新頻道"
 
-#: settings/search.py:227
+#: settings/search.py:234
 msgid "The branch to download updates from"
 msgstr "下載更新所用的分支"
 
-#: settings/search.py:228
+#: settings/search.py:235
 #: settings/software.py:211
 msgid "Reset Settings"
 msgstr "重設設定"
 
-#: settings/search.py:228
+#: settings/search.py:235
 msgid "Back to the Essentials defaults"
 msgstr "還原 Essentials 預設值"
 
-#: settings/search.py:229
+#: settings/search.py:236
 #: settings/software.py:183
 #: settings/software.py:215
 msgid "Uninstall"
 msgstr "解除安裝"
 
-#: settings/search.py:229
+#: settings/search.py:236
 msgid "Remove this software from the device"
 msgstr "從裝置中移除此軟體"
 
-#: settings/search.py:406
-#: settings/search.py:397
+#: settings/search.py:413
+#: settings/search.py:404
 msgid "Search settings"
 msgstr "搜尋設定"
 
-#: settings/search.py:295
+#: settings/search.py:302
 msgid "Say a setting, like speed limit. Tap the mic when you're done."
 msgstr "說出設定名稱，例如速限。說完後點選麥克風。"
 
-#: settings/search.py:377
-#: settings/search.py:336
+#: settings/search.py:384
+#: settings/search.py:343
 #, python-brace-format
 msgid "No settings match “{}”"
 msgstr "沒有符合「{}」的設定"
 
-#: settings/search.py:378
+#: settings/search.py:385
 msgid "Type a setting's name or what it does, like brightness or lane changes"
 msgstr "輸入設定名稱或功能，例如亮度或變換車道"
 
@@ -5622,10 +5709,6 @@ msgstr "低"
 msgid "High"
 msgstr "高"
 
-#: settings/speed_steering.py:132
-msgid "None"
-msgstr "無"
-
 #: settings/speed_steering.py:137
 #, python-brace-format
 msgctxt "speed limit sources in order"
@@ -5822,11 +5905,6 @@ msgid "Every Tuner Mode change goes back to StarPilot's default. Your other sett
 msgstr "調校模式中的所有變更都恢復為 StarPilot 預設值。其他設定保持不變。"
 
 #: settings/tuner.py:32
-#: settings/tuner.py:202
-msgid "Override"
-msgstr "覆寫"
-
-#: settings/tuner.py:32
 msgid "From style"
 msgstr "來自風格"
 
@@ -5879,7 +5957,7 @@ msgstr "壅塞"
 msgid "{} changed"
 msgstr "已變更{}項"
 
-#: settings/tuner.py:323
+#: settings/tuner.py:326
 msgid "TUNER MODE"
 msgstr "調校模式"
 
@@ -5895,7 +5973,7 @@ msgstr "駕駛風格決定加速與煞車設定檔。"
 msgid "Following gap by style"
 msgstr "各風格跟車距離"
 
-#: settings/tuner.py:321
+#: settings/tuner.py:324
 msgid "Reset all tuning?"
 msgstr "重設所有調校？"
 
@@ -5916,12 +5994,12 @@ msgstr "辨識到車輛後，StarPilot 會列出它的轉向數值。"
 msgid "Gas and brake tuning needs openpilot's speed control."
 msgstr "油門與煞車調校需要 openpilot 的速度控制。"
 
-#: settings/tuner.py:330
+#: settings/tuner.py:335
 msgid "Reset all tuning"
 msgstr "重設所有調校"
 
 #: settings/tuner.py:190
-#: settings/vehicle.py:284
+#: settings/vehicle.py:285
 msgid "Change"
 msgstr "變更"
 
@@ -5962,16 +6040,16 @@ msgstr "選擇車輛"
 msgid "YOUR CAR"
 msgstr "您的車輛"
 
-#: settings/vehicle.py:288
+#: settings/vehicle.py:289
 #, python-brace-format
 msgid "Turn {} {}?"
 msgstr "{}{}？"
 
-#: settings/vehicle.py:314
+#: settings/vehicle.py:315
 msgid "Nothing extra for this car. Everything it supports is on the Vehicle page."
 msgstr "此車沒有額外選項，所有支援的功能均在車輛頁面。"
 
-#: settings/vehicle.py:315
+#: settings/vehicle.py:316
 msgid "Options only some makes and models have"
 msgstr "僅部分廠牌與車型支援的選項"
 
@@ -5983,11 +6061,11 @@ msgstr "僅在車輛辨識錯誤時需要。手動選擇會關閉自動偵測。
 msgid "StarPilot lists your car's buttons once it's detected."
 msgstr "辨識到車輛後，StarPilot 會列出它的按鍵。"
 
-#: settings/vehicle.py:284
+#: settings/vehicle.py:285
 msgid "This changes how StarPilot drives this car."
 msgstr "這會改變 StarPilot 駕駛這輛車的方式。"
 
-#: settings/vehicle.py:297
+#: settings/vehicle.py:298
 #, python-brace-format
 msgid "Change {}?"
 msgstr "要變更{}嗎？"
@@ -6000,11 +6078,11 @@ msgstr "已手動選擇"
 msgid "Detected automatically"
 msgstr "已自動偵測"
 
-#: settings/vehicle.py:288
+#: settings/vehicle.py:289
 msgid "on"
 msgstr "開啟"
 
-#: settings/vehicle.py:288
+#: settings/vehicle.py:289
 msgid "off"
 msgstr "關閉"
 

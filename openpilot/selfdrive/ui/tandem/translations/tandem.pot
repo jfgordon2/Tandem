@@ -118,7 +118,7 @@ msgid "Road data still supplies speed limits"
 msgstr ""
 
 #: destinations.py:218
-#: settings/search.py:294
+#: settings/search.py:301
 msgid "Search"
 msgstr ""
 
@@ -397,7 +397,7 @@ msgstr ""
 
 #: home.py:154
 #: settings/search.py:25
-#: settings/search.py:225
+#: settings/search.py:232
 msgid "Software"
 msgstr ""
 
@@ -1287,7 +1287,7 @@ msgid "Drive logging"
 msgstr ""
 
 #: ram.py:57
-#: settings/search.py:190
+#: settings/search.py:197
 #: settings/storage.py:182
 msgid "Uploads"
 msgstr ""
@@ -1678,12 +1678,12 @@ msgid "Tablet app"
 msgstr ""
 
 #: settings/android_auto.py:157
-#: settings/search.py:219
+#: settings/search.py:226
 msgid "StarPilot on your car's screen, through StarPort"
 msgstr ""
 
 #: settings/android_auto.py:170
-#: settings/search.py:221
+#: settings/search.py:228
 msgid "Shows StarPilot on your car's Android Auto screen"
 msgstr ""
 
@@ -1701,7 +1701,7 @@ msgid "Set up on your phone"
 msgstr ""
 
 #: settings/android_auto.py:295
-#: settings/search.py:221
+#: settings/search.py:228
 msgid "StarPort"
 msgstr ""
 
@@ -2008,17 +2008,17 @@ msgstr ""
 
 #: settings/bluetooth_tab.py:449
 #: settings/bluetooth_tab.py:449
-#: settings/search.py:217
+#: settings/search.py:224
 msgid "Disconnect"
 msgstr ""
 
 #: settings/bluetooth_tab.py:449
-#: settings/search.py:217
+#: settings/search.py:224
 msgid "It reconnects the next time you choose it"
 msgstr ""
 
 #: settings/bluetooth_tab.py:450
-#: settings/search.py:218
+#: settings/search.py:225
 msgid "Removes the pairing. Change it with the car off."
 msgstr ""
 
@@ -2172,6 +2172,80 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#: settings/bundle_overrides.py:35
+#: settings/tuner.py:32
+#: settings/tuner.py:202
+msgid "Override"
+msgstr ""
+
+#: settings/bundle_overrides.py:36
+#: settings/search.py:158
+msgid "The side panel with lead, device and controls data"
+msgstr ""
+
+#: settings/bundle_overrides.py:37
+#: settings/search.py:161
+msgid "The marker under the car ahead"
+msgstr ""
+
+#: settings/bundle_overrides.py:38
+#: settings/search.py:162
+msgid "Its distance above the marker"
+msgstr ""
+
+#: settings/bundle_overrides.py:39
+#: settings/search.py:163
+msgid "The pedals beside the speed"
+msgstr ""
+
+#: settings/bundle_overrides.py:185
+#: settings/bundle_overrides.py:256
+#: settings/search.py:159
+msgid "Bar metrics"
+msgstr ""
+
+#: settings/bundle_overrides.py:234
+msgid "Turning Lead Insights off or on again sets all three."
+msgstr ""
+
+#: settings/bundle_overrides.py:232
+msgid "The panel's device and controls sections show whenever the sidebar is on; StarPilot 7 has no switch for each."
+msgstr ""
+
+#: settings/bundle_overrides.py:91
+#: settings/speed_steering.py:132
+msgid "None"
+msgstr ""
+
+#: settings/bundle_overrides.py:186
+#, python-brace-format
+msgid "{} of {} picked. They spread evenly across the bar; pick none to hide it."
+msgstr ""
+
+#: settings/bundle_overrides.py:217
+msgid "Bundle on"
+msgstr ""
+
+#: settings/bundle_overrides.py:217
+msgid "Bundle off"
+msgstr ""
+
+#: settings/bundle_overrides.py:235
+#, python-brace-format
+msgid "{} of {} items differs from the bundle."
+msgid_plural "{} of {} items differ from the bundle."
+msgstr[0] ""
+msgstr[1] ""
+
+#: settings/bundle_overrides.py:254
+msgid "Choose"
+msgstr ""
+
+#: settings/bundle_overrides.py:256
+#: settings/search.py:159
+msgid "Up to five numbers in a strip above the bar"
+msgstr ""
+
 #: settings/bundles.py:50
 #: settings/search.py:117
 msgid "Developer View"
@@ -2191,18 +2265,22 @@ msgid "Distance to the car ahead, and the pedals on screen"
 msgstr ""
 
 #: settings/bundles.py:51
+#: settings/search.py:158
 msgid "Developer sidebar"
 msgstr ""
 
 #: settings/bundles.py:55
+#: settings/search.py:161
 msgid "Lead indicator"
 msgstr ""
 
 #: settings/bundles.py:56
+#: settings/search.py:162
 msgid "Lead distance"
 msgstr ""
 
 #: settings/bundles.py:57
+#: settings/search.py:163
 msgid "Gas and brake"
 msgstr ""
 
@@ -2429,7 +2507,7 @@ msgstr ""
 
 #: settings/connections.py:104
 #: settings/search.py:33
-#: settings/search.py:216
+#: settings/search.py:223
 msgid "Bluetooth Devices"
 msgstr ""
 
@@ -2440,7 +2518,7 @@ msgid "Network Test"
 msgstr ""
 
 #: settings/developer.py:67
-#: settings/search.py:202
+#: settings/search.py:209
 msgid "openpilot Longitudinal (Alpha)"
 msgstr ""
 
@@ -2449,7 +2527,7 @@ msgid "Turns off the car's emergency braking. Off while engaged."
 msgstr ""
 
 #: settings/developer.py:73
-#: settings/search.py:201
+#: settings/search.py:208
 #: selfdrive/ui/layouts/settings/developer.py:68
 msgid "Joystick Debug Mode"
 msgstr ""
@@ -2486,7 +2564,7 @@ msgid "GitHub username"
 msgstr ""
 
 #: settings/developer.py:77
-#: settings/search.py:198
+#: settings/search.py:205
 msgid "ADB"
 msgstr ""
 
@@ -2495,7 +2573,7 @@ msgid "Connect over USB or the network (docs.comma.ai). Change it with the car o
 msgstr ""
 
 #: settings/developer.py:79
-#: settings/search.py:199
+#: settings/search.py:206
 msgid "SSH"
 msgstr ""
 
@@ -2504,19 +2582,19 @@ msgid "Remote shell access with the keys below"
 msgstr ""
 
 #: settings/developer.py:80
-#: settings/search.py:200
+#: settings/search.py:207
 #: selfdrive/ui/layouts/settings/developer.py:65
 msgid "SSH Keys"
 msgstr ""
 
 #: settings/developer.py:83
-#: settings/search.py:203
+#: settings/search.py:210
 #: selfdrive/ui/layouts/settings/developer.py:103
 msgid "UI Debug Mode"
 msgstr ""
 
 #: settings/developer.py:83
-#: settings/search.py:203
+#: settings/search.py:210
 msgid "Shows touches and the frame rate"
 msgstr ""
 
@@ -2632,7 +2710,7 @@ msgstr ""
 
 #: settings/device.py:295
 #: settings/device.py:124
-#: settings/search.py:160
+#: settings/search.py:167
 msgid "Remote Access"
 msgstr ""
 
@@ -2666,13 +2744,13 @@ msgstr ""
 
 #: settings/device.py:109
 #: settings/device.py:109
-#: settings/search.py:167
+#: settings/search.py:174
 msgid "Power Off"
 msgstr ""
 
 #: settings/device.py:112
 #: settings/device.py:113
-#: settings/search.py:166
+#: settings/search.py:173
 msgid "Restart"
 msgstr ""
 
@@ -2691,7 +2769,7 @@ msgstr ""
 
 #: settings/device.py:258
 #: settings/device.py:131
-#: settings/search.py:163
+#: settings/search.py:170
 msgid "Regulatory"
 msgstr ""
 
@@ -2775,22 +2853,22 @@ msgid "Your code appears here once you choose a password"
 msgstr ""
 
 #: settings/device.py:121
-#: settings/search.py:159
+#: settings/search.py:166
 msgid "Phone App"
 msgstr ""
 
 #: settings/device.py:127
-#: settings/search.py:161
+#: settings/search.py:168
 msgid "Camera Calibration"
 msgstr ""
 
 #: settings/device.py:129
-#: settings/search.py:162
+#: settings/search.py:169
 msgid "How It Works"
 msgstr ""
 
 #: settings/device.py:129
-#: settings/search.py:162
+#: settings/search.py:169
 msgid "Rules, features and limits"
 msgstr ""
 
@@ -2799,12 +2877,12 @@ msgid "MORE"
 msgstr ""
 
 #: settings/device.py:132
-#: settings/search.py:164
+#: settings/search.py:171
 msgid "Device ID and Serial"
 msgstr ""
 
 #: settings/device.py:133
-#: settings/search.py:165
+#: settings/search.py:172
 msgid "IMEI"
 msgstr ""
 
@@ -2949,11 +3027,11 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#: settings/display.py:403
+#: settings/display.py:408
 msgid "Acceleration is openpilot's own path, colored by gas and braking."
 msgstr ""
 
-#: settings/display.py:533
+#: settings/display.py:543
 msgid "Whimsy animations cross the road above the bar while you signal; the chevrons by the speed stay."
 msgstr ""
 
@@ -3016,15 +3094,15 @@ msgstr ""
 msgid "Larger text, icons and buttons on every screen"
 msgstr ""
 
-#: settings/display.py:451
+#: settings/display.py:456
 msgid "No preview"
 msgstr ""
 
-#: settings/display.py:513
+#: settings/display.py:523
 msgid "ESSENTIALS"
 msgstr ""
 
-#: settings/display.py:513
+#: settings/display.py:523
 msgid "WHIMSY"
 msgstr ""
 
@@ -3191,7 +3269,7 @@ msgstr ""
 
 #: settings/essentials.py:171
 #: settings/search.py:31
-#: settings/search.py:184
+#: settings/search.py:191
 msgid "Storage & Data"
 msgstr ""
 
@@ -3293,48 +3371,48 @@ msgstr ""
 
 #: settings/general.py:26
 #: settings/general.py:41
-#: settings/search.py:171
+#: settings/search.py:178
 msgid "Language"
 msgstr ""
 
 #: settings/general.py:37
-#: settings/search.py:169
+#: settings/search.py:176
 msgid "Units"
 msgstr ""
 
 #: settings/general.py:37
-#: settings/search.py:169
+#: settings/search.py:176
 msgid "Speed and distance everywhere"
 msgstr ""
 
 #: settings/general.py:39
-#: settings/search.py:170
+#: settings/search.py:177
 #: sidebar.py:271
 msgid "Temperature"
 msgstr ""
 
 #: settings/general.py:39
-#: settings/search.py:170
+#: settings/search.py:177
 msgid "For the weather forecast"
 msgstr ""
 
 #: settings/general.py:42
-#: settings/search.py:172
+#: settings/search.py:179
 msgid "Screen Brightness"
 msgstr ""
 
 #: settings/general.py:42
-#: settings/search.py:172
+#: settings/search.py:179
 msgid "Auto follows ambient light, day and night"
 msgstr ""
 
 #: settings/general.py:44
-#: settings/search.py:173
+#: settings/search.py:180
 msgid "Standby"
 msgstr ""
 
 #: settings/general.py:44
-#: settings/search.py:173
+#: settings/search.py:180
 msgid "Screen sleeps while driving, wakes for alerts"
 msgstr ""
 
@@ -4202,7 +4280,7 @@ msgstr ""
 
 #: settings/network_tab.py:396
 #: settings/network_tab.py:387
-#: settings/search.py:213
+#: settings/search.py:220
 msgid "Roaming, APN and IP address"
 msgstr ""
 
@@ -4221,7 +4299,7 @@ msgstr ""
 
 #: settings/network_tab.py:173
 #: settings/network_tab.py:383
-#: settings/search.py:210
+#: settings/search.py:217
 msgid "Hotspot name"
 msgstr ""
 
@@ -4230,37 +4308,37 @@ msgid "A saved network already uses this name"
 msgstr ""
 
 #: settings/network_tab.py:362
-#: settings/search.py:207
+#: settings/search.py:214
 msgid "Join a hidden network"
 msgstr ""
 
 #: settings/network_tab.py:382
-#: settings/search.py:209
+#: settings/search.py:216
 msgid "Hotspot"
 msgstr ""
 
 #: settings/network_tab.py:382
-#: settings/search.py:209
+#: settings/search.py:216
 msgid "Share this device's connection"
 msgstr ""
 
 #: settings/network_tab.py:385
-#: settings/search.py:211
+#: settings/search.py:218
 msgid "Hotspot Password"
 msgstr ""
 
 #: settings/network_tab.py:385
-#: settings/search.py:211
+#: settings/search.py:218
 msgid "For phones joining this device's hotspot"
 msgstr ""
 
 #: settings/network_tab.py:386
-#: settings/search.py:212
+#: settings/search.py:219
 msgid "Save Data"
 msgstr ""
 
 #: settings/network_tab.py:386
-#: settings/search.py:212
+#: settings/search.py:219
 msgid "No large uploads on cellular or phone hotspots"
 msgstr ""
 
@@ -4273,7 +4351,7 @@ msgid "Use cellular data outside your carrier's network"
 msgstr ""
 
 #: settings/network_tab.py:395
-#: settings/search.py:214
+#: settings/search.py:221
 msgid "Cellular IP address"
 msgstr ""
 
@@ -4437,44 +4515,44 @@ msgstr ""
 
 #: settings/power.py:169
 #: settings/power.py:138
-#: settings/search.py:176
+#: settings/search.py:183
 msgid "Parked Power"
 msgstr ""
 
 #: settings/power.py:169
-#: settings/search.py:176
+#: settings/search.py:183
 msgid "Turn the comma off after a long park or a low battery"
 msgstr ""
 
 #: settings/power.py:172
 #: settings/power.py:173
-#: settings/search.py:177
+#: settings/search.py:184
 msgid "Maximum Parked Time"
 msgstr ""
 
 #: settings/power.py:172
-#: settings/search.py:177
+#: settings/search.py:184
 msgid "Then it turns off, sparing the car's battery"
 msgstr ""
 
 #: settings/power.py:175
 #: settings/power.py:176
-#: settings/search.py:178
+#: settings/search.py:185
 msgid "Low-Voltage Cutoff"
 msgstr ""
 
 #: settings/power.py:175
-#: settings/search.py:178
+#: settings/search.py:185
 msgid "Turns off sooner if the battery drops this low"
 msgstr ""
 
 #: settings/power.py:184
-#: settings/search.py:181
+#: settings/search.py:188
 msgid "Drive State"
 msgstr ""
 
 #: settings/power.py:184
-#: settings/search.py:181
+#: settings/search.py:188
 msgid "Auto follows the car; force offroad or onroad for testing"
 msgstr ""
 
@@ -4488,12 +4566,12 @@ msgid "Turn the comma off after {} parked? Other protections can turn it off soo
 msgstr ""
 
 #: settings/power.py:180
-#: settings/search.py:179
+#: settings/search.py:186
 msgid "Aggressive Cooling"
 msgstr ""
 
 #: settings/power.py:180
-#: settings/search.py:179
+#: settings/search.py:186
 msgid "Fan runs sooner and harder: 10 to 16 °C cooler, more noise"
 msgstr ""
 
@@ -4650,6 +4728,12 @@ msgstr ""
 #: settings/search.py:155
 #: settings/tuner.py:309
 msgid "Following & Stops"
+msgstr ""
+
+#: settings/search.py:30
+#: settings/search.py:157
+#: settings/tuner.py:333
+msgid "Bundle Overrides"
 msgstr ""
 
 #: settings/search.py:81
@@ -4844,7 +4928,7 @@ msgstr ""
 
 #: settings/search.py:136
 #: settings/vehicle.py:264
-#: settings/vehicle.py:315
+#: settings/vehicle.py:316
 msgid "More for your car"
 msgstr ""
 
@@ -4957,255 +5041,259 @@ msgstr ""
 msgid "Relaxed, Standard, Sport and Traffic"
 msgstr ""
 
-#: settings/search.py:158
-msgid "Pairing, remote access, calibration, restart and power"
-msgstr ""
-
-#: settings/search.py:159
-msgid "comma connect: see drives and change settings on your phone"
-msgstr ""
-
-#: settings/search.py:160
-msgid "Galaxy: reach this device from a web browser"
-msgstr ""
-
-#: settings/search.py:161
-msgid "How the device is mounted"
-msgstr ""
-
-#: settings/search.py:163
-msgid "Regulatory information"
-msgstr ""
-
-#: settings/search.py:164
-msgid "This device's IDs"
+#: settings/search.py:157
+msgid "Each item Developer View and Lead Insights set, on its own"
 msgstr ""
 
 #: settings/search.py:165
-msgid "The cellular modem's ID"
+msgid "Pairing, remote access, calibration, restart and power"
 msgstr ""
 
 #: settings/search.py:166
-msgid "Restart the device"
+msgid "comma connect: see drives and change settings on your phone"
 msgstr ""
 
 #: settings/search.py:167
-msgid "Turn the device off until the car starts"
+msgid "Galaxy: reach this device from a web browser"
 msgstr ""
 
 #: settings/search.py:168
-msgid "Units, language, brightness and standby"
+msgid "How the device is mounted"
+msgstr ""
+
+#: settings/search.py:170
+msgid "Regulatory information"
 msgstr ""
 
 #: settings/search.py:171
-msgid "Menus and alerts"
+msgid "This device's IDs"
+msgstr ""
+
+#: settings/search.py:172
+msgid "The cellular modem's ID"
+msgstr ""
+
+#: settings/search.py:173
+msgid "Restart the device"
 msgstr ""
 
 #: settings/search.py:174
+msgid "Turn the device off until the car starts"
+msgstr ""
+
+#: settings/search.py:175
+msgid "Units, language, brightness and standby"
+msgstr ""
+
+#: settings/search.py:178
+msgid "Menus and alerts"
+msgstr ""
+
+#: settings/search.py:181
 msgid "Parked limits for the car's battery, cooling and drive state"
 msgstr ""
 
-#: settings/search.py:183
+#: settings/search.py:190
 msgid "Snapshots of your settings"
 msgstr ""
 
-#: settings/search.py:184
+#: settings/search.py:191
 msgid "What's using space, and recording and uploads"
 msgstr ""
 
-#: settings/search.py:185
+#: settings/search.py:192
 #: settings/storage.py:176
 msgid "Recorded Drives"
 msgstr ""
 
-#: settings/search.py:185
+#: settings/search.py:192
 #: settings/storage.py:176
 msgid "Oldest drives are removed when space runs low"
 msgstr ""
 
-#: settings/search.py:186
+#: settings/search.py:193
 msgid "Delete downloaded map data"
 msgstr ""
 
-#: settings/search.py:187
+#: settings/search.py:194
 #: settings/storage.py:178
 msgid "Unused Models"
 msgstr ""
 
-#: settings/search.py:187
+#: settings/search.py:194
 msgid "Downloaded models that aren't in use"
 msgstr ""
 
-#: settings/search.py:188
+#: settings/search.py:195
 #: settings/storage.py:180
 msgid "Record Driver Camera"
 msgstr ""
 
-#: settings/search.py:188
+#: settings/search.py:195
 msgid "Saved and uploaded with your drives"
 msgstr ""
 
-#: settings/search.py:189
+#: settings/search.py:196
 #: settings/storage.py:181
 msgid "Record Microphone"
 msgstr ""
 
-#: settings/search.py:189
+#: settings/search.py:196
 msgid "Cabin audio in your drive recordings"
 msgstr ""
 
-#: settings/search.py:190
+#: settings/search.py:197
 #: settings/storage.py:182
 msgid "Drive logs and video for debugging"
 msgstr ""
 
-#: settings/search.py:191
+#: settings/search.py:198
 #: settings/storage.py:116
 msgid "Uploads on Cellular"
 msgstr ""
 
-#: settings/search.py:191
+#: settings/search.py:198
 #: settings/storage.py:116
 msgid "Full logs and video on cellular or a metered hotspot. Uses mobile data."
 msgstr ""
 
-#: settings/search.py:193
+#: settings/search.py:200
 msgid "Upload more drives to train openpilot's driving models"
 msgstr ""
 
-#: settings/search.py:195
+#: settings/search.py:202
 msgid "What was using RAM on drives that ran low"
 msgstr ""
 
-#: settings/search.py:196
+#: settings/search.py:203
 msgid "Send what happened to the developers"
 msgstr ""
 
-#: settings/search.py:197
+#: settings/search.py:204
 msgid "ADB, SSH and debug modes"
 msgstr ""
 
-#: settings/search.py:198
+#: settings/search.py:205
 msgid "Connect over USB or the network"
 msgstr ""
 
-#: settings/search.py:199
+#: settings/search.py:206
 msgid "Remote shell access"
 msgstr ""
 
-#: settings/search.py:200
+#: settings/search.py:207
 msgid "Adds every public key in a GitHub account"
 msgstr ""
 
-#: settings/search.py:201
+#: settings/search.py:208
 msgid "Drive openpilot's controls from a joystick"
 msgstr ""
 
-#: settings/search.py:202
+#: settings/search.py:209
 msgid "Turns off the car's emergency braking"
 msgstr ""
 
-#: settings/search.py:205
+#: settings/search.py:212
 msgid "Networks nearby, and joining one"
 msgstr ""
 
-#: settings/search.py:206
+#: settings/search.py:213
 msgid "IP Address"
 msgstr ""
 
-#: settings/search.py:206
+#: settings/search.py:213
 msgid "This device's local address, beside the connected network"
 msgstr ""
 
-#: settings/search.py:207
+#: settings/search.py:214
 msgid "Enter its name and password"
 msgstr ""
 
-#: settings/search.py:208
+#: settings/search.py:215
 msgid "Connection status, hotspot, data use, roaming and APN"
 msgstr ""
 
-#: settings/search.py:210
+#: settings/search.py:217
 msgid "The name phones see when joining this device"
 msgstr ""
 
-#: settings/search.py:213
+#: settings/search.py:220
 msgid "Roaming, APN and the cellular IP address"
 msgstr ""
 
-#: settings/search.py:214
+#: settings/search.py:221
 msgid "The modem's mobile data address"
 msgstr ""
 
-#: settings/search.py:215
+#: settings/search.py:222
 msgid "A wheel remote's buttons and what they do"
 msgstr ""
 
-#: settings/search.py:216
+#: settings/search.py:223
 msgid "Pair and connect phones, speakers and remotes"
 msgstr ""
 
-#: settings/search.py:222
+#: settings/search.py:229
 msgid "Download speed, upload speed and ping of this device's connection"
 msgstr ""
 
-#: settings/search.py:225
+#: settings/search.py:232
 msgid "Updates and the release notes"
 msgstr ""
 
-#: settings/search.py:226
+#: settings/search.py:233
 #: settings/software.py:205
 msgid "Automatic Updates"
 msgstr ""
 
-#: settings/search.py:226
+#: settings/search.py:233
 msgid "Download while parked, install when you turn off the car"
 msgstr ""
 
-#: settings/search.py:227
+#: settings/search.py:234
 #: settings/software.py:202
 msgid "Release Channel"
 msgstr ""
 
-#: settings/search.py:227
+#: settings/search.py:234
 msgid "The branch to download updates from"
 msgstr ""
 
-#: settings/search.py:228
+#: settings/search.py:235
 #: settings/software.py:211
 msgid "Reset Settings"
 msgstr ""
 
-#: settings/search.py:228
+#: settings/search.py:235
 msgid "Back to the Essentials defaults"
 msgstr ""
 
-#: settings/search.py:229
+#: settings/search.py:236
 #: settings/software.py:183
 #: settings/software.py:215
 msgid "Uninstall"
 msgstr ""
 
-#: settings/search.py:229
+#: settings/search.py:236
 msgid "Remove this software from the device"
 msgstr ""
 
-#: settings/search.py:406
-#: settings/search.py:397
+#: settings/search.py:413
+#: settings/search.py:404
 msgid "Search settings"
 msgstr ""
 
-#: settings/search.py:295
+#: settings/search.py:302
 msgid "Say a setting, like speed limit. Tap the mic when you're done."
 msgstr ""
 
-#: settings/search.py:377
-#: settings/search.py:336
+#: settings/search.py:384
+#: settings/search.py:343
 #, python-brace-format
 msgid "No settings match “{}”"
 msgstr ""
 
-#: settings/search.py:378
+#: settings/search.py:385
 msgid "Type a setting's name or what it does, like brightness or lane changes"
 msgstr ""
 
@@ -5453,10 +5541,6 @@ msgstr ""
 msgid "High"
 msgstr ""
 
-#: settings/speed_steering.py:132
-msgid "None"
-msgstr ""
-
 #: settings/speed_steering.py:137
 #, python-brace-format
 msgctxt "speed limit sources in order"
@@ -5655,11 +5739,6 @@ msgid "Every Tuner Mode change goes back to StarPilot's default. Your other sett
 msgstr ""
 
 #: settings/tuner.py:32
-#: settings/tuner.py:202
-msgid "Override"
-msgstr ""
-
-#: settings/tuner.py:32
 msgid "From style"
 msgstr ""
 
@@ -5712,7 +5791,7 @@ msgstr ""
 msgid "{} changed"
 msgstr ""
 
-#: settings/tuner.py:323
+#: settings/tuner.py:326
 msgid "TUNER MODE"
 msgstr ""
 
@@ -5728,7 +5807,7 @@ msgstr ""
 msgid "Following gap by style"
 msgstr ""
 
-#: settings/tuner.py:321
+#: settings/tuner.py:324
 msgid "Reset all tuning?"
 msgstr ""
 
@@ -5749,12 +5828,12 @@ msgstr ""
 msgid "Gas and brake tuning needs openpilot's speed control."
 msgstr ""
 
-#: settings/tuner.py:330
+#: settings/tuner.py:335
 msgid "Reset all tuning"
 msgstr ""
 
 #: settings/tuner.py:190
-#: settings/vehicle.py:284
+#: settings/vehicle.py:285
 msgid "Change"
 msgstr ""
 
@@ -5795,16 +5874,16 @@ msgstr ""
 msgid "YOUR CAR"
 msgstr ""
 
-#: settings/vehicle.py:288
+#: settings/vehicle.py:289
 #, python-brace-format
 msgid "Turn {} {}?"
 msgstr ""
 
-#: settings/vehicle.py:314
+#: settings/vehicle.py:315
 msgid "Nothing extra for this car. Everything it supports is on the Vehicle page."
 msgstr ""
 
-#: settings/vehicle.py:315
+#: settings/vehicle.py:316
 msgid "Options only some makes and models have"
 msgstr ""
 
@@ -5816,11 +5895,11 @@ msgstr ""
 msgid "StarPilot lists your car's buttons once it's detected."
 msgstr ""
 
-#: settings/vehicle.py:284
+#: settings/vehicle.py:285
 msgid "This changes how StarPilot drives this car."
 msgstr ""
 
-#: settings/vehicle.py:297
+#: settings/vehicle.py:298
 #, python-brace-format
 msgid "Change {}?"
 msgstr ""
@@ -5833,11 +5912,11 @@ msgstr ""
 msgid "Detected automatically"
 msgstr ""
 
-#: settings/vehicle.py:288
+#: settings/vehicle.py:289
 msgid "on"
 msgstr ""
 
-#: settings/vehicle.py:288
+#: settings/vehicle.py:289
 msgid "off"
 msgstr ""
 

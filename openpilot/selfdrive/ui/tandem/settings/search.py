@@ -27,7 +27,7 @@ PAGES = {"speed_steering": N_("Speed & Steering"), "display": N_("Display"), "tu
          "vehicle": N_("Vehicle"), "assistance": N_("Assistance")}
 SECTIONS = {"speed_steering": [N_("Everyday"), N_("Weather"), N_("Navigation")],
             "display": [N_("All Screens"), N_("Driving Screen"), N_("Theme")],
-            "tuner": [N_("Steering"), N_("Gas & Brake"), N_("Following & Stops")],
+            "tuner": [N_("Steering"), N_("Gas & Brake"), N_("Following & Stops"), N_("Bundle Overrides")],
             1: [N_("This Device"), N_("General"), N_("Power"), N_("Backups"), N_("Storage & Data"), N_("Firehose"), N_("RAM"), N_("Report a Problem"),
                 N_("Developer")],
             2: [N_("Wi-Fi"), N_("Cellular"), N_("Bluetooth Remote"), N_("Bluetooth Devices"), N_("Android Auto"), N_("Network Test")]}
@@ -154,6 +154,13 @@ ENTRIES: list[Entry] = [
          "gas brake acceleration deceleration profile stop distance takeoff"),
   _place(N_("Following & Stops"), N_("Following gaps and how the car stops"), 0, TN, 2, "enhanced stops"),
   _place(N_("Following Gaps"), N_("Relaxed, Standard, Sport and Traffic"), 0, TN, 2, "distance follow"),
+  _place(N_("Bundle Overrides"), N_("Each item Developer View and Lead Insights set, on its own"), 0, TN, 3, "bundle override"),
+  Entry(N_("Developer sidebar"), N_("The side panel with lead, device and controls data"), 0, TN, 3, "developer view panel"),
+  Entry(N_("Bar metrics"), N_("Up to five numbers in a strip above the bar"), 0, TN, 3,
+        "developer view strip metrics accel lateral steering delay torque ratio"),
+  Entry(N_("Lead indicator"), N_("The marker under the car ahead"), 0, TN, 3, "lead insights marker"),
+  Entry(N_("Lead distance"), N_("Its distance above the marker"), 0, TN, 3, "lead insights info gap"),
+  Entry(N_("Gas and brake"), N_("The pedals beside the speed"), 0, TN, 3, "lead insights pedals brake status"),
   # Device
   _place(N_("This Device"), N_("Pairing, remote access, calibration, restart and power"), 1, section=0),
   Entry(N_("Phone App"), N_("comma connect: see drives and change settings on your phone"), 1, section=0, words="pair"),

@@ -236,8 +236,20 @@
     },
     {
       "mock": "tunerbundles",
-      "title": "Tuner › Bundle Overrides",
-      "note": "Matches: Bundle on at the right, two columns with OVERRIDE badges. Page ground uses true black (#000000).",
+      "title": "Tuner Mode › Bundle Overrides",
+      "note": "Matches: StarPilot 7's Developer View sidebar switch and Bar metrics with Choose.",
+      "match": true
+    },
+    {
+      "mock": "tunerbundles-lead",
+      "title": "Bundle Overrides › Lead Insights",
+      "note": "Matches: three items, Lead distance overridden. The footnote counts in figures (\"1 of 3\").",
+      "match": true
+    },
+    {
+      "mock": "barmetrics",
+      "title": "Bar metrics",
+      "note": "Matches: five picked, the rest dimmed.",
       "match": true
     },
     {

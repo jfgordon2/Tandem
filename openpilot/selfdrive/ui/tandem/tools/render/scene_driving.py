@@ -210,6 +210,26 @@ def main(frame: Callable, save: Callable, out: str, tap: Callable, gui_app: Any)
     for index, mock in ((1, "tunergas"), (2, "tunerfollowing")):
       window.top.select(index)
       shot(mock)
+    bundle_shots(window, owner, shot)
+
+
+def bundle_shots(window: SettingsWindow, owner: Any, shot: Callable[[str], None]) -> None:
+  """Tuner Mode › Bundle Overrides with both bundles on and Lead distance overridden (design/tunerbundles.html,
+  tunerbundles-lead.html), and its Bar metrics sheet (barmetrics.html)."""
+  from dataclasses import replace
+  from openpilot.selfdrive.ui.tandem.settings.bundle_overrides import Overrides, strip_sheet
+  rows = owner.pages["appearance"]
+  for key, value in (("DeveloperSidebar", "On"), ("HideLeadMarker", "On"), ("LeadInfo", "Off"), ("ShowBrakeStatus", "On")):
+    rows[key] = replace(rows[key], value=value)
+  window.top.select(3)   # Bundle Overrides
+  shot("tunerbundles")
+  window.top.current._content._items[0]._tabs._on_change(1)   # the Lead Insights tab
+  shot("tunerbundles-lead")
+  window.top.current._content._items[0]._tabs._on_change(0)
+  window.present(strip_sheet(Overrides(owner.rows), window))
+  window._overlay._shown_at = None   # fully open, without waiting for its slide
+  shot("barmetrics")
+  window.dismiss()
 
 
 def theme_shots(window: SettingsWindow, hub: Any, shot: Callable[[str], None]) -> None:

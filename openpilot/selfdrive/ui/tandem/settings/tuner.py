@@ -3,8 +3,8 @@
 StarPilot 7 keeps tuning as settings rows with a range, a step, a unit and a default: lane centering and the car's
 steering tune, the acceleration and braking profiles and stops, and each Driving Style's following gap. A value is
 DEFAULT at StarPilot's default and OVERRIDE otherwise; FROM STYLE marks the profiles Driving Style sets. Rows StarPilot
-doesn't list for this car aren't shown. StarPilot 6's raw gas and brake values, steering controller choice, cruise
-step and bundle overrides have no StarPilot 7 setting.
+doesn't list for this car aren't shown. Bundle Overrides is settings/bundle_overrides.py. StarPilot 6's raw gas and brake
+values, steering controller choice and cruise step have no StarPilot 7 setting.
 """
 from __future__ import annotations
 
@@ -317,6 +317,9 @@ def tuner_page(tuner: Tuner, window: SettingsWindow) -> Widget:
   from openpilot.selfdrive.ui.tandem.settings.window import confirm
   from openpilot.selfdrive.ui.tandem.settings.pages import Section, SectionPage
 
+  from openpilot.selfdrive.ui.tandem.settings.bundle_overrides import Overrides, bundle_overrides_panel
+  overrides = Overrides(tuner._rows)
+
   def reset_all() -> None:
     confirm(window, N_("Reset all tuning?"), RESET_TUNING_MESSAGE, N_("Reset"), tuner.reset_all, icon="restart")
 
@@ -326,5 +329,7 @@ def tuner_page(tuner: Tuner, window: SettingsWindow) -> Widget:
     Section(N_("Gas & Brake"), lambda: gas_brake_panel(tuner, window), lambda: _changed_label(tuner.gas_brake_changes()),
             value_tone=Tone.WARNING),
     Section(N_("Following & Stops"), lambda: following_panel(tuner, window), lambda: _changed_label(tuner.following_changes()),
+            value_tone=Tone.WARNING),
+    Section(N_("Bundle Overrides"), lambda: bundle_overrides_panel(overrides, window), lambda: _changed_label(overrides.changes()),
             value_tone=Tone.WARNING),
   ], tone=Tone.WARNING, footer=[Button(N_("Reset all tuning"), reset_all, ButtonStyle.DANGER_SOFT, width=T.SIDEBAR_WIDTH)])
