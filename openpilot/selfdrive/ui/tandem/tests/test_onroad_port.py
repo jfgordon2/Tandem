@@ -11,7 +11,7 @@ import pytest
 from openpilot.selfdrive.ui.tandem import screens, tokens as T
 from openpilot.selfdrive.ui.tandem.onroad import alerts, layers, size as Z
 from openpilot.selfdrive.ui.tandem.onroad.binding import driving_alert, lane_change, proposal
-from openpilot.selfdrive.ui.tandem.onroad.layers import BarState, LimitOffer, OnroadBar
+from openpilot.selfdrive.ui.tandem.onroad.layers import BarState, LimitOffer, OnroadBar, bar_height, bar_margin
 from openpilot.selfdrive.ui.tandem.onroad.overlay import OnroadOverlay, border_color
 from openpilot.selfdrive.ui.tandem.onroad.state import DriveDisplay, DrivingAlert, LimitDecision, Proposal, displayed_speed
 from openpilot.selfdrive.ui.tandem.onroad.status import Chip, ChipStack, ChipTone, RamWatch, Snapshot
@@ -265,11 +265,15 @@ def test_the_path_style_and_lead_tag_reach_the_renderer(monkeypatch: pytest.Monk
 def test_taps_on_the_bar_or_a_limit_card_are_the_controls(monkeypatch: pytest.MonkeyPatch) -> None:
   """With the sidebar open, a tap on the road closes it; on_control keeps the bar's and cards' taps theirs."""
   overlay = OnroadOverlay(lambda: DriveDisplay(), Mock(), Mock(), Mock(), Mock())
-  overlay._bar._rect = rl.Rectangle(0, 900, 2160, 180)
-  assert overlay.on_control(1000, 1000) and not overlay.on_control(1000, 400)
-  overlay._limit = Mock(is_visible=True, rect=rl.Rectangle(1500, 100, 500, 300))
-  assert overlay.on_control(1600, 200)
-  overlay._limit = Mock(is_visible=False, rect=rl.Rectangle(1500, 100, 500, 300))
+  road = rl.Rectangle(553, 0, 2160 - 553, 1080)   # as the overlay draws it: the bar gets the whole road, beside the sidebar
+  overlay._bar._rect = road
+  bottom = road.y + road.height - bar_margin() - bar_height() / 2
+  assert overlay.on_control(1000, bottom) and overlay.on_control(1800, bottom)   # the menu tile, the bar's middle, MAX ...
+  assert not overlay.on_control(952, 493) and not overlay.on_control(1100, 393)   # the road: a 2026-12-01 drive's taps
+  card = rl.Rectangle(1500, 100, 500, 300)
+  overlay._limit = Mock(is_visible=True, rect=road, box=Mock(return_value=card))
+  assert overlay.on_control(1600, 200) and not overlay.on_control(1000, 600)
+  overlay._limit = Mock(is_visible=False, rect=road, box=Mock(return_value=card))
   assert not overlay.on_control(1600, 200)
 
 

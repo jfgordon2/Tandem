@@ -561,7 +561,8 @@ class EssentialsOnroad(AugmentedRoadView):
     """Opens or closes the sidebar (MainLayout's click callback). The rest of this frame's touches are dropped, as
     MainLayout does when it changes views: the sidebar appears in this same frame, and the tap that opened it would
     otherwise also land on what's under the menu tile there (the bookmark button)."""
-    if self._display.alert is None and self._click_callback is not None:
+    sidebar_open = self._rect.x > 0   # MainLayout has moved this view right of the sidebar
+    if (self._display.alert is None or sidebar_open) and self._click_callback is not None:   # an alert stops opening, not closing
       self._click_callback()
       from openpilot.system.ui.lib.application import gui_app
       gui_app.mouse_events.clear()
