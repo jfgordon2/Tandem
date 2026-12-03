@@ -22,8 +22,8 @@ from openpilot.selfdrive.ui.tandem.onroad import alerts, size as Z
 from openpilot.selfdrive.ui.tandem.onroad.compass import DriveCompass
 from openpilot.selfdrive.ui.tandem.onroad import developer, extras
 from openpilot.selfdrive.ui.tandem.onroad.lead import (LEAD_BRAKING_INK, LEAD_FAINT, LEAD_INK, Chevron, GapTagState, GapTracker,
-                                                       adjacent_chevron, detailed_tag_on, draw_lead_bar, draw_lead_info, lead_anchor,
-                                                       lead_bar_rect, lead_chevrons, read_lead_sample)
+                                                       adjacent_chevron, detailed_tag_on, draw_lead_bar, draw_lead_info, draw_stop_line, lead_anchor,
+                                                       lead_bar_rect, lead_chevrons, read_lead_sample, stop_markers)
 from openpilot.selfdrive.ui.tandem.onroad.layers import bar_height, bar_margin
 from openpilot.selfdrive.ui.tandem.onroad.limits import LimitFollower, MaxFollower
 from openpilot.selfdrive.ui.tandem.forecast import Announcer, ForecastService, heads_up, now_conditions, shared_service, wall_clock
@@ -33,7 +33,8 @@ from openpilot.selfdrive.ui.tandem.onroad.binding import (driving_alert, lane_ch
 from openpilot.selfdrive.ui.tandem.onroad.layers import AT_LIMIT, ArcState, BarState, Headroom
 from openpilot.selfdrive.ui.tandem.onroad.overlay import OnroadOverlay, road_rect
 from openpilot.selfdrive.ui.tandem.onroad.state import awareness, route_progress, turn, DriveDisplay, DrivingAlert, LimitDecision, Proposal, displayed_speed
-from openpilot.selfdrive.ui.tandem.onroad.status import ChipStack, LimitWatch, RamWatch, Snapshot, chips_for, routing_chip, routing_state
+from openpilot.selfdrive.ui.tandem.onroad.status import (ChipStack, LimitWatch, RamWatch, Snapshot, braking, chips_for, routing_chip,
+                                                         routing_state)
 from openpilot.selfdrive.ui.tandem.onroad.streets import StreetName, road_name
 from openpilot.selfdrive.ui.tandem.onroad.turn_signals import GAP as SIGNAL_GAP, STANDARD, TurnSignalRenderer
 from openpilot.selfdrive.ui.tandem.places import StarPilotPlaces
@@ -41,6 +42,7 @@ from openpilot.selfdrive.ui.tandem.ram import RamLog, shared_log
 from openpilot.selfdrive.ui.ui_state import device, ui_state
 from openpilot.starpilot.controllers import cruise_action, mode_actions
 from openpilot.starpilot.ui.appearance_preferences import format_lead_info
+from openpilot.starpilot.ui.path_markers import PathMarkers
 from openpilot.starpilot.ui.onroad_state import AlertSize, ObservationKind, OnroadState, SlcActionKind, SlcUiRequest, manual_slc_confirmation
 from openpilot.starpilot.ui.presentation import Profile
 from openpilot.starpilot.ui.raylib import rl
@@ -95,6 +97,7 @@ class EssentialsOnroad(AugmentedRoadView):
     self.model_renderer._update_markers = self._place_leads  # type: ignore[method-assign]
     self.model_renderer._draw_markers = self._draw_leads  # type: ignore[method-assign]
     self._braking_for_lead = False   # the Slowing for traffic chip's rule, so the tag or bar turns amber with it
+    self._braking = False            # braking at all (status.braking): the stop line turns amber
     self._radar_sm: messaging.SubMaster | None = None   # the cars in the next lanes, while Lead Insights is on
     self._native: OnroadState | None = None
     self._road_sm: messaging.SubMaster | None = None
@@ -199,6 +202,7 @@ class EssentialsOnroad(AugmentedRoadView):
       snap.memory_percent = int(memory.memoryUsagePercent)
     snap.low_ram = self._ram.update("lowMemory" in snap.events, snap.memory_percent)
     self._braking_for_lead = any(chip.key == "traffic" for chip in chips_for(snap))
+    self._braking = braking(snap)
     return snap
 
   @cached_property
@@ -435,7 +439,7 @@ class EssentialsOnroad(AugmentedRoadView):
         self._failed.add(name)
         cloudlog.exception(f"Tandem onroad: {name} failed")
 
-  def _place_leads(self, sm: Any, **_: Any) -> None:
+  def _place_leads(self, sm: Any, **kwargs: Any) -> None:
     """Called by StarPilot's renderer where it works out its own lines: where the cars ahead are this frame, while the lead
     display is on (or, before the first frame's choice, while openpilot controls speed) and radarState is current."""
     self._chevrons, self._lead_one = [], None
@@ -445,9 +449,13 @@ class EssentialsOnroad(AugmentedRoadView):
       radar = sm['radarState']
       self._lead_one = radar.leadOne
       self._safely("lead placement", lambda: setattr(self, "_chevrons", lead_chevrons(renderer, radar)))
+    # StarPilot's own rules for where it plans to stop and when that shows (design/stopline.html); Tandem draws it
+    self._safely("stop line", lambda: PathMarkers._update_markers(renderer, sm, **kwargs))
 
   def _draw_leads(self) -> None:
-    """Called by StarPilot's renderer in place of its lines: the bars, then the tag or Lead Info above the lead."""
+    """Called by StarPilot's renderer in place of its lines: the stop line, the bars, then the tag or Lead Info above the
+    lead."""
+    self._safely("stop line", self._draw_stop_line)
     self._safely("lead bars", self._draw_lead_bars)
     first = self._chevrons[0] if self._chevrons else None
     if first is None or self._lead_display is None or self._lead_one is None:
@@ -468,6 +476,14 @@ class EssentialsOnroad(AugmentedRoadView):
     developer.draw_lead_tag(anchor.x, anchor.y, state.lead, compact=not detailed_tag_on(native.appearance), value=state.label,
                             anchored=True, braking=self._braking_for_lead, opacity=state.opacity, progress=state.progress,
                             bounds=self._road, floor=self._tag_floor())
+
+  def _draw_stop_line(self) -> None:
+    """Where StarPilot plans to stop with no car to stop behind, drawn like the lead bar across the lane: white, amber
+    while braking, at StarPilot's fade (half before engaging, out over the last few meters)."""
+    stop = self.model_renderer._stop_point
+    if stop.box is None or stop.strip is None:
+      return
+    draw_stop_line(stop.box, self._braking, float(stop.fade_filter.x))
 
   def _draw_lead_bars(self) -> None:
     """In place of StarPilot's red marker: the car you follow stays unobstructed under its tag, or gets the ground bar with
@@ -551,7 +567,7 @@ class EssentialsOnroad(AugmentedRoadView):
         # Display › Path Style is saved in StarPilot's large layout, which its own screen passes here too (runtime_app.py)
         self.render_camera_model_layer(inner, camera_view=int(state.appearance.camera_view),
                                        reverse_driver=state.reverse_driver_camera, poll_camera=poll_camera,
-                                       road_style=state.customization["roadColors"]["large"])
+                                       road_style=state.customization["roadColors"]["large"], markers=stop_markers(state))
         self._safely("turn signal", lambda: self._render_turn_signal(inner, state))
       finally:
         rl.end_scissor_mode()

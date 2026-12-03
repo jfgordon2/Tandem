@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -23,6 +23,9 @@ from openpilot.selfdrive.ui.tandem.onroad.developer import Lead
 from openpilot.selfdrive.ui.tandem.i18n import t_
 from openpilot.system.ui.lib.application import FontWeight, gui_app
 from openpilot.system.ui.lib.text_measure import measure_text_cached
+
+if TYPE_CHECKING:   # StarPilot's path markers bring in messaging, which renders and tests without a full build lack
+  from openpilot.starpilot.ui.path_markers import PathMarkerInput
 
 LEAD_UNSURE = 0.45          # opacity when the model isn't sure the car ahead is there
 LEAD_SETTLE = 0.25          # s for a new car's tag to come in
@@ -215,6 +218,31 @@ def draw_lead_bar(rect: rl.Rectangle, color: rl.Color, opacity: float = 1.0, sca
     out = rl.Rectangle(bar.x - edge, bar.y - edge, bar.width + edge * 2, bar.height + edge * 2)
     draw.fill(out, draw.alpha(LEAD_OUTLINE, opacity), out.height / 2)
   draw.fill(bar, draw.alpha(color, opacity), bar.height / 2)
+
+
+# ── The stop line (design/stopline.html) ──
+
+def stop_markers(state: Any) -> PathMarkerInput:
+  """What StarPilot's renderer reads to decide its stop line: on wherever openpilot controls speed (Tandem shows it
+  regardless of StarPilot's lead marker setting, as it does the lead bars), and committed while conditional mode has
+  accepted a stop, as StarPilot's own screen passes it (path_markers.path_markers)."""
+  from openpilot.starpilot.ui.onroad_conditional import stop_active
+  from openpilot.starpilot.ui.path_markers import PathMarkerInput
+  return PathMarkerInput(indicator=True, lateral_active=bool(state.lateral_active),
+                         stop_committed=bool(stop_active(state) or state.force_stop))
+
+
+def draw_stop_line(box: rl.Rectangle, braking: bool, opacity: float) -> None:
+  """The stop line across the lane, drawn like the lead bar with rounded ends just inside the lane lines.
+
+  Args:
+    box: The bounds of StarPilot's strip for the stop, lane line to lane line.
+    braking: The car is braking (status.braking): amber, as the lead bar.
+    opacity: StarPilot's fade for it, 0 to 1.
+  """
+  inset = min(box.height, box.width / 4)
+  draw_lead_bar(rl.Rectangle(box.x + inset, box.y, box.width - inset * 2, box.height), LEAD_BRAKING_INK if braking else LEAD_INK,
+                opacity)
 
 
 # ── Where each car sits on screen (StarPilot 7.0.2's ModelRenderer._update_leads) ──

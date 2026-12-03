@@ -783,6 +783,11 @@ Help steer tests of `test_tandem.py`, the catalog-mechanics tests of `test_trans
   subscribes to it only while those views are on, and projects each car with the renderer's own helpers.
   `tests/test_lead_bars.py` fails if StarPilot renames the renderer internals this uses.
 - `tools/render/scene_lead.py` (release's) renders the tag and bar states again.
+- StarPilot 7.0.3 replaced the chevron with a lead line and a stop line painted on the path (`starpilot/ui/path_markers.py`).
+  Tandem now swaps the renderer's `_update_markers` and `_draw_markers` instead: cars are placed as 7.0.2 placed its chevron
+  (`lead.lead_chevrons`), so the bars and tag are unchanged, and StarPilot's own stop rules still run (the view calls
+  `PathMarkers._update_markers` with `lead.stop_markers`) while Tandem draws the stop line like the lead bar
+  (`stopline.html`, amber while braking). StarPilot's lead line isn't drawn.
 - Home and Software show StarPilot's version (7.0), as StarPilot's own screens do (`starpilot/ui/brand.py`), not
   openpilot's base version (0.11.3) that StarPilot 7's status and updater description also carry. The tests used a
   made-up "7.0.0" there, which hid it; they now use the device's real values.

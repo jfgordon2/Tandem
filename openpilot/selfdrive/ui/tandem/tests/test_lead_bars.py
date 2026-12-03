@@ -110,3 +110,27 @@ def test_the_starpilot_renderer_internals_tandem_uses_still_exist() -> None:
     assert name in source, name
   schema = (ROOT / "openpilot/cereal/custom.capnp").read_text()
   assert "leadLeft @" in schema and "leadRight @" in schema
+
+
+def test_the_stop_line_spans_the_lane_and_turns_amber_while_braking(fills: list) -> None:
+  """design/stopline.html: drawn like the lead bar, from lane line to lane line with its rounded ends just inside them."""
+  box = rl.Rectangle(100, 500, 400, 20)
+  L.draw_stop_line(box, False, 1.0)
+  bar = fills[1][0]
+  assert len(fills) == 2 and bar.x == 120 and bar.width == 360 and fills[1][1].r == L.LEAD_INK.r   # outline, then white
+  fills.clear()
+  L.draw_stop_line(box, True, 0.5)
+  assert fills[1][1].r == L.LEAD_BRAKING_INK.r and abs(fills[1][1].a - L.LEAD_BRAKING_INK.a * 0.5) <= 1
+  fills.clear()
+  L.draw_stop_line(box, False, 0.0)   # StarPilot faded it out
+  assert fills == []
+
+
+def test_the_stop_line_follows_starpilots_rules_wherever_openpilot_controls_speed() -> None:
+  """Shown regardless of StarPilot's lead marker setting, and committed while conditional mode has accepted a stop."""
+  pytest.importorskip("openpilot.cereal.messaging", reason="needs openpilot's messaging library (a device or full build)")
+  from dataclasses import replace
+  from openpilot.starpilot.ui.onroad_state import OnroadState
+  markers = L.stop_markers(OnroadState())
+  assert markers.indicator and not markers.stop_committed and not markers.lateral_active
+  assert L.stop_markers(replace(OnroadState(), force_stop=True)).stop_committed

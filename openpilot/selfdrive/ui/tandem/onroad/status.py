@@ -88,6 +88,12 @@ SLOWING_ACCEL = -0.3     # m/s²: below this the car is braking, not just follow
 MOVING_SPEED = 0.5       # m/s
 
 
+def braking(s: Snapshot) -> bool:
+  """The car is moving and braking, not just following: amber for the lead bar and the stop line (design/leadmarker.html,
+  stopline.html), and with Slowing for traffic."""
+  return not s.standstill and s.speed > MOVING_SPEED and s.accel < SLOWING_ACCEL
+
+
 def chips_for(s: Snapshot) -> list[Chip]:
   """Every chip that applies now, highest priority first: paused or blocked, stopping, slowing, waiting, then low memory. Reasons that
   exclude each other (the two pauses, blocked or changing lanes, a sign or the model's stop) give one chip."""
@@ -138,7 +144,7 @@ def chips_for(s: Snapshot) -> list[Chip]:
     out.append(Chip("turning", N_("Turning left"), ChipTone.INFO, "turn_left"))
   elif "turningRight" in s.events:
     out.append(Chip("turning", N_("Turning right"), ChipTone.INFO, "turn_right"))
-  if s.slowing_for_lead and not s.standstill and s.speed > MOVING_SPEED and s.accel < SLOWING_ACCEL:
+  if s.slowing_for_lead and braking(s):
     out.append(Chip("traffic", N_("Slowing for traffic"), ChipTone.INFO, "car"))
   if s.limit_changed and s.speed_limit:
     out.append(Chip("limit", t_("Matching limit {}", f"{s.speed_limit:.0f}"), ChipTone.INFO, "gauge"))

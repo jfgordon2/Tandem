@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stop line</title>
+</head>
+<body>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+
+<div style="width: 1560px; box-sizing: border-box; background: #000000; color: #F2F5F9; font-family: Figtree, system-ui, sans-serif; padding: 36px 44px 40px; display: flex; flex-direction: column; gap: 22px;">
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <h1 style="margin: 0; font-size: 34px; font-weight: 800;">Stop line</h1>
+    <span style="font-size: 17px; color: #AEB6C2;">Where openpilot plans to stop with no car ahead to stop behind: a line across the lane, drawn like the lead bar (white with a thin dark outline, amber while braking for it). StarPilot 7.0.3 decides when there's a stop and where; Essentials redraws it.</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;">
+    <div style="background: #13161A; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 21px; font-weight: 700;">A stop ahead</span>
+      <svg width="100%" viewBox="0 0 700 380" style="display: block; border-radius: 16px; background: #10161D;" aria-hidden="true">
+        <defs><linearGradient id="s1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5AAAF8" stop-opacity="0.5"/><stop offset="0.55" stop-color="#5AAAF8" stop-opacity="0.28"/><stop offset="1" stop-color="#5AAAF8" stop-opacity="0.06"/></linearGradient></defs>
+        <rect x="0" y="0" width="700" height="150" fill="#0D1218"/>
+        <path d="M330 150 L80 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M370 150 L620 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M343 150 L357 150 L470 380 L230 380 Z" fill="url(#s1)"/><g opacity="1.0"><rect x="296.7" y="186.0" width="106.6" height="10.3" rx="5.2" fill="#0B0D10" fill-opacity="0.7"/><rect x="298.7" y="188.0" width="102.6" height="6.3" rx="3.1" fill="#F2F5F9"/></g>
+      </svg>
+      <ul style="margin: 0; padding-left: 18px; font-size: 15px; color: #C9D0DA; line-height: 1.45;"><li style="margin: 0 0 4px 0;">The model plans to stop with no car to stop behind, at a stop sign or a red light: a white line across the lane where it means to stop.</li><li style="margin: 0 0 4px 0;">It shows from about 50 m out and stays put on the road as you close in.</li></ul>
+    </div>
+    <div style="background: #13161A; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 21px; font-weight: 700;">Braking for it</span>
+      <svg width="100%" viewBox="0 0 700 380" style="display: block; border-radius: 16px; background: #10161D;" aria-hidden="true">
+        <defs><linearGradient id="s2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5AAAF8" stop-opacity="0.5"/><stop offset="0.55" stop-color="#5AAAF8" stop-opacity="0.28"/><stop offset="1" stop-color="#5AAAF8" stop-opacity="0.06"/></linearGradient></defs>
+        <rect x="0" y="0" width="700" height="150" fill="#0D1218"/>
+        <path d="M330 150 L80 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M370 150 L620 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M343 150 L357 150 L470 380 L230 380 Z" fill="url(#s2)"/><g opacity="1.0"><rect x="248.9" y="230.0" width="202.3" height="12.9" rx="6.5" fill="#0B0D10" fill-opacity="0.7"/><rect x="250.9" y="232.0" width="198.3" height="8.9" rx="4.5" fill="#F0B35A"/></g><g transform="translate(18 326)"><rect width="154.2" height="36" rx="10" fill="#000000" fill-opacity="0.85"/><g transform="translate(12 8) scale(0.85)" stroke="#7DBBF9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7Z"/></g><text x="40" y="23" font-family="Figtree, sans-serif" font-size="14" font-weight="600" fill="#F2F5F9">Stopping ahead</text></g>
+      </svg>
+      <ul style="margin: 0; padding-left: 18px; font-size: 15px; color: #C9D0DA; line-height: 1.45;"><li style="margin: 0 0 4px 0;">Amber at the same moment as the lead bar would be: one rule, braking harder than 0.3 m/s².</li><li style="margin: 0 0 4px 0;">The status chip says why: Stopping ahead, or Stopping for stop sign when the car reads the sign.</li></ul>
+    </div>
+    <div style="background: #13161A; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 21px; font-weight: 700;">Closing in</span>
+      <svg width="100%" viewBox="0 0 700 380" style="display: block; border-radius: 16px; background: #10161D;" aria-hidden="true">
+        <defs><linearGradient id="s3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5AAAF8" stop-opacity="0.5"/><stop offset="0.55" stop-color="#5AAAF8" stop-opacity="0.28"/><stop offset="1" stop-color="#5AAAF8" stop-opacity="0.06"/></linearGradient></defs>
+        <rect x="0" y="0" width="700" height="150" fill="#0D1218"/>
+        <path d="M330 150 L80 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M370 150 L620 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M343 150 L357 150 L470 380 L230 380 Z" fill="url(#s3)"/><g opacity="1.0"><rect x="298.9" y="184.0" width="102.3" height="10.2" rx="5.1" fill="#0B0D10" fill-opacity="0.7"/><rect x="300.9" y="186.0" width="98.3" height="6.2" rx="3.1" fill="#F0B35A"/></g><text x="435" y="194" font-family="Figtree, sans-serif" font-size="14" fill="#8FA0B5">30 m</text><g opacity="0.55"><rect x="233.7" y="244.0" width="232.7" height="13.8" rx="6.9" fill="#0B0D10" fill-opacity="0.7"/><rect x="235.7" y="246.0" width="228.7" height="9.8" rx="4.9" fill="#F0B35A"/></g><text x="500" y="254" font-family="Figtree, sans-serif" font-size="14" fill="#8FA0B5">8 m</text><g opacity="0.12"><rect x="179.3" y="294.0" width="341.4" height="16.8" rx="8.4" fill="#0B0D10" fill-opacity="0.7"/><rect x="181.3" y="296.0" width="337.4" height="12.8" rx="6.4" fill="#F0B35A"/></g><text x="555" y="304" font-family="Figtree, sans-serif" font-size="14" fill="#8FA0B5">6 m</text><g transform="translate(18 326)"><rect width="154.2" height="36" rx="10" fill="#000000" fill-opacity="0.85"/><g transform="translate(12 8) scale(0.85)" stroke="#7DBBF9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7Z"/></g><text x="40" y="23" font-family="Figtree, sans-serif" font-size="14" font-weight="600" fill="#F2F5F9">Stopping ahead</text></g>
+      </svg>
+      <ul style="margin: 0; padding-left: 18px; font-size: 15px; color: #C9D0DA; line-height: 1.45;"><li style="margin: 0 0 4px 0;">Three moments on the way in (far to near): the line fades out over the last 10 to 6 m, so nothing sits right in front of the car while it creeps up.</li><li style="margin: 0 0 4px 0;">Once stopped, the chip says Stopped.</li></ul>
+    </div>
+    <div style="background: #13161A; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 21px; font-weight: 700;">Stopping behind a car</span>
+      <svg width="100%" viewBox="0 0 700 380" style="display: block; border-radius: 16px; background: #10161D;" aria-hidden="true">
+        <defs><linearGradient id="s4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5AAAF8" stop-opacity="0.5"/><stop offset="0.55" stop-color="#5AAAF8" stop-opacity="0.28"/><stop offset="1" stop-color="#5AAAF8" stop-opacity="0.06"/></linearGradient></defs>
+        <rect x="0" y="0" width="700" height="150" fill="#0D1218"/>
+        <path d="M330 150 L80 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M370 150 L620 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M343 150 L357 150 L470 380 L230 380 Z" fill="url(#s4)"/><g><rect x="313.0" y="196.0" width="74" height="39.2" rx="9.2" fill="#2A3138"/><rect x="322.2" y="203.1" width="55.5" height="11.4" rx="3" fill="#3B444E"/><rect x="317.4" y="223.8" width="11.5" height="5.9" rx="2" fill="#C2414B"/><rect x="370.7" y="223.8" width="11.5" height="5.9" rx="2" fill="#C2414B"/></g><g><rect x="309.0" y="238.2" width="82" height="11" rx="5.5" fill="#0B0D10" fill-opacity="0.7"/><rect x="311.0" y="240.2" width="78" height="7" rx="3.5" fill="#F2F5F9"/></g><g transform="translate(18 326)"><rect width="190.7" height="36" rx="10" fill="#000000" fill-opacity="0.85"/><g transform="translate(12 8) scale(0.85)" stroke="#7DBBF9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l1.6-5A2 2 0 0 1 8.5 8.6h7a2 2 0 0 1 1.9 1.4L19 15"/><rect x="4" y="15" width="16" height="4" rx="1.5"/></g><text x="40" y="23" font-family="Figtree, sans-serif" font-size="14" font-weight="600" fill="#F2F5F9">Slowing for traffic</text></g>
+      </svg>
+      <ul style="margin: 0; padding-left: 18px; font-size: 15px; color: #C9D0DA; line-height: 1.45;"><li style="margin: 0 0 4px 0;">No stop line while there's a car to stop behind: its bar already shows where you'll stop.</li></ul>
+    </div>
+    <div style="background: #13161A; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 21px; font-weight: 700;">Not engaged</span>
+      <svg width="100%" viewBox="0 0 700 380" style="display: block; border-radius: 16px; background: #10161D;" aria-hidden="true">
+        <defs><linearGradient id="s5" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5AAAF8" stop-opacity="0.5"/><stop offset="0.55" stop-color="#5AAAF8" stop-opacity="0.28"/><stop offset="1" stop-color="#5AAAF8" stop-opacity="0.06"/></linearGradient></defs>
+        <rect x="0" y="0" width="700" height="150" fill="#0D1218"/>
+        <path d="M330 150 L80 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M370 150 L620 380" stroke="#C8D2DC" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M343 150 L357 150 L470 380 L230 380 Z" fill="url(#s5)"/><g opacity="0.45"><rect x="283.7" y="198.0" width="132.7" height="11.0" rx="5.5" fill="#0B0D10" fill-opacity="0.7"/><rect x="285.7" y="200.0" width="128.7" height="7.0" rx="3.5" fill="#F2F5F9"/></g>
+      </svg>
+      <ul style="margin: 0; padding-left: 18px; font-size: 15px; color: #C9D0DA; line-height: 1.45;"><li style="margin: 0 0 4px 0;">Before you engage, the line shows at half strength, so it reads as what openpilot would do rather than what it's doing.</li><li style="margin: 0 0 4px 0;">Only on cars where openpilot controls speed.</li></ul>
+    </div>
+    <div style="background: #13161A; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-size: 21px; font-weight: 700;">Bright sun</span>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;"><svg width="100%" viewBox="0 0 700 380" style="display: block; border-radius: 16px; background: #A7B0B8;" aria-hidden="true">
+        <defs><linearGradient id="s6a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5AAAF8" stop-opacity="0.5"/><stop offset="0.55" stop-color="#5AAAF8" stop-opacity="0.28"/><stop offset="1" stop-color="#5AAAF8" stop-opacity="0.06"/></linearGradient></defs>
+        <rect x="0" y="0" width="700" height="150" fill="#C9D2DA"/>
+        <path d="M330 150 L80 380" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M370 150 L620 380" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M343 150 L357 150 L470 380 L230 380 Z" fill="url(#s6a)"/><g opacity="1.0"><rect x="280.2" y="205.0" width="139.6" height="7.3" rx="3.6" fill="#F2F5F9"/></g>
+      </svg><svg width="100%" viewBox="0 0 700 380" style="display: block; border-radius: 16px; background: #A7B0B8;" aria-hidden="true">
+        <defs><linearGradient id="s6b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5AAAF8" stop-opacity="0.5"/><stop offset="0.55" stop-color="#5AAAF8" stop-opacity="0.28"/><stop offset="1" stop-color="#5AAAF8" stop-opacity="0.06"/></linearGradient></defs>
+        <rect x="0" y="0" width="700" height="150" fill="#C9D2DA"/>
+        <path d="M330 150 L80 380" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M370 150 L620 380" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+        <path d="M343 150 L357 150 L470 380 L230 380 Z" fill="url(#s6b)"/><g opacity="1.0"><rect x="278.2" y="203.0" width="143.6" height="11.3" rx="5.7" fill="#0B0D10" fill-opacity="0.7"/><rect x="280.2" y="205.0" width="139.6" height="7.3" rx="3.6" fill="#F2F5F9"/></g>
+      </svg></div>
+      <ul style="margin: 0; padding-left: 18px; font-size: 15px; color: #C9D0DA; line-height: 1.45;"><li style="margin: 0 0 4px 0;">The same thin dark outline as the lead bar keeps the white line readable on a pale road (right).</li></ul>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

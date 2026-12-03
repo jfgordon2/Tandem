@@ -560,13 +560,25 @@
     {
       "mock": "leadmarker",
       "title": "Lead marker with Lead Car Tag off",
-      "note": "With the tag off, the car you follow gets the white ground bar with its thin dark outline, amber with Slowing for traffic, faded when unsure and settling in with the tag's own entrance. A second car ahead, and cars in the next lanes with Lead Insights or Developer View, keep faint bars. With the tag on (gaptag) the car stays unobstructed. Tandem draws these in place of StarPilot's red marker. Page ground uses true black (#000000).",
+      "note": "With the tag off, the car you follow gets the white ground bar with its thin dark outline, amber with Slowing for traffic, faded when unsure and settling in with the tag's own entrance. A second car ahead, and cars in the next lanes with Lead Insights or Developer View, keep faint bars. With the tag on (gaptag) the car stays unobstructed. Tandem draws these in place of StarPilot's lead line on the path. Page ground uses true black (#000000).",
       "match": true,
       "built": [
         "leadmarker_following",
         "leadmarker_braking",
         "leadmarker_unsure",
         "leadmarker_new"
+      ]
+    },
+    {
+      "mock": "stopline",
+      "title": "Stop line",
+      "note": "Where StarPilot plans to stop with no car to stop behind: a line across the lane drawn like the lead bar, white, amber while the car brakes (the Slowing for traffic chip's rule), faded by StarPilot as the car closes in and to half before engaging. StarPilot decides when it shows and where; Tandem draws it in place of StarPilot's own stop line. The renders draw it on the stand-in road at four distances.",
+      "match": true,
+      "built": [
+        "stopline_ahead",
+        "stopline_braking",
+        "stopline_closing",
+        "stopline_disengaged"
       ]
     },
     {
