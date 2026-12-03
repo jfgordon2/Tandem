@@ -558,7 +558,8 @@ class EssentialsOnroad(AugmentedRoadView):
     if state is None:
       return
     critical = self._display.alert is not None and self._display.alert.level == alerts.CRITICAL
-    if self._dev is not None and not critical:   # Developer View's panel takes the right of the screen
+    if developer.panel_shown(self._dev, critical, menu_open=self._rect.x > 0):   # the right of the screen, menu closed
+      assert self._dev is not None
       developer.draw_panel(rl.Rectangle(rect.x + rect.width - developer.WIDTH, rect.y, developer.WIDTH, rect.height), self._dev)
       rect = rl.Rectangle(rect.x, rect.y, rect.width - developer.WIDTH, rect.height)
     self._road = road_rect(rect)

@@ -142,6 +142,12 @@ def _meter(rect: rl.Rectangle, y: float, share: float) -> float:
   return y + track.height + T.px(7)
 
 
+def panel_shown(dev: DevData | None, critical: bool, menu_open: bool) -> bool:
+  """Developer View's panel beside the road: not under a critical alert, and collapsed while the menu is open, so the
+  road between them isn't squeezed (design/onroaddev.html). The metrics strip stays on the road."""
+  return dev is not None and not critical and not menu_open
+
+
 @T.standard_sizes
 def draw_panel(rect: rl.Rectangle, data: DevData) -> None:
   """The right-hand panel: rect is the strip beside the road view (WIDTH wide)."""

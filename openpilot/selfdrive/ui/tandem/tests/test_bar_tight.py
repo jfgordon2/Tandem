@@ -155,3 +155,12 @@ def test_the_menus_end_route_ends_the_driving_screens_route() -> None:
   link.end = ended
   link.end_route()
   assert ended.called
+
+
+def test_developer_views_panel_collapses_while_the_menu_is_open() -> None:
+  """design/onroaddev.html: the menu and the panel would squeeze the road between them; the panel comes back when it closes."""
+  from openpilot.selfdrive.ui.tandem.onroad.developer import panel_shown
+  dev = Mock()
+  assert panel_shown(dev, critical=False, menu_open=False)
+  assert not panel_shown(dev, critical=False, menu_open=True)
+  assert not panel_shown(dev, critical=True, menu_open=False) and not panel_shown(None, critical=False, menu_open=False)
