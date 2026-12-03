@@ -1,5 +1,5 @@
-"""Tandem's mapd patch (starpilot/tandem/mapd/keep_road.patch): StarPilot's mapd shadow keeps the current road past
-cross streets and re-reads an interrupted clock pair, and the bundled program is rebuilt from that source."""
+"""Tandem's mapd patch (starpilot/tandem/mapd/clock_retry.patch): StarPilot's mapd shadow re-reads an interrupted clock
+pair instead of dropping a fresh GPS fix, and the bundled program is rebuilt from that source."""
 from __future__ import annotations
 
 import json
@@ -14,7 +14,6 @@ PROVIDER = ROOT / "openpilot/starpilot/maps/provider"
 
 def test_the_patch_is_in_mapds_source() -> None:
   """A merge that takes upstream's mapd_repo drops the patch: reapply and rebuild with starpilot/tandem/mapd/build.sh."""
-  assert "func currentThroughCrossings(" in (MAPD / "way.go").read_text()
   assert "clockPairAttempts" in (MAPD / "cereal/gps.go").read_text()
 
 

@@ -240,7 +240,7 @@ def test_chips_come_from_releases_rules() -> None:
   assert Chip("x", "y", ChipTone.INFO, "z").tone == ChipTone.INFO
 
 
-def test_the_path_style_and_lead_tag_reach_the_renderer(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_path_style_reaches_the_renderer(monkeypatch: pytest.MonkeyPatch) -> None:
   """Display › Path Style saves StarPilot's large road colors; the driving screen hands them to the path, as StarPilot's
   own screen does, or openpilot draws its default green."""
   pytest.importorskip("openpilot.cereal.messaging", reason="needs openpilot's messaging library (a device or full build)")
@@ -252,14 +252,36 @@ def test_the_path_style_and_lead_tag_reach_the_renderer(monkeypatch: pytest.Monk
   view = EssentialsOnroad.__new__(EssentialsOnroad)
   view._prepared, view._native, view._display, view._dev = True, replace(OnroadState(), customization=customization), DriveDisplay(), None
   view._overlay, view._strip_rect, view._safely = Mock(), Mock(return_value=None), Mock()
-  view._lead_display = (True, 1, None)   # Lead Car Tag on (_update_lead)
   view.render_camera_model_layer = Mock()   # type: ignore[method-assign]
   for name in ("begin_scissor_mode", "end_scissor_mode"):
     monkeypatch.setattr(rl, name, Mock())
   view._render(rl.Rectangle(0, 0, 2160, 1080))
   assert view.render_camera_model_layer.call_args.kwargs["road_style"] == {"pathMode": "color", "path": "#5AAAF880"}
-  # The camera layer sets the renderer's lead display every frame; without this the tag above the lead was never drawn.
-  assert view.render_camera_model_layer.call_args.kwargs["lead_display"] == (True, 1, None)
+
+
+def test_the_lead_is_placed_and_tagged_in_place_of_starpilots_path_markers() -> None:
+  """StarPilot's renderer asks for its lead and stop lines where Tandem places the cars and draws its bars and tag; with
+  no current radarState, or the lead display off, nothing is placed."""
+  pytest.importorskip("openpilot.cereal.messaging", reason="needs openpilot's messaging library (a device or full build)")
+  from openpilot.selfdrive.ui.tandem.onroad.view import EssentialsOnroad
+  from openpilot.selfdrive.ui.tandem.tests.test_lead_bars import Renderer
+  view = EssentialsOnroad.__new__(EssentialsOnroad)
+  view.model_renderer = Renderer()   # type: ignore[assignment]
+  view._failed, view._native, view._lead_tag_on = set(), None, True
+  view._lead_display = (True, 1, None)   # Lead Car Tag on (_update_lead): any mode but Off asks for text
+  view._draw_lead_tag = Mock()   # type: ignore[method-assign]
+  one = SimpleNamespace(present=True, dRel=30.0, yRel=0.0, vRel=0.0, vLead=20.0)
+  radar = SimpleNamespace(leadOne=one, leadTwo=SimpleNamespace(present=False, dRel=0.0, yRel=0.0))
+  sm = Mock(valid={"radarState": True})
+  sm.__getitem__ = Mock(return_value=radar)
+  view._place_leads(sm)
+  assert view._chevrons[0] is not None and view._chevrons[1] is None
+  view._draw_leads()
+  chevron, text = view._draw_lead_tag.call_args.args
+  assert chevron == view._chevrons[0] and text
+  sm.valid = {"radarState": False}
+  view._place_leads(sm)
+  assert view._chevrons == [] and view._lead_one is None
 
 
 def test_taps_on_the_bar_or_a_limit_card_are_the_controls(monkeypatch: pytest.MonkeyPatch) -> None:

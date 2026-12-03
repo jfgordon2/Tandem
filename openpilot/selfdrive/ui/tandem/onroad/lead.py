@@ -1,10 +1,11 @@
 """The lead car's tag (design/gaptag.html) and ground bars (leadmarker.html): the gap, or distance, gap and relative
 speed in the power-user views, and faint bars under the other cars.
 
-On StarPilot 7 the tag takes the place of the text StarPilot's model renderer draws above its lead marker (its Lead Info),
-and Tandem draws in place of the marker itself, as release did: the car you follow stays unobstructed under its tag, or
-gets the ground bar with the tag off. The tracker keeps the reading calm and restarts a short entrance for a new lead or
-a cut-in.
+On StarPilot 7 Tandem draws in place of the lead and stop lines StarPilot's model renderer paints on the path, as
+release drew in place of its marker: the car you follow stays unobstructed under its tag, or gets the ground bar with the
+tag off, where StarPilot's Lead Info text then goes. The tracker keeps the reading calm and restarts a short entrance for a
+new lead or a cut-in. Where each car sits on screen is worked out here as StarPilot 7.0.2 placed its chevron marker
+(lead_chevrons), since StarPilot 7.0.3 dropped the marker for a line across the path.
 """
 from __future__ import annotations
 
@@ -12,12 +13,16 @@ from dataclasses import dataclass
 import math
 from typing import Any
 
+import numpy as np
+
 from openpilot.starpilot.ui.raylib import rl
 
 from openpilot.common.constants import CV
 from openpilot.selfdrive.ui.tandem import draw, tokens as T
 from openpilot.selfdrive.ui.tandem.onroad.developer import Lead
 from openpilot.selfdrive.ui.tandem.i18n import t_
+from openpilot.system.ui.lib.application import FontWeight, gui_app
+from openpilot.system.ui.lib.text_measure import measure_text_cached
 
 LEAD_UNSURE = 0.45          # opacity when the model isn't sure the car ahead is there
 LEAD_SETTLE = 0.25          # s for a new car's tag to come in
@@ -212,19 +217,82 @@ def draw_lead_bar(rect: rl.Rectangle, color: rl.Color, opacity: float = 1.0, sca
   draw.fill(bar, draw.alpha(color, opacity), bar.height / 2)
 
 
-def adjacent_chevron(renderer: Any, lead: Any) -> list[tuple[float, float]] | None:
-  """Where StarPilot's renderer would put its marker for a car in the next lane (starpilotRadarState.leadLeft/Right),
-  projected as it projects its own leads; None without a usable path or point."""
-  points = renderer._path.raw_points
-  if not getattr(lead, "status", False) or len(points) == 0:
+# ── Where each car sits on screen (StarPilot 7.0.2's ModelRenderer._update_leads) ──
+
+Chevron = list[tuple[float, float]]
+
+
+def project(renderer: Any, x: float, y: float, z: float) -> tuple[float, float] | None:
+  """A point in car space on the renderer's screen, or None off the screen's margin (its old _map_to_screen).
+
+  Args:
+    renderer: StarPilot's model renderer, after it has drawn the path this frame.
+    x: Meters ahead.
+    y: Meters to the left.
+    z: Meters up.
+  """
+  pt = renderer._car_space_transform @ np.array([x, y, z])
+  if abs(pt[2]) < 1e-6:
     return None
-  d_rel, y_rel = float(lead.dRel), float(lead.yRel)
-  if not (math.isfinite(d_rel) and math.isfinite(y_rel)) or d_rel <= 0:
+  sx, sy = float(pt[0] / pt[2]), float(pt[1] / pt[2])
+  clip = renderer._clip_region
+  if clip is None or not (clip.x <= sx <= clip.x + clip.width and clip.y <= sy <= clip.y + clip.height):
+    return None
+  return sx, sy
+
+
+def chevron(d_rel: float, point: tuple[float, float], rect: rl.Rectangle) -> Chevron:
+  """StarPilot's old marker for a car at a screen point: its ground point on top, sized by distance (_update_lead_vehicle).
+
+  Args:
+    d_rel: Meters to the car.
+    point: Its screen point.
+    rect: The renderer's rect, which keeps the marker on screen.
+  """
+  sz = float(np.clip((25 * 30) / (d_rel / 3 + 30), 15.0, 30.0)) * 2.35
+  x = float(np.clip(point[0], 0.0, rect.width - sz / 2))
+  y = min(point[1], rect.height - sz * 0.6)
+  return [(x + sz * 1.25, y + sz), (x, y), (x - sz * 1.25, y + sz)]
+
+
+def place(renderer: Any, d_rel: float, y_rel: float) -> Chevron | None:
+  """The marker for a car d_rel meters ahead and y_rel to the side, standing on the path's height there."""
+  points = renderer._path.raw_points
+  if len(points) == 0 or not (math.isfinite(d_rel) and math.isfinite(y_rel)) or d_rel <= 0:
     return None
   idx = renderer._get_path_length_idx(points[:, 0], d_rel)
   z = points[idx, 2] if idx < len(points) else 0.0
-  point = renderer._map_to_screen(d_rel, -y_rel, z + renderer._path_offset_z)
-  if not point:
-    return None
-  return list(renderer._update_lead_vehicle(d_rel, float(lead.vRel), point, renderer._rect).chevron)
+  point = project(renderer, d_rel, -y_rel, z + renderer._path_offset_z)
+  return chevron(d_rel, point, renderer._rect) if point else None
 
+
+def lead_chevrons(renderer: Any, radar_state: Any) -> list[Chevron | None]:
+  """Markers for radarState's lead and the one past it, None for a car that isn't there or isn't on screen."""
+  return [place(renderer, float(lead.dRel), float(lead.yRel)) if lead.present else None
+          for lead in (radar_state.leadOne, radar_state.leadTwo)]
+
+
+def adjacent_chevron(renderer: Any, lead: Any) -> Chevron | None:
+  """The marker for a car in the next lane (starpilotRadarState.leadLeft/Right); None without a usable path or point."""
+  if not getattr(lead, "status", False):
+    return None
+  return place(renderer, float(lead.dRel), float(lead.yRel))
+
+
+def draw_lead_info(chevron: Chevron, text: str, rect: rl.Rectangle) -> None:
+  """StarPilot 7.0.2's Lead Info text, where it drew it: centered just above the marker's glow, kept on screen.
+
+  Args:
+    chevron: The lead's marker.
+    text: StarPilot's Lead Info for it (format_lead_info).
+    rect: The renderer's rect.
+  """
+  font = gui_app.font(FontWeight.SEMI_BOLD)
+  size = measure_text_cached(font, text, 48)
+  (_, base_y), (tip_x, y), _ = chevron
+  tip_y = y - (base_y - y) / 10
+  x = min(max(tip_x - size.x / 2, rect.x), rect.x + rect.width - size.x)
+  y = max(tip_y - size.y - 12, rect.y)
+  for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+    rl.draw_text_ex(font, text, rl.Vector2(x + dx, y + dy), 48, 0, rl.BLACK)
+  rl.draw_text_ex(font, text, rl.Vector2(x, y), 48, 0, rl.WHITE)

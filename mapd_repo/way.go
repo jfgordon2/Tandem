@@ -57,8 +57,8 @@ func (w *CurrentWay) EffectiveMaxSpeed() float64 {
 	return w.MaxSpeed()
 }
 
-// ErrAmbiguousWay means more than one distinct loaded-tile road fits the same
-// GPS uncertainty envelope. The rank scorer must not turn that into a limit.
+// ErrAmbiguousWay means the loaded-tile candidates do not support keeping
+// the current road or choosing a unique match.
 var ErrAmbiguousWay = errors.New("multiple plausible road IDs")
 
 // plausibleLoadedWays considers every way in the current tile before sticky or
@@ -102,62 +102,29 @@ func plausibleLoadedWays(offlineMaps *maps.Offline, location log.GpsLocationData
 	return ways
 }
 
-// crossingAlignment is the smallest |sin| between the car's heading and a
-// rival road for that rival to count as crossing rather than running beside
-// the current road: 0.7 is about 45 degrees. The heading must follow the
-// current road within followingAlignment (about 30 degrees), so a slow or
-// noisy GPS heading can't make a parallel road look like a crossing one.
-const (
-	crossingAlignment  = 0.7
-	followingAlignment = 0.5
-)
-
-// currentThroughCrossings keeps the current road while the car still fits it
-// on the narrow sticky test, away from its ends, heading along it, and every other plausible
-// road crosses the car's heading (a cross street, an alley, a driveway). A
-// rival running beside it (a frontage road, a parallel street) still leaves
-// the fix ambiguous, as does any fix without a current road.
-func currentThroughCrossings(currentWay CurrentWay, candidates []maps.Way, location log.GpsLocationData) (maps.Way, bool) {
-	if currentWay.Way.Nodes.Len() < 2 {
-		return maps.Way{}, false
-	}
-	var kept maps.Way
-	found := false
-	for _, way := range candidates {
-		if way.Id() == currentWay.Way.Id() {
-			narrow, err := way.OnWay(location, way.DistanceMultiplier())
-			if err != nil || !narrow.OnWay || narrow.Distance.LinePosition.T == 0 || narrow.Distance.LinePosition.T == 1 {
-				return maps.Way{}, false
-			}
-			if alignment, err := way.BearingAlignment(location); err != nil || alignment > followingAlignment {
-				return maps.Way{}, false
-			}
-			kept, found = way, true
-			continue
-		}
-		alignment, err := way.BearingAlignment(location)
-		if err != nil || alignment < crossingAlignment {
-			return maps.Way{}, false
-		}
-	}
-	return kept, found
-}
-
 func GetCurrentWay(currentWay CurrentWay, nextWays []maps.NextWayResult, offlineMaps *maps.Offline, location log.GpsLocationData) (CurrentWay, error) {
 	candidates := plausibleLoadedWays(offlineMaps, location)
 	if len(candidates) == 0 {
 		return CurrentWay{SelectionType: custom.WaySelectionType_fail}, errors.New("no plausible loaded-tile way")
 	}
-	if len(candidates) > 1 {
-		kept, ok := currentThroughCrossings(currentWay, candidates, location)
-		if !ok {
-			return CurrentWay{SelectionType: custom.WaySelectionType_fail}, ErrAmbiguousWay
-		}
-		candidates = []maps.Way{kept}
-	}
 	// Use the loaded tile's representation, even when a prior sticky way has the
 	// same ID. This prevents an old tile's geometry/limit from being republished.
 	way := candidates[0]
+	if len(candidates) > 1 {
+		if currentWay.Way.Nodes.Len() < 2 {
+			return CurrentWay{SelectionType: custom.WaySelectionType_fail}, ErrAmbiguousWay
+		}
+		for _, candidate := range candidates {
+			if candidate.Id() == currentWay.Way.Id() {
+				way = candidate
+				continue
+			}
+			alignment, err := candidate.BearingAlignment(location)
+			if err != nil || !(alignment >= 0.7) {
+				return CurrentWay{SelectionType: custom.WaySelectionType_fail}, ErrAmbiguousWay
+			}
+		}
+	}
 	onWay, err := way.OnWay(location, 2)
 	if err != nil || !onWay.OnWay {
 		return CurrentWay{SelectionType: custom.WaySelectionType_fail}, errors.New("sole way lost geographic match")
@@ -174,6 +141,12 @@ func GetCurrentWay(currentWay CurrentWay, nextWays []maps.NextWayResult, offline
 			selection = custom.WaySelectionType_current
 			confidence = currentWay.ConfidenceCounter + 1
 			onWay = narrow
+		}
+	}
+	if len(candidates) > 1 {
+		alignment, err := way.BearingAlignment(location)
+		if selection != custom.WaySelectionType_current || err != nil || !(alignment <= 0.5) {
+			return CurrentWay{SelectionType: custom.WaySelectionType_fail}, ErrAmbiguousWay
 		}
 	}
 	if selection == custom.WaySelectionType_fail && narrowErr == nil && narrow.OnWay {

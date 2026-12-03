@@ -61,42 +61,52 @@ def test_a_new_car_grows_in_from_the_center_and_an_invisible_bar_draws_nothing(f
 
 
 class Renderer:
-  """StarPilot's renderer as the adjacent projection uses it: a straight path and a flat camera."""
+  """StarPilot's renderer as the lead placement uses it: a straight, flat path and a camera that puts a point x meters
+  ahead and y to the left at (1080 - 100 y, 600 - x), showing only what's under 90 m ahead."""
 
   def __init__(self) -> None:
     self._path = SimpleNamespace(raw_points=np.array([[d, 0.0, 0.0] for d in range(0, 100, 5)], dtype=np.float32))
     self._path_offset_z = 1.2
     self._rect = rl.Rectangle(0, 0, 2160, 1080)
-    self.projected: list[tuple[float, float, float]] = []
+    self._car_space_transform = np.array([[0, -100, 900], [-1, 0, 500], [0, 0, 1 / 1.2]])
+    self._clip_region = rl.Rectangle(0, 511, 2160, 569)
 
   @staticmethod
   def _get_path_length_idx(xs: np.ndarray, distance: float) -> int:
     return int(np.searchsorted(xs, distance))
 
-  def _map_to_screen(self, x: float, y: float, z: float) -> tuple[float, float] | None:
-    self.projected.append((x, y, z))
-    return (1080 - y * 100, 600 - x) if x < 90 else None
 
-  def _update_lead_vehicle(self, d_rel: float, v_rel: float, point: tuple[float, float], rect: rl.Rectangle) -> SimpleNamespace:
-    return SimpleNamespace(chevron=chevron(point[0], point[1], 30))
-
-
-def test_a_car_in_the_next_lane_is_projected_as_starpilot_projects_its_leads() -> None:
+def test_a_car_in_the_next_lane_is_placed_as_starpilot_placed_its_leads() -> None:
   renderer = Renderer()
   left = SimpleNamespace(status=True, dRel=30.0, yRel=3.5, vRel=-1.0)
   marker = L.adjacent_chevron(renderer, left)
-  assert marker is not None and marker[1] == (1080 + 350, 570)
-  assert renderer.projected[-1] == (30.0, -3.5, 1.2)
+  assert marker is not None and np.allclose(marker[1], (1080 + 350, 570))   # standing on the path, 1.2 m below the camera
   assert L.adjacent_chevron(renderer, SimpleNamespace(status=False, dRel=30.0, yRel=0.0, vRel=0.0)) is None
   assert L.adjacent_chevron(renderer, SimpleNamespace(status=True, dRel=95.0, yRel=0.0, vRel=0.0)) is None   # off screen
 
 
+def test_the_lead_and_the_car_past_it_get_7_0_2s_marker() -> None:
+  """StarPilot 7.0.3 dropped its chevron; Tandem keeps placing and sizing cars as 7.0.2 did, so its bars and tag stay put."""
+  renderer = Renderer()
+  one = SimpleNamespace(present=True, dRel=30.0, yRel=0.0)
+  radar = SimpleNamespace(leadOne=one, leadTwo=SimpleNamespace(present=False, dRel=0.0, yRel=0.0))
+  first, second = L.lead_chevrons(renderer, radar)
+  sz = (25 * 30) / (30 / 3 + 30) * 2.35   # 7.0.2's size at 30 m
+  assert second is None and first is not None
+  assert np.allclose(first, [(1080 + sz * 1.25, 570 + sz), (1080, 570), (1080 - sz * 1.25, 570 + sz)])
+  near = L.chevron(2.0, (2150.0, 1075.0), renderer._rect)   # a close car at the screen's corner is kept on screen
+  assert near[1][0] < 2150 and near[1][1] < 1075
+
+
 def test_the_starpilot_renderer_internals_tandem_uses_still_exist() -> None:
-  """view.py replaces the renderer's marker drawing and projects adjacent cars with its own helpers."""
-  tree = ast.parse((ROOT / "openpilot/selfdrive/ui/onroad/model_renderer.py").read_text())
-  methods = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
-  assert {"_draw_lead_indicator", "_draw_lead_info", "_get_path_length_idx", "_map_to_screen", "_update_lead_vehicle"} <= methods
+  """view.py replaces the renderer's path markers (its lead and stop lines) with its own, and places cars with the
+  renderer's path, transform and clip."""
   source = (ROOT / "openpilot/selfdrive/ui/onroad/model_renderer.py").read_text()
-  assert "self._draw_lead_indicator()" in source and "self._lead_vehicles" in source and "self._path_offset_z" in source
+  markers = (ROOT / "openpilot/starpilot/ui/path_markers.py").read_text()
+  methods = {n.name for n in ast.walk(ast.parse(source + "\n" + markers)) if isinstance(n, ast.FunctionDef)}
+  assert {"_get_path_length_idx", "_update_markers", "_draw_markers"} <= methods
+  assert "self._update_markers(sm)" in source and "self._draw_markers()" in source
+  for name in ("self._path_offset_z", "self._car_space_transform", "self._clip_region", "self._path.raw_points"):
+    assert name in source, name
   schema = (ROOT / "openpilot/cereal/custom.capnp").read_text()
   assert "leadLeft @" in schema and "leadRight @" in schema

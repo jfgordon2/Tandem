@@ -17,7 +17,7 @@ Everything outside Tandem's own files belongs to StarPilot or openpilot and chan
 
 ## Merging upstream
 
-- Upstream for `development` is the `stable` branch of `StarPilotHQ/StarPilot`, StarPilot 7's releases (upstream retired its `StarPilot` branch for it; `testing` is its prerelease). Tandem merges it; it doesn't rebase, so pushes never need force.
+- Upstream for `development` is the `stable` branch of `https://gitlab.com/StarPilotHQ/starpilot.git`, StarPilot 7's releases (upstream retired its `StarPilot` branch for it; `testing` is its prerelease). Its GitHub repository, `StarPilotHQ/StarPilot`, went away in late November 2026. Tandem merges it; it doesn't rebase, so pushes never need force.
 - In a conflict on an unowned file, keep upstream's version and make our edit again.
 - After a merge, check what Tandem reads from StarPilot that can change without a conflict. `PORTING.md` lists it while the port is in progress.
 

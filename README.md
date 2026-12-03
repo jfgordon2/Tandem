@@ -2,7 +2,7 @@
 
 **Driver assistance, with the essentials in view.**
 
-Tandem is a personal fork of [StarPilot](https://github.com/StarPilotHQ/StarPilot), built on
+Tandem is a personal fork of [StarPilot](https://gitlab.com/StarPilotHQ/starpilot), built on
 [comma.ai's openpilot](https://github.com/commaai/openpilot). Its design language is
 **Essentials**: fewer choices, useful defaults, and clear explanations of what the car is doing.
 I built this for my own preferences, and I do not encourage others to use it.
@@ -99,7 +99,7 @@ its repository and branch references describe StarPilot, so use Tandem's when in
 ```sh
 git clone --branch development https://github.com/jfgordon2/Tandem.git
 cd Tandem
-git remote add upstream https://github.com/StarPilotHQ/StarPilot.git
+git remote add upstream https://gitlab.com/StarPilotHQ/starpilot.git
 ```
 
 On this branch the code lives under `openpilot/`. With the host dependencies installed, `./c3` runs the large UI
