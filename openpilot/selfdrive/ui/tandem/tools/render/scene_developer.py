@@ -25,7 +25,7 @@ def main(frame: Callable, save: Callable, out: str, tap: Callable, gui_app: Any)
   full = rl.Rectangle(0, 0, 2160, 1080)
   for name, dev in (("onroaddev", True), ("gaptag", False)):
     rect = rl.Rectangle(0, 0, full.width - developer.WIDTH, full.height) if dev else full
-    overlay = OnroadOverlay(lambda: sample, lambda: None, lambda _: None, lambda: None, lambda *_: None)
+    overlay = OnroadOverlay(lambda: sample, lambda _: None, lambda: None, lambda *_: None)
 
     def render(rect: rl.Rectangle = rect, overlay: OnroadOverlay = overlay, dev: bool = dev) -> None:
       rl.clear_background(rl.BLACK)

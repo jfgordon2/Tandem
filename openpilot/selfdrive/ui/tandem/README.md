@@ -122,6 +122,13 @@ StarPilot 7’s raylib binding retains glyph images for TTF fonts. Tandem defers
 - **Stage 4 Home:** the existing sidebar centers its Settings button label, and release notes use a scrollable list
   of plain paragraphs. Home shows the installed version while the updater has no confirmed result for the current branch.
 
+- **The bar when space is tight** (`onroadbar-tight`): the order is the mock's, but its widths were estimates. At Standard,
+  navigating with the menu open, the compass gives way and the street scrolls beside the trip estimates while MAX keeps
+  − and + (the mock collapsed them so the whole street fit). At Larger with the menu open, MAX collapses so a 15-letter
+  street fits (the mock kept − and +). A street keeps `STREET_ROOM` before the compass or weather give way for it, so a
+  long name scrolls, as before, rather than taking them away. At Larger the menu's status rows that don't fit above its
+  buttons are left out.
+
 - **Sidebar, Maps row:** the mocks say "Up to date" for downloaded maps. StarPilot 7 selects a map snapshot and doesn't track updates, so the row says "Ready" when a map is selected. It says "Downloading" while the map manager downloads, installs or switches maps, and keeps its last answer while driving, when the map manager doesn't answer.
 
 ## Translations

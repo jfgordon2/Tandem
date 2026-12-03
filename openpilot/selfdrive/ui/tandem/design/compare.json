@@ -533,13 +533,31 @@
       "mock": "onroadmenu",
       "title": "Onroad › Menu",
       "match": false,
-      "note": "The sidebar opened from the bar's menu while driving: Settings, the status card, Save a clip with Recording audio just above it. Not rendered separately. Page ground uses true black (#000000)."
+      "note": "The sidebar opened by a tap on the road while driving (no menu tile): Settings, the status card, Save a clip, with End route above it while navigating and Recording audio above that. The render has no microphone recording, so Recording audio isn't shown. Page ground uses true black (#000000).",
+      "built": "bartight-standard-open"
     },
     {
       "mock": "onroadlarge-menu",
       "title": "Onroad › Larger text, menu",
       "match": false,
-      "note": "While driving the sidebar's text grows at the same width; its values are 19 px so comma connect · Online fits. Beside the parked home screen it stays Standard. Not rendered separately. Page ground uses true black (#000000)."
+      "note": "While driving at Larger the sidebar's text grows at the same width; its values are 19 px so comma connect · Online fits. Status rows that don't fit above the buttons are left out. The render has no microphone recording. Beside the parked home screen it stays Standard.",
+      "built": "bartight-larger-open"
+    },
+    {
+      "mock": "onroadbar-tight",
+      "title": "Onroad › The bar when space is tight",
+      "match": false,
+      "note": "The weather, then the compass, then MAX's − and + (menu open only) give way, then arrival and time left take turns with the street; End route moves into the menu while it's open. Two cases differ from the mock's estimated widths: at Standard, navigating with the menu open, the compass gives way and the street scrolls beside the estimates while MAX keeps − and +; at Larger with the menu open, County Road F31 needs MAX collapsed to fit. Renders: Standard then Larger; closed, open, closed navigating, open navigating.",
+      "built": [
+        "bartight-standard-closed",
+        "bartight-standard-open",
+        "bartight-standard-closed-nav",
+        "bartight-standard-open-nav",
+        "bartight-larger-closed",
+        "bartight-larger-open",
+        "bartight-larger-closed-nav",
+        "bartight-larger-open-nav"
+      ]
     },
     {
       "mock": "gaptag",

@@ -52,7 +52,7 @@ def test_only_text_that_doesnt_fit_scrolls_and_not_with_reduce_motion():
 def _bar(now, street="Southeast Martin Luther King Jr Parkway"):
   from openpilot.selfdrive.ui.tandem.onroad.layers import BarState, OnroadBar
   state = BarState(engaged=True, street=street, navigating=True, arrive="4:52 PM", left="12 min · 8.4 mi")
-  return OnroadBar(lambda: state, lambda: None, lambda d: None, lambda: None, lambda: None, clock=lambda: now[0]), state
+  return OnroadBar(lambda: state, lambda d: None, lambda: None, lambda: None, clock=lambda: now[0]), state
 
 
 def test_the_larger_navigating_bar_takes_turns_between_arrival_and_the_street():
@@ -109,21 +109,23 @@ def test_larger_street_turn_uses_all_the_available_width() -> None:
 
 
 def test_larger_trip_fields_get_separate_turns_before_the_button(monkeypatch: pytest.MonkeyPatch) -> None:
+  """design/onroadbar-tight.html: the compass gives way first; when arrival and time left still can't fit together they
+  take separate turns with the street, each before End route, which stays at the card's end."""
   from openpilot.starpilot.ui.raylib import rl
   from openpilot.selfdrive.ui.tandem.onroad import layers as L
   Z.set_text(True, True)
   now = [0.0]
   bar, state = _bar(now, street="Elm St")
   state.arrive, state.left, state.heading = "10:58 PM", "143 min · 102.4 mi", "NE"
-  # Give either value room, with a compass and End route, while making the pair too wide.
-  button_width, compass_width = 230, 115
-  fixed = Z.px(22) * 2 + Z.px(20) * 2 + button_width + compass_width
-  center = rl.Rectangle(0, 0, fixed + 500, Z.px(74))
+  button_width = 230
+  arrive = L._TripEstimate.measure("ARRIVE", state.arrive).width
+  left = L._TripEstimate.measure("LEFT", state.left).width
+  fixed = Z.px(22) * 2 + Z.px(20) + button_width
+  center = rl.Rectangle(0, 0, fixed + max(arrive, left) + Z.px(10), Z.px(74))   # each fits alone; the pair doesn't, even without the compass
   button_x: list[float] = []
   values: list[str] = []
   monkeypatch.setattr(bar._end, "preferred_size", lambda _width: (button_width, 0))
   monkeypatch.setattr(bar._end, "render", lambda box: button_x.append(box.x))
-  monkeypatch.setattr(L, "heading_tag", lambda *_args: compass_width)
   monkeypatch.setattr(L.draw, "caption", lambda *_args, **_kwargs: None)
 
   def record_value(box: rl.Rectangle, value: str, size: int, *_args: object, **_kwargs: object) -> None:
@@ -133,16 +135,21 @@ def test_larger_trip_fields_get_separate_turns_before_the_button(monkeypatch: py
 
   monkeypatch.setattr(L.draw, "text", record_value)
   monkeypatch.setattr(bar._street_scroll, "draw", record_value)
+  fit = bar.fit(state, center.width)
+  assert not fit.heading and not fit.together and fit.end_route and fit.left == state.left
   for seconds, expected in ((0.0, state.arrive), (L.ARRIVAL_S, state.left), (2 * L.ARRIVAL_S, state.street),
                             (2 * L.ARRIVAL_S + L.STREET_S, state.arrive)):
     now[0] = seconds
     values.clear()
-    bar._navigating(center, state, center)
+    bar._navigating(center, state, center, fit)
     assert values == [expected]
+    assert button_x[-1] + button_width <= center.x + center.width - Z.px(22) + 0.5   # End route at the end
 
   values.clear()
-  wider = rl.Rectangle(center.x, center.y, fixed + 900, center.height)
-  bar._navigating(wider, state, wider)
+  wider = rl.Rectangle(center.x, center.y, fixed + arrive + Z.px(24) + left + Z.px(10), center.height)
+  fit = bar.fit(state, wider.width)
+  assert not fit.heading and fit.together   # the compass gave way, and the pair fits together
+  bar._navigating(wider, state, wider, fit)
   assert values == [state.arrive, state.left]
 
 

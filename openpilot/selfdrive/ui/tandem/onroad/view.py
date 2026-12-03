@@ -33,6 +33,7 @@ from openpilot.selfdrive.ui.tandem.onroad.binding import (driving_alert, lane_ch
 from openpilot.selfdrive.ui.tandem.onroad.layers import AT_LIMIT, ArcState, BarState, Headroom
 from openpilot.selfdrive.ui.tandem.onroad.overlay import OnroadOverlay, road_rect
 from openpilot.selfdrive.ui.tandem.onroad.state import awareness, route_progress, turn, DriveDisplay, DrivingAlert, LimitDecision, Proposal, displayed_speed
+from openpilot.selfdrive.ui.tandem.onroad.route_link import ROUTE
 from openpilot.selfdrive.ui.tandem.onroad.status import (ChipStack, LimitWatch, RamWatch, Snapshot, braking, chips_for, routing_chip,
                                                          routing_state)
 from openpilot.selfdrive.ui.tandem.onroad.streets import StreetName, road_name
@@ -116,7 +117,7 @@ class EssentialsOnroad(AugmentedRoadView):
     self._announcer = Announcer()
     self._turn_signals = TurnSignalRenderer()
     self._signal_pack, self._signal_read_at = STANDARD, -1e9
-    self._overlay = self._child(OnroadOverlay(lambda: self._display, self._menu, self._step, self._disengage, self._resolve,
+    self._overlay = self._child(OnroadOverlay(lambda: self._display, self._step, self._disengage, self._resolve,
                                               end_route=self._end_route, where_to=self._where_to))
 
   @cached_property
@@ -376,10 +377,11 @@ class EssentialsOnroad(AugmentedRoadView):
     unit = "km/h" if state.metric else "mph"
     arrive, left = route_progress(state.navigation, bool(state.metric), datetime.datetime.now())
     navigating = state.navigation is not None or self._nav_status in ROUTE_ACTIVE
+    ROUTE.navigating, ROUTE.end = navigating, self._end_route   # End route in the menu while it's open (route_link.py)
     self._display = DriveDisplay(
       bar=BarState(engaged=state.engaged, set_speed=cruise or 0.0, unit=unit, street=self._street(time.monotonic_ns()), heading=self._compass.heading(),
                    navigating=navigating, arrive=arrive, left=left, weather=None if navigating else self._weather_now(bool(state.metric)),
-                   can_adjust=bool(can_adjust), can_disengage=bool(can_disengage)),
+                   can_adjust=bool(can_adjust), can_disengage=bool(can_disengage), menu_open=self._rect.x > 0),
       speed=displayed_speed(state.speed_mps, factor), unit=unit, posted=posted,
       vienna=state.appearance.use_vienna_sign,
       left=bool(car is not None and car.canValid and not car.canTimeout and car.leftBlinker),
@@ -594,7 +596,7 @@ class EssentialsOnroad(AugmentedRoadView):
   def _menu(self) -> None:
     """Opens or closes the sidebar (MainLayout's click callback). The rest of this frame's touches are dropped, as
     MainLayout does when it changes views: the sidebar appears in this same frame, and the tap that opened it would
-    otherwise also land on what's under the menu tile there (the bookmark button)."""
+    otherwise also land on what's under it there (the clip button)."""
     sidebar_open = self._rect.x > 0   # MainLayout has moved this view right of the sidebar
     if (self._display.alert is None or sidebar_open) and self._click_callback is not None:   # an alert stops opening, not closing
       self._click_callback()
@@ -634,14 +636,12 @@ class EssentialsOnroad(AugmentedRoadView):
     self._limit_actions.dispatch(SlcUiRequest(kind, identity.session, identity.decision_id, identity.presentation_id, identity.candidate_mps))
 
   def _handle_mouse_press(self, mouse_pos: MousePos, /) -> None:
-    """Only the menu tile opens the sidebar in the Essentials view."""
+    """A press alone does nothing: the menu follows the release (_handle_mouse_release)."""
 
   def _handle_mouse_release(self, mouse_pos: MousePos, /) -> None:
-    """A tap on the road closes the open sidebar, as the menu tile does; taps on the bar and cards stay theirs.
-
-    The sidebar is open when MainLayout has moved this view right of it (its rect no longer starts at the screen's edge).
-    """
-    if self._rect.x > 0 and not self._overlay.on_control(mouse_pos.x, mouse_pos.y):
+    """A tap on the road, anywhere that isn't a button or card, opens or closes the menu (design/onroad.html: there's no
+    menu tile). Taps on the bar and cards stay theirs; while an alert shows, the road only closes the menu."""
+    if not self._overlay.on_control(mouse_pos.x, mouse_pos.y):
       self._menu()
 
   def hide_event(self) -> None:
@@ -650,6 +650,7 @@ class EssentialsOnroad(AugmentedRoadView):
     self._gap_tracker.reset()
     self._gap_state = None
     self._display, self._native = DriveDisplay(), None
+    ROUTE.navigating = False
     self._prepared = False
     self._headroom.stage(0.0, 0.0, active=False)
     self._chip_stack = ChipStack()

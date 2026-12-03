@@ -51,6 +51,7 @@ class SidebarState:
   rows: list[Status] = field(default_factory=list)
   onroad: bool = False
   recording_audio: bool = False
+  navigating: bool = False   # onroad with a route: End route moves here from the bar while the menu is open
 
 
 def gear(rect: rl.Rectangle, color: rl.Color, size: float) -> None:
@@ -69,7 +70,7 @@ class SidebarView(Component):
   grow_touch_target = False
 
   def __init__(self, state: Callable[[], SidebarState], on_settings: Callable[[], None], on_clip: Callable[[], None],
-               on_microphone: Callable[[], None]):
+               on_microphone: Callable[[], None], on_end_route: Callable[[], None] = lambda: None):
     super().__init__()
     self._state = state
     self._settings = self._child(Button(N_("Settings"), on_settings, ButtonStyle.NAV, glyph=gear, height=T.px(74), radius=T.RADIUS_CARD,
@@ -78,6 +79,8 @@ class SidebarView(Component):
     self._clip.set_visible(lambda: self._state().onroad)
     self._mic = self._child(Button(N_("Recording audio"), on_microphone, ButtonStyle.DANGER_SOFT, height=T.px(44)))
     self._mic.set_visible(lambda: self._state().recording_audio)
+    self._end = self._child(Button(N_("End route"), on_end_route, ButtonStyle.DANGER_SOFT, height=T.px(60)))
+    self._end.set_visible(lambda: self._state().onroad and self._state().navigating)
     self._zoom = 1.0
 
   def _resize(self, k: float) -> None:
@@ -87,6 +90,7 @@ class SidebarView(Component):
     self._settings.restyle(px(74), px(19), self._settings._padding, T.RADIUS_CARD)
     self._clip.restyle(px(60), px(17), self._clip._padding, self._clip._radius)
     self._mic.restyle(px(44), px(15), self._mic._padding, self._mic._radius)
+    self._end.restyle(px(60), px(17), self._end._padding, self._end._radius)
 
   def _render(self, rect: rl.Rectangle) -> None:
     state = self._state()
@@ -101,9 +105,15 @@ class SidebarView(Component):
 
     draw.fill(card, T.SURFACE_2, T.RADIUS_PANEL)
     inner = inset(card, x=T.px(18) if k == 1.0 else T.px(14), y=T.px(16))   # the larger mock's card is a little tighter
+    # The buttons at the bottom while driving, Save a clip lowest, then End route with a route, then Recording audio
+    # (design/onroadmenu.html, onroadbar-tight.html); status rows that don't fit above them are left out.
+    buttons = [(b, px(60) if b is not self._mic else px(44)) for b in (self._clip, self._end, self._mic) if b.is_visible]
+    stack = sum(height for _, height in buttons) + T.px(10) * len(buttons)
     y = inner.y
     row_h = px(33)
     for status in state.rows:
+      if buttons and y + row_h > inner.y + inner.height - stack:
+        break
       line = rl.Rectangle(inner.x, y, inner.width, row_h)
       dot, text = row(line, [px(10), FILL], px(14) if k == 1.0 else T.px(14))
       draw.fill(place(dot, px(10), px(10)), DOT[status.health], px(5))
@@ -111,13 +121,11 @@ class SidebarView(Component):
       draw.text(inset(text, right=value_w + T.px(10)), status.label, px(16), T.TEXT, T.FONT_MEDIUM)
       y += row_h
 
-    # Save a clip at the bottom while driving, with Recording audio just above it (design/onroadmenu.html).
-    bottom = rl.Rectangle(inner.x, inner.y + inner.height - px(60), inner.width, px(60))
-    if self._mic.is_visible:
-      above = bottom.y - T.px(10) - px(44) if self._clip.is_visible else y + T.px(10)
-      self._mic.render(rl.Rectangle(inner.x, above, inner.width, px(44)))
-    if self._clip.is_visible:
-      self._clip.render(bottom)
+    bottom = inner.y + inner.height
+    for button, height in buttons:
+      bottom -= height
+      button.render(rl.Rectangle(inner.x, bottom, inner.width, height))
+      bottom -= T.px(10)
 
 
 def connect_status(health: Health) -> Status:
@@ -242,13 +250,14 @@ def _jetlink_feed() -> Any:
 def essentials_sidebar() -> Widget:
   """Upstream's Sidebar with the Essentials look. Imported only on the device."""
   from openpilot.selfdrive.ui.layouts.sidebar import Colors, Sidebar
+  from openpilot.selfdrive.ui.tandem.onroad.route_link import ROUTE
   from openpilot.selfdrive.ui.ui_state import ui_state
 
   class EssentialsSidebar(Sidebar):
     def __init__(self) -> None:
       super().__init__(stock_text=False)
       self._view = SidebarView(self._state, lambda: self._call(self._on_settings_click), lambda: self._call(self._on_flag_click),
-                               lambda: self._call(self._open_settings_callback))
+                               lambda: self._call(self._open_settings_callback), ROUTE.end_route)
       self._maps = MapsWatch()
       self._jetlink = JetlinkWatch()
 
@@ -272,7 +281,7 @@ def essentials_sidebar() -> Widget:
         Status(N_("Vehicle"), N_("Connected") if vehicle_ok else N_("Not connected"), Health.GOOD if vehicle_ok else Health.BAD),
         *([jetlink] if jetlink is not None else []),
         self._maps.poll(),
-      ], onroad=bool(ui_state.started), recording_audio=bool(self._recording_audio))
+      ], onroad=bool(ui_state.started), recording_audio=bool(self._recording_audio), navigating=ROUTE.navigating)
 
     def _render(self, rect: rl.Rectangle) -> None:
       self._view.render(rect)

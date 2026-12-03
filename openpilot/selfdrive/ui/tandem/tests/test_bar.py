@@ -10,12 +10,12 @@ RECT = rl.Rectangle(0, 0, 2160, 1080)
 
 
 def _bar(state, where_to=lambda: None):
-  return OnroadBar(lambda: state, lambda: None, lambda d: None, lambda: None, lambda: None, where_to)
+  return OnroadBar(lambda: state, lambda d: None, lambda: None, lambda: None, where_to)
 
 
 def test_where_to_sits_beside_max_without_a_route():
   r = _bar(BarState(street="N Main St")).rects(RECT)
-  assert list(r) == ["menu", "speed", "where", "center", "engage"]
+  assert list(r) == ["speed", "where", "center", "engage"]   # no menu tile: a tap on the road opens the menu
   assert r["where"].x > r["speed"].x and r["center"].x > r["where"].x
   hits = [(h.x, h.y, h.width, h.height) for h in _bar(BarState()).hit_rects(RECT)]
   assert (r["where"].x, r["where"].y, r["where"].width, r["where"].height) in hits   # taps there are the bar's, not the road's

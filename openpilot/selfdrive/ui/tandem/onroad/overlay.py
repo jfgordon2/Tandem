@@ -39,13 +39,13 @@ class OnroadOverlay(Component):
   grow_touch_target = False
 
   @T.standard_sizes
-  def __init__(self, state: Callable[[], DriveDisplay], menu: Callable[[], None], speed: Callable[[int], None],
+  def __init__(self, state: Callable[[], DriveDisplay], speed: Callable[[int], None],
                disengage: Callable[[], None], resolve: Callable[[LimitDecision, bool], None],
                clock: Callable[[], float] = time.monotonic, end_route: Callable[[], None] = lambda: None,
                where_to: Callable[[], None] | None = None):
     super().__init__()
     self._state, self._resolve, self._clock = state, resolve, clock
-    self._menu, self._change_speed, self._disengage = menu, speed, disengage
+    self._change_speed, self._disengage = speed, disengage
     self._end_route, self._where_to = end_route, where_to
     self._bar = self._new_bar()
     self._bar_context: tuple[bool, bool, bool] | None = None
@@ -56,7 +56,7 @@ class OnroadOverlay(Component):
     self._decision: LimitDecision | None = None
 
   def _new_bar(self) -> layers.OnroadBar:
-    return self._child(layers.OnroadBar(lambda: self._state().bar, self._menu, self._change_speed, self._disengage, self._end_route,
+    return self._child(layers.OnroadBar(lambda: self._state().bar, self._change_speed, self._disengage, self._end_route,
                                         self._where_to, clock=self._clock))
 
   def _replace_bar(self) -> None:

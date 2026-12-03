@@ -53,7 +53,7 @@ def main(frame: Callable, save: Callable, out: str, tap: Callable, gui_app: Any)
   for name, larger, sample in cases:
     Z.set_text(larger)
     rect = rl.Rectangle(0, 0, 2160, 1080)
-    overlay = OnroadOverlay(lambda sample=sample: sample, noop, noop, noop, noop, clock=lambda: .5)
+    overlay = OnroadOverlay(lambda sample=sample: sample, noop, noop, noop, clock=lambda: .5)
 
     def render(sample: DriveDisplay = sample, rect: rl.Rectangle = rect, overlay: OnroadOverlay = overlay) -> None:
       if sample.alert is None or sample.alert.level != alerts.CRITICAL:
@@ -83,7 +83,7 @@ def signal_shots(frame: Callable, save: Callable, out: str, base: DriveDisplay) 
   rect = rl.Rectangle(0, 0, 2160, 1080)
   for slug, t in (("frog", 0.3), ("pouncing_cat", 0.5), ("bouncing_ball", 1.4), ("unicorn_rider", 0.42)):
     renderer = TurnSignalRenderer()
-    overlay = OnroadOverlay(lambda: sample, noop, noop, noop, noop, clock=lambda: .5)
+    overlay = OnroadOverlay(lambda: sample, noop, noop, noop, clock=lambda: .5)
 
     def render(renderer: TurnSignalRenderer = renderer, overlay: OnroadOverlay = overlay, slug: str = slug) -> None:
       mock_road(rect)
@@ -125,7 +125,7 @@ def routing_shots(frame: Callable, save: Callable, out: str) -> None:
   for name, sample, chips in cases:
     shown = replace(sample, chips=tuple((chip, 1.0) for chip in chips))
     rect = rl.Rectangle(0, 0, 2160, 1080)
-    overlay = OnroadOverlay(lambda shown=shown: shown, noop, noop, noop, noop, clock=lambda: .5)
+    overlay = OnroadOverlay(lambda shown=shown: shown, noop, noop, noop, clock=lambda: .5)
 
     def render(rect: rl.Rectangle = rect, overlay: OnroadOverlay = overlay) -> None:
       mock_road(rect)

@@ -18,7 +18,7 @@ def main(frame: Callable, save: Callable, out: str, tap: Callable, gui_app: Any)
                         arc=ArcState(0.2, 0.0, True), pedals=(0.9, extras.IDLE), border=(extras.SIGNAL_BORDER, extras.BLIND_SPOT_BORDER),
                         model=("active", 1.0))
   rect = rl.Rectangle(0, 0, 2160, 1080)
-  overlay = OnroadOverlay(lambda: sample, lambda: None, lambda _: None, lambda: None, lambda *_: None)
+  overlay = OnroadOverlay(lambda: sample, lambda _: None, lambda: None, lambda *_: None)
 
   def render() -> None:
     rl.clear_background(rl.BLACK)

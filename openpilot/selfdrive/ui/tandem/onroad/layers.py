@@ -17,7 +17,7 @@ from openpilot.starpilot.ui.raylib import rl
 from openpilot.selfdrive.ui.tandem import draw, tokens as T
 from openpilot.selfdrive.ui.tandem.base import Component
 from openpilot.selfdrive.ui.tandem.controls import Button, ButtonStyle
-from openpilot.selfdrive.ui.tandem.layout import FILL, Align, column, inset, place, row
+from openpilot.selfdrive.ui.tandem.layout import FILL, Align, Fill, column, inset, place, row
 from openpilot.selfdrive.ui.tandem.onroad import alerts, size as Z
 from openpilot.selfdrive.ui.tandem.onroad.scroll import Scroller
 from openpilot.selfdrive.ui.tandem.onroad.status import Chip, ChipTone, turn_icon
@@ -60,11 +60,26 @@ class BarState:
   weather: tuple[str, str] | None = None   # without a route: the weather now, (icon, "34°"), from the forecast
   can_adjust: bool = True         # StarPilot 7 accepts MAX − / + from the screen (not on the car's own cruise)
   can_disengage: bool = True      # StarPilot 7 accepts disengage from the screen
+  menu_open: bool = False         # the menu is open beside the road: End route moves into it, MAX may collapse
 
 
-def _glyph_button(name: str, on_click: Callable[[], None], ink: rl.Color | None = None, glyph: float = 28) -> Button:
-  return Button(on_click=on_click, style=ButtonStyle.NAV, height=bar_height(), width=bar_height(), radius=radius(),
-                glyph=lambda r, c, s: draw.icon(r, name, ink or c, Z.px(glyph)))
+# What gives way when the bar is tight (design/onroadbar-tight.html): the weather, then the compass, then MAX's − and +
+# (only while the menu is open), then arrival and time left take turns with the street.
+STREET_ROOM = 240     # mock px a street name keeps before the compass or weather give way; a longer one scrolls in it
+STREET_NAV_MIN = 80   # Standard, navigating: the least room beside the trip estimates the street is shown in
+SPEED_W, SPEED_SMALL_W = 194, 96   # MAX with − and +, and collapsed to MAX alone
+
+
+@dataclass(frozen=True)
+class BarFit:
+  """What the middle card shows at its width, and whether MAX makes room for it."""
+  heading: bool = False      # the compass tag
+  weather: bool = False      # the weather now (without a route)
+  small_max: bool = False    # MAX's − and + collapsed (menu open only)
+  end_route: bool = True     # End route in the bar; in the menu while it's open
+  together: bool = True      # navigating: arrival and time left side by side, not taking turns
+  beside: bool = True        # navigating at Standard: the street beside them too, rather than taking turns
+  left: str = ""             # time left, without its distance when even it alone doesn't fit
 
 
 # The larger navigation bar takes turns (design/onroadlarge-nav.html and onroadlarge-nav-tight.html).
@@ -94,18 +109,18 @@ class _TripEstimate:
 
 
 class OnroadBar(Component):
-  """Menu, MAX − / +, Where to? (without a route, design/onroadwhereto.html), the street name (with arrival, time left and
-  End route while navigating), and engage. A street name that doesn't fit scrolls (onroad/scroll.py). At Larger text the
-  street and trip estimates take turns. Arrival and time left get their own turns when they can't fit together."""
+  """MAX − / +, Where to? (without a route, design/onroadwhereto.html), the street name (with arrival, time left and
+  End route while navigating), and engage; no menu tile, as a tap on the road opens the menu. A street name that doesn't
+  fit scrolls (onroad/scroll.py). When the card is tight, things give way in design/onroadbar-tight.html's order (fit).
+  At Larger text the street and trip estimates take turns; arrival and time left get their own when they can't fit
+  together."""
   grow_touch_target = False
 
-  def __init__(self, state: Callable[[], BarState], on_menu: Callable[[], None], on_speed: Callable[[int], None],
-               on_engage: Callable[[], None], on_end_route: Callable[[], None], on_where_to: Callable[[], None] | None = None,
-               clock: Callable[[], float] = time.monotonic):
+  def __init__(self, state: Callable[[], BarState], on_speed: Callable[[int], None], on_engage: Callable[[], None],
+               on_end_route: Callable[[], None], on_where_to: Callable[[], None] | None = None, clock: Callable[[], float] = time.monotonic):
     super().__init__()
     self._state = state
     self._clock = clock
-    self._menu = self._child(_glyph_button("menu", on_menu))
     # Ghost style over our own tinted fill, as the parked screen's Where to? card's icon well.
     self._where = self._child(Button(on_click=on_where_to, style=ButtonStyle.GHOST, height=bar_height(), width=bar_height(),
                                      radius=radius(), glyph=lambda r, c, s: draw.icon(r, "navigate", T.ACCENT_TEXT, Z.px(28))))
@@ -126,11 +141,12 @@ class OnroadBar(Component):
     self._nav_turns: tuple[_NavTurn, ...] = ()
     self._turn_index = 0
     self._fade_from: _NavTurn | None = None
+    self._fit = BarFit()   # what the middle card fit last frame (design/onroadbar-tight.html)
 
   def _resize(self) -> None:
     """Follow Text Size: the buttons keep their size from when they were made."""
     self._zoom = Z.zoom()
-    for b in (self._menu, self._where, self._engage):
+    for b in (self._where, self._engage):
       b.restyle(bar_height(), b._font_size, b._padding, radius())
       b._width = bar_height()
     for b in (self._minus, self._plus):
@@ -141,14 +157,50 @@ class OnroadBar(Component):
   def where_to_shown(self) -> bool:
     return self._has_where and not self._state().navigating
 
-  def rects(self, rect: rl.Rectangle) -> dict[str, rl.Rectangle]:
-    h, m = bar_height(), bar_margin()
+  def rects(self, rect: rl.Rectangle, fit: BarFit | None = None) -> dict[str, rl.Rectangle]:
+    """MAX, Where to? (without a route), the middle card and engage. No menu tile: a tap on the road opens the menu
+    (design/onroad.html). MAX's width follows the fit, the last frame's unless given, so taps match what's drawn."""
+    fit = fit or self._fit
+    h, m, gap = bar_height(), bar_margin(), Z.px(12)
     body = rl.Rectangle(rect.x + m, rect.y + rect.height - m - h, rect.width - m * 2, h)
-    if self.where_to_shown():
-      menu, speed, where, center, engage = row(body, [h, Z.px(194), h, FILL, h], Z.px(12))
-      return {"menu": menu, "speed": speed, "where": where, "center": center, "engage": engage}
-    menu, speed, center, engage = row(body, [h, Z.px(194), FILL, h], Z.px(12))
-    return {"menu": menu, "speed": speed, "center": center, "engage": engage}
+    where = self.where_to_shown()
+    widths: list[float | Fill] = [Z.px(SPEED_SMALL_W if fit.small_max else SPEED_W), *([h] if where else []), FILL, h]
+    names = ["speed"] + (["where"] if where else []) + ["center", "engage"]
+    return dict(zip(names, row(body, widths, gap), strict=True))
+
+  def _arrange(self, rect: rl.Rectangle) -> tuple[dict[str, rl.Rectangle], BarFit]:
+    """This frame's fit, from the middle card's width with MAX's − and +, and the rects it gives."""
+    h, m, gap = bar_height(), bar_margin(), Z.px(12)
+    fixed = Z.px(SPEED_W) + h + (h + gap if self.where_to_shown() else 0) + gap * 2
+    self._fit = self.fit(self._state(), rect.width - m * 2 - fixed)
+    return self.rects(rect, self._fit), self._fit
+
+  def fit(self, state: BarState, width: float) -> BarFit:
+    """What the middle card shows at width (with MAX's − and +), giving way in design/onroadbar-tight.html's order."""
+    room = width - Z.px(22) * 2
+    heading = heading_width(state.heading) + Z.px(20) if state.heading else 0.0
+    gain = Z.px(SPEED_W) - Z.px(SPEED_SMALL_W)   # what collapsing MAX gives the card
+    if not state.navigating:
+      street = min(draw.text_width(state.street, street_size(), T.FONT_BOLD), Z.px(STREET_ROOM)) if state.street else 0.0
+      weather = weather_width(*state.weather) + Z.px(20) if state.weather else 0.0
+      for keep_heading, keep_weather in ((True, True), (True, False), (False, False)):
+        if street + (heading if keep_heading else 0) + (weather if keep_weather else 0) <= room:
+          return BarFit(heading=keep_heading and heading > 0, weather=keep_weather and weather > 0, left=state.left)
+      return BarFit(small_max=state.menu_open, left=state.left)
+    end = 0.0 if state.menu_open else self._end.preferred_size(room)[0] + Z.px(20)
+    arrive, left = _TripEstimate.measure(N_("ARRIVE"), state.arrive or "–"), _TripEstimate.measure(N_("LEFT"), state.left or "–")
+    both = arrive.width + Z.px(24) + left.width
+    # At Standard the street goes beside them (after a divider) when it has room; at Larger it always takes turns.
+    street = Z.px(24 + STREET_NAV_MIN) if state.street and not Z.larger() else 0.0
+    room -= end
+    keep_heading = heading > 0 and both + street <= room - heading
+    small = not keep_heading and both + street > room and state.menu_open
+    room = room - (heading if keep_heading else 0) + (gain if small else 0)
+    shown = state.left
+    if both > room and left.width > room and " · " in shown:   # alone, time left keeps its time and drops its distance
+      shown = shown.split(" · ")[0]
+    return BarFit(heading=keep_heading, small_max=small, end_route=not state.menu_open, together=both <= room,
+                  beside=both + street <= room, left=shown)
 
   def hit_rects(self, rect: rl.Rectangle) -> list[rl.Rectangle]:
     return list(self.rects(rect).values())
@@ -157,16 +209,18 @@ class OnroadBar(Component):
     if Z.zoom() != self._zoom:
       self._resize()
     state = self._state()
-    r = self.rects(rect)
-    self._menu.render(r["menu"])
+    r, fit = self._arrange(rect)
     if "where" in r:
       draw.fill(r["where"], T.ACCENT_SURFACE, radius())
       self._where.render(r["where"])
 
     draw.fill(r["speed"], CONTROL_FILL, radius())
-    minus, value, plus = row(r["speed"], [Z.px(56), FILL, Z.px(56)])
-    self._minus.render(minus)
-    self._plus.render(plus)
+    if fit.small_max:   # − and + collapsed: MAX alone; the car's cruise buttons still set it
+      value = r["speed"]
+    else:
+      minus, value, plus = row(r["speed"], [Z.px(56), FILL, Z.px(56)])
+      self._minus.render(minus)
+      self._plus.render(plus)
     label, number = column(place(value, value.width, Z.px(56)), [Z.px(18), FILL])
     draw.text(label, N_("MAX"), Z.font_px(13), T.ACCENT_TEXT, T.FONT_BOLD, Align.CENTER)
     draw.text(number, f"{state.set_speed:.0f}" if state.set_speed else "–", Z.font_px(26), T.TEXT, T.FONT_EXTRABOLD, Align.CENTER)
@@ -174,14 +228,14 @@ class OnroadBar(Component):
     center = r["center"]
     draw.fill(center, CONTROL_FILL, radius())
     if state.navigating:
-      self._navigating(center, state, rect)
+      self._navigating(center, state, rect, fit)
     else:
       self._turn_since = None
       # The compass tag sits where it does while navigating (first, at the start); the street centers in what's left.
       body = inset(center, x=Z.px(22))
-      if state.heading:
+      if fit.heading:
         body = inset(body, left=heading_tag(body, state.heading) + Z.px(20))
-      if state.weather:   # the weather now at the end, as the compass tag starts it; the street centers between them
+      if fit.weather and state.weather:   # the weather now at the end, as the compass tag starts it; the street centers between them
         body = inset(body, right=weather_now(body, *state.weather) + Z.px(20))
       if state.street:
         self._street(body, state.street, Align.CENTER, rect)
@@ -191,25 +245,26 @@ class OnroadBar(Component):
     self._engage.set_enabled((state.engaged and state.can_disengage) or state.can_engage)
     self._engage.render(engage)
 
-  def _navigating(self, center: rl.Rectangle, state: BarState, outer: rl.Rectangle) -> None:
-    """Lay out trip estimates and the street in the space left by the compass and End route."""
+  def _navigating(self, center: rl.Rectangle, state: BarState, outer: rl.Rectangle, fit: BarFit) -> None:
+    """Lay out trip estimates and the street in the space left by the compass and End route (in the menu while it's
+    open). At Larger, or at Standard when the street has no room beside them, they take turns with the street."""
     body = inset(center, x=Z.px(22))
-    w, _ = self._end.preferred_size(body.width)
-    self._end.render(place(body, w, Z.px(52), Align.END))
-    body = inset(body, right=w + Z.px(20))
-    if state.heading:   # the compass tag stays first, before the arrival time
+    if fit.end_route:
+      w, _ = self._end.preferred_size(body.width)
+      self._end.render(place(body, w, Z.px(52), Align.END))
+      body = inset(body, right=w + Z.px(20))
+    if fit.heading:   # the compass tag stays first, before the arrival time
       body = inset(body, left=heading_tag(body, state.heading) + Z.px(20))
     arrive = _TripEstimate.measure(N_("ARRIVE"), state.arrive or "–")
-    left = _TripEstimate.measure(N_("LEFT"), state.left or "–")
-    if not Z.larger():
+    left = _TripEstimate.measure(N_("LEFT"), fit.left or "–")
+    if not Z.larger() and fit.together and fit.beside:
       self._turn_since = None
       x = self._draw_estimates(body, (arrive, left), 1.0)
-      if state.street and x + Z.px(80) < body.x + body.width:
+      if state.street and x + Z.px(STREET_NAV_MIN) < body.x + body.width:
         rl.draw_rectangle_rec(rl.Rectangle(x, body.y + body.height * 0.25, T.DIVIDER, body.height * 0.5), T.CONTROL)
         self._street(rl.Rectangle(x + Z.px(22), body.y, body.x + body.width - x - Z.px(22), body.height), state.street, Align.START, outer)
       return
-    estimates_fit = arrive.width + Z.px(24) + left.width <= body.width
-    for turn, alpha in self._turns(body, state.street, estimates_fit):
+    for turn, alpha in self._turns(body, state.street, fit.together):
       if turn == _NavTurn.STREET:
         self._street(body, state.street, Align.START, outer, alpha)
       elif turn == _NavTurn.BOTH:
@@ -276,10 +331,14 @@ def street_size() -> int:
   return Z.font_px(28)
 
 
+def weather_width(icon: str, temperature: str) -> float:
+  """The width weather_now takes for this temperature."""
+  return Z.px(26) + Z.px(8) + draw.text_width(temperature, street_size(), T.FONT_BOLD)
+
+
 def weather_now(rect: rl.Rectangle, icon: str, temperature: str) -> float:
   """The weather icon and temperature at the end of rect, at the street name's size. Returns the width used."""
-  text_w = draw.text_width(temperature, street_size(), T.FONT_BOLD)
-  w = Z.px(26) + Z.px(8) + text_w
+  w = weather_width(icon, temperature)
   icon_box, text = row(rl.Rectangle(rect.x + rect.width - w, rect.y, w, rect.height), [Z.px(26), FILL], Z.px(8))
   draw.icon(icon_box, icon, T.TEXT_SECONDARY, Z.px(26))
   draw.text(text, temperature, street_size(), T.TEXT, T.FONT_BOLD)

@@ -44,7 +44,7 @@ def lead_scene(braking: bool = False, adjacent: bool = False, *, tag: bool = Tru
                                 round(speed * (CV.MS_TO_KPH if metric else CV.MS_TO_MPH)), monitor=1.0, arc=ArcState(0.1, 0.1, True),
                                 chips=((chip, 1.0),) if chip is not None else ())
   noop = lambda *args: None  # noqa: E731
-  overlay = OnroadOverlay(lambda: sample_display, noop, noop, noop, noop, clock=lambda: .5)
+  overlay = OnroadOverlay(lambda: sample_display, noop, noop, noop, clock=lambda: .5)
   tracker = GapTracker()
   sample = LeadSample(distance, speed, -2.0, metric=metric, confident=confident)
   tracker.update(sample, 0.0)
@@ -80,7 +80,7 @@ def stop_scene(y: float, braking: bool = False, opacity: float = 1.0) -> Callabl
   sample_display = DriveDisplay(BarState(engaged=True, set_speed=35, unit="mph", street="Market Street"), 31, monitor=1.0,
                                 arc=ArcState(0.05, 0.05, True), chips=((chip, 1.0),) if chip is not None else ())
   noop = lambda *args: None  # noqa: E731
-  overlay = OnroadOverlay(lambda: sample_display, noop, noop, noop, noop, clock=lambda: .5)
+  overlay = OnroadOverlay(lambda: sample_display, noop, noop, noop, clock=lambda: .5)
 
   def render() -> None:
     mock_road(RECT)

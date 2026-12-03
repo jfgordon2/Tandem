@@ -19,7 +19,7 @@ from openpilot.starpilot.ui.raylib import rl
 
 
 def _bar(state: BarState) -> OnroadBar:
-  return OnroadBar(lambda: state, Mock(), Mock(), Mock(), Mock())
+  return OnroadBar(lambda: state, Mock(), Mock(), Mock())
 
 
 def test_cruise_and_disengage_controls_follow_starpilots_permissions(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -56,7 +56,7 @@ def test_a_new_decision_needs_a_new_card_and_answers_only_its_own() -> None:
   current = Proposal(LimitDecision("test", 1, 1, 24.5), offer)
   shown = [current]
   resolve = Mock()
-  overlay = OnroadOverlay(lambda: DriveDisplay(proposal=shown[0]), Mock(), Mock(), Mock(), resolve)
+  overlay = OnroadOverlay(lambda: DriveDisplay(proposal=shown[0]), Mock(), Mock(), resolve)
   first = overlay._limit_card(current)
   assert first is not None
   assert overlay._limit_card(replace(current, offer=replace(offer, seconds_left=16))) is first
@@ -72,7 +72,7 @@ def test_a_new_decision_needs_a_new_card_and_answers_only_its_own() -> None:
 
 def test_critical_alert_preempts_every_driving_action(monkeypatch: pytest.MonkeyPatch) -> None:
   state = DriveDisplay(bar=BarState(engaged=True, set_speed=63), alert=DrivingAlert(alerts.CRITICAL, "Take control"))
-  overlay = OnroadOverlay(lambda: state, Mock(), Mock(), Mock(), Mock())
+  overlay = OnroadOverlay(lambda: state, Mock(), Mock(), Mock())
   draw_alert, draw_speed, render_bar = Mock(), Mock(), Mock()
   monkeypatch.setattr(alerts, "draw_alert", draw_alert)
   monkeypatch.setattr(layers, "draw_speed", draw_speed)
@@ -88,7 +88,7 @@ def test_critical_alert_preempts_every_driving_action(monkeypatch: pytest.Monkey
 
 def test_help_steer_takes_the_bars_place_and_the_border(monkeypatch: pytest.MonkeyPatch) -> None:
   state = DriveDisplay(bar=BarState(engaged=True, set_speed=63), arc=layers.ArcState(0.9, 0.0, True, layers.AT_LIMIT), help_steer=True)
-  overlay = OnroadOverlay(lambda: state, Mock(), Mock(), Mock(), Mock())
+  overlay = OnroadOverlay(lambda: state, Mock(), Mock(), Mock())
   help_render, bar_render = Mock(), Mock()
   for name in ("draw_speed", "draw_driver_monitor"):   # no window in tests
     monkeypatch.setattr(layers, name, Mock())
@@ -142,8 +142,8 @@ def test_the_bar_fits_beside_the_open_sidebar_at_both_text_sizes() -> None:
     for larger in (False, True):
       Z.set_text(larger)
       r = bar.rects(rect)
-      menu, speed, center, engage = r["menu"], r["speed"], r["center"], r["engage"]
-      assert 0 <= menu.x and menu.x + menu.width < speed.x < center.x < engage.x
+      speed, center, engage = r["speed"], r["center"], r["engage"]
+      assert "menu" not in r and 0 <= speed.x < center.x < engage.x   # no menu tile: a tap on the road opens the menu
       assert center.width >= T.px(250) and engage.x + engage.width <= rect.width
       assert "where" not in r                    # no destinations on StarPilot 7 yet
   finally:
@@ -167,7 +167,7 @@ def test_steering_stroke_renders_both_caps_facing_the_camera(monkeypatch: pytest
 
 
 def test_alert_or_change_in_permissions_discards_a_pressed_bar() -> None:
-  overlay = OnroadOverlay(lambda: DriveDisplay(), Mock(), Mock(), Mock(), Mock())
+  overlay = OnroadOverlay(lambda: DriveDisplay(), Mock(), Mock(), Mock())
   overlay._sync_bar((True, True, True))
   first = overlay._bar
   overlay._sync_bar((True, True, True))
@@ -285,12 +285,12 @@ def test_the_lead_is_placed_and_tagged_in_place_of_starpilots_path_markers() -> 
 
 
 def test_taps_on_the_bar_or_a_limit_card_are_the_controls(monkeypatch: pytest.MonkeyPatch) -> None:
-  """With the sidebar open, a tap on the road closes it; on_control keeps the bar's and cards' taps theirs."""
-  overlay = OnroadOverlay(lambda: DriveDisplay(), Mock(), Mock(), Mock(), Mock())
+  """A tap on the road opens or closes the sidebar; on_control keeps the bar's and cards' taps theirs."""
+  overlay = OnroadOverlay(lambda: DriveDisplay(), Mock(), Mock(), Mock())
   road = rl.Rectangle(553, 0, 2160 - 553, 1080)   # as the overlay draws it: the bar gets the whole road, beside the sidebar
   overlay._bar._rect = road
   bottom = road.y + road.height - bar_margin() - bar_height() / 2
-  assert overlay.on_control(1000, bottom) and overlay.on_control(1800, bottom)   # the menu tile, the bar's middle, MAX ...
+  assert overlay.on_control(700, bottom) and overlay.on_control(1800, bottom)   # MAX, the bar's middle ...
   assert not overlay.on_control(952, 493) and not overlay.on_control(1100, 393)   # the road: a 2026-12-01 drive's taps
   card = rl.Rectangle(1500, 100, 500, 300)
   overlay._limit = Mock(is_visible=True, rect=road, box=Mock(return_value=card))
@@ -299,14 +299,15 @@ def test_taps_on_the_bar_or_a_limit_card_are_the_controls(monkeypatch: pytest.Mo
   assert not overlay.on_control(1600, 200)
 
 
-def test_a_tap_on_the_road_closes_the_open_sidebar() -> None:
+def test_a_tap_on_the_road_opens_and_closes_the_sidebar() -> None:
+  """design/onroad.html: no menu tile; the road, anywhere that isn't a button or card, toggles the menu either way."""
   pytest.importorskip("openpilot.cereal.messaging", reason="needs openpilot's messaging library (a device or full build)")
   from openpilot.selfdrive.ui.tandem.onroad.view import EssentialsOnroad
   view = EssentialsOnroad.__new__(EssentialsOnroad)
   view._display, view._overlay, toggled = DriveDisplay(), Mock(), Mock()
   view._click_callback = toggled
   view._overlay.on_control.return_value = False
-  for x, closes in ((0, False), (560, True)):   # closed: the view starts at the screen's edge; open: right of the sidebar
+  for x, closes in ((0, True), (560, True)):   # closed: the view starts at the screen's edge; open: right of the sidebar
     toggled.reset_mock()
     view._rect = rl.Rectangle(x, 0, 2160 - x, 1080)
     view._handle_mouse_release(SimpleNamespace(x=1200, y=400))
@@ -318,7 +319,7 @@ def test_a_tap_on_the_road_closes_the_open_sidebar() -> None:
 
 
 def test_the_tap_that_opens_the_sidebar_goes_no_further(monkeypatch: pytest.MonkeyPatch) -> None:
-  """The sidebar appears in the same frame as the menu tile's tap: that tap mustn't also press its bookmark button."""
+  """The sidebar appears in the same frame as the road tap that opens it: that tap mustn't also press its clip button."""
   pytest.importorskip("openpilot.cereal.messaging", reason="needs openpilot's messaging library (a device or full build)")
   from openpilot.system.ui.lib.application import gui_app
   from openpilot.selfdrive.ui.tandem.onroad.view import EssentialsOnroad
@@ -352,7 +353,7 @@ def test_reverse_gear_shows_its_words_alone_as_on_release(monkeypatch: pytest.Mo
   """Release showed only "Reverse Gear" over the rear view: no speed, speed limit sign, driver monitor tile or bar."""
   state = DriveDisplay(bar=BarState(engaged=False, set_speed=0), alert=DrivingAlert(alerts.REVERSE, "Reverse\nGear"), posted="25",
                        monitor=1.0)
-  overlay = OnroadOverlay(lambda: state, Mock(), Mock(), Mock(), Mock())
+  overlay = OnroadOverlay(lambda: state, Mock(), Mock(), Mock())
   draw_alert, render_bar = Mock(), Mock()
   widgets = {name: Mock() for name in ("draw_speed", "draw_speed_limit", "draw_driver_monitor")}
   monkeypatch.setattr(alerts, "draw_alert", draw_alert)
