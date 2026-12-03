@@ -246,11 +246,13 @@ def test_the_path_style_reaches_the_renderer(monkeypatch: pytest.MonkeyPatch) ->
   pytest.importorskip("openpilot.cereal.messaging", reason="needs openpilot's messaging library (a device or full build)")
   from openpilot.selfdrive.ui.tandem.onroad.view import EssentialsOnroad
   from openpilot.starpilot.ui.onroad_customization import default_document
-  from openpilot.starpilot.ui.onroad_state import OnroadState
+  from openpilot.starpilot.ui.onroad_state import OnroadState, SpeedLimitObservation
   customization = default_document()
   customization["roadColors"]["large"] = {"pathMode": "color", "path": "#5AAAF880"}
   view = EssentialsOnroad.__new__(EssentialsOnroad)
-  view._prepared, view._native, view._display, view._dev = True, replace(OnroadState(), customization=customization), DriveDisplay(), None
+  native = replace(OnroadState(True, True, 20.0, 80.0, SpeedLimitObservation()), customization=customization)
+  view._prepared, view._native, view._display, view._dev = True, native, DriveDisplay(), None
+  view._rect = rl.Rectangle(0, 0, 2160, 1080)   # the menu closed
   view._overlay, view._strip_rect, view._safely = Mock(), Mock(return_value=None), Mock()
   view.render_camera_model_layer = Mock()   # type: ignore[method-assign]
   for name in ("begin_scissor_mode", "end_scissor_mode"):
@@ -268,7 +270,7 @@ def test_the_lead_is_placed_and_tagged_in_place_of_starpilots_path_markers() -> 
   view = EssentialsOnroad.__new__(EssentialsOnroad)
   view.model_renderer = Renderer()   # type: ignore[assignment]
   view._failed, view._native, view._lead_tag_on = set(), None, True
-  view._lead_display = (True, 1, None)   # Lead Car Tag on (_update_lead): any mode but Off asks for text
+  view._lead_display = (True, 1, False)   # Lead Car Tag on (_update_lead): any mode but Off asks for text, in feet
   view._draw_lead_tag = Mock()   # type: ignore[method-assign]
   one = SimpleNamespace(present=True, dRel=30.0, yRel=0.0, vRel=0.0, vLead=20.0)
   radar = SimpleNamespace(leadOne=one, leadTwo=SimpleNamespace(present=False, dRel=0.0, yRel=0.0))
@@ -326,6 +328,7 @@ def test_the_tap_that_opens_the_sidebar_goes_no_further(monkeypatch: pytest.Monk
   view = EssentialsOnroad.__new__(EssentialsOnroad)
   view._display, toggled = DriveDisplay(), Mock()
   view._click_callback = toggled
+  view._rect = rl.Rectangle(0, 0, 2160, 1080)   # the menu closed: the view starts at the screen's edge
   monkeypatch.setattr(gui_app, "_mouse_events", [SimpleNamespace(left_released=True)])
   view._menu()
   assert toggled.called and gui_app.mouse_events == []

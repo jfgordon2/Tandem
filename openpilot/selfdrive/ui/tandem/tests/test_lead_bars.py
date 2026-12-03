@@ -130,7 +130,8 @@ def test_the_stop_line_follows_starpilots_rules_wherever_openpilot_controls_spee
   """Shown regardless of StarPilot's lead marker setting, and committed while conditional mode has accepted a stop."""
   pytest.importorskip("openpilot.cereal.messaging", reason="needs openpilot's messaging library (a device or full build)")
   from dataclasses import replace
-  from openpilot.starpilot.ui.onroad_state import OnroadState
-  markers = L.stop_markers(OnroadState())
+  from openpilot.starpilot.ui.onroad_state import OnroadState, SpeedLimitObservation
+  state = OnroadState(True, True, 20.0, 80.0, SpeedLimitObservation())
+  markers = L.stop_markers(state)
   assert markers.indicator and not markers.stop_committed and not markers.lateral_active
-  assert L.stop_markers(replace(OnroadState(), force_stop=True)).stop_committed
+  assert L.stop_markers(replace(state, force_stop=True)).stop_committed
