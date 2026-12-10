@@ -708,8 +708,10 @@ Help steer tests of `test_tandem.py`, the catalog-mechanics tests of `test_trans
   `application.py`'s new `_load_font`, so Tandem dropped its `raylib_extra.cc` edit and rebuilt `_raylib_extra.so`, and
   `_load_face` now calls `_load_font` (the release is no longer limited to Tandem's Inter). `font_fallback` gained a
   switched-language test; `KEEP_FONT` still skips it. `ui.py` sets `device.defer_ignition_wake` from StarPilot's own
-  UI choice, beside Tandem's input line. mapd took upstream's road-matching changes; `clock_retry.patch` still applies
-  but waits on a rebuild of the program (README › After a merge).
+  UI choice, beside Tandem's input line. mapd took upstream's road-matching changes and `clock_retry.patch` applied
+  cleanly. Without a container that runs ARM64, the program was rebuilt with StarPilot's packager (Go 1.25.1) cross-compiling
+  on Ubuntu 24.04 with `gcc-aarch64-linux-gnu` and `zlib1g-dev:arm64`, in place of `build.sh`'s container; mapd's Go
+  tests pass on the host. Not yet run on the device.
 
 ## Following `testing` (until 2026-11-23)
 
