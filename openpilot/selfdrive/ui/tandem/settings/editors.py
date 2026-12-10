@@ -54,8 +54,8 @@ class BigStepper(Stepper):
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
     minus_rect, _, plus_rect = self._parts()
-    self._direction = -1 if rl.check_collision_point_rec(mouse_pos, minus_rect) else (
-      1 if rl.check_collision_point_rec(mouse_pos, plus_rect) else 0)
+    self._direction = -1 if rl.check_collision_point_rec(rl.Vector2(mouse_pos.x, mouse_pos.y), minus_rect) else (
+      1 if rl.check_collision_point_rec(rl.Vector2(mouse_pos.x, mouse_pos.y), plus_rect) else 0)
     self._repeat_at = rl.get_time() + self.REPEAT_DELAY if self._direction else None
     self._repeated = False
 

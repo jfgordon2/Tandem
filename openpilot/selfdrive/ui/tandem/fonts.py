@@ -42,7 +42,7 @@ def font(face: Face) -> rl.Font:
   filename = font_file(face)
   if filename not in _loaded:
     with as_file(FONT_DIR) as path:
-      loaded = rl.load_font((path / filename).as_posix())
+      loaded = rl.load_font((path / filename).as_posix())  # type: ignore[attr-defined]  # raylib_nb's stubs omit it
     rl.gen_texture_mipmaps(loaded.texture)
     rl.set_texture_filter(loaded.texture, rl.TextureFilter.TEXTURE_FILTER_TRILINEAR)
     _loaded[filename] = loaded
@@ -57,7 +57,7 @@ def covers(face: Face, text: str) -> bool:
   key = (str(face), text)
   if key not in _covered:
     loaded = font(face)
-    _covered[key] = all(loaded.glyphs[rl.get_glyph_index(loaded, ord(c))].value == ord(c) for c in text)
+    _covered[key] = all(loaded.glyphs[rl.get_glyph_index(loaded, ord(c))].value == ord(c) for c in text)  # type: ignore[attr-defined]
   return _covered[key]
 
 
