@@ -49,13 +49,12 @@ Tandem merges StarPilot 7's releases (`stable`, which replaced the `StarPilot` b
 
 | File | Integration |
 | --- | --- |
-| `openpilot/system/ui/lib/application.py` | `KEEP_FONT = False` and an empty `TEXT_SHAPERS` list. `font_fallback` skips the language-wide Noto fallback while `KEEP_FONT` is set, and the `rl.draw_text_ex` wrapper runs `TEXT_SHAPERS` over the text. Tandem sets both only while drawing its own text (`draw._own_font`) and restores them afterward. Inter Medium and SemiBold load on demand with Tandem enabled. Inter Regular, Bold, Unifont and the current fallback are ready at startup. |
+| `openpilot/system/ui/lib/application.py` | `KEEP_FONT = False` and an empty `TEXT_SHAPERS` list. `font_fallback` skips the language-wide Noto fallback while `KEEP_FONT` is set, and the `rl.draw_text_ex` wrapper runs `TEXT_SHAPERS` over the text. Tandem sets both only while drawing its own text (`draw._own_font`) and restores them afterward. With Tandem enabled, `_load_fonts` puts Inter Medium and SemiBold in `_deferred_faces`, and `font()` loads one through `_load_face` (upstream's `_load_font`) on first use. Inter Regular, Bold, Unifont and the current fallback are ready at startup. |
 | `openpilot/system/ui/lib/text_measure.py` | `measure_text_cached` runs `TEXT_SHAPERS` too, so measuring matches drawing. |
 | `openpilot/system/ui/widgets/inputbox.py` | The font getter defaults to the native face for draw, measure, and cursor placement. The release keyboard overrides it with the Tandem face. |
 | `openpilot/selfdrive/ui/ui.py` | `select_ui(...)` is wrapped in `screens.ui_selection(..., BIG_UI)`, which returns StarPilot's choice unchanged unless Tandem's screens are on, and then openpilot's layout with the reason logged. One line after `star = ...` sets `star, controllers` from `screens.star_input(layout, BIG_UI)` when StarPilot's own app isn't running: StarPilot's session for input only (`star_input.py`) and its controller runtime, so wheel buttons, favorites, controllers and Android Auto taps work on Tandem's screens; it gives `(None, None)` without Tandem's screens. `tests/test_star_input.py` fails when a merge changes what the session's input methods need. |
 | `openpilot/selfdrive/ui/layouts/main.py` | `Sidebar`, `SIDEBAR_WIDTH`, `HomeLayout`, `SettingsLayout` and `AugmentedRoadView` are imported from `screens.py` under those names, so every call stays upstream's; each gives openpilot's widget when its switch is off. Before drawing, a view whose class has `requires_full_view` (Tandem's onroad view, for a critical alert) can close the sidebar through its existing visibility setter. |
-| `openpilot/starpilot/ui/native/raylib_extra.cc`, `_raylib_extra.so` | Exposes a native method to release the CPU copy of a font's glyph images, keeping its atlas and text metrics. Tandem calls it for Inter only. The Linux/ARM64 build is bundled. |
-| `prebuilt.json` | Records the matching inventory after validating the rebuilt device artifact. |
+| `prebuilt.json` | StarPilot's receipt for its prebuilt files. It covers almost every tracked file, Tandem's included, so every merge or change to a protected file refreshes it with `python3 openpilot/common/prebuilt_manifest.py .`; a device's fast update checks it. |
 | `openpilot/selfdrive/ui/onroad/augmented_road_view.py` | The stock HUD is prepared by default. Tandem's camera view passes `stock_hud=False` to keep unused Inter faces and assets out of the driving HUD. |
 | `openpilot/selfdrive/ui/layouts/sidebar.py` | Tandem's sidebar passes `stock_text=False` to use its own fonts. The native sidebar initializes its normal fonts as before. |
 | `openpilot/system/manager/process_config.py` | The automatic uploader uses Tandem’s release Off, Parked and Always predicate. Missing preferences and the recovery switches leave the process on its native schedule. Network policy remains in the uploader. |
@@ -73,11 +72,9 @@ Tandem merges StarPilot 7's releases (`stable`, which replaced the `StarPilot` b
 | `mapd_repo/cereal/gps.go` (and a new test beside it), `openpilot/starpilot/maps/provider/mapd`, `manifest.json` | Tandem's `starpilot/tandem/mapd/clock_retry.patch`. StarPilot's mapd shadow dates each GPS fix from a pair of clock reads and drops every cached fix when the pair is interrupted, which on a busy device happens about twice a minute and blanks the road; the patch re-reads an interrupted pair (up to four times) instead. StarPilot 7.0.3 keeps the current road through crossings itself, so Tandem's own fix for that was dropped. The program is rebuilt from the patched source with StarPilot's own packager by `starpilot/tandem/mapd/build.sh`. Unlike the other entries this changes upstream's behavior on every screen: mapd has no switch to hang it on. |
 | `openpilot/common/vendor_manifest.py`, `tools/vendor/tests/test_manifest.py` | The source check no longer refuses a tracked file named `AGENTS.md` (it still refuses `.gitmodules`), so a device can install a branch that keeps Tandem's `AGENTS.md`. A dependency's own `AGENTS.md` stays out through its `exclude` list in `upstream-sync.json`. The tests check that `AGENTS.md` is allowed and `.gitmodules` refused. A device running a build with upstream's check refuses this branch until it's installed once by hand. |
 
-**After a merge:** run `python3 selfdrive/ui/tandem/tools/workflow_policy.py`. For each workflow it names, review its triggers, permissions and commands in Tandem's repository, gate it if it would write here, add or update its note in `workflow-policy.json`, then record it with `--update`. If StarPilot changed `raylib_extra.cc` or its `_raylib_extra.so`, keep upstream's versions, add Tandem's
-`release_font_glyph_images` method to the source again, rebuild the extension on a parked comma with
-`tools/build_raylib_extra.sh` (AGNOS, ARM64; its header says how), and refresh
-`prebuilt.json` with StarPilot's receipt tool; until then Tandem skips the glyph release (`application.py` checks for
-the method). Map removal uses names StarPilot's map owner and tile writer don't publish; `tests/test_map_removal_contract.py`
+**After a merge:** run `python3 selfdrive/ui/tandem/tools/workflow_policy.py`. For each workflow it names, review its triggers, permissions and commands in Tandem's repository, gate it if it would write here, add or update its note in `workflow-policy.json`, then record it with `--update`. StarPilot 7.1.0 ships `release_font_glyph_images` in its own raylib extension and releases every font's glyph images in
+`application.py`'s `_load_font`, so Tandem no longer edits `raylib_extra.cc` or rebuilds `_raylib_extra.so`: keep
+upstream's versions. Map removal uses names StarPilot's map owner and tile writer don't publish; `tests/test_map_removal_contract.py`
 fails when a merge renames one. If a merge changes `mapd_repo/` or `openpilot/starpilot/maps/provider/`, keep
 upstream's versions (both the source and the program), then run `starpilot/tandem/mapd/build.sh`: it reapplies
 `clock_retry.patch` and rebuilds the program and manifest in a Linux ARM64 container with StarPilot's packager. Refresh
@@ -87,7 +84,7 @@ source; StarPilot's launch check refuses a mismatched program, and then no map d
 
 **Font atlases:** `openpilot/selfdrive/assets/.gitignore` ignores `fonts/*.fnt` and `fonts/*.png`, left from StarPilot 6's generator. Tandem's own atlases are committed with `git add -f` rather than by editing that file; once tracked, git keeps them. After rebuilding an atlas, `git add -f` it again.
 
-StarPilot 7’s raylib binding retains glyph images for TTF fonts. Tandem defers Medium and SemiBold and releases the Inter glyph bitmaps after loading the atlas. Boot measurements with both changes are pending.
+StarPilot 7.1.0 releases every font's CPU glyph images after loading its atlas (`_load_font`). Tandem also defers Medium and SemiBold. Boot measurements with both changes are pending.
 
 ## Where the code differs from the mocks
 
