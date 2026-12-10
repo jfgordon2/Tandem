@@ -88,8 +88,8 @@ def _pin(tip: rl.Vector2, color: rl.Color) -> None:
   r = T.px(17)
   head = rl.Vector2(tip.x, tip.y - T.px(28))
   rl.draw_circle_v(head, r, color)
-  rl.draw_triangle(rl.Vector2(tip.x, tip.y), rl.Vector2(head.x + r * 0.87, head.y + r * 0.5), rl.Vector2(head.x - r * 0.87, head.y + r * 0.5),
-                   color)
+  left, right = rl.Vector2(head.x - r * 0.87, head.y + r * 0.5), rl.Vector2(head.x + r * 0.87, head.y + r * 0.5)
+  rl.draw_triangle(rl.Vector2(tip.x, tip.y), right, left, color)  # type: ignore[attr-defined]  # raylib_nb's stubs omit it
 
 
 def draw_route_map(rect: rl.Rectangle, plan: RoutePlan | None, status: str) -> None:

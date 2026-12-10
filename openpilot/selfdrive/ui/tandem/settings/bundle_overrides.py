@@ -151,7 +151,7 @@ class StripPicker(Component):
             for i, k in enumerate(self._keys)]
 
   def _hit(self, pos: MousePos) -> str | None:
-    return next((k for k, cell in self._cells(self._rect) if rl.check_collision_point_rec(pos, cell)), None)
+    return next((k for k, cell in self._cells(self._rect) if rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), cell)), None)
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
     self._pressed = self._hit(mouse_pos)

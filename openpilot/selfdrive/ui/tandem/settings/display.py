@@ -378,7 +378,7 @@ class PathStylePicker(Component):
     return max(T.px(120), min(T.px(214), room)) if self._rect.height > 0 else T.px(214)
 
   def _hit(self, pos: MousePos) -> int | None:
-    return next((i for i, r in enumerate(self._cards()) if rl.check_collision_point_rec(pos, r)), None)
+    return next((i for i, r in enumerate(self._cards()) if rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), r)), None)
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
     self._pressed = self._hit(mouse_pos)
@@ -440,7 +440,7 @@ class SignalThumb:
       if image.width > 0 and image.height > 0:
         box = figure_bounds(path)
         if box is not None:   # StarPilot 7's raylib has no image_alpha_crop
-          rl.image_crop(image, rl.Rectangle(*box))
+          rl.image_crop(image, rl.Rectangle(*box))  # type: ignore[attr-defined]  # raylib_nb's stubs omit it
         texture = rl.load_texture_from_image(image)
         if texture.id:
           rl.set_texture_filter(texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
@@ -504,7 +504,7 @@ class SignalPicker(Component):
     return [rl.Rectangle(self._rect.x + i * (w + self.GAP), y, w, self._card_h()) for i in range(n)]
 
   def _hit(self, pos: MousePos) -> int | None:
-    return next((i for i, r in enumerate(self._cards()) if rl.check_collision_point_rec(pos, r)), None)
+    return next((i for i, r in enumerate(self._cards()) if rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), r)), None)
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
     self._pressed = self._hit(mouse_pos)

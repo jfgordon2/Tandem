@@ -82,7 +82,7 @@ class TurnSignalRenderer:
 
   @staticmethod
   def _load(path: Path) -> Any:
-    texture = rl.load_texture(str(path))
+    texture = rl.load_texture(str(path))  # type: ignore[attr-defined]  # raylib_nb's stubs omit it
     if not texture.id:
       return None
     rl.set_texture_filter(texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)

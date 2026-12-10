@@ -1,13 +1,13 @@
 {
-  "reviewed": "2026-11-30",
+  "reviewed": "2026-12-10",
   "files": {
     ".github/workflows/auto_pr_review.yaml": {
       "sha256": "ddabda51dc739237359a11590f104a68a10239bbac8f8d071fde9b1ae31e49de",
       "review": "PR target-branch check, and a step that closes PRs aimed at testing. Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed. The check is gated to commaai/openpilot and the closing step to StarPilotHQ/StarPilot."
     },
     ".github/workflows/diff_report.yaml": {
-      "sha256": "de20379ced1b7ab02107c009bc3cf702756fa1b9a6d04c31b943b3cf9dcc44ec",
-      "review": "Posts tests.yaml's result summary on PRs (pull-requests:write). Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed. With no PR event it has nothing to report."
+      "sha256": "391b68b9ad2bfd2d3ffccaa312eda37b43ad68ef111adc48d5c3fa7cf2d0eb99",
+      "review": "Posts tests.yaml's process replay summary on PRs (pull-requests:write), now through openpilot/tools/lib/pr_comment.py read from the PR's base commit. Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed. With no PR event it has nothing to report."
     },
     ".github/workflows/docs.yaml": {
       "sha256": "53188701c0ef2b1b09e25a604a43470c308a62b8154e12dce5e1af682a0b60e0",
@@ -54,12 +54,12 @@
       "review": "Tandem's own monthly/manual routing-data build and publication (release's, with development's paths), pinned to the trigger commit. Read-only review job; contents:write only for the build and publish jobs, gated to jfgordon2/Tandem. valhalla pushes only review unless marked [routing-build-check]. Schedules run from the default branch, so this copy builds once this branch is release."
     },
     ".github/workflows/tests.yaml": {
-      "sha256": "b4078bae02c1d62bd3b93c3441283cff8f2c3f6311a0f275f7c4d730c04a25f3",
-      "review": "CI (contents:read), calling the phone-bridge check. Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed. Its artifact pushes stay gated to commaai/openpilot master."
+      "sha256": "57cbb967ca89a9e0b96f50cfd5e954a0642f8da2843d63dfcc7ff7927ae6ce4b",
+      "review": "CI (contents:read), calling the phone-bridge check. Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed. Its artifact pushes stay gated to commaai/openpilot master. Its custom pytest shards install a hash-pinned comma-deps-raylib wheel into the runner's temp folder."
     },
     ".github/workflows/ui_preview.yaml": {
-      "sha256": "7488d53081396600d2c41cb4ee9e8a291e71ded27c4c126a3bef0706cf5ec2b0",
-      "review": "UI screenshots for PRs. Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed."
+      "sha256": "918ae4090a9df1685a44a33b4fb197a76d4bb7f918dc39f0ee9b95db63644709",
+      "review": "UI screenshots for PRs, commented through openpilot/tools/lib/pr_comment.py from the PR's base commit (pull-requests:write). Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed."
     }
   }
 }

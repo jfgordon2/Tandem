@@ -5,7 +5,10 @@ import queue
 import time
 import signal
 import sys
+import numpy as np
+
 from openpilot.starpilot.ui.raylib import rl
+from openpilot.starpilot.ui.render_target import load_render_target
 import threading
 import platform
 import subprocess
@@ -97,7 +100,8 @@ ASSETS_DIR = files("openpilot.selfdrive").joinpath("assets")
 FONT_DIR = ASSETS_DIR.joinpath("fonts")
 KEEP_FONT = False  # Tandem opts out of language-wide fallback only while drawing its own text
 TEXT_SHAPERS: list[Callable[[str], str]] = []  # Tandem: what to draw for a line, e.g. Arabic joined and right to left
-EXTRA_FONT_CHARS = "–‑✓×°§•X⚙✕◀▶✔⌫⇧␣○●↳çêüñ–‑✓×°§•€£¥"
+EXTRA_FONT_CHARS = "–‑✓×°§•X⚙✕◀▶✔⌫⇧␣○●↳çêüñ€£¥²·—’“”…→−"
+_BASE_FONT_CHARS = frozenset(map(chr, range(32, 127))) | frozenset(EXTRA_FONT_CHARS)
 NOTO_FONTS = {
   "ja": "NotoSansCJKjp-Regular.otf",
   "ko": "NotoSansCJKkr-Regular.otf",
@@ -133,10 +137,18 @@ class TextAlignmentVertical(IntEnum):
 
 
 def font_fallback(font: rl.Font) -> rl.Font:
-  """Use a Noto fallback for languages not covered by Inter."""
-  if multilang.requires_font_fallback() and not KEEP_FONT:
+  """Use a fallback atlas for CJK/Thai or languages switched past startup."""
+  if (multilang.requires_font_fallback() or gui_app.needs_language_fallback()) and not KEEP_FONT:
     return gui_app.fallback_font()
   return font
+
+
+def _po_chars(language: str) -> set[str]:
+  chars = set(_BASE_FONT_CHARS)
+  po_path = TRANSLATIONS_DIR.joinpath(f"app_{language}.po")
+  if po_path.is_file():
+    chars.update(po_path.read_text(encoding="utf-8"))
+  return chars
 
 
 class MousePos(NamedTuple):
@@ -243,6 +255,8 @@ class GuiApplication:
 
     self._fonts: dict[FontWeight, rl.Font] = {}
     self._deferred_faces: dict[FontWeight, list[int]] = {}
+    self._font_language: str = multilang.language
+    self._language_needs_fallback: bool = False
     self._fallback_fonts: dict[str, rl.Font] = {}
     self._font_chars: set[str] = set()
     self._width = width if width is not None else GuiApplication._default_width()
@@ -408,7 +422,7 @@ class GuiApplication:
       self._load_fonts()
       self._patch_text_functions()
       self._patch_scissor_mode()
-      if BURN_IN_MODE and self._burn_in_shader is None:
+      if BURN_IN_MODE and self._burn_in_shader is None and not getattr(getattr(rl, "cpu", None), "software", False):
         self._burn_in_shader = rl.load_shader_from_memory(BURN_IN_VERTEX_SHADER, BURN_IN_FRAGMENT_SHADER)
 
       if not PC:
@@ -633,14 +647,7 @@ class GuiApplication:
         self._ffmpeg_proc.terminate()
         self._ffmpeg_proc.wait()
 
-  def close(self):
-    if not rl.is_window_ready():
-      return
-
-    for cleanup in tuple(self._render_prepare.values()):
-      cleanup()
-    self._render_prepare.clear()
-
+  def unload_assets(self) -> None:
     for texture in self._textures.values():
       rl.unload_texture(texture)
     self._textures = {}
@@ -651,6 +658,18 @@ class GuiApplication:
     for font in self._fallback_fonts.values():
       rl.unload_font(font)
     self._fallback_fonts = {}
+    self._font_chars = set()
+    self._language_needs_fallback = False
+
+  def close(self):
+    if not rl.is_window_ready():
+      return
+
+    for cleanup in tuple(self._render_prepare.values()):
+      cleanup()
+    self._render_prepare.clear()
+
+    self.unload_assets()
 
     if self._render_texture is not None:
       rl.unload_render_texture(self._render_texture)
@@ -675,7 +694,7 @@ class GuiApplication:
   def last_mouse_event(self) -> MouseEvent:
     return self._last_mouse_event
 
-  def render(self, before_frame: Callable[[], None] | None = None):
+  def render(self, before_frame: Callable[[], None] | None = None, *, after_present: Callable[[], None] | None = None):
     try:
       if self._profile_render_frames > 0:
         import cProfile
@@ -776,6 +795,14 @@ class GuiApplication:
             else:
               rl.draw_texture_pro(texture, src_rect, dst_rect, rl.Vector2(0, 0), 0.0, rl.WHITE)
 
+        if BURN_IN_MODE and getattr(getattr(rl, 'cpu', None), 'software', False):
+          rl.cpu.target_raylib()
+          screen = rl.cpu.screen()
+          intensity = screen[:, :, 2].astype(np.int16)
+          screen[:, :, 0] = np.minimum(2 * intensity, 255)
+          screen[:, :, 1] = np.minimum(510 - 2 * intensity, 255)
+          screen[:, :, 2] = 0
+
         if self._dim_alpha:
           rl.draw_rectangle(0, 0, self._scaled_width, self._scaled_height, rl.Color(0, 0, 0, self._dim_alpha))
 
@@ -789,6 +816,8 @@ class GuiApplication:
           self._draw_grid()
 
         rl.end_drawing()
+        if after_present is not None:
+          after_present()
         if collect_timing:
           present_end = time.monotonic()
           present_cpu_end = time.thread_time()
@@ -799,7 +828,7 @@ class GuiApplication:
           )
 
         if RECORD and self._render_texture is not None and self._ffmpeg_queue is not None:
-          image = rl.load_image_from_texture(self._render_texture.texture)
+          image = load_render_target(self._render_texture)
           data_size = image.width * image.height * 4
           data = image.to_bytes(data_size)
           self._ffmpeg_queue.put(data)  # Async write via background thread
@@ -823,20 +852,32 @@ class GuiApplication:
     return self._fonts[font_weight]
 
   @property
+  def loaded_fonts(self) -> dict[FontWeight, rl.Font]:
+    return dict(self._fonts)
+
+  def needs_language_fallback(self) -> bool:
+    if not self._fonts:
+      return False
+    language = multilang.language
+    if language != self._font_language:
+      self._font_language = language
+      self._language_needs_fallback = (
+        language not in FONT_FALLBACK_LANGUAGES and not (_po_chars(language) <= self._font_chars)
+      )
+    return self._language_needs_fallback
+
+  @property
   def font_chars(self) -> set[str]:
     return self._font_chars
 
   def fallback_font(self) -> rl.Font:
     language = multilang.language
     if language not in self._fallback_fonts:
-      chars = set(map(chr, range(32, 127))) | set(EXTRA_FONT_CHARS)
-      chars.update(TRANSLATIONS_DIR.joinpath(f"app_{language}.po").read_text(encoding="utf-8"))
-      codepoints = sorted(map(ord, chars))
-      with as_file(FONT_DIR) as fspath:
-        font = rl.load_font_ex((fspath / NOTO_FONTS[language]).as_posix(), 48,
-                               codepoints, len(codepoints))
-      rl.gen_texture_mipmaps(font.texture)
-      rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_TRILINEAR)
+      codepoints = sorted(map(ord, _po_chars(language)))
+      font_file = NOTO_FONTS.get(language, FontWeight.NORMAL)
+      font = self._load_font(font_file, 48, codepoints)
+      if self._fallback_fonts:
+        rl.rl_draw_render_batch_active()
       for previous in self._fallback_fonts.values():
         rl.unload_font(previous)
       self._fallback_fonts.clear()
@@ -851,39 +892,40 @@ class GuiApplication:
   def height(self):
     return self._height
 
+  def _load_font(self, filename: str, size: int, codepoints: list[int], *, trilinear: bool = True) -> rl.Font:
+    with as_file(FONT_DIR) as fspath:
+      font = rl.load_font_ex((fspath / filename).as_posix(), size, codepoints, len(codepoints))
+    if trilinear:
+      rl.gen_texture_mipmaps(font.texture)
+      rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_TRILINEAR)
+    rl.release_font_glyph_images(font)
+    return font
+
   def _load_fonts(self):
-    base_chars = set(map(chr, range(32, 127))) | set(EXTRA_FONT_CHARS)
-    unifont_chars = set(base_chars)
-    for language, code in multilang.languages.items():
+    self._font_language = multilang.language
+    self._language_needs_fallback = False
+    base_chars = set(_BASE_FONT_CHARS) if self._font_language in FONT_FALLBACK_LANGUAGES else _po_chars(self._font_language)
+    unifont_chars = set(_BASE_FONT_CHARS)
+    for language in multilang.languages:
       unifont_chars.update(language)
-      if code not in FONT_FALLBACK_LANGUAGES:
-        base_chars.update(TRANSLATIONS_DIR.joinpath(f"app_{code}.po").read_text(encoding="utf-8"))
 
     self._font_chars = base_chars
     from openpilot.starpilot.tandem.font_loading import defer_inter
     defer = defer_inter(BIG_UI)
-    codepoints = sorted(map(ord, base_chars))
+    base_codepoints = sorted(map(ord, base_chars))
+    unifont_codepoints = sorted(map(ord, unifont_chars))
     for weight in FontWeight:
-      chars = sorted(map(ord, unifont_chars)) if weight == FontWeight.UNIFONT else codepoints
+      codepoints = unifont_codepoints if weight == FontWeight.UNIFONT else base_codepoints
       if defer and weight in (FontWeight.MEDIUM, FontWeight.SEMI_BOLD):
-        self._deferred_faces[weight] = chars
+        self._deferred_faces[weight] = codepoints
       else:
-        self._load_face(weight, chars)
+        self._load_face(weight, codepoints)
     if multilang.requires_font_fallback():
       self.fallback_font()
 
   def _load_face(self, weight: FontWeight, codepoints: list[int]) -> None:
-    with as_file(FONT_DIR) as fspath:
-      font = rl.load_font_ex((fspath / weight).as_posix(), 16 if weight == FontWeight.UNIFONT else 200,
-                             codepoints, len(codepoints))
-    if weight != FontWeight.UNIFONT:
-      rl.gen_texture_mipmaps(font.texture)
-      rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_TRILINEAR)
-      from openpilot.starpilot.tandem.font_loading import defer_inter
-      release_images = getattr(rl, "release_font_glyph_images", None)
-      if release_images is not None and defer_inter(BIG_UI):
-        release_images(font)
-    self._fonts[weight] = font
+    unifont = weight == FontWeight.UNIFONT
+    self._fonts[weight] = self._load_font(weight, 16 if unifont else 200, codepoints, trilinear=not unifont)
 
   def _patch_text_functions(self):
     # Wrap raylib text APIs to apply a global text size scale so our px sizes match Qt

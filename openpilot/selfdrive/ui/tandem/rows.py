@@ -176,10 +176,10 @@ class SettingRow(Component):
     return None if body - w - T.px(16) >= T.px(STACK_LABEL) else (w, h)
 
   def _on_control(self, pos: MousePos) -> bool:
-    return self._control_hit_rect is not None and rl.check_collision_point_rec(pos, self._control_hit_rect)
+    return self._control_hit_rect is not None and rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), self._control_hit_rect)
 
   def _on_link(self, pos: MousePos) -> bool:
-    return self._link_rect is not None and rl.check_collision_point_rec(pos, self._link_rect)
+    return self._link_rect is not None and rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), self._link_rect)
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
     self._press_on_control = self._on_control(mouse_pos)
@@ -470,7 +470,7 @@ class OptionList(Component):
 
   def _row_at(self, pos: MousePos) -> int | None:
     index = int((pos.y - self._rect.y - self._offset) // self._row_height)
-    return index if 0 <= index < len(self._options) and rl.check_collision_point_rec(pos, self._rect) else None
+    return index if 0 <= index < len(self._options) and rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), self._rect) else None
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
     self._pressed_row = self._row_at(mouse_pos)

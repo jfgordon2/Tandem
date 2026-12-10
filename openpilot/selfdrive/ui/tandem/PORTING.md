@@ -703,6 +703,15 @@ Help steer tests of `test_tandem.py`, the catalog-mechanics tests of `test_trans
   screens, which have nowhere to show detector alerts yet. Tandem's controller runtime now passes the vehicle, messages and
   Tesla speed and keyed-favorite actions as StarPilot's `ui.py` does. The fallback font gained StarPilot's new Simplified
   Chinese text.
+- 2026-12-10 merge of `stable` at StarPilot 7.1.0 and its first backports (`8809f9fd`, 303 commits from 7.0.3): no new
+  AGNOS. StarPilot now ships `release_font_glyph_images` in its own raylib extension and calls it for every font in
+  `application.py`'s new `_load_font`, so Tandem dropped its `raylib_extra.cc` edit and rebuilt `_raylib_extra.so`, and
+  `_load_face` now calls `_load_font` (the release is no longer limited to Tandem's Inter). `font_fallback` gained a
+  switched-language test; `KEEP_FONT` still skips it. `ui.py` sets `device.defer_ignition_wake` from StarPilot's own
+  UI choice, beside Tandem's input line. mapd took upstream's road-matching changes and `clock_retry.patch` applied
+  cleanly. Without a container that runs ARM64, the program was rebuilt with StarPilot's packager (Go 1.25.1) cross-compiling
+  on Ubuntu 24.04 with `gcc-aarch64-linux-gnu` and `zlib1g-dev:arm64`, in place of `build.sh`'s container; mapd's Go
+  tests pass on the host. Not yet run on the device.
 
 ## Following `testing` (until 2026-11-23)
 
