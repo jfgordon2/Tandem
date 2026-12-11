@@ -655,6 +655,7 @@ class GuiApplication:
     for font in self._fonts.values():
       rl.unload_font(font)
     self._fonts = {}
+    self._deferred_faces = {}  # Tandem: a deferred face isn't loaded after its fonts are unloaded
     for font in self._fallback_fonts.values():
       rl.unload_font(font)
     self._fallback_fonts = {}

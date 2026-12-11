@@ -705,7 +705,7 @@ Help steer tests of `test_tandem.py`, the catalog-mechanics tests of `test_trans
   Chinese text.
 - 2026-12-10 merge of `stable` at StarPilot 7.1.0 and its first backports (`8809f9fd`, 303 commits from 7.0.3): no new
   AGNOS. StarPilot now ships `release_font_glyph_images` in its own raylib extension and calls it for every font in
-  `application.py`'s new `_load_font`, so Tandem dropped its `raylib_extra.cc` edit and rebuilt `_raylib_extra.so`, and
+  `application.py`'s new `_load_font`, so Tandem dropped its `raylib_extra.cc` edit and took upstream's `_raylib_extra.so` unchanged, and
   `_load_face` now calls `_load_font` (the release is no longer limited to Tandem's Inter). `font_fallback` gained a
   switched-language test; `KEEP_FONT` still skips it. `ui.py` sets `device.defer_ignition_wake` from StarPilot's own
   UI choice, beside Tandem's input line. mapd took upstream's road-matching changes and `clock_retry.patch` applied

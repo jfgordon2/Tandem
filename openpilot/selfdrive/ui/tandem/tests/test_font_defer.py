@@ -31,6 +31,17 @@ def test_medium_and_semibold_load_on_first_request(monkeypatch: pytest.MonkeyPat
   assert loaded.call_count == 4
 
 
+
+def test_unloading_assets_forgets_deferred_faces(monkeypatch: pytest.MonkeyPatch) -> None:
+  """A face deferred before the fonts were unloaded doesn't load afterward, outside any reload."""
+  monkeypatch.setattr(app.rl, "unload_texture", Mock())
+  monkeypatch.setattr(app.rl, "unload_font", Mock())
+  owner = object.__new__(type(app.gui_app))
+  owner._textures, owner._fonts, owner._fallback_fonts = {}, {app.FontWeight.NORMAL: object()}, {}
+  owner._deferred_faces = {app.FontWeight.MEDIUM: [65]}
+  owner.unload_assets()
+  assert owner._deferred_faces == {}
+
 @pytest.mark.parametrize(("weight", "size", "trilinear"), [
   (app.FontWeight.NORMAL, 200, True),
   (app.FontWeight.MEDIUM, 200, True),
