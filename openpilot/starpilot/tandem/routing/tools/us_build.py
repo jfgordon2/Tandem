@@ -21,12 +21,17 @@ REGIONS = dict(STATES)
 PACIFIC = {"AS": (-172, -16, -167, -10), "GU": (143, 12, 146, 14), "MP": (143, 14, 147, 22)}
 
 
+def geofabrik(parent: str, slug: str, suffix: str) -> str:
+  """Geofabrik keeps each region in its own folder, e.g. north-america/us/puerto-rico/puerto-rico-YYMMDD.osm.pbf."""
+  return f"https://download.geofabrik.de/{parent}/{slug}/{slug}{suffix}"
+
+
 def territory_polygons(output):
   """Split the American Oceania extract footprint into its named island groups."""
   from shapely.geometry import box
   path = output / "sources/american-oceania.poly"
   if not path.exists():
-    with urllib.request.urlopen("https://download.geofabrik.de/australia-oceania/american-oceania.poly", timeout=60) as response:
+    with urllib.request.urlopen(geofabrik("australia-oceania", "american-oceania", ".poly"), timeout=60) as response:
       path.write_bytes(response.read(1024 * 1024))
   shape = states.polygon(path)
   result = {}
@@ -58,14 +63,14 @@ def build_us(output: Path, snapshot: str, identity: str, base_url: str, *, concu
   if (output / "packages/catalog.json").exists():
     raise C.RoutingError("bundle_exists")
   source = output / "sources" / f"us-{snapshot}.osm.pbf"
-  origin = sources.fetch(f"https://download.geofabrik.de/north-america/us-{snapshot}.osm.pbf", source)
+  origin = sources.fetch(geofabrik("north-america", "us", f"-{snapshot}.osm.pbf"), source)
   pacific_path = output / "sources" / f"american-oceania-{snapshot}.osm.pbf"
-  pacific = sources.fetch(f"https://download.geofabrik.de/australia-oceania/american-oceania-{snapshot}.osm.pbf", pacific_path)
+  pacific = sources.fetch(geofabrik("australia-oceania", "american-oceania", f"-{snapshot}.osm.pbf"), pacific_path)
   inputs = [(source, origin), (pacific_path, pacific)]
   # The mainland US extract excludes these Caribbean territories.
   for slug in ("puerto-rico", "us-virgin-islands"):
     path = output / "sources" / f"{slug}-{snapshot}.osm.pbf"
-    receipt = sources.fetch(f"https://download.geofabrik.de/north-america/us/{slug}-{snapshot}.osm.pbf", path)
+    receipt = sources.fetch(geofabrik("north-america/us", slug, f"-{snapshot}.osm.pbf"), path)
     inputs.append((path, receipt))
   regions = territory_polygons(output)
   for code, title in sorted(REGIONS.items()):
@@ -74,7 +79,7 @@ def build_us(output: Path, snapshot: str, identity: str, base_url: str, *, concu
     slug = {"VI": "us-virgin-islands"}.get(code, title.lower().replace(" ", "-"))
     path = output / "sources" / f"{slug}.poly"
     if not path.exists():
-      with urllib.request.urlopen(f"https://download.geofabrik.de/north-america/us/{slug}.poly", timeout=60) as response:
+      with urllib.request.urlopen(geofabrik("north-america/us", slug, ".poly"), timeout=60) as response:
         raw = response.read(1024 * 1024 + 1)
       if len(raw) > 1024 * 1024:
         raise C.RoutingError("data_incompatible")
