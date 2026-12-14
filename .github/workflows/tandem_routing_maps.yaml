@@ -22,10 +22,11 @@ on:
     branches: [valhalla]
     paths:
       - .github/workflows/tandem_routing_maps.yaml
-      - starpilot/tandem/routing/tools/**
-      - starpilot/tandem/tests/test_routing_publication.py
-      - selfdrive/ui/tandem/tools/workflow_policy.py
-      - selfdrive/ui/tandem/tools/workflow-policy.json
+      - openpilot/starpilot/tandem/routing/tools/**
+      - openpilot/starpilot/tandem/tests/test_routing_publication.py
+      - openpilot/starpilot/tandem/tests/test_routing_hosted.py
+      - openpilot/selfdrive/ui/tandem/tools/workflow_policy.py
+      - openpilot/selfdrive/ui/tandem/tools/workflow-policy.json
 
 permissions:
   contents: read
@@ -45,19 +46,19 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Check reviewed workflow policy
-        run: python3 selfdrive/ui/tandem/tools/workflow_policy.py
+        run: python3 openpilot/selfdrive/ui/tandem/tools/workflow_policy.py
       - name: Check maintainer script syntax
         run: |
-          python3 -m compileall -q starpilot/tandem/routing/tools
-          bash -n starpilot/tandem/routing/tools/monthly_bootstrap.sh
+          python3 -m compileall -q openpilot/starpilot/tandem/routing/tools
+          bash -n openpilot/starpilot/tandem/routing/tools/monthly_bootstrap.sh
       - name: Record hosted resources
         run: >-
           python3 -m openpilot.starpilot.tandem.routing.tools.hosted
-          --out selfdrive/ui/tandem/tools/out/monthly/resources.json
+          --out openpilot/selfdrive/ui/tandem/tools/out/monthly/resources.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: monthly-map-resources
-          path: selfdrive/ui/tandem/tools/out/monthly/resources.json
+          path: openpilot/selfdrive/ui/tandem/tools/out/monthly/resources.json
           retention-days: 7
           overwrite: true
 
@@ -85,18 +86,18 @@ jobs:
         id: commit
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Check reviewed workflow policy
-        run: python3 selfdrive/ui/tandem/tools/workflow_policy.py
+        run: python3 openpilot/selfdrive/ui/tandem/tools/workflow_policy.py
       - name: Reclaim disposable hosted scratch space
         run: >-
           python3 -m openpilot.starpilot.tandem.routing.tools.hosted
           --prepare --out "$RUNNER_TEMP/runner-resources.json"
       - name: Install pinned off-device tools
-        run: bash starpilot/tandem/routing/tools/monthly_bootstrap.sh "$RUNNER_TEMP/tandem-maps"
+        run: bash openpilot/starpilot/tandem/routing/tools/monthly_bootstrap.sh "$RUNNER_TEMP/tandem-maps"
       - name: Test release gates
         run: >-
           "$RUNNER_TEMP/tandem-maps/venv/bin/python" -m pytest -q -c /dev/null
-          --confcutdir=starpilot/tandem starpilot/tandem/tests/test_routing_publication.py
-          starpilot/tandem/tests/test_routing_hosted.py
+          --confcutdir=openpilot/starpilot/tandem openpilot/starpilot/tandem/tests/test_routing_publication.py
+          openpilot/starpilot/tandem/tests/test_routing_hosted.py
       - name: Build, check all regions and stage immutable drafts
         run: >-
           "$RUNNER_TEMP/tandem-maps/venv/bin/python" -u
@@ -133,7 +134,7 @@ jobs:
           ref: ${{ needs.build.outputs.commit || github.sha }}
           persist-credentials: false
       - name: Check reviewed workflow policy
-        run: python3 selfdrive/ui/tandem/tools/workflow_policy.py
+        run: python3 openpilot/selfdrive/ui/tandem/tools/workflow_policy.py
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         if: inputs.staged_tag == ''
         with:
@@ -149,7 +150,7 @@ jobs:
           gh release download "$STAGED_TAG" --repo "$GITHUB_REPOSITORY" \
             --pattern publication.json --dir "$RUNNER_TEMP/publication-plan"
       - name: Install pinned verification tools
-        run: bash starpilot/tandem/routing/tools/monthly_bootstrap.sh "$RUNNER_TEMP/tandem-maps"
+        run: bash openpilot/starpilot/tandem/routing/tools/monthly_bootstrap.sh "$RUNNER_TEMP/tandem-maps"
       - name: Publish checked assets, smoke-test public downloads and promote catalog
         run: |
           set -euo pipefail

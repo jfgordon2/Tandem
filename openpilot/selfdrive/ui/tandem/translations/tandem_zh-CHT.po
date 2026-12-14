@@ -1,0 +1,7435 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh-CHT\n"
+"Plural-Forms: nplurals=1; plural=(0);\n"
+"X-Source: Tandem (selfdrive/ui/tandem/tools/translations.py)\n"
+
+#: controls.py:200
+#: settings/android_auto.py:148
+#: settings/navigation.py:52
+msgid "On"
+msgstr "開啟"
+
+#: controls.py:200
+#: controls.py:203
+#: settings/android_auto.py:147
+msgid "Off"
+msgstr "關閉"
+
+#: controls.py:325
+msgid "RECOMMENDED"
+msgstr "建議"
+
+#: controls.py:628
+#: settings/tuner.py:32
+msgid "Default"
+msgstr "預設"
+
+#: dates.py:17
+msgctxt "clock: 24-hour for a 24-hour clock"
+msgid "12-hour"
+msgstr "24-hour"
+
+#: dates.py:13
+msgctxt "month"
+msgid "Jan"
+msgstr "1月"
+
+#: dates.py:13
+msgctxt "month"
+msgid "Feb"
+msgstr "2月"
+
+#: dates.py:13
+msgctxt "month"
+msgid "Mar"
+msgstr "3月"
+
+#: dates.py:13
+msgctxt "month"
+msgid "Apr"
+msgstr "4月"
+
+#: dates.py:14
+msgctxt "month"
+msgid "May"
+msgstr "5月"
+
+#: dates.py:14
+msgctxt "month"
+msgid "Jun"
+msgstr "6月"
+
+#: dates.py:14
+msgctxt "month"
+msgid "Jul"
+msgstr "7月"
+
+#: dates.py:14
+msgctxt "month"
+msgid "Aug"
+msgstr "8月"
+
+#: dates.py:15
+msgctxt "month"
+msgid "Sep"
+msgstr "9月"
+
+#: dates.py:15
+msgctxt "month"
+msgid "Oct"
+msgstr "10月"
+
+#: dates.py:15
+msgctxt "month"
+msgid "Nov"
+msgstr "11月"
+
+#: dates.py:15
+msgctxt "month"
+msgid "Dec"
+msgstr "12月"
+
+#: dates.py:18
+msgctxt "clock"
+msgid "AM"
+msgstr "上午"
+
+#: dates.py:18
+msgctxt "clock"
+msgid "PM"
+msgstr "下午"
+
+#: dates.py:27
+#, python-brace-format
+msgctxt "date: month, day"
+msgid "{} {}"
+msgstr "{0}{1}日"
+
+#: dates.py:36
+#, python-brace-format
+msgctxt "date: month, day, year"
+msgid "{} {}, {}"
+msgstr "{2}年{0}{1}日"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: destinations.py:492
+msgid "Road data still supplies speed limits"
+msgstr "速限仍來自道路資料"
+
+#: destinations.py:218
+#: settings/search.py:301
+msgid "Search"
+msgstr "搜尋"
+
+#: destinations.py:358
+#: home.py:133
+msgid "Where to?"
+msgstr "要去哪裡？"
+
+#: destinations.py:219
+msgid "Say a place or an address. Tap the mic when you're done."
+msgstr "請說出地點或地址，說完後點選麥克風。"
+
+#: destinations.py:231
+msgid "Offline maps"
+msgstr "離線地圖"
+
+#: destinations.py:253
+#: settings/network_test.py:121
+msgid "Start"
+msgstr "開始"
+
+#: destinations.py:365
+msgid "Offline maps ready"
+msgstr "離線地圖已就緒"
+
+#: destinations.py:423
+msgid "Search needs the public Mapbox key · see Settings › Driving › Speed & Steering › Navigation"
+msgstr "搜尋需要 Mapbox 公開金鑰 · 請前往設定 › 駕駛 › 速度與轉向 › 導航"
+
+#: destinations.py:480
+msgid "Arrive"
+msgstr "抵達"
+
+#: destinations.py:480
+msgid "Time"
+msgstr "時間"
+
+#: destinations.py:480
+msgid "Distance"
+msgstr "距離"
+
+#: destinations.py:495
+msgid "Slows ahead of turns on the route"
+msgstr "在路線彎道前減速"
+
+#: destinations.py:166
+msgid "Search for a place or address"
+msgstr "搜尋地點或地址"
+
+#: destinations.py:233
+msgid "Turns and speed follow the route automatically while navigating"
+msgstr "導航時自動依路線調整轉向與速度"
+
+#: destinations.py:257
+#: settings/maps.py:239
+msgid "Choose regions"
+msgstr "選擇地區"
+
+#: destinations.py:387
+msgid "RECENT"
+msgstr "最近"
+
+#: destinations.py:229
+msgid "Add favorite"
+msgstr "新增收藏"
+
+#: destinations.py:229
+msgid "Search for a place"
+msgstr "搜尋地點"
+
+#: destinations.py:380
+msgid "ON A ROUTE"
+msgstr "正在導航"
+
+#: destinations.py:381
+#, python-brace-format
+msgid "To {}"
+msgstr "前往{}"
+
+#: destinations.py:384
+msgid "FAVORITES"
+msgstr "收藏"
+
+#: destinations.py:394
+msgid "Places you navigate to show up here."
+msgstr "導航過的地點會顯示在這裡。"
+
+#: destinations.py:426
+msgid "Type a place or address"
+msgstr "輸入地點或地址"
+
+#: destinations.py:426
+#, python-brace-format
+msgid "Results show as you type, from {} letters"
+msgstr "輸入至少{}個字元後即時顯示結果"
+
+#: destinations.py:223
+#: settings/navigation.py:57
+msgid "Home"
+msgstr "住家"
+
+#: destinations.py:223
+msgid "Set Home"
+msgstr "設定住家地址"
+
+#: destinations.py:224
+msgid "Search for your home address"
+msgstr "搜尋住家地址"
+
+#: destinations.py:226
+#: settings/navigation.py:58
+msgid "Work"
+msgstr "公司"
+
+#: destinations.py:226
+msgid "Set Work"
+msgstr "設定公司地址"
+
+#: destinations.py:227
+msgid "Search for your work address"
+msgstr "搜尋公司地址"
+
+#: destinations.py:382
+#: onroad/layers.py:120
+msgid "End route"
+msgstr "結束路線"
+
+#: drivercamera.py:19
+msgid "Sit as you do to drive. The box should follow your face."
+msgstr "請以駕駛時的姿勢坐好，方框應跟隨您的臉部。"
+
+#: drivercamera.py:53
+msgid "Face found · driver monitoring can see you"
+msgstr "已偵測到臉部 · 駕駛監控可看清您"
+
+#: drivercamera.py:53
+msgid "Looking for your face"
+msgstr "正在尋找您的臉部"
+
+#: drivercamera.py:44
+msgid "Starting the camera…"
+msgstr "正在啟動攝影機…"
+
+#: forecast.py:38
+#: forecast.py:38
+#: onroad/status.py:291
+msgid "Fog"
+msgstr "霧"
+
+#: forecast.py:39
+#: forecast.py:41
+#: forecast.py:44
+msgid "Light rain"
+msgstr "小雨"
+
+#: forecast.py:39
+#: forecast.py:39
+msgid "Drizzle"
+msgstr "毛毛雨"
+
+#: forecast.py:40
+#: forecast.py:40
+msgid "Freezing drizzle"
+msgstr "凍毛毛雨"
+
+#: forecast.py:41
+#: onroad/status.py:288
+msgid "Rain"
+msgstr "雨"
+
+#: forecast.py:41
+#: forecast.py:44
+#: onroad/status.py:289
+msgid "Heavy rain"
+msgstr "大雨"
+
+#: forecast.py:42
+#: forecast.py:42
+msgid "Freezing rain"
+msgstr "凍雨"
+
+#: forecast.py:43
+msgid "Light snow"
+msgstr "小雪"
+
+#: forecast.py:43
+#: onroad/status.py:290
+msgid "Snow"
+msgstr "雪"
+
+#: forecast.py:43
+#: forecast.py:45
+msgid "Heavy snow"
+msgstr "大雪"
+
+#: forecast.py:43
+msgid "Fine, icy snow"
+msgstr "細冰雪"
+
+#: forecast.py:44
+msgid "Rain showers"
+msgstr "陣雨"
+
+#: forecast.py:45
+msgid "Light snow flurries"
+msgstr "小陣雪"
+
+#: forecast.py:46
+msgid "Thunderstorm"
+msgstr "雷雨"
+
+#: forecast.py:46
+#: forecast.py:46
+msgid "Storm with hail"
+msgstr "伴隨冰雹的風暴"
+
+#: forecast.py:51
+msgid "Sunny"
+msgstr "晴"
+
+#: forecast.py:51
+msgid "Clear"
+msgstr "晴朗"
+
+#: forecast.py:51
+msgid "Mostly sunny"
+msgstr "大致晴朗"
+
+#: forecast.py:51
+msgid "Mostly clear"
+msgstr "大致無雲"
+
+#: forecast.py:51
+#: forecast.py:51
+msgid "Partly cloudy"
+msgstr "局部多雲"
+
+#: forecast.py:52
+#: forecast.py:52
+msgid "Cloudy"
+msgstr "陰"
+
+#: forecast.py:177
+#, python-brace-format
+msgid "{} in {} min"
+msgstr "{1}分鐘後{0}"
+
+#: forecast.py:178
+#: forecast.py:354
+#, python-brace-format
+msgid "{} until {}"
+msgstr "{}，持續至{}"
+
+#: forecast.py:360
+msgid "No rain or snow ahead"
+msgstr "暫無雨雪預報"
+
+#: forecast.py:356
+#, python-brace-format
+msgid "{} from {}"
+msgstr "{1}起{0}"
+
+#: forecast.py:356
+#, python-brace-format
+msgid " to {}"
+msgstr "至{}"
+
+#: home.py:34
+msgid "READY"
+msgstr "就緒"
+
+#: home.py:154
+#: home_alerts.py:161
+msgid "Update ready"
+msgstr "更新已就緒"
+
+#: home.py:154
+#: settings/search.py:25
+#: settings/search.py:232
+msgid "Software"
+msgstr "軟體"
+
+#: home.py:160
+#: settings/software.py:108
+msgid "Restart to install"
+msgstr "重新啟動以安裝"
+
+#: home.py:33
+msgid "NEEDS ATTENTION"
+msgstr "需要處理"
+
+#: home.py:33
+#, python-brace-format
+msgid "Check {} alert"
+msgid_plural "Check {} alerts"
+msgstr[0] "查看{}則警報"
+
+#: home.py:34
+msgid "Press cruise to engage"
+msgstr "按巡航按鈕啟用"
+
+#: home.py:34
+msgid "Start the car to drive"
+msgstr "啟動車輛後即可駕駛"
+
+#: home.py:77
+#, python-brace-format
+msgid "Forecast · updated {}"
+msgstr "預報 · 更新於{}"
+
+#: home.py:136
+msgid "Notes"
+msgstr "說明"
+
+#: home.py:162
+#, python-brace-format
+msgid "Up to date · {}"
+msgstr "已是最新 · {}"
+
+#: home.py:162
+#: settings/software.py:86
+msgid "Up to date"
+msgstr "已是最新"
+
+#: home.py:133
+msgid "Home · Work · Recent"
+msgstr "住家 · 公司 · 最近"
+
+#: home_alerts.py:23
+msgid "Cooling down"
+msgstr "正在冷卻"
+
+#: home_alerts.py:24
+msgid "Connect soon"
+msgstr "請儘快連網"
+
+#: home_alerts.py:25
+msgid "Needs a connection"
+msgstr "需要連網"
+
+#: home_alerts.py:26
+msgid "Update failed"
+msgstr "更新失敗"
+
+#: home_alerts.py:27
+msgid "Chestnut not found"
+msgstr "找不到 Chestnut"
+
+#: home_alerts.py:28
+msgid "Chestnut too hot"
+msgstr "Chestnut 溫度過高"
+
+#: home_alerts.py:29
+msgid "Chestnut unavailable"
+msgstr "Chestnut 無法使用"
+
+#: home_alerts.py:30
+msgid "Chestnut update failed"
+msgstr "Chestnut 更新失敗"
+
+#: home_alerts.py:31
+msgid "Chestnut link is slow"
+msgstr "Chestnut 連線速度慢"
+
+#: home_alerts.py:32
+msgid "Not registered"
+msgstr "未註冊"
+
+#: home_alerts.py:33
+msgid "Car not recognized"
+msgstr "未辨識車輛"
+
+#: home_alerts.py:34
+msgid "Device mount changed"
+msgstr "裝置安裝位置已變更"
+
+#: home_alerts.py:35
+msgid "Driver camera can't see well"
+msgstr "駕駛攝影機視野不佳"
+
+#: home_alerts.py:36
+msgid "Excessive actuation"
+msgstr "過度控制"
+
+#: home_alerts.py:162
+msgid "Restart and update"
+msgstr "重新啟動並更新"
+
+#: home_alerts.py:188
+msgid "Automatic installation is scheduled while parked."
+msgstr "已排定在停車時自動安裝。"
+
+#: home_alerts.py:121
+#, python-brace-format
+msgid "{} alert"
+msgid_plural "{} alerts"
+msgstr[0] "{}則警報"
+
+#: home_alerts.py:122
+msgid "openpilot may not start until these are sorted out"
+msgstr "解決這些問題後 openpilot 才可能啟動"
+
+#: home_layout.py:22
+#: settings/speed_steering.py:28
+#: settings/tuner.py:63
+msgid "Sport"
+msgstr "運動"
+
+#: home_layout.py:22
+#: settings/display.py:48
+#: settings/display.py:39
+msgid "Standard"
+msgstr "標準"
+
+#: home_layout.py:22
+#: settings/speed_steering.py:28
+#: settings/tuner.py:62
+msgid "Relaxed"
+msgstr "舒適"
+
+#: home_layout.py:28
+#, python-brace-format
+msgid "{} style"
+msgstr "{}風格"
+
+#: home_layout.py:30
+#: settings/speed_steering.py:223
+msgid "Matching speed limits"
+msgstr "正在依速限調整"
+
+#: home_layout.py:37
+#, python-brace-format
+msgid "{} style · {} · {}"
+msgstr "{}風格 · {} · {}"
+
+#: home_layout.py:31
+#: settings/speed_steering.py:223
+msgid "Showing speed limits"
+msgstr "正在顯示速限"
+
+#: home_layout.py:31
+#: settings/speed_steering.py:223
+msgid "Speed limits off"
+msgstr "速限已關閉"
+
+#: home_layout.py:35
+#: settings/speed_steering.py:219
+msgid "Auto lane change"
+msgstr "自動變換車道"
+
+#: home_layout.py:35
+#: settings/speed_steering.py:219
+msgid "Nudge to change lanes"
+msgstr "輕推方向盤變換車道"
+
+#: home_layout.py:91
+msgid "Acknowledge excessive actuation"
+msgstr "確認過度控制警報"
+
+#: home_layout.py:92
+msgid "Snooze update"
+msgstr "延後更新"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: keyboard.py:44
+msgid "ABC"
+msgstr "ABC"
+
+#: keyboard.py:44
+msgid "space"
+msgstr "空白"
+
+#: keyboard.py:129
+#: map_keys.py:73
+#: routing_status.py:9
+msgid "Done"
+msgstr "完成"
+
+#: keyboard.py:130
+#: voice.py:196
+msgid "Speak now. Tap the mic when you're done."
+msgstr "請開始說話，說完後點選麥克風。"
+
+#: keyboard.py:135
+#: overlays.py:174
+#: settings/bluetooth_tab.py:259
+msgid "Cancel"
+msgstr "取消"
+
+#: map_keys.py:45
+msgid "The keys stay on this device. Search and routes work as soon as they're saved."
+msgstr "金鑰只儲存在此裝置上。儲存後即可搜尋與規劃路線。"
+
+#: map_keys.py:23
+msgid "Make a Mapbox account"
+msgstr "建立 Mapbox 帳號"
+
+#: map_keys.py:23
+msgid "At account.mapbox.com. The free tier covers personal driving."
+msgstr "前往 account.mapbox.com。免費方案可滿足個人駕駛需求。"
+
+#: map_keys.py:24
+msgid "Copy the public token"
+msgstr "複製公開權杖"
+
+#: map_keys.py:24
+msgid "Under Access tokens, the Default public token, which starts with pk. A secret token isn't needed."
+msgstr "在 Access tokens 下找到以 pk. 開頭的 Default public token。不需要私密權杖。"
+
+#: map_keys.py:25
+msgid "Open Galaxy"
+msgstr "開啟 Galaxy"
+
+#: map_keys.py:25
+msgid "On this device: Device › This Device › Remote Access › Set Up, then open its link on your phone."
+msgstr "在此裝置上前往裝置 › 此裝置 › 遠端存取 › 設定，再用手機開啟連結。"
+
+#: map_keys.py:26
+msgid "Paste it while parked"
+msgstr "停車時貼上"
+
+#: map_keys.py:26
+msgid "In Galaxy: Navigation › Setup › Mapbox key. A Google key goes there too."
+msgstr "在 Galaxy 中：Navigation › Setup › Mapbox key。Google 金鑰也填在這裡。"
+
+#: map_keys.py:39
+msgid "Not added · needed for place search and routes"
+msgstr "尚未新增 · 搜尋地點與規劃路線需要金鑰"
+
+#: map_keys.py:72
+msgid "Add a map key"
+msgstr "新增地圖金鑰"
+
+#: map_keys.py:72
+msgid "Mapbox finds places and plans routes. Google is optional, for traffic."
+msgstr "Mapbox 負責搜尋地點和規劃路線。Google 可選用，用於路況。"
+
+#: map_keys.py:38
+msgid "Mapbox and Google added"
+msgstr "已新增 Mapbox 和 Google"
+
+#: map_keys.py:38
+msgid "Mapbox added · Google optional"
+msgstr "已新增 Mapbox · Google 可選用"
+
+#: onroad/binding.py:23
+msgid "map"
+msgstr "地圖"
+
+#: onroad/binding.py:24
+msgid "dashboard"
+msgstr "儀表板"
+
+#: onroad/binding.py:25
+msgid "camera"
+msgstr "鏡頭"
+
+#: onroad/binding.py:26
+msgid "online maps"
+msgstr "線上地圖"
+
+#: onroad/binding.py:76
+msgid "speed limit source"
+msgstr "速限來源"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:101
+msgid "idle"
+msgstr "待命"
+
+#: onroad/developer.py:102
+#: onroad/developer.py:157
+msgid "none"
+msgstr "無"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:106
+msgid "0.0 m/s²"
+msgstr "0.0 m/s²"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:107
+msgid "0.00 s"
+msgstr "0.00 s"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:60
+msgid "accel"
+msgstr "加速度"
+
+#: onroad/developer.py:60
+msgid "Acceleration now"
+msgstr "目前加速度"
+
+#. Requested acceleration, not a desire; short label in Developer View. Machine draft, needs native review.
+#: onroad/developer.py:61
+msgid "want"
+msgstr "目標"
+
+#: onroad/developer.py:61
+msgid "Acceleration openpilot asks for"
+msgstr "openpilot 要求的加速度"
+
+#. Lateral acceleration, not latitude; short label in Developer View. Machine draft, needs native review.
+#: onroad/developer.py:62
+msgid "lat"
+msgstr "橫向"
+
+#: onroad/developer.py:62
+msgid "Lateral acceleration"
+msgstr "橫向加速度"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:63
+msgid "delay"
+msgstr "延遲"
+
+#: onroad/developer.py:63
+msgid "Steering delay"
+msgstr "轉向延遲"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:64
+msgid "steer"
+msgstr "轉向"
+
+#: onroad/developer.py:64
+msgid "Steering wheel angle"
+msgstr "方向盤角度"
+
+#: onroad/developer.py:65
+msgid "torque"
+msgstr "扭力"
+
+#: onroad/developer.py:65
+msgid "Steering torque used"
+msgstr "使用的轉向扭力"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:66
+msgid "ratio"
+msgstr "傳動比"
+
+#: onroad/developer.py:66
+msgid "Steer ratio"
+msgstr "轉向比"
+
+#: onroad/developer.py:152
+msgid "Lead"
+msgstr "前車"
+
+#: onroad/developer.py:166
+#: settings/search.py:25
+#: settings/window.py:31
+msgid "Device"
+msgstr "裝置"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/developer.py:170
+msgid "FPS"
+msgstr "FPS"
+
+#: onroad/developer.py:171
+msgid "Controls"
+msgstr "控制"
+
+#: onroad/developer.py:172
+msgid "curve spd"
+msgstr "彎道速度"
+
+#: onroad/developer.py:173
+msgid "limit src"
+msgstr "速限來源"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
+#, python-brace-format
+msgid "{} m"
+msgstr "{} m"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
+#, python-brace-format
+msgid "{} ft"
+msgstr "{} ft"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:268
+#: onroad/developer.py:311
+#: onroad/lead.py:161
+#, python-brace-format
+msgid "{} s"
+msgstr "{} s"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:293
+#: settings/ram.py:32
+#: settings/storage.py:105
+#, python-brace-format
+msgid "{} GB"
+msgstr "{} GB"
+
+#: onroad/developer.py:298
+#, python-brace-format
+msgid "active · {} {}"
+msgstr "運作中 · {} {}"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:309
+#, python-brace-format
+msgid "{} m/s²"
+msgstr "{} m/s²"
+
+#: onroad/developer.py:155
+msgid "distance"
+msgstr "距離"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:155
+msgid "gap"
+msgstr "時距"
+
+#: onroad/developer.py:156
+msgid "rel speed"
+msgstr "相對速度"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:157
+msgid "source"
+msgstr "來源"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/developer.py:167
+msgid "CPU"
+msgstr "CPU"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/developer.py:168
+msgid "GPU"
+msgstr "GPU"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/developer.py:169
+#: settings/ram.py:121
+#: settings/ram.py:111
+msgid "RAM"
+msgstr "RAM"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:269
+msgid "radar"
+msgstr "雷達"
+
+#: onroad/developer.py:269
+msgid "vision"
+msgstr "視覺辨識"
+
+#: onroad/extras.py:105
+msgid "Loading model"
+msgstr "正在載入模型"
+
+#: onroad/extras.py:106
+msgid "Big model"
+msgstr "大型模型"
+
+#: onroad/extras.py:107
+msgid "Big model failed"
+msgstr "大型模型失敗"
+
+#: onroad/extras.py:108
+msgid "Small model in use"
+msgstr "正在使用小型模型"
+
+#: onroad/layers.py:500
+msgid "Help steer"
+msgstr "請協助轉向"
+
+#: onroad/layers.py:500
+msgid "Steering is at its limit for this curve"
+msgstr "轉向已達此彎道的極限"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/layers.py:171
+msgid "MAX"
+msgstr "MAX"
+
+#: onroad/layers.py:202
+msgid "ARRIVE"
+msgstr "抵達"
+
+#: onroad/layers.py:203
+msgid "LEFT"
+msgstr "剩餘"
+
+#: onroad/layers.py:585
+#, python-brace-format
+msgid "New limit {}"
+msgstr "新速限{}"
+
+#: onroad/layers.py:586
+msgid "Slow down"
+msgstr "減速"
+
+#: onroad/layers.py:586
+msgid "Speed up"
+msgstr "加速"
+
+#: onroad/layers.py:587
+#, python-brace-format
+msgid "{} to {} {}?"
+msgstr "{}至{} {}？"
+
+#: onroad/layers.py:588
+#, python-brace-format
+msgid "From {} · ignored in {} s"
+msgstr "來源：{} · {}秒後忽略"
+
+#: onroad/layers.py:558
+#: settings/speed_steering.py:29
+msgid "Match"
+msgstr "依速限調整"
+
+#: onroad/layers.py:560
+msgid "Ignore"
+msgstr "忽略"
+
+#. Unit notation; keep as written.
+#: onroad/state.py:113
+#, python-brace-format
+msgid "{} km"
+msgstr "{} km"
+
+#. Unit notation; keep as written.
+#: onroad/state.py:113
+#, python-brace-format
+msgid "{} mi"
+msgstr "{} mi"
+
+#: onroad/state.py:114
+#, python-brace-format
+msgid "{} min · {}"
+msgstr "{}分鐘 · {}"
+
+#: onroad/status.py:126
+#: onroad/status.py:131
+msgid "Stopped"
+msgstr "已停車"
+
+#: onroad/status.py:126
+msgid "Stopping"
+msgstr "正在停車"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:208
+#: onroad/status.py:210
+msgid "Recalculating route"
+msgstr "正在重新計算路線"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:208
+msgid "Finding route"
+msgstr "正在尋找路線"
+
+#: onroad/status.py:100
+#: onroad/status.py:112
+msgid "Steering paused"
+msgstr "轉向已暫停"
+
+#: onroad/status.py:114
+msgid "Speed control paused"
+msgstr "速度控制已暫停"
+
+#: onroad/status.py:119
+msgid "Lane change blocked"
+msgstr "無法變換車道"
+
+#: onroad/status.py:124
+#: onroad/status.py:154
+msgid "Light is green"
+msgstr "綠燈已亮"
+
+#: onroad/status.py:133
+msgid "Slowing for curve"
+msgstr "正為彎道減速"
+
+#: onroad/status.py:135
+msgid "Slowing for turn"
+msgstr "正為轉彎減速"
+
+#: onroad/status.py:138
+msgid "Turning left"
+msgstr "正在左轉"
+
+#: onroad/status.py:142
+msgid "Slowing for traffic"
+msgstr "正因車流減速"
+
+#: onroad/status.py:144
+#, python-brace-format
+msgid "Matching limit {}"
+msgstr "正依速限{}調整"
+
+#: onroad/status.py:146
+msgid "Coasting"
+msgstr "正在滑行"
+
+#: onroad/status.py:152
+#, python-brace-format
+msgid "{} · longer gap"
+msgstr "{} · 增加車距"
+
+#: onroad/status.py:156
+msgid "Car ahead moved"
+msgstr "前車已起步"
+
+#: onroad/status.py:158
+msgid "Ready · tap resume"
+msgstr "就緒 · 按恢復按鈕"
+
+#: onroad/status.py:160
+msgid "Steering only"
+msgstr "僅控制轉向"
+
+#: onroad/status.py:166
+#, python-brace-format
+msgid "Low on RAM · {}% used"
+msgstr "記憶體不足 · 已用 {}%"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:212
+msgid "Waiting for GPS"
+msgstr "正在等待 GPS"
+
+#: onroad/status.py:121
+#, python-brace-format
+msgid "Changing lanes {}"
+msgstr "正在向{}變換車道"
+
+#: onroad/status.py:128
+#, python-brace-format
+msgid "{} for stop sign"
+msgstr "{}，前方為停車標誌"
+
+#: onroad/status.py:140
+msgid "Turning right"
+msgstr "正在右轉"
+
+#: onroad/status.py:148
+msgid "Pulse & glide · gliding"
+msgstr "加速與滑行 · 正在滑行"
+
+#: onroad/status.py:148
+msgid "Pulse & glide"
+msgstr "加速與滑行"
+
+#: onroad/status.py:106
+msgid "Steering paused for signal"
+msgstr "轉向因方向燈暫停"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:220
+msgid "Using offline maps"
+msgstr "正在使用離線地圖"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:220
+msgid "Using online maps"
+msgstr "正在使用線上地圖"
+
+#: onroad/status.py:108
+msgid "Steering paused after turn"
+msgstr "轉彎後轉向暫停"
+
+#: onroad/status.py:131
+msgid "Stopping ahead"
+msgstr "前方即將停車"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:224
+msgid "Offline maps unavailable"
+msgstr "離線地圖無法使用"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:224
+#: routing_status.py:37
+msgid "Route unavailable"
+msgstr "路線無法使用"
+
+#: onroad/status.py:110
+#, python-brace-format
+msgid "Steering paused · under {} {}"
+msgstr "轉向暫停 · 低於{} {}"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "St"
+msgstr "St"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Ave"
+msgstr "Ave"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Rd"
+msgstr "Rd"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Blvd"
+msgstr "Blvd"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Dr"
+msgstr "Dr"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Ln"
+msgstr "Ln"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Ct"
+msgstr "Ct"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Pl"
+msgstr "Pl"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Ter"
+msgstr "Ter"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Pkwy"
+msgstr "Pkwy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Hwy"
+msgstr "Hwy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Expy"
+msgstr "Expy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Fwy"
+msgstr "Fwy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Cir"
+msgstr "Cir"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Trl"
+msgstr "Trl"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Sq"
+msgstr "Sq"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Xing"
+msgstr "Xing"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Tpke"
+msgstr "Tpke"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Hts"
+msgstr "Hts"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Ctr"
+msgstr "Ctr"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Plz"
+msgstr "Plz"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Pt"
+msgstr "Pt"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Mtn"
+msgstr "Mtn"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Jct"
+msgstr "Jct"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Cres"
+msgstr "Cres"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Aly"
+msgstr "Aly"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Cswy"
+msgstr "Cswy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Byp"
+msgstr "Byp"
+
+#: onroad/turn_signals.py:22
+msgid "Jumping frog"
+msgstr "跳躍青蛙"
+
+#: onroad/turn_signals.py:22
+msgid "Pouncing cat"
+msgstr "撲跳小貓"
+
+#: onroad/turn_signals.py:22
+msgid "Bouncing ball"
+msgstr "彈跳小球"
+
+#: onroad/turn_signals.py:23
+msgid "Unicorn rider"
+msgstr "獨角獸騎士"
+
+#: places.py:153
+msgid "Searching…"
+msgstr "正在搜尋…"
+
+#: places.py:153
+msgid "Looking up places"
+msgstr "正在尋找地點"
+
+#: places.py:155
+msgid "Search unavailable"
+msgstr "無法搜尋"
+
+#: places.py:157
+msgid "Nothing found"
+msgstr "找不到結果"
+
+#: places.py:157
+msgid "Try a different place or address"
+msgstr "請嘗試其他地點或地址"
+
+#: ram.py:44
+msgid "Driving model"
+msgstr "駕駛模型"
+
+#: ram.py:45
+msgid "Driver monitoring model"
+msgstr "駕駛人監控模型"
+
+#: ram.py:46
+msgid "This screen"
+msgstr "此螢幕"
+
+#: ram.py:47
+msgid "Driving decisions"
+msgstr "駕駛決策"
+
+#: ram.py:48
+msgid "Steering and speed control"
+msgstr "轉向與速度控制"
+
+#: ram.py:49
+msgid "Speed planning"
+msgstr "速度規劃"
+
+#: ram.py:50
+msgid "Radar"
+msgstr "雷達"
+
+#: ram.py:51
+msgid "Position and heading"
+msgstr "位置與方向"
+
+#: ram.py:52
+msgid "Car calibration"
+msgstr "車輛校正"
+
+#: ram.py:53
+msgid "Camera calibration"
+msgstr "鏡頭校正"
+
+#: ram.py:54
+msgid "Cameras"
+msgstr "鏡頭"
+
+#: ram.py:55
+msgid "Video recording"
+msgstr "影片錄製"
+
+#: ram.py:56
+msgid "Drive logging"
+msgstr "行車紀錄"
+
+#: ram.py:57
+#: settings/search.py:197
+#: settings/storage.py:182
+msgid "Uploads"
+msgstr "上傳"
+
+#: ram.py:58
+#: ram.py:59
+#: ram.py:69
+msgid "Remote access"
+msgstr "遠端存取"
+
+#: ram.py:60
+msgid "Speed limits and curves"
+msgstr "速限與彎道"
+
+#: ram.py:61
+#: ram.py:62
+#: ram.py:63
+msgid "Routing"
+msgstr "路線規劃"
+
+#: ram.py:64
+msgid "Sounds"
+msgstr "音效"
+
+#: ram.py:65
+msgid "Car interface"
+msgstr "車輛介面"
+
+#: ram.py:66
+msgid "Starts and stops the rest"
+msgstr "啟動和停止其他程式"
+
+#: ram.py:67
+msgid "StarPilot's planning"
+msgstr "StarPilot 規劃"
+
+#: ram.py:68
+msgid "Speed limit sign reading"
+msgstr "速限標誌辨識"
+
+#: ram.py:70
+msgid "Power and temperature"
+msgstr "電源與溫度"
+
+#: ram.py:71
+msgid "Bluetooth remote"
+msgstr "藍牙遙控器"
+
+#: ram.py:72
+msgid "Car connection"
+msgstr "車輛連線"
+
+#: routemap.py:129
+#: routing_status.py:7
+#: routing_status.py:8
+msgid "Finding a route…"
+msgstr "正在尋找路線…"
+
+#: routemap.py:130
+msgid "Needs a GPS fix to plan the route"
+msgstr "規劃路線需要 GPS 定位"
+
+#: routemap.py:131
+msgid "Couldn't find a route. Check the connection."
+msgstr "找不到路線，請檢查連線。"
+
+#: routemap.py:132
+msgid "Routes need a Mapbox or Google key: see Settings › Driving › Speed & Steering › Navigation"
+msgstr "路線需要 Mapbox 或 Google 金鑰：請見 設定 › 駕駛 › 速度與轉向 › 導航"
+
+#: routemap.py:51
+#, python-brace-format
+msgid "{} min"
+msgstr "{}分鐘"
+
+#: routemap.py:51
+#, python-brace-format
+msgid "{} h {} min"
+msgstr "{}小時{}分鐘"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:10
+msgid "Installation failed. Check the connection and package."
+msgstr "安裝失敗。請檢查連線與安裝包。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:11
+msgid "Online routing is selected"
+msgstr "已選擇線上路線規劃"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:12
+msgid "Offline routing data ready"
+msgstr "離線路線資料已就緒"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:13
+#: routing_status.py:14
+msgid "Download maps for this region"
+msgstr "請下載此地區的地圖"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:15
+msgid "Routing data needs to be installed again"
+msgstr "需要重新安裝路線資料"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:16
+msgid "This trip needs more routing data"
+msgstr "此行程需要更多路線資料"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:17
+msgid "No offline route found for this trip"
+msgstr "找不到此行程的離線路線"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:18
+msgid "Routing is busy. Trying again…"
+msgstr "路線規劃忙碌中。正在重試…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:19
+msgid "The route took too long. Trying again…"
+msgstr "路線計算耗時過長。正在重試…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:20
+msgid "Routing is unavailable. Trying again…"
+msgstr "路線規劃無法使用。正在重試…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:21
+msgid "Routing returned an unusable route"
+msgstr "路線規劃傳回了無法使用的路線"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:22
+msgid "This place has no usable coordinates"
+msgstr "此地點沒有可用的座標"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:23
+msgid "Waiting for a fresh GPS fix"
+msgstr "正在等待最新的 GPS 定位"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:24
+msgid "Finding another offline route…"
+msgstr "正在尋找其他離線路線…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:25
+msgid "Park and end the route to change routing data"
+msgstr "停車並結束導航後才能變更路線資料"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:26
+msgid "There is not enough storage for this package"
+msgstr "儲存空間不足，無法容納此安裝包"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:27
+msgid "This package is already installed with different data"
+msgstr "此安裝包已用不同資料安裝"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:28
+msgid "Installation cancelled"
+msgstr "已取消安裝"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:29
+msgid "Finding the updated route…"
+msgstr "正在尋找更新後的路線…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:30
+msgid "Map downloads are unavailable. Try again when connected."
+msgstr "地圖下載無法使用。連線後再試。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:31
+msgid "Map download failed. Existing maps are kept."
+msgstr "地圖下載失敗。現有地圖會保留。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:32
+msgid "Road data download did not finish. Try again when connected."
+msgstr "道路資料下載未完成。連線後再試。"
+
+#: routing_status.py:33
+msgid "Road data downloads aren't available right now. Try again in a moment."
+msgstr "目前無法下載道路資料。請稍後再試。"
+
+#: routing_status.py:34
+msgid "Another road data download is running. Try again when it finishes."
+msgstr "另一個道路資料下載正在進行。完成後再試。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:35
+#: settings/maps.py:531
+msgid "Paused. Downloads continue when parked on Wi-Fi."
+msgstr "已暫停。停車並連上 Wi-Fi 時繼續下載。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:36
+msgid "Offline routes are not available for every selected region."
+msgstr "並非所有所選地區都有離線路線。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:38
+msgid "Online routing is unavailable"
+msgstr "線上路線規劃無法使用"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:43
+msgid "Routing is unavailable"
+msgstr "路線規劃無法使用"
+
+#: settings/alerts.py:58
+#: settings/alerts.py:124
+#: settings/alerts.py:211
+msgid "Auto"
+msgstr "自動"
+
+#: settings/alerts.py:58
+#: settings/alerts.py:195
+msgid "Quiet"
+msgstr "低音量"
+
+#: settings/alerts.py:58
+#: settings/alerts.py:195
+msgid "Normal"
+msgstr "一般"
+
+#: settings/alerts.py:58
+#: settings/alerts.py:195
+msgid "Loud"
+msgstr "高音量"
+
+#: settings/alerts.py:51
+msgid "Engage and disengage chimes"
+msgstr "啟用與退出提示音"
+
+#: settings/alerts.py:51
+msgid "When openpilot turns on or off"
+msgstr "openpilot 開啟或關閉時"
+
+#: settings/alerts.py:52
+msgid "Prompts and reminders"
+msgstr "提示與提醒"
+
+#: settings/alerts.py:52
+msgid "Gentle nudges, like when openpilot can't turn on"
+msgstr "輕柔提醒，例如 openpilot 無法開啟時"
+
+#: settings/alerts.py:54
+msgid "Driver attention"
+msgstr "駕駛注意力"
+
+#: settings/alerts.py:54
+msgid "The chime that asks you to look at the road"
+msgstr "提醒您看路的提示音"
+
+#: settings/alerts.py:56
+msgid "Take control warnings"
+msgstr "接管警告"
+
+#: settings/alerts.py:56
+msgid "When you need to steer or brake now"
+msgstr "需要立即轉向或煞車時"
+
+#: settings/alerts.py:61
+#: settings/search.py:125
+msgid "Green Light"
+msgstr "綠燈"
+
+#: settings/alerts.py:61
+#: settings/search.py:125
+msgid "When the light turns green and you are stopped"
+msgstr "停車時號誌變綠"
+
+#: settings/alerts.py:62
+#: settings/search.py:126
+msgid "Lead Departure"
+msgstr "前車起步"
+
+#: settings/alerts.py:62
+#: settings/search.py:126
+msgid "When the car ahead pulls away"
+msgstr "前車駛離時"
+
+#: settings/alerts.py:63
+#: settings/search.py:127
+msgid "Loud Blind Spot"
+msgstr "響亮盲點警報"
+
+#: settings/alerts.py:63
+#: settings/search.py:127
+msgid "Signalling into an occupied lane, even when paused"
+msgstr "向有車的車道打方向燈時，即使已暫停"
+
+#: settings/alerts.py:64
+#: settings/search.py:94
+#: settings/search.py:129
+msgid "Weather heads-up"
+msgstr "天氣預警"
+
+#: settings/alerts.py:64
+#: settings/search.py:129
+msgid "Once, when rain, snow or storms are coming"
+msgstr "雨雪或風暴來臨前提醒一次"
+
+#: settings/alerts.py:255
+#: settings/alerts.py:274
+#: settings/search.py:128
+msgid "Sound Pack"
+msgstr "音效包"
+
+#: settings/alerts.py:255
+#: settings/search.py:128
+msgid "The sounds every alert plays"
+msgstr "所有提醒播放的音效"
+
+#: settings/alerts.py:259
+#: settings/driving_tab.py:208
+#: settings/search.py:26
+msgid "Alerts"
+msgstr "警報"
+
+#: settings/alerts.py:259
+msgid "One volume for everything. Safety warnings never go below 25%."
+msgstr "所有聲音使用相同音量。安全警告音量不會低於 25%。"
+
+#: settings/alerts.py:271
+#: settings/alerts.py:189
+msgid "Play sample"
+msgstr "播放範例"
+
+#: settings/alerts.py:131
+msgid "Custom volume"
+msgstr "自訂音量"
+
+#: settings/alerts.py:131
+#, python-brace-format
+msgid "{} volume"
+msgstr "{}音量"
+
+#: settings/alerts.py:135
+msgid "No extra chimes"
+msgstr "無額外提示音"
+
+#: settings/alerts.py:218
+msgid "Plays through your car speakers if they're connected."
+msgstr "若已連接車輛喇叭，將透過它播放。"
+
+#: settings/alerts.py:222
+msgid "Changing a level sets the Alert Volume preset to Custom."
+msgstr "調整任一音量會將警報音量預設改為自訂。"
+
+#: settings/alerts.py:235
+msgid "Park to change alert volumes."
+msgstr "停車後才能調整提醒音量。"
+
+#: settings/alerts.py:237
+msgid "Auto follows cabin noise. Tap a level to set it yourself."
+msgstr "自動模式依車內噪音調整。點選音量可手動設定。"
+
+#: settings/alerts.py:238
+msgid "Custom levels. Pick a preset to reset them."
+msgstr "已自訂音量。選擇預設可重設。"
+
+#: settings/alerts.py:238
+msgid "Tap a level to fine-tune it."
+msgstr "點選音量可微調。"
+
+#: settings/alerts.py:258
+msgid "Chimes"
+msgstr "提示音"
+
+#: settings/alerts.py:275
+msgid "The sounds every alert plays. Play sample uses the chosen pack."
+msgstr "所有提醒播放的音效。播放範例會使用所選的音效包。"
+
+#: settings/alerts.py:196
+msgid "Reset to Normal"
+msgstr "重設為一般"
+
+#: settings/alerts.py:242
+#: settings/search.py:124
+msgid "Volume"
+msgstr "音量"
+
+#: settings/alerts.py:194
+#, python-brace-format
+msgid "Minimum {}% for safety alerts"
+msgstr "安全警報最低音量為{}%"
+
+#: settings/android_auto.py:35
+msgid "Built-in wireless"
+msgstr "內建無線"
+
+#: settings/android_auto.py:35
+msgid "Wireless adapter"
+msgstr "無線轉接器"
+
+#: settings/android_auto.py:35
+msgid "USB cable"
+msgstr "USB 傳輸線"
+
+#: settings/android_auto.py:35
+msgid "Tablet app"
+msgstr "平板 App"
+
+#: settings/android_auto.py:157
+#: settings/search.py:226
+msgid "StarPilot on your car's screen, through StarPort"
+msgstr "透過 StarPort 在車機螢幕上顯示 StarPilot"
+
+#: settings/android_auto.py:170
+#: settings/search.py:228
+msgid "Shows StarPilot on your car's Android Auto screen"
+msgstr "在車上的 Android Auto 螢幕顯示 StarPilot"
+
+#: settings/android_auto.py:199
+msgid "Added"
+msgstr "已新增"
+
+#: settings/android_auto.py:210
+msgid "Parked, over Bluetooth"
+msgstr "停車時透過藍牙"
+
+#: settings/android_auto.py:274
+#: settings/android_auto.py:298
+msgid "Set up on your phone"
+msgstr "在手機上設定"
+
+#: settings/android_auto.py:295
+#: settings/search.py:228
+msgid "StarPort"
+msgstr "StarPort"
+
+#: settings/android_auto.py:145
+#: settings/device.py:283
+msgid "Not set up"
+msgstr "未設定"
+
+#: settings/android_auto.py:148
+#: settings/bluetooth_tab.py:451
+#: settings/bluetooth_tab.py:464
+msgid "Connected"
+msgstr "已連接"
+
+#: settings/android_auto.py:154
+msgid "Connected · showing on your car"
+msgstr "已連接 · 正在車上顯示"
+
+#: settings/android_auto.py:167
+msgid "Not available on this device"
+msgstr "此裝置不支援"
+
+#: settings/android_auto.py:169
+msgid "Add the Android Auto app first"
+msgstr "請先新增 Android Auto App"
+
+#: settings/android_auto.py:196
+msgid "Google's app file, from your phone · Not added"
+msgstr "Google 的 App 檔案，來自你的手機 · 未新增"
+
+#: settings/android_auto.py:198
+#, python-brace-format
+msgid "Added · good for {} more day"
+msgid_plural "Added · good for {} more days"
+msgstr[0] "已新增 · 還可使用 {} 天"
+
+#: settings/android_auto.py:202
+msgid "Built-in, an adapter, a USB cable or a tablet"
+msgstr "內建、轉接器、USB 傳輸線或平板"
+
+#: settings/android_auto.py:207
+#, python-brace-format
+msgid "Paired with {}"
+msgstr "已與{}配對"
+
+#: settings/android_auto.py:209
+msgid "No pairing needed for this connection"
+msgstr "此連線方式不需配對"
+
+#: settings/android_auto.py:274
+msgid "Galaxy walks you through adding the app and pairing your car"
+msgstr "Galaxy 會引導你新增 App 並配對車輛"
+
+#: settings/android_auto.py:305
+#: settings/android_auto.py:286
+#: settings/connections.py:105
+msgid "Android Auto"
+msgstr "Android Auto"
+
+#: settings/android_auto.py:270
+msgid "Scan with your phone's camera. It opens StarPort setup in Galaxy."
+msgstr "用手機相機掃描，會在 Galaxy 中開啟 StarPort 設定。"
+
+#: settings/android_auto.py:271
+msgid "Set up Remote Access first if Galaxy asks you to sign in."
+msgstr "如果 Galaxy 要求登入，請先設定遠端存取。"
+
+#: settings/android_auto.py:273
+msgid "Connect to Wi-Fi or set up Remote Access to get a code"
+msgstr "連上 Wi-Fi 或設定遠端存取以取得條碼"
+
+#: settings/android_auto.py:286
+msgid "StarPort needs Bluetooth. Park to turn it on."
+msgstr "StarPort 需要藍牙。請停車後再開啟。"
+
+#: settings/android_auto.py:293
+msgid "Turn on Bluetooth?"
+msgstr "開啟藍牙？"
+
+#: settings/android_auto.py:293
+msgid "StarPort needs Bluetooth to reach your car."
+msgstr "StarPort 需要藍牙才能連到你的車。"
+
+#: settings/android_auto.py:293
+msgid "Turn On"
+msgstr "開啟"
+
+#: settings/android_auto.py:301
+msgid "SETUP"
+msgstr "設定"
+
+#: settings/android_auto.py:302
+msgid "Add the Android Auto app"
+msgstr "新增 Android Auto App"
+
+#: settings/android_auto.py:303
+msgid "Choose how your car connects"
+msgstr "選擇車輛的連線方式"
+
+#: settings/android_auto.py:304
+msgid "Pair your car"
+msgstr "配對你的車"
+
+#: settings/auto_learn.py:49
+#: settings/auto_learn.py:36
+#: settings/auto_learn.py:101
+msgid "Not running right now"
+msgstr "目前未執行"
+
+#: settings/auto_learn.py:62
+#, python-brace-format
+msgid "Last change {}"
+msgstr "上次變更 {}"
+
+#: settings/auto_learn.py:33
+msgid "Off: your steering tune stays as it is"
+msgstr "關閉：轉向調校維持不變"
+
+#: settings/auto_learn.py:39
+msgid "Waiting for the car to turn off"
+msgstr "正在等待車輛熄火"
+
+#: settings/auto_learn.py:41
+msgid "Needs more driving before it suggests a change"
+msgstr "需要更多駕駛後才會建議變更"
+
+#: settings/auto_learn.py:43
+msgid "Learning from this drive"
+msgstr "正在從本次駕駛中學習"
+
+#: settings/auto_learn.py:46
+#, python-brace-format
+msgid "Checking your last drive ({} of {})"
+msgstr "正在檢查上次駕駛（{}/{}）"
+
+#: settings/auto_learn.py:48
+msgid "Checking your last drive"
+msgstr "正在檢查上次駕駛"
+
+#: settings/auto_learn.py:61
+msgid "No changes yet"
+msgstr "尚無變更"
+
+#. English fallback pending cellular-status translation.
+#: settings/auto_learn.py:93
+#: settings/network_tab.py:280
+#: settings/network_tab.py:273
+msgid "Checking…"
+msgstr "正在檢查…"
+
+#: settings/backups.py:94
+#, python-brace-format
+msgid "Backup {}"
+msgstr "備份{}"
+
+#: settings/backups.py:95
+#: settings/backups.py:96
+msgid "Restore"
+msgstr "還原"
+
+#: settings/backups.py:97
+#: settings/backups.py:97
+#: settings/storage.py:170
+msgid "Delete"
+msgstr "刪除"
+
+#: settings/backups.py:106
+msgid "Back up now"
+msgstr "立即備份"
+
+#: settings/backups.py:108
+#: settings/backups.py:90
+#: settings/essentials.py:170
+msgid "Backups"
+msgstr "備份"
+
+#: settings/backups.py:108
+msgid "Snapshots of your settings. Drives aren't included."
+msgstr "設定快照，不包含行程。"
+
+#: settings/backups.py:90
+#, python-brace-format
+msgid "Backup operation could not finish. {}"
+msgstr "備份未能完成。{}"
+
+#: settings/backups.py:95
+msgid "Restore this backup?"
+msgstr "還原此備份？"
+
+#: settings/backups.py:95
+#, python-brace-format
+msgid "Your current settings are replaced with {}."
+msgstr "目前設定將被{}取代。"
+
+#: settings/backups.py:97
+msgid "Delete this backup?"
+msgstr "刪除此備份？"
+
+#: settings/backups.py:97
+#, python-brace-format
+msgid "{} can't be recovered."
+msgstr "{}將無法復原。"
+
+#: settings/backups.py:105
+msgid "No backups yet."
+msgstr "尚無備份。"
+
+#: settings/backups.py:108
+msgid "SAVED"
+msgstr "已儲存"
+
+#: settings/bluetooth_sources.py:235
+#: settings/bluetooth_sources.py:257
+#: settings/bluetooth_tab.py:344
+#, python-brace-format
+msgid "Button {}"
+msgstr "按鈕{}"
+
+#: settings/bluetooth_tab.py:308
+msgid "Press any button to find it"
+msgstr "按任意按鈕以辨識"
+
+#: settings/bluetooth_tab.py:445
+#: settings/bluetooth_tab.py:450
+#: settings/bluetooth_tab.py:445
+msgid "Forget"
+msgstr "忘記"
+
+#: settings/bluetooth_tab.py:63
+msgid "Not set"
+msgstr "未設定"
+
+#: settings/bluetooth_tab.py:81
+msgid "No remote connected"
+msgstr "未連接遙控器"
+
+#: settings/bluetooth_tab.py:88
+#, python-brace-format
+msgid "{} wheel button"
+msgid_plural "{} wheel buttons"
+msgstr[0] "{}個方向盤按鈕"
+
+#: settings/bluetooth_tab.py:88
+msgid "No wheel buttons"
+msgstr "無方向盤按鈕"
+
+#: settings/bluetooth_tab.py:177
+msgid "Remove another button to free an action slot, then try again."
+msgstr "移除其他按鈕以空出操作欄位，再重試。"
+
+#: settings/bluetooth_tab.py:194
+#, python-brace-format
+msgid "{} detected"
+msgstr "已偵測到{}"
+
+#: settings/bluetooth_tab.py:194
+msgid "Press a different button on the remote to change it."
+msgstr "按遙控器上的其他按鈕來變更。"
+
+#: settings/bluetooth_tab.py:209
+msgid "STEP 1 · PRESS IT"
+msgstr "第 1 步 · 按下按鈕"
+
+#: settings/bluetooth_tab.py:215
+#, python-brace-format
+msgid "Listening stops after {} s."
+msgstr "{}秒後停止偵聽。"
+
+#: settings/bluetooth_tab.py:218
+msgid "STEP 2 · CHOOSE WHAT IT DOES"
+msgstr "第 2 步 · 選擇操作"
+
+#: settings/bluetooth_tab.py:220
+msgid "StarPilot lists what a button can do on this car."
+msgstr "StarPilot 會列出按鍵在這輛車上能做什麼。"
+
+#: settings/bluetooth_tab.py:319
+#: settings/connections.py:102
+#: settings/search.py:33
+msgid "Bluetooth Remote"
+msgstr "藍牙遙控器"
+
+#: settings/bluetooth_tab.py:320
+#: settings/bluetooth_tab.py:477
+msgid "Bluetooth is off"
+msgstr "藍牙已關閉"
+
+#: settings/bluetooth_tab.py:378
+msgid "That button isn't assigned yet. Tap to add it."
+msgstr "此按鈕尚未指派操作。點選可新增。"
+
+#: settings/bluetooth_tab.py:378
+msgid "Add a button"
+msgstr "新增按鈕"
+
+#: settings/bluetooth_tab.py:405
+msgid "Bluetooth"
+msgstr "藍牙"
+
+#: settings/bluetooth_tab.py:414
+msgid "Bluetooth device"
+msgstr "藍牙裝置"
+
+#: settings/bluetooth_tab.py:449
+#: settings/bluetooth_tab.py:449
+#: settings/search.py:224
+msgid "Disconnect"
+msgstr "中斷連線"
+
+#: settings/bluetooth_tab.py:449
+#: settings/search.py:224
+msgid "It reconnects the next time you choose it"
+msgstr "下次選擇時會重新連接"
+
+#: settings/bluetooth_tab.py:450
+#: settings/search.py:225
+msgid "Removes the pairing. Change it with the car off."
+msgstr "移除配對。請在車輛關閉時變更。"
+
+#: settings/bluetooth_tab.py:475
+msgid "PAIRED"
+msgstr "已配對"
+
+#: settings/bluetooth_tab.py:188
+msgid "Couldn't assign this button"
+msgstr "無法指派此按鈕"
+
+#: settings/bluetooth_tab.py:190
+msgid "All button slots are in use"
+msgstr "所有按鈕欄位均已使用"
+
+#: settings/bluetooth_tab.py:190
+msgid "Remove a button to add another."
+msgstr "移除一個按鈕後才能新增另一個。"
+
+#: settings/bluetooth_tab.py:193
+msgid "Press the button on your remote"
+msgstr "按下遙控器上的按鈕"
+
+#: settings/bluetooth_tab.py:193
+#, python-brace-format
+msgid "Listening{}."
+msgstr "正在偵聽{}。"
+
+#: settings/bluetooth_tab.py:259
+msgid "Assign a button"
+msgstr "指派按鈕"
+
+#: settings/bluetooth_tab.py:269
+msgid "Buttons don't run their actions while this screen is open."
+msgstr "此畫面開啟時，按鈕不會執行其操作。"
+
+#: settings/bluetooth_tab.py:353
+msgid "PRESSED"
+msgstr "已按下"
+
+#: settings/bluetooth_tab.py:418
+#, python-brace-format
+msgid "Pairing with {}"
+msgstr "正在與{}配對"
+
+#: settings/bluetooth_tab.py:424
+#, python-brace-format
+msgid "Enter the {} for {}"
+msgstr "輸入{1}的{0}"
+
+#: settings/bluetooth_tab.py:424
+msgid "It's shown on the device, or in its manual"
+msgstr "顯示於裝置上或其說明書中"
+
+#: settings/bluetooth_tab.py:432
+#, python-brace-format
+msgid "Check that the device shows {}."
+msgstr "請確認裝置顯示{}。"
+
+#: settings/bluetooth_tab.py:432
+msgid "The device is asking to pair."
+msgstr "裝置正在要求配對。"
+
+#: settings/bluetooth_tab.py:445
+#, python-brace-format
+msgid "Forget {}?"
+msgstr "忘記{}？"
+
+#: settings/bluetooth_tab.py:445
+msgid "You'll need to pair it again to use it."
+msgstr "需要重新配對才能使用。"
+
+#: settings/bluetooth_tab.py:235
+msgid "This button shares its slot. Remove it and add it again to change it."
+msgstr "此按鍵與其他按鍵共用位置。要變更，請先移除再重新新增。"
+
+#: settings/bluetooth_tab.py:418
+msgid "Follow the steps on the device."
+msgstr "請依裝置上的步驟操作。"
+
+#: settings/bluetooth_tab.py:423
+#: settings/bluetooth_tab.py:433
+#: settings/bluetooth_tab.py:468
+msgid "Pair"
+msgstr "配對"
+
+#: settings/bluetooth_tab.py:433
+#, python-brace-format
+msgid "Pair with {}?"
+msgstr "與{}配對？"
+
+#: settings/bluetooth_tab.py:462
+msgid "Options"
+msgstr "選項"
+
+#: settings/bluetooth_tab.py:462
+#: settings/bluetooth_tab.py:468
+#: settings/network_tab.py:140
+msgid "Connect"
+msgstr "連接"
+
+#: settings/bluetooth_tab.py:464
+#: settings/bluetooth_tab.py:470
+#: settings/device.py:266
+msgid "Paired"
+msgstr "已配對"
+
+#: settings/bluetooth_tab.py:480
+msgid "Scanning…"
+msgstr "正在掃描…"
+
+#: settings/bluetooth_tab.py:481
+msgid "Nothing paired yet."
+msgstr "尚未配對任何裝置。"
+
+#: settings/bluetooth_tab.py:482
+msgid "No devices found yet."
+msgstr "尚未找到裝置。"
+
+#: settings/bluetooth_tab.py:193
+#, python-brace-format
+msgid " · {} s left"
+msgstr " · 剩餘{}秒"
+
+#: settings/bluetooth_tab.py:241
+msgid "Button"
+msgstr "按鈕"
+
+#: settings/bluetooth_tab.py:487
+msgid "Pairing waits until you're parked."
+msgstr "停車後才能配對。"
+
+#: settings/bluetooth_tab.py:259
+#: settings/essentials.py:73
+#: settings/network_tab.py:36
+msgid "Save"
+msgstr "儲存"
+
+#: settings/bluetooth_tab.py:485
+msgid "NEARBY"
+msgstr "附近"
+
+#: settings/bluetooth_tab.py:244
+#: settings/vehicle.py:234
+msgid "What this button does while driving"
+msgstr "此按鈕在駕駛時的操作"
+
+#: settings/bluetooth_tab.py:245
+#: settings/developer.py:71
+#: settings/maps.py:236
+msgid "Remove"
+msgstr "移除"
+
+#: settings/bundle_overrides.py:35
+#: settings/tuner.py:32
+#: settings/tuner.py:202
+msgid "Override"
+msgstr "覆寫"
+
+#: settings/bundle_overrides.py:36
+#: settings/search.py:158
+msgid "The side panel with lead, device and controls data"
+msgstr "顯示前車、裝置和控制資料的側邊面板"
+
+#: settings/bundle_overrides.py:37
+#: settings/search.py:161
+msgid "The marker under the car ahead"
+msgstr "前車下方的標記"
+
+#: settings/bundle_overrides.py:38
+#: settings/search.py:162
+msgid "Its distance above the marker"
+msgstr "標記上方的車距"
+
+#: settings/bundle_overrides.py:39
+#: settings/search.py:163
+msgid "The pedals beside the speed"
+msgstr "速度旁邊的踏板"
+
+#: settings/bundle_overrides.py:185
+#: settings/bundle_overrides.py:256
+#: settings/search.py:159
+msgid "Bar metrics"
+msgstr "底列指標"
+
+#: settings/bundle_overrides.py:234
+msgid "Turning Lead Insights off or on again sets all three."
+msgstr "關閉再開啟 Lead Insights 會重新設定這三項。"
+
+#: settings/bundle_overrides.py:232
+msgid "The panel's device and controls sections show whenever the sidebar is on; StarPilot 7 has no switch for each."
+msgstr "側邊面板開啟時，裝置和控制區段一律顯示；StarPilot 7 沒有個別的開關。"
+
+#: settings/bundle_overrides.py:91
+#: settings/speed_steering.py:132
+msgid "None"
+msgstr "無"
+
+#: settings/bundle_overrides.py:186
+#, python-brace-format
+msgid "{} of {} picked. They spread evenly across the bar; pick none to hide it."
+msgstr "已選 {}/{} 個。它們在底列上平均排列；不選則隱藏。"
+
+#: settings/bundle_overrides.py:217
+msgid "Bundle on"
+msgstr "套件已開"
+
+#: settings/bundle_overrides.py:217
+msgid "Bundle off"
+msgstr "套件已關"
+
+#: settings/bundle_overrides.py:235
+#, python-brace-format
+msgid "{} of {} items differs from the bundle."
+msgid_plural "{} of {} items differ from the bundle."
+msgstr[0] "{}/{} 項與套件不同。"
+
+#: settings/bundle_overrides.py:254
+msgid "Choose"
+msgstr "選擇"
+
+#: settings/bundle_overrides.py:256
+#: settings/search.py:159
+msgid "Up to five numbers in a strip above the bar"
+msgstr "底列上方一條中最多五個數字"
+
+#: settings/bundles.py:50
+#: settings/search.py:117
+msgid "Developer View"
+msgstr "開發者檢視"
+
+#: settings/bundles.py:50
+msgid "Side panel with live system and controls data"
+msgstr "顯示系統與控制即時資料的側邊欄"
+
+#: settings/bundles.py:54
+#: settings/search.py:118
+msgid "Lead Insights"
+msgstr "前車資訊"
+
+#: settings/bundles.py:54
+msgid "Distance to the car ahead, and the pedals on screen"
+msgstr "與前車的距離，以及畫面上的踏板"
+
+#: settings/bundles.py:51
+#: settings/search.py:158
+msgid "Developer sidebar"
+msgstr "開發者側欄"
+
+#: settings/bundles.py:55
+#: settings/search.py:161
+msgid "Lead indicator"
+msgstr "前車指示"
+
+#: settings/bundles.py:56
+#: settings/search.py:162
+msgid "Lead distance"
+msgstr "與前車的距離"
+
+#: settings/bundles.py:57
+#: settings/search.py:163
+msgid "Gas and brake"
+msgstr "油門與煞車"
+
+#: settings/can_recorder.py:19
+#: settings/map_source.py:169
+#: settings/maps.py:353
+msgid "Ready"
+msgstr "就緒"
+
+#: settings/can_recorder.py:19
+msgid "Starting…"
+msgstr "正在啟動…"
+
+#: settings/can_recorder.py:19
+msgid "Recording"
+msgstr "正在錄製"
+
+#: settings/can_recorder.py:20
+#: settings/network_tab.py:377
+msgid "Saving…"
+msgstr "正在儲存…"
+
+#: settings/can_recorder.py:20
+#: settings/network_tab.py:119
+msgid "Saved"
+msgstr "已儲存"
+
+#: settings/can_recorder.py:20
+#: sidebar.py:125
+msgid "Error"
+msgstr "錯誤"
+
+#: settings/can_recorder.py:21
+msgid "Discarding…"
+msgstr "正在捨棄…"
+
+#: settings/can_recorder.py:21
+msgid "Discarded"
+msgstr "已捨棄"
+
+#: settings/can_recorder.py:47
+msgid "Start logging"
+msgstr "開始記錄"
+
+#: settings/can_recorder.py:49
+msgid "Stop logging"
+msgstr "停止記錄"
+
+#: settings/can_recorder.py:51
+msgid "Abort"
+msgstr "中止"
+
+#: settings/can_recorder.py:54
+msgid "Mark lock"
+msgstr "標記上鎖"
+
+#: settings/can_recorder.py:55
+msgid "Mark unlock"
+msgstr "標記解鎖"
+
+#: settings/can_recorder.py:64
+msgid "OBD frames"
+msgstr "OBD 訊框"
+
+#: settings/can_recorder.py:106
+msgid "Test discarded. Start a new test."
+msgstr "測試已捨棄。請開始新測試。"
+
+#: settings/can_recorder.py:116
+msgid "Couldn't save the log. Check storage and try again."
+msgstr "無法儲存記錄。請檢查儲存空間後重試。"
+
+#: settings/can_recorder.py:118
+msgid "Saved: the car is no longer parked."
+msgstr "已儲存：車輛不再處於停車狀態。"
+
+#: settings/can_recorder.py:120
+msgid "Saved: storage is running low."
+msgstr "已儲存：儲存空間不足。"
+
+#: settings/can_recorder.py:122
+msgid "Saved: the recording limit was reached."
+msgstr "已儲存：已達錄製上限。"
+
+#: settings/can_recorder.py:124
+msgid "Saved: OBD test ended and normal input restored."
+msgstr "已儲存：OBD 測試結束，正常輸入已恢復。"
+
+#: settings/can_recorder.py:127
+#, python-brace-format
+msgid "Last marker: {} at {}"
+msgstr "最後標記：{}，時間{}"
+
+#: settings/can_recorder.py:129
+msgid "Waiting for OBD traffic. Check the RJ45 cable."
+msgstr "正在等待 OBD 通訊。請檢查 RJ45 纜線。"
+
+#: settings/can_recorder.py:131
+msgid "Waiting for CAN traffic. Some channels sleep with the car off."
+msgstr "正在等待 CAN 通訊。車輛關閉時部分通道會休眠。"
+
+#: settings/can_recorder.py:132
+msgid "No markers yet."
+msgstr "尚無標記。"
+
+#: settings/can_recorder.py:132
+#: settings/can_recorder.py:115
+msgid "Park the car to start a test."
+msgstr "停車後才能開始測試。"
+
+#: settings/can_recorder.py:45
+#: settings/speed_steering.py:48
+msgid "Camera"
+msgstr "攝影機"
+
+#: settings/can_recorder.py:45
+msgid "OBD"
+msgstr "OBD"
+
+#: settings/can_recorder.py:63
+msgid "Test controls"
+msgstr "測試控制"
+
+#: settings/can_recorder.py:76
+msgid "Test status"
+msgstr "測試狀態"
+
+#: settings/can_recorder.py:78
+msgid "CAN test recorder"
+msgstr "CAN 測試記錄器"
+
+#: settings/can_recorder.py:78
+msgid "Device › Developer"
+msgstr "裝置 › 開發者"
+
+#: settings/can_recorder.py:109
+msgid "Couldn't delete the log. Try Abort again."
+msgstr "無法刪除記錄。請再次選擇中止。"
+
+#: settings/can_recorder.py:111
+msgid "Couldn't restore the input. Restart the device before another test."
+msgstr "無法恢復輸入。下次測試前請重新啟動裝置。"
+
+#: settings/can_recorder.py:113
+#: settings/can_recorder.py:115
+msgid "OBD needs the RJ45 cable and this Bolt on, in Park."
+msgstr "OBD 需要 RJ45 纜線，並將此 Bolt 啟動後排入 P 檔。"
+
+#: settings/can_recorder.py:126
+msgid "Lock"
+msgstr "上鎖"
+
+#: settings/can_recorder.py:126
+msgid "Unlock"
+msgstr "解鎖"
+
+#: settings/can_recorder.py:57
+msgid "Tap a marker, then press the car's lock control."
+msgstr "點選標記，再按車輛的上鎖按鈕。"
+
+#: settings/can_recorder.py:67
+msgid "Elapsed"
+msgstr "經過時間"
+
+#: settings/can_recorder.py:68
+msgid "CAN frames"
+msgstr "CAN 訊框"
+
+#: settings/can_recorder.py:70
+msgid "Lock markers"
+msgstr "上鎖標記"
+
+#: settings/can_recorder.py:71
+msgid "Unlock markers"
+msgstr "解鎖標記"
+
+#: settings/can_recorder.py:75
+msgid "Full and focused logs stay on this device."
+msgstr "完整記錄與篩選記錄儲存在此裝置上。"
+
+#: settings/can_recorder.py:58
+msgid "Input"
+msgstr "輸入"
+
+#: settings/can_recorder.py:61
+msgid "Abort deletes this test. OBD stops after 2 minutes."
+msgstr "中止會刪除此測試。OBD 在 2 分鐘後停止。"
+
+#: settings/can_recorder.py:62
+msgid "Stops after 10 minutes. Abort deletes this test."
+msgstr "10 分鐘後停止。中止會刪除此測試。"
+
+#: settings/can_recorder.py:73
+#, python-brace-format
+msgid "Log: {}"
+msgstr "記錄：{}"
+
+#: settings/can_recorder.py:73
+msgid "Start logging to create a new test log."
+msgstr "開始記錄以建立新測試記錄。"
+
+#: settings/connections.py:65
+#, python-brace-format
+msgid "{} button"
+msgid_plural "{} buttons"
+msgstr[0] "{}個按鈕"
+
+#: settings/connections.py:98
+msgid "CONNECTIONS"
+msgstr "連線"
+
+#: settings/connections.py:99
+#: settings/map_source.py:235
+#: settings/network_tab.py:367
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: settings/connections.py:101
+#: settings/network_tab.py:387
+#: settings/network_test.py:99
+msgid "Cellular"
+msgstr "行動網路"
+
+#: settings/connections.py:104
+#: settings/search.py:33
+#: settings/search.py:223
+msgid "Bluetooth Devices"
+msgstr "藍牙裝置"
+
+#: settings/connections.py:107
+#: settings/network_test.py:172
+#: settings/search.py:33
+msgid "Network Test"
+msgstr "網路測試"
+
+#: settings/developer.py:67
+#: settings/search.py:209
+msgid "openpilot Longitudinal (Alpha)"
+msgstr "openpilot 縱向控制（Alpha）"
+
+#: settings/developer.py:68
+msgid "Turns off the car's emergency braking. Off while engaged."
+msgstr "關閉車輛緊急煞車。啟用駕駛輔助時無法變更。"
+
+#: settings/developer.py:73
+#: settings/search.py:208
+#: selfdrive/ui/layouts/settings/developer.py:68
+msgid "Joystick Debug Mode"
+msgstr "搖桿除錯模式"
+
+#: settings/developer.py:74
+msgid "Drive openpilot's controls from a joystick. Change it with the car off."
+msgstr "透過搖桿控制 openpilot。請在車輛關閉時變更。"
+
+#: settings/developer.py:55
+msgid "Getting keys from GitHub…"
+msgstr "正在從 GitHub 取得金鑰…"
+
+#: settings/developer.py:58
+#, python-brace-format
+msgid "Keys from GitHub user {}"
+msgstr "GitHub 使用者{}的金鑰"
+
+#: settings/developer.py:58
+msgid "Adds every public key in a GitHub account. Never use someone else's."
+msgstr "新增 GitHub 帳號中的所有公開金鑰。切勿使用他人的帳號。"
+
+#: settings/developer.py:84
+#: settings/essentials.py:175
+#: settings/search.py:32
+msgid "Developer"
+msgstr "開發者"
+
+#: settings/developer.py:84
+msgid "openpilot's developer options. They're only here with Tuner Mode on."
+msgstr "openpilot 開發者選項，僅在調校模式開啟時顯示。"
+
+#: settings/developer.py:50
+msgid "GitHub username"
+msgstr "GitHub 使用者名稱"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/developer.py:77
+#: settings/search.py:205
+msgid "ADB"
+msgstr "ADB"
+
+#: settings/developer.py:77
+msgid "Connect over USB or the network (docs.comma.ai). Change it with the car off."
+msgstr "透過 USB 或網路連接（docs.comma.ai）。請在車輛關閉時變更。"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/developer.py:79
+#: settings/search.py:206
+msgid "SSH"
+msgstr "SSH"
+
+#: settings/developer.py:79
+msgid "Remote shell access with the keys below"
+msgstr "使用以下金鑰遠端存取終端機"
+
+#: settings/developer.py:80
+#: settings/search.py:207
+#: selfdrive/ui/layouts/settings/developer.py:65
+msgid "SSH Keys"
+msgstr "SSH 金鑰"
+
+#: settings/developer.py:83
+#: settings/search.py:210
+#: selfdrive/ui/layouts/settings/developer.py:103
+msgid "UI Debug Mode"
+msgstr "介面除錯模式"
+
+#: settings/developer.py:83
+#: settings/search.py:210
+msgid "Shows touches and the frame rate"
+msgstr "顯示觸控與影格率"
+
+#: settings/developer.py:71
+msgid "Adding…"
+msgstr "正在新增…"
+
+#: settings/developer.py:71
+msgid "Add"
+msgstr "新增"
+
+#: settings/device.py:46
+msgid "Calibrated"
+msgstr "已校正"
+
+#: settings/device.py:47
+#: selfdrive/selfdrived/events.py:1074
+msgid "Calibrating"
+msgstr "正在校正"
+
+#: settings/device.py:48
+msgid "Not calibrated yet"
+msgstr "尚未校正"
+
+#: settings/device.py:33
+msgid "Preview"
+msgstr "預覽"
+
+#: settings/device.py:35
+#: settings/device.py:36
+#: settings/software.py:209
+msgid "Reset"
+msgstr "重設"
+
+#: settings/device.py:151
+#: settings/device_owner.py:187
+#: settings/model.py:167
+msgid "Not available"
+msgstr "無法使用"
+
+#: settings/device.py:154
+#, python-brace-format
+msgid "{} · Paired"
+msgstr "{} · 已配對"
+
+#: settings/device.py:154
+#, python-brace-format
+msgid "{} · see drives and change settings on your phone"
+msgstr "{} · 在手機上查看行程與變更設定"
+
+#: settings/device.py:158
+msgid "Open connect.comma.ai"
+msgstr "開啟 connect.comma.ai"
+
+#: settings/device.py:158
+msgid "Bookmark it to your home screen to use it like an app"
+msgstr "加入主畫面即可像 App 一樣使用"
+
+#: settings/device.py:159
+msgid "Tap Add new device"
+msgstr "點選 Add new device"
+
+#: settings/device.py:159
+msgid "Sign in first if it asks"
+msgstr "如提示登入，請先登入"
+
+#: settings/device.py:160
+#: settings/device.py:164
+msgid "Scan the code"
+msgstr "掃描 QR 碼"
+
+#: settings/device.py:160
+msgid "The Phone App row shows Paired when it's done"
+msgstr "完成後，手機 App 一欄會顯示已配對"
+
+#: settings/device.py:163
+msgid "Choose a password"
+msgstr "選擇密碼"
+
+#: settings/device.py:163
+msgid "At least 6 characters. Galaxy asks for it when you sign in"
+msgstr "至少 6 個字元，登入 Galaxy 時需要輸入"
+
+#: settings/device.py:164
+msgid "It opens this device's page in Galaxy"
+msgstr "在 Galaxy 中開啟此裝置的頁面"
+
+#: settings/device.py:165
+msgid "Bookmark the page"
+msgstr "將此頁面加入書籤"
+
+#: settings/device.py:165
+msgid "The link stays the same until you unpair"
+msgstr "取消配對前連結保持不變"
+
+#: settings/device.py:268
+msgid "Pair the phone app"
+msgstr "配對手機 App"
+
+#: settings/device.py:268
+msgid "Change settings and see drives from your phone"
+msgstr "透過手機變更設定與查看行程"
+
+#: settings/device.py:276
+msgctxt "action"
+msgid "Set up"
+msgstr "設定"
+
+#: settings/device.py:279
+#: settings/device.py:280
+msgid "Unpair"
+msgstr "取消配對"
+
+#: settings/device.py:295
+#: settings/device.py:124
+#: settings/search.py:167
+msgid "Remote Access"
+msgstr "遠端存取"
+
+#: settings/device.py:295
+msgid "Reach this device from the Galaxy web app"
+msgstr "透過 Galaxy 網頁 App 存取此裝置"
+
+#: settings/device.py:308
+msgid "DEVICE"
+msgstr "裝置"
+
+#: settings/device.py:40
+#: settings/search.py:143
+msgid "Driver Camera"
+msgstr "駕駛攝影機"
+
+#: settings/device.py:40
+msgid "Check that it can see your face. The car must be off."
+msgstr "檢查能否看清您的臉部。車輛必須關閉。"
+
+#: settings/device.py:41
+#: settings/search.py:144
+#: settings/speed_steering.py:422
+msgid "Driver Monitoring"
+msgstr "駕駛監控"
+
+#: settings/device.py:41
+#: settings/search.py:144
+msgid "Forget which side of the car the driver sits on"
+msgstr "清除駕駛位於車輛哪一側的記錄"
+
+#: settings/device.py:109
+#: settings/device.py:109
+#: settings/search.py:174
+msgid "Power Off"
+msgstr "關機"
+
+#: settings/device.py:112
+#: settings/device.py:113
+#: settings/search.py:173
+msgid "Restart"
+msgstr "重新啟動"
+
+#: settings/device.py:114
+#: settings/device.py:116
+msgid "Recalibrate"
+msgstr "重新校正"
+
+#: settings/device.py:153
+msgid "comma connect · Paired"
+msgstr "comma connect · 已配對"
+
+#: settings/device.py:153
+msgid "comma connect · see drives and change settings on your phone"
+msgstr "comma connect · 在手機上查看行程並變更設定"
+
+#: settings/device.py:258
+#: settings/device.py:131
+#: settings/search.py:170
+msgid "Regulatory"
+msgstr "法規資訊"
+
+#: settings/device.py:293
+msgid "Choosing a password creates this device's link"
+msgstr "選擇密碼後會建立此裝置的連結"
+
+#: settings/device.py:35
+msgid "Reset driver monitoring?"
+msgstr "重設駕駛監控？"
+
+#: settings/device.py:36
+msgid "It forgets which side of the car the driver sits on and learns it again on the next drive."
+msgstr "將清除駕駛所在側的記錄，並在下次駕駛時重新學習。"
+
+#: settings/device.py:109
+msgid "Power off?"
+msgstr "關機？"
+
+#: settings/device.py:109
+msgid "The device stays off until the car starts again."
+msgstr "車輛再次啟動前裝置會保持關閉。"
+
+#: settings/device.py:112
+msgid "Restart the device?"
+msgstr "重新啟動裝置？"
+
+#: settings/device.py:112
+msgid "openpilot shuts down and starts again. This takes about a minute."
+msgstr "openpilot 將關閉後重新啟動，約需一分鐘。"
+
+#: settings/device.py:114
+msgid "Recalibrate the camera?"
+msgstr "重新校正攝影機？"
+
+#: settings/device.py:115
+msgid "Calibration starts over. openpilot relearns how the device is mounted over your next few minutes of driving."
+msgstr "校正會重新開始，openpilot 將在接下來幾分鐘的駕駛中重新學習裝置安裝位置。"
+
+#: settings/device.py:134
+#: settings/device.py:308
+#: settings/essentials.py:147
+msgid "This Device"
+msgstr "此裝置"
+
+#: settings/device.py:264
+#, python-brace-format
+msgid "Open {}"
+msgstr "開啟{}"
+
+#: settings/device.py:265
+msgid "ON YOUR PHONE"
+msgstr "在手機上"
+
+#: settings/device.py:266
+msgid "A new code every 5 minutes"
+msgstr "每 5 分鐘產生新代碼"
+
+#: settings/device.py:267
+msgid "Getting a code…"
+msgstr "正在取得代碼…"
+
+#: settings/device.py:279
+msgid "Unpair from Galaxy?"
+msgstr "取消與 Galaxy 的配對？"
+
+#: settings/device.py:279
+msgid "The link stops working. Setting up again makes a new one."
+msgstr "連結將失效，重新設定會產生新連結。"
+
+#: settings/device.py:283
+msgid "Set up · protected by your password"
+msgstr "已設定 · 受密碼保護"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/device.py:285
+msgid "GALAXY"
+msgstr "GALAXY"
+
+#: settings/device.py:294
+msgid "Your code appears here once you choose a password"
+msgstr "選擇密碼後，代碼會顯示在這裡"
+
+#: settings/device.py:121
+#: settings/search.py:166
+msgid "Phone App"
+msgstr "手機 App"
+
+#: settings/device.py:127
+#: settings/search.py:168
+msgid "Camera Calibration"
+msgstr "攝影機校正"
+
+#: settings/device.py:129
+#: settings/search.py:169
+msgid "How It Works"
+msgstr "運作方式"
+
+#: settings/device.py:129
+#: settings/search.py:169
+msgid "Rules, features and limits"
+msgstr "規則、功能與限制"
+
+#: settings/device.py:130
+msgid "MORE"
+msgstr "更多"
+
+#: settings/device.py:132
+#: settings/search.py:171
+msgid "Device ID and Serial"
+msgstr "裝置 ID 與序號"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/device.py:133
+#: settings/search.py:172
+msgid "IMEI"
+msgstr "IMEI"
+
+#: settings/device.py:129
+msgid "Review"
+msgstr "檢視"
+
+#: settings/device.py:124
+msgid "Galaxy · Set up"
+msgstr "Galaxy · 已設定"
+
+#: settings/device.py:124
+msgid "Galaxy · reach this device from a web browser"
+msgstr "Galaxy · 透過瀏覽器存取此裝置"
+
+#: settings/device.py:131
+msgid "View"
+msgstr "檢視"
+
+#: settings/device_owner.py:229
+msgid "Manage"
+msgstr "管理"
+
+#: settings/device_owner.py:229
+msgid "Set Up"
+msgstr "設定"
+
+#: settings/display.py:254
+msgid "Every screen changes size when the screen restarts. Later, it changes the next time you start the car."
+msgstr "螢幕重新啟動後，所有螢幕都會改變大小。選擇稍後，則在下次發動汽車時改變。"
+
+#: settings/display.py:255
+msgid "Home, settings, the keyboard, alerts and the driving screen follow it. Lists scroll, and controls that don't fit go under their names."
+msgstr "主頁、設定、鍵盤、提醒和駕駛螢幕都隨之改變。清單可以捲動，放不下的控制項會移到名稱下方。"
+
+#: settings/display.py:48
+msgid "Larger"
+msgstr "較大"
+
+#: settings/display.py:169
+#: settings/search.py:117
+msgid "Side panel with system and controls data."
+msgstr "顯示系統與控制資料的側面板。"
+
+#: settings/display.py:170
+#: settings/search.py:118
+msgid "Distance to the car ahead, and the pedals on screen."
+msgstr "與前車的距離，以及畫面上的踏板。"
+
+#: settings/display.py:39
+msgid "A calm blue path"
+msgstr "沉穩的藍色路徑"
+
+#: settings/display.py:40
+msgid "Rainbow"
+msgstr "彩虹"
+
+#: settings/display.py:40
+msgid "A rainbow path"
+msgstr "彩虹路徑"
+
+#: settings/display.py:41
+msgid "Acceleration"
+msgstr "加速度"
+
+#: settings/display.py:41
+msgid "openpilot's path, colored by gas and braking"
+msgstr "openpilot 的路徑，依加速與煞車著色"
+
+#: settings/display.py:45
+msgid "Wide"
+msgstr "廣角"
+
+#: settings/display.py:166
+#, python-brace-format
+msgid "{} path"
+msgstr "{}路徑"
+
+#: settings/display.py:303
+#: settings/display.py:294
+#: settings/search.py:119
+msgid "Path Style"
+msgstr "路徑樣式"
+
+#: settings/display.py:303
+#: settings/display.py:295
+#: settings/search.py:119
+msgid "How the path ahead is drawn"
+msgstr "前方路徑的繪製方式"
+
+#: settings/display.py:305
+#: settings/display.py:299
+#: settings/search.py:120
+msgid "Turn Signal"
+msgstr "方向燈"
+
+#: settings/display.py:305
+#: settings/search.py:120
+msgid "Chevrons by the speed, or a whimsical animation"
+msgstr "速度旁的箭頭或趣味動畫"
+
+#: settings/display.py:163
+msgid "Style banner shown"
+msgstr "顯示風格橫幅"
+
+#: settings/display.py:163
+msgid "Style banner hidden"
+msgstr "隱藏風格橫幅"
+
+#: settings/display.py:206
+msgid "Switching off turns these back off."
+msgstr "關閉後，這些也會一併關閉。"
+
+#: settings/display.py:215
+#, python-brace-format
+msgid "{} sets"
+msgstr "{}設定的選項"
+
+#: settings/display.py:216
+msgid "One switch for the details most drivers never need"
+msgstr "一個開關控制多數駕駛無須關注的細節"
+
+#: settings/display.py:251
+#: settings/driving_tab.py:178
+#: settings/search.py:29
+msgid "Driving Screen"
+msgstr "駕駛畫面"
+
+#: settings/display.py:251
+msgid "StarPilot changes the camera, banner and highlights only while parked."
+msgstr "StarPilot 只在停車時變更鏡頭、橫幅與醒目標示。"
+
+#: settings/display.py:288
+#: settings/driving_tab.py:177
+#: settings/search.py:29
+msgid "All Screens"
+msgstr "所有螢幕"
+
+#: settings/display.py:306
+#: settings/driving_tab.py:179
+#: settings/search.py:29
+msgid "Theme"
+msgstr "主題"
+
+#: settings/display.py:408
+msgid "Acceleration is openpilot's own path, colored by gas and braking."
+msgstr "加速是 openpilot 自己的路徑，依加速與煞車著色。"
+
+#: settings/display.py:543
+msgid "Whimsy animations cross the road above the bar while you signal; the chevrons by the speed stay."
+msgstr "打方向燈時，趣味動畫會穿過列上方的道路，速度旁的箭頭仍保留。"
+
+#: settings/display.py:230
+#: settings/display.py:233
+#, python-brace-format
+msgid "Sets {} options"
+msgstr "設定{}個選項"
+
+#: settings/display.py:236
+#: settings/search.py:110
+msgid "Reduce Motion"
+msgstr "減少動態效果"
+
+#: settings/display.py:236
+#: settings/search.py:110
+msgid "Long street names end in … instead of scrolling"
+msgstr "較長的街道名稱以 … 結尾，不再捲動"
+
+#: settings/display.py:244
+#: settings/search.py:114
+msgid "Compass"
+msgstr "指南針"
+
+#: settings/display.py:244
+#: settings/search.py:114
+msgid "Heading beside the street name, like NE"
+msgstr "在道路名稱旁顯示方位，例如 NE"
+
+#: settings/display.py:247
+#: settings/search.py:116
+msgid "Lead Car Tag"
+msgstr "前車標籤"
+
+#: settings/display.py:247
+#: settings/search.py:116
+msgid "Numbers above the car ahead. Off keeps only the bar under it"
+msgstr "前車上方的數值。關閉後僅保留其下方的條形標記"
+
+#: settings/display.py:248
+#: settings/driving_tab.py:193
+msgid "POWER USER"
+msgstr "進階使用者"
+
+#: settings/display.py:283
+msgid "Restart the screen?"
+msgstr "重新啟動螢幕？"
+
+#: settings/display.py:283
+msgid "Restart now"
+msgstr "立即重新啟動"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Text Size"
+msgstr "文字大小"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Larger text, icons and buttons on every screen"
+msgstr "所有螢幕上的文字、圖示和按鈕更大"
+
+#: settings/display.py:456
+msgid "No preview"
+msgstr "無預覽"
+
+#: settings/display.py:523
+msgid "ESSENTIALS"
+msgstr "ESSENTIALS"
+
+#: settings/display.py:523
+msgid "WHIMSY"
+msgstr "趣味"
+
+#: settings/display.py:238
+#: settings/search.py:111
+msgid "Camera View"
+msgstr "攝影機視角"
+
+#: settings/display.py:238
+#: settings/search.py:111
+msgid "Wide shows more of the road at low speed"
+msgstr "廣角在低速時顯示更多路面"
+
+#: settings/display.py:240
+#: settings/search.py:112
+msgid "Driver Camera in Reverse"
+msgstr "倒車時顯示駕駛攝影機"
+
+#: settings/display.py:240
+#: settings/search.py:112
+msgid "Shows the inside camera while backing up"
+msgstr "倒車時顯示車內攝影機"
+
+#: settings/display.py:242
+#: settings/search.py:113
+msgid "Driving Style Banner"
+msgstr "駕駛風格橫幅"
+
+#: settings/display.py:242
+#: settings/search.py:113
+msgid "Shows the current style when it changes"
+msgstr "風格變更時顯示目前風格"
+
+#: settings/display.py:245
+#: settings/search.py:115
+msgid "Blind Spot Highlights"
+msgstr "盲點標示"
+
+#: settings/display.py:245
+#: settings/search.py:115
+msgid "Colors the screen edge when a car is beside you"
+msgstr "旁邊有車時為畫面邊緣著色"
+
+#: settings/display.py:283
+msgid "Later"
+msgstr "稍後"
+
+#: settings/display.py:300
+msgid "Plays beside the speed while a blinker is on"
+msgstr "方向燈開啟時在速度旁播放"
+
+#: settings/driving_tab.py:193
+msgid "Extra detail and fine tuning, each behind one switch"
+msgstr "額外細節與微調功能，各由一個開關控制"
+
+#: settings/driving_tab.py:205
+#: settings/search.py:25
+#: settings/window.py:31
+msgid "Driving"
+msgstr "駕駛"
+
+#: settings/driving_tab.py:205
+msgid "Good defaults are on. Change only what matters to you."
+msgstr "良好的預設已開啟，只需變更您在意的選項。"
+
+#: settings/driving_tab.py:158
+#: settings/driving_tab.py:194
+#: settings/search.py:26
+msgid "Tuner Mode"
+msgstr "調校模式"
+
+#: settings/driving_tab.py:160
+msgid "SPEED & STEERING"
+msgstr "速度與轉向"
+
+#: settings/driving_tab.py:176
+msgid "DISPLAY"
+msgstr "顯示"
+
+#: settings/driving_tab.py:206
+#: settings/search.py:26
+#: settings/search.py:81
+msgid "Speed & Steering"
+msgstr "速度與轉向"
+
+#: settings/driving_tab.py:207
+#: settings/search.py:26
+#: settings/search.py:108
+msgid "Display"
+msgstr "顯示"
+
+#: settings/driving_tab.py:209
+#: settings/essentials.py:232
+#: settings/model.py:336
+msgid "Driving Model"
+msgstr "駕駛模型"
+
+#: settings/driving_tab.py:210
+#: settings/search.py:27
+#: settings/search.py:132
+msgid "Vehicle"
+msgstr "車輛"
+
+#: settings/driving_tab.py:211
+#: settings/search.py:27
+#: settings/search.py:137
+msgid "Assistance"
+msgstr "駕駛輔助"
+
+#: settings/driving_tab.py:161
+#: settings/search.py:28
+#: settings/speed_steering.py:293
+msgid "Everyday"
+msgstr "日常"
+
+#: settings/driving_tab.py:162
+#: settings/search.py:28
+#: settings/search.py:93
+msgid "Weather"
+msgstr "天氣"
+
+#: settings/driving_tab.py:163
+#: settings/navigation.py:150
+#: settings/navigation.py:141
+msgid "Navigation"
+msgstr "導航"
+
+#: settings/editors.py:104
+#, python-brace-format
+msgid "Steps of {}{}. Hold − or + to move faster."
+msgstr "每次調整{}{}。長按 − 或 + 可加快調整。"
+
+#: settings/editors.py:97
+msgid "Reset to default"
+msgstr "重設為預設值"
+
+#: settings/editors.py:114
+msgid "Quick picks"
+msgstr "快速選擇"
+
+#: settings/essentials.py:56
+msgid "Galaxy password"
+msgstr "Galaxy 密碼"
+
+#: settings/essentials.py:56
+msgid "Use your existing Galaxy password, or set a new one"
+msgstr "使用現有的 Galaxy 密碼，或設定新密碼"
+
+#: settings/essentials.py:74
+msgid "Optional"
+msgstr "選填"
+
+#: settings/essentials.py:168
+#: settings/general.py:51
+#: settings/search.py:31
+msgid "General"
+msgstr "一般"
+
+#: settings/essentials.py:169
+#: settings/power.py:188
+#: settings/search.py:31
+msgid "Power"
+msgstr "電源"
+
+#: settings/essentials.py:171
+#: settings/search.py:31
+#: settings/search.py:191
+msgid "Storage & Data"
+msgstr "儲存空間與資料"
+
+#: settings/essentials.py:172
+#: settings/firehose.py:139
+#: settings/search.py:31
+msgid "Firehose"
+msgstr "Firehose"
+
+#: settings/essentials.py:174
+#: settings/report.py:121
+#: settings/search.py:31
+msgid "Report a Problem"
+msgstr "回報問題"
+
+#: settings/essentials.py:55
+msgid "Set up"
+msgstr "設定"
+
+#: settings/firehose.py:32
+msgid "On Wi-Fi without a data limit, so comma can pull your drives"
+msgstr "已連接無流量限制的 Wi-Fi，comma 可以取得你的行程"
+
+#: settings/firehose.py:33
+msgid "Connect to Wi-Fi or another network without a data limit"
+msgstr "請連接 Wi-Fi 或其他無流量限制的網路"
+
+#: settings/firehose.py:126
+msgid "openpilot learns to drive by watching people drive. Firehose uploads more of your drives so comma can train bigger, better driving models."
+msgstr "openpilot 透過觀察人類駕駛來學習駕駛。Firehose 會上傳更多你的行程，讓 comma 訓練更大、更好的駕駛模型。"
+
+#: settings/firehose.py:24
+msgid "Can I turn it off?"
+msgstr "可以關閉嗎？"
+
+#: settings/firehose.py:24
+msgid "Not with a switch: comma asks for drives over Wi-Fi on its own, separately from Storage & Data › Uploads. Save Data pauses it on a network, and cellular sends nothing unless Uploads on Cellular is on."
+msgstr "沒有開關：comma 會自行透過 Wi-Fi 要求行程，與 儲存空間與資料 › 上傳 無關。節省流量會在該網路上暫停它，除非開啟「行動網路上傳」，否則行動網路不會傳送任何內容。"
+
+#: settings/firehose.py:27
+msgid "Does it matter how or where I drive?"
+msgstr "我怎麼開、在哪裡開重要嗎？"
+
+#: settings/firehose.py:27
+msgid "No, just drive as you normally would."
+msgstr "不重要，照常駕駛即可。"
+
+#: settings/firehose.py:28
+msgid "Are all of my drives uploaded?"
+msgstr "我的所有行程都會上傳嗎？"
+
+#: settings/firehose.py:28
+msgid "No, comma pulls a selection of them."
+msgstr "不會，comma 只取得其中一部分。"
+
+#: settings/firehose.py:29
+msgid "What's a good USB-C charger?"
+msgstr "什麼是好的 USB-C 充電器？"
+
+#: settings/firehose.py:29
+msgid "Any fast phone or laptop charger is fine."
+msgstr "任何手機或筆電的快速充電器都可以。"
+
+#: settings/firehose.py:30
+msgid "Does it matter which software I run?"
+msgstr "我用什麼軟體重要嗎？"
+
+#: settings/firehose.py:30
+msgid "Yes. Only openpilot and some forks can be used for training."
+msgstr "重要。只有 openpilot 和部分分支版本可用於訓練。"
+
+#: settings/firehose.py:131
+msgid "GET THE MOST FROM IT"
+msgstr "充分運用它"
+
+#: settings/firehose.py:132
+msgid "• Once a week, bring the device inside on a fast USB-C charger and Wi-Fi."
+msgstr "• 每週一次，把裝置帶回室內，接上快速 USB-C 充電器和 Wi-Fi。"
+
+#: settings/firehose.py:134
+msgid "• It also works while driving on a hotspot or an unlimited SIM."
+msgstr "• 駕駛時透過熱點或吃到飽 SIM 卡也能運作。"
+
+#: settings/firehose.py:136
+msgid "QUESTIONS"
+msgstr "常見問題"
+
+#: settings/firehose.py:139
+msgid "Training data for openpilot's driving models"
+msgstr "openpilot 駕駛模型的訓練資料"
+
+#: settings/firehose.py:88
+msgid "Active"
+msgstr "已啟用"
+
+#: settings/firehose.py:88
+msgid "Inactive"
+msgstr "未啟用"
+
+#: settings/general.py:26
+#: settings/general.py:41
+#: settings/search.py:178
+msgid "Language"
+msgstr "語言"
+
+#: settings/general.py:37
+#: settings/search.py:176
+msgid "Units"
+msgstr "單位"
+
+#: settings/general.py:37
+#: settings/search.py:176
+msgid "Speed and distance everywhere"
+msgstr "所有位置的速度與距離單位"
+
+#: settings/general.py:39
+#: settings/search.py:177
+#: sidebar.py:271
+msgid "Temperature"
+msgstr "溫度"
+
+#: settings/general.py:39
+#: settings/search.py:177
+msgid "For the weather forecast"
+msgstr "用於天氣預報"
+
+#: settings/general.py:42
+#: settings/search.py:179
+msgid "Screen Brightness"
+msgstr "螢幕亮度"
+
+#: settings/general.py:42
+#: settings/search.py:179
+msgid "Auto follows ambient light, day and night"
+msgstr "自動模式日夜依環境亮度調整"
+
+#: settings/general.py:44
+#: settings/search.py:180
+msgid "Standby"
+msgstr "待機"
+
+#: settings/general.py:44
+#: settings/search.py:180
+msgid "Screen sleeps while driving, wakes for alerts"
+msgstr "駕駛時螢幕休眠，出現警報時喚醒"
+
+#: settings/general.py:28
+msgid "For menus and alerts"
+msgstr "用於選單與警報"
+
+#: settings/general_owner.py:16
+msgid "Dimmer"
+msgstr "調暗"
+
+#: settings/general_owner.py:16
+msgid "Brighter"
+msgstr "調亮"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:21
+msgid "Midwest"
+msgstr "中西部"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:21
+msgid "Northeast"
+msgstr "東北部"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:21
+msgid "South"
+msgstr "南部"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:21
+msgid "West"
+msgstr "西部"
+
+#: settings/map_source.py:22
+msgid "Territories"
+msgstr "屬地"
+
+#: settings/map_source.py:138
+#, python-brace-format, drawn
+msgid "{} region"
+msgid_plural "{} regions"
+msgstr[0] "{}個地區"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:197
+msgid "Download selected maps"
+msgstr "下載所選地圖"
+
+#. English fallback for new map-selection wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:133
+msgid "None selected"
+msgstr "未選擇"
+
+#: settings/map_source.py:135
+#: settings/map_source.py:110
+msgid "Whole U.S."
+msgstr "全美"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:181
+#: settings/maps.py:444
+#: settings/maps.py:457
+msgid "All maps ready"
+msgstr "所有地圖已就緒"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:182
+msgid "Choose where you drive"
+msgstr "選擇你駕駛的地區"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:192
+#: settings/maps.py:234
+msgid "Update maps"
+msgstr "更新地圖"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:194
+msgid "Download road data"
+msgstr "下載道路資料"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:196
+#, python-brace-format
+msgid "Download {} MiB"
+msgstr "下載 {} MiB"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/map_source.py:224
+msgid "All selected regions are installed together."
+msgstr "所選地區會一起安裝。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:157
+msgid "Road data ready"
+msgstr "道路資料已就緒"
+
+#: settings/map_source.py:157
+#: sidebar.py:159
+msgid "Not downloaded"
+msgstr "未下載"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:158
+#: settings/maps.py:295
+msgid "Routes ready"
+msgstr "路線已就緒"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:168
+msgid "Already downloaded"
+msgstr "已下載"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:168
+msgid "Download missing road data"
+msgstr "下載缺少的道路資料"
+
+#. English fallback for new map-selection wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:169
+msgid "Removed on update"
+msgstr "更新時移除"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:171
+msgid "Routing coverage is not available for every selected region."
+msgstr "並非所有所選地區都有路線涵蓋。"
+
+#. English fallback for new map-selection wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:172
+msgid "Updates offline routes to match this selection."
+msgstr "依此選擇更新離線路線。"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/map_source.py:225
+msgid "Road data and offline routes are ready."
+msgstr "道路資料與離線路線已就緒。"
+
+#: settings/map_source.py:235
+#: settings/storage.py:172
+msgid "Parked"
+msgstr "已停車"
+
+#: settings/map_source.py:110
+msgid "Every state and territory"
+msgstr "所有州與屬地"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:159
+msgid "Routes not downloaded"
+msgstr "路線未下載"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:159
+msgid "Routes not available yet"
+msgstr "路線尚無法使用"
+
+#. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:219
+msgid "Maps download one region at a time."
+msgstr "地圖逐一地區下載。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:170
+msgid "Not available for this region"
+msgstr "此地區無法使用"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:170
+#: settings/maps.py:247
+#, python-brace-format
+msgid "{} MiB"
+msgstr "{} MiB"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/map_source.py:226
+msgid "Some map data is shared between these states."
+msgstr "這些州之間共用部分地圖資料。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:227
+msgid "Road data ready; offline routes downloading."
+msgstr "道路資料已就緒；正在下載離線路線。"
+
+#: settings/map_source.py:111
+#, python-brace-format
+msgid "{} states"
+msgstr "{}個州"
+
+#: settings/maps.py:35
+#: settings/storage.py:167
+msgid "Remove all downloaded maps from this device. Your regions stay chosen."
+msgstr "從這台裝置移除所有已下載的地圖。已選地區保持不變。"
+
+#: settings/maps.py:354
+msgid "Pauses if you start driving or lose Wi-Fi, and picks up where it stopped. Keep the device powered."
+msgstr "開始駕駛或 Wi-Fi 中斷時暫停，之後從中斷處繼續。請保持裝置供電。"
+
+#: settings/maps.py:353
+msgid "Prepare"
+msgstr "準備"
+
+#: settings/maps.py:353
+#: settings/model.py:167
+#: settings/network_test.py:40
+msgid "Download"
+msgstr "下載"
+
+#: settings/maps.py:353
+msgid "Install"
+msgstr "安裝"
+
+#: settings/maps.py:34
+msgid "Weekly"
+msgstr "每週"
+
+#: settings/maps.py:34
+msgid "Monthly"
+msgstr "每月"
+
+#: settings/maps.py:236
+msgid "Remove maps"
+msgstr "移除地圖"
+
+#: settings/maps.py:263
+#: settings/navigation.py:128
+#: settings/search.py:101
+msgid "Offline Maps"
+msgstr "離線地圖"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:263
+#: settings/search.py:101
+msgid "Routes, speed limits and street names without a connection"
+msgstr "不需連線即可取得路線、速限與街道名稱"
+
+#: settings/maps.py:302
+msgid "U.S. regions"
+msgstr "美國區域"
+
+#: settings/maps.py:302
+msgid "U.S. states"
+msgstr "美國各州"
+
+#: settings/maps.py:302
+msgid "Other countries"
+msgstr "其他國家"
+
+#: settings/maps.py:439
+msgid "You can leave this screen. It keeps going in the background."
+msgstr "可離開此畫面，下載會在背景繼續。"
+
+#: settings/maps.py:189
+msgid "Choose at least one region"
+msgstr "請至少選擇一個地區"
+
+#: settings/maps.py:227
+#, python-brace-format
+msgid "{} of {} files · {}. Pauses if you drive or lose the connection."
+msgstr "{} / {}個檔案 · {}。駕駛或斷網時暫停。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:433
+#, python-brace-format
+msgid "{} download stopped"
+msgstr "{}下載已停止"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:437
+#, python-brace-format
+msgid "{} ready"
+msgstr "{}已就緒"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:467
+msgid " · Download stopped"
+msgstr " · 下載已停止"
+
+#: settings/maps.py:469
+#, python-brace-format
+msgid " · about {} min left"
+msgstr " · 約剩{}分鐘"
+
+#: settings/maps.py:190
+#, python-brace-format
+msgid "Waiting: {}"
+msgstr "正在等待：{}"
+
+#: settings/maps.py:209
+#: settings/maps.py:401
+msgid "Cancel download"
+msgstr "取消下載"
+
+#: settings/maps.py:236
+msgid "Remove offline maps?"
+msgstr "移除離線地圖？"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:241
+msgid "DOWNLOADED REGIONS"
+msgstr "已下載的地區"
+
+#: settings/maps.py:254
+msgid "Keep up to date"
+msgstr "保持最新"
+
+#: settings/maps.py:257
+msgid "One schedule for road data and offline routes, while parked on Wi-Fi."
+msgstr "道路資料和離線路線共用一個排程，在停車並連上 Wi-Fi 時進行。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:261
+msgid "Updates keep the current maps until the new maps are ready."
+msgstr "更新期間保留目前地圖，直到新地圖就緒。"
+
+#: settings/maps.py:308
+msgid "Add map regions"
+msgstr "新增地圖地區"
+
+#. English fallback for new map-selection wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:308
+msgid "Pick where you drive. Maps for routes, speed limits and street names."
+msgstr "選擇你駕駛的地區。用於路線、速限與街道名稱的地圖。"
+
+#: settings/maps.py:309
+#: settings/maps.py:492
+msgid "REGIONS"
+msgstr "地區"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:322
+#: settings/maps.py:243
+msgid "Road data"
+msgstr "道路資料"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:325
+#: settings/maps.py:247
+msgid "Offline routes"
+msgstr "離線路線"
+
+#: settings/maps.py:331
+msgid "SELECTED"
+msgstr "已選取"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:402
+msgid "Retry download"
+msgstr "重試下載"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:433
+#, python-brace-format
+msgid "{} maps ready"
+msgstr "{}地圖已就緒"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:454
+msgid "Download complete · Building maps"
+msgstr "下載完成 · 正在建立地圖"
+
+#. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:491
+#, python-brace-format
+msgid "REGIONS · {} OF {} DOWNLOADED"
+msgstr "地區 · 已下載 {}/{}"
+
+#: settings/maps.py:504
+#, python-brace-format
+msgid "+{} more"
+msgstr "另有{}項"
+
+#. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:533
+msgid "Maps are ready. Existing saved places stay saved."
+msgstr "地圖已就緒。已儲存的地點保持不變。"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:534
+msgid "Both map sets are ready. Existing saved places stay saved."
+msgstr "兩套地圖皆已就緒。已儲存的地點保持不變。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:243
+msgid "Speed limits and street names"
+msgstr "速限與街道名稱"
+
+#: settings/maps.py:260
+#: settings/model.py:361
+msgid "Storage"
+msgstr "儲存空間"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:434
+#, python-brace-format
+msgid "Preparing {} maps"
+msgstr "正在準備{}地圖"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:444
+#: settings/maps.py:457
+msgid "Both map sets ready"
+msgstr "兩套地圖皆已就緒"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:455
+msgid "Download complete · Checking maps"
+msgstr "下載完成 · 正在檢查地圖"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:455
+msgid "Download complete · Installing maps"
+msgstr "下載完成 · 正在安裝地圖"
+
+#: settings/maps.py:492
+#, python-brace-format
+msgid "REGIONS · {} OF {} DONE"
+msgstr "地區 · 已完成{} / {}"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:434
+#, python-brace-format
+msgid "Installing {}"
+msgstr "正在安裝{}"
+
+#: settings/maps.py:435
+#, python-brace-format
+msgid "Downloading {}"
+msgstr "正在下載{}"
+
+#. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:460
+#, python-brace-format
+msgid "{} · {} of {}"
+msgstr "{} · {}/{}"
+
+#: settings/maps.py:461
+#: settings/maps.py:465
+msgid "Getting ready"
+msgstr "正在準備"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:463
+#, python-brace-format
+msgid "Offline routes · {} of {} MiB"
+msgstr "離線路線 · {}/{} MiB"
+
+#: settings/maps.py:315
+msgid "No regions available."
+msgstr "沒有可用地區。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:465
+#, python-brace-format
+msgid "Road data · {} of {} files"
+msgstr "道路資料 · {}/{} 個檔案"
+
+#: settings/model.py:336
+msgid "The neural network that steers and judges speed"
+msgstr "負責轉向與判斷速度的神經網路"
+
+#: settings/model.py:344
+msgid "All models"
+msgstr "所有模型"
+
+#: settings/model.py:344
+msgid "Community picks"
+msgstr "社群推薦"
+
+#: settings/model.py:344
+#: settings/model.py:192
+#: settings/model.py:190
+msgid "On device"
+msgstr "裝置上"
+
+#: settings/model.py:78
+msgid "Default model"
+msgstr "預設模型"
+
+#: settings/model.py:130
+#: settings/model.py:188
+msgid "Recommended"
+msgstr "建議"
+
+#: settings/model.py:134
+#: sidebar.py:156
+msgid "Downloading"
+msgstr "正在下載"
+
+#: settings/model.py:135
+msgid "StarPilot's default"
+msgstr "StarPilot 預設"
+
+#: settings/model.py:135
+msgid "Chosen by you"
+msgstr "由您選擇"
+
+#: settings/model.py:167
+#: settings/model.py:164
+msgid "Use"
+msgstr "使用"
+
+#. English fallback pending cellular-status translation.
+#: settings/model.py:184
+#: settings/navigation.py:117
+#: settings/network_tab.py:255
+#, python-brace-format
+msgid "{} · {}"
+msgstr "{} · {}"
+
+#: settings/model.py:328
+msgid "Browse all"
+msgstr "瀏覽全部"
+
+#: settings/model.py:381
+msgid "Driving models"
+msgstr "駕駛模型"
+
+#: settings/model.py:477
+msgid "Park to remove models"
+msgstr "停車後才能移除模型"
+
+#: settings/model.py:479
+msgid "Wait for the download to finish"
+msgstr "請等待下載完成"
+
+#: settings/model.py:163
+#: settings/model.py:319
+msgid "ACTIVE"
+msgstr "使用中"
+
+#: settings/model.py:191
+#, python-brace-format
+msgid "Downloading · {}"
+msgstr "正在下載 · {}"
+
+#: settings/model.py:193
+msgid "Needs an eGPU"
+msgstr "需要 eGPU"
+
+#: settings/model.py:190
+msgid "Recommended · On device"
+msgstr "建議 · 裝置上"
+
+#: settings/model.py:194
+msgid "Community pick"
+msgstr "社群推薦"
+
+#: settings/model.py:194
+msgid "Available to download"
+msgstr "可供下載"
+
+#: settings/model.py:330
+msgid "OTHER MODELS"
+msgstr "其他模型"
+
+#: settings/model.py:332
+msgid "Available when Use recommended is off. A new model applies on your next drive."
+msgstr "關閉「使用推薦」時可選。新模型會在下次駕駛時生效。"
+
+#: settings/model.py:355
+#, python-brace-format
+msgid "Remove unused models ({})"
+msgstr "移除未使用的模型（{}）"
+
+#: settings/model.py:355
+msgid "Remove unused models"
+msgstr "移除未使用的模型"
+
+#: settings/model.py:455
+msgid "starting"
+msgstr "正在啟動"
+
+#: settings/model.py:455
+msgid "checking"
+msgstr "正在檢查"
+
+#: settings/model.py:455
+msgid "installing"
+msgstr "正在安裝"
+
+#: settings/model.py:324
+#: settings/search.py:131
+msgid "Use recommended"
+msgstr "使用建議模型"
+
+#: settings/model.py:324
+msgid "Turn off to pick your own"
+msgstr "關閉後自行選擇"
+
+#: settings/model.py:321
+msgid "StarPilot's default model, used until you pick another."
+msgstr "StarPilot 的預設模型，直到你選擇其他模型。"
+
+#: settings/model.py:322
+msgid "Picked by you"
+msgstr "由您選擇"
+
+#: settings/model.py:365
+msgid "GOOD TO KNOW"
+msgstr "提醒事項"
+
+#: settings/model.py:366
+msgid "One download at a time, paused while driving."
+msgstr "一次下載一個，駕駛時暫停。"
+
+#: settings/model.py:367
+msgid "A new model applies on your next drive."
+msgstr "新模型將在下次駕駛時生效。"
+
+#: settings/model.py:353
+msgid "No models here yet."
+msgstr "暫無模型。"
+
+#: settings/navigation.py:22
+msgid "Mapbox"
+msgstr "Mapbox"
+
+#: settings/navigation.py:22
+msgid "Turn-by-turn with lane arrows"
+msgstr "附車道箭頭的逐向導航"
+
+#: settings/navigation.py:23
+msgid "Google"
+msgstr "Google"
+
+#: settings/navigation.py:23
+msgid "Follows live traffic. No lane arrows."
+msgstr "參考即時路況。無車道箭頭。"
+
+#: settings/navigation.py:24
+msgid "Tolls"
+msgstr "收費路段"
+
+#: settings/navigation.py:24
+msgid "Highways"
+msgstr "高速公路"
+
+#: settings/navigation.py:24
+msgid "Ferries"
+msgstr "渡輪"
+
+#: settings/navigation.py:25
+msgid "Phone backup"
+msgstr "手機備援"
+
+#: settings/navigation.py:25
+msgid "The phone fills in when the comma and car have no fix"
+msgstr "comma 和車輛沒有定位時由手機補上"
+
+#: settings/navigation.py:26
+msgid "No phone"
+msgstr "不用手機"
+
+#: settings/navigation.py:26
+msgid "Only the comma's and car's GPS"
+msgstr "只用 comma 和車輛的 GPS"
+
+#: settings/navigation.py:27
+msgid "Phone first"
+msgstr "手機優先"
+
+#: settings/navigation.py:27
+msgid "The phone whenever it has a recent fix"
+msgstr "只要手機有最新定位就用手機"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:119
+#: settings/search.py:99
+msgid "Preferred maps (when available)"
+msgstr "偏好地圖（可用時）"
+
+#: settings/navigation.py:62
+#: settings/search.py:97
+msgid "Home, Work and favorites from Where to?"
+msgstr "「要去哪裡？」中的住家、公司與收藏"
+
+#: settings/navigation.py:77
+msgid "Mapbox, with lane arrows. Google needs its key."
+msgstr "Mapbox，附車道箭頭。Google 需要金鑰。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:110
+msgid "Used when Offline maps only is off."
+msgstr "關閉「僅離線地圖」時使用。"
+
+#: settings/navigation.py:116
+#, python-brace-format
+msgid "{} · routes, speed limits and street names ready"
+msgstr "{} · 路線、速限與街道名稱已就緒"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:124
+#: settings/search.py:98
+msgid "Offline maps only"
+msgstr "僅離線地圖"
+
+#: settings/navigation.py:150
+msgid "While a route is active, the car slows for turns on it"
+msgstr "導航進行中時，車輛會在路線的轉彎前減速"
+
+#: settings/navigation.py:61
+#, python-brace-format
+msgid "{} favorite"
+msgid_plural "{} favorites"
+msgstr[0] "{}個收藏"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:111
+msgid "Try online first; fall back to downloaded maps."
+msgstr "先線上；不行再用已下載地圖。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:111
+msgid "Try downloaded maps first; fall back to online."
+msgstr "先用已下載地圖；不行再線上。"
+
+#: settings/navigation.py:120
+#: sidebar.py:125
+msgid "Online"
+msgstr "線上"
+
+#: settings/navigation.py:120
+#: sidebar.py:125
+#: sidebar.py:130
+msgid "Offline"
+msgstr "離線"
+
+#: settings/navigation.py:141
+#: settings/search.py:96
+msgid "Turn guidance on the driving screen"
+msgstr "駕駛畫面上的轉彎提示"
+
+#: settings/navigation.py:142
+#: settings/search.py:97
+msgid "Saved Places"
+msgstr "已儲存的地點"
+
+#: settings/navigation.py:144
+#: settings/search.py:103
+msgid "Directions"
+msgstr "路線"
+
+#: settings/navigation.py:145
+#: settings/search.py:104
+msgid "Avoid"
+msgstr "避開"
+
+#: settings/navigation.py:145
+msgid "When planning routes"
+msgstr "規劃路線時"
+
+#: settings/navigation.py:146
+#: settings/search.py:105
+msgid "Position"
+msgstr "定位"
+
+#: settings/navigation.py:147
+#: settings/search.py:106
+msgid "Map Keys"
+msgstr "地圖金鑰"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:124
+msgid "Never use online routing."
+msgstr "從不使用線上路線規劃。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:125
+msgid "Use the preferred maps, with a fallback if needed."
+msgstr "使用偏好地圖，必要時啟用備援。"
+
+#: settings/navigation.py:148
+msgid "How to change"
+msgstr "如何變更"
+
+#: settings/navigation.py:148
+msgid "How to add"
+msgstr "如何新增"
+
+#: settings/network_tab.py:279
+#: settings/network_tab.py:118
+msgid "Connecting…"
+msgstr "正在連接…"
+
+#: settings/network_tab.py:279
+#: settings/network_tab.py:276
+#: settings/network_tab.py:223
+msgid "Not connected"
+msgstr "未連接"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:280
+msgid "No SIM"
+msgstr "無 SIM 卡"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:280
+msgid "No signal"
+msgstr "無訊號"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:280
+msgid "Wi-Fi in use"
+msgstr "正在使用 Wi-Fi"
+
+#: settings/network_tab.py:281
+#: settings/network_tab.py:292
+msgid "Couldn’t change cellular"
+msgstr "無法變更行動網路狀態"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:284
+msgid "Cellular data is connected."
+msgstr "行動數據已連線。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:285
+msgid "APN saved. Waiting for a cellular data connection."
+msgstr "APN 已儲存。正在等待行動數據連線。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:286
+msgid "Cellular data is not connected. Check your APN, signal and carrier account."
+msgstr "行動數據未連線。請檢查 APN、訊號與電信帳戶。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:287
+msgid "No SIM detected. Insert a SIM to use cellular data."
+msgstr "未偵測到 SIM 卡。插入 SIM 卡以使用行動數據。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:288
+msgid "SIM detected. No cellular service. Your APN is saved."
+msgstr "已偵測到 SIM 卡。無行動服務。APN 已儲存。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:289
+msgid "Wi-Fi is connected. Cellular data is not confirmed yet."
+msgstr "Wi-Fi 已連線。行動數據尚未確認。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:290
+msgid "Waiting for current modem status."
+msgstr "正在等待數據機的目前狀態。"
+
+#: settings/network_tab.py:291
+#: settings/network_tab.py:243
+msgid "Mobile broadband is off"
+msgstr "行動網路已關閉"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:294
+msgid "Poor signal"
+msgstr "訊號差"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:294
+msgid "Moderate signal"
+msgstr "訊號普通"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:294
+msgid "Good signal"
+msgstr "訊號良好"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:294
+msgid "Great signal"
+msgstr "訊號極佳"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:259
+msgid "SIM detected"
+msgstr "已偵測到 SIM 卡"
+
+#: settings/network_tab.py:139
+#, python-brace-format
+msgid "for \"{}\""
+msgstr "用於「{}」"
+
+#: settings/network_tab.py:152
+msgid "Network name"
+msgstr "網路名稱"
+
+#: settings/network_tab.py:152
+#: setup.py:124
+msgid "Next"
+msgstr "下一步"
+
+#: settings/network_tab.py:166
+#, python-brace-format
+msgid "{} · Couldn't save"
+msgstr "{} · 無法儲存"
+
+#: settings/network_tab.py:186
+msgid "Connected devices will need to reconnect."
+msgstr "已連接的裝置需要重新連接。"
+
+#: settings/network_tab.py:189
+msgid "Hotspot password"
+msgstr "熱點密碼"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/network_tab.py:218
+#: settings/network_tab.py:393
+msgid "APN"
+msgstr "APN"
+
+#: settings/network_tab.py:218
+msgid "Leave empty for automatic"
+msgstr "留空自動設定"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:246
+msgid "Reading cellular status"
+msgstr "正在讀取行動網路狀態"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:248
+msgid "Cellular data unavailable"
+msgstr "行動數據無法使用"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:250
+msgid "SIM detected · No cellular service"
+msgstr "已偵測到 SIM 卡 · 無行動服務"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:258
+#, python-brace-format
+msgid "SIM detected · {}"
+msgstr "已偵測到 SIM 卡 · {}"
+
+#: settings/network_tab.py:379
+#: settings/network_tab.py:377
+#: settings/network_tab.py:393
+msgid "Edit"
+msgstr "編輯"
+
+#: settings/network_tab.py:396
+#: settings/network_tab.py:387
+#: settings/search.py:220
+msgid "Roaming, APN and IP address"
+msgstr "漫遊、APN 與 IP 位址"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:396
+msgid "Status updates automatically while this page is open."
+msgstr "此頁面開啟時狀態會自動更新。"
+
+#: settings/network_tab.py:139
+msgid "Wrong password"
+msgstr "密碼錯誤"
+
+#: settings/network_tab.py:139
+#: settings/network_tab.py:150
+msgid "Enter password"
+msgstr "輸入密碼"
+
+#: settings/network_tab.py:173
+#: settings/network_tab.py:383
+#: settings/search.py:217
+msgid "Hotspot name"
+msgstr "熱點名稱"
+
+#: settings/network_tab.py:180
+msgid "A saved network already uses this name"
+msgstr "已儲存的網路已使用此名稱"
+
+#: settings/network_tab.py:362
+#: settings/search.py:214
+msgid "Join a hidden network"
+msgstr "加入隱藏網路"
+
+#: settings/network_tab.py:382
+#: settings/search.py:216
+msgid "Hotspot"
+msgstr "熱點"
+
+#: settings/network_tab.py:382
+#: settings/search.py:216
+msgid "Share this device's connection"
+msgstr "分享此裝置的連線"
+
+#: settings/network_tab.py:385
+#: settings/search.py:218
+msgid "Hotspot Password"
+msgstr "熱點密碼"
+
+#: settings/network_tab.py:385
+#: settings/search.py:218
+msgid "For phones joining this device's hotspot"
+msgstr "供連接此裝置熱點的手機使用"
+
+#: settings/network_tab.py:386
+#: settings/search.py:219
+msgid "Save Data"
+msgstr "節省流量"
+
+#: settings/network_tab.py:386
+#: settings/search.py:219
+msgid "No large uploads on cellular or phone hotspots"
+msgstr "行動網路或手機熱點不上傳大型檔案"
+
+#: settings/network_tab.py:392
+msgid "Roaming"
+msgstr "漫遊"
+
+#: settings/network_tab.py:392
+msgid "Use cellular data outside your carrier's network"
+msgstr "在電信業者網路以外使用行動數據"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:395
+#: settings/search.py:221
+msgid "Cellular IP address"
+msgstr "行動網路 IP 位址"
+
+#: settings/network_tab.py:150
+#, python-brace-format
+msgid "for \"{}\", or leave empty for an open network"
+msgstr "用於「{}」，開放網路可留空"
+
+#: settings/network_tab.py:366
+msgid "Couldn’t change Wi-Fi"
+msgstr "無法變更 Wi-Fi 狀態"
+
+#: settings/network_tab.py:177
+msgid "Enter a hotspot name"
+msgstr "輸入熱點名稱"
+
+#: settings/network_tab.py:177
+msgid "Name is too long. Use a shorter name."
+msgstr "名稱過長，請縮短。"
+
+#: settings/network_tab.py:178
+msgid "Use letters, numbers, spaces or punctuation"
+msgstr "使用字母、數字、空白或標點"
+
+#: settings/network_tab.py:351
+msgid "Secured"
+msgstr "加密"
+
+#: settings/network_tab.py:351
+msgid "Open"
+msgstr "開放"
+
+#: settings/network_tab.py:361
+msgid "Scanning for networks…"
+msgstr "正在掃描網路…"
+
+#: settings/network_tab.py:364
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi 已關閉"
+
+#: settings/network_tab.py:393
+msgid "Automatic"
+msgstr "自動"
+
+#: settings/network_test.py:43
+msgid "Couldn't reach the speed test. Check the connection and try again."
+msgstr "無法連接速度測試。請檢查連線後重試。"
+
+#: settings/network_test.py:44
+msgid "The connection dropped during the test. Try again."
+msgstr "測試期間連線中斷。請重試。"
+
+#: settings/network_test.py:45
+msgid "The speed test turned the request down. Try again later."
+msgstr "速度測試拒絕了要求。請之後重試。"
+
+#: settings/network_test.py:65
+#, python-brace-format
+msgid "{} Mbps"
+msgstr "{} Mbps"
+
+#: settings/network_test.py:69
+#, python-brace-format
+msgid "{} ms"
+msgstr "{} ms"
+
+#: settings/network_test.py:40
+msgid "Maps, models and updates coming in"
+msgstr "接收地圖、模型和更新"
+
+#: settings/network_test.py:41
+msgid "Upload"
+msgstr "上傳"
+
+#: settings/network_test.py:41
+msgid "Drive video and logs going out"
+msgstr "傳送行程影片和記錄"
+
+#: settings/network_test.py:42
+msgid "Ping"
+msgstr "Ping"
+
+#: settings/network_test.py:42
+msgid "How quickly the internet answers"
+msgstr "網際網路的回應速度"
+
+#: settings/network_test.py:73
+msgid "under 1 MB"
+msgstr "不到 1 MB"
+
+#: settings/network_test.py:159
+#, python-brace-format
+msgid "Uses Cloudflare's speed test and up to {} of data."
+msgstr "使用 Cloudflare 的速度測試，最多使用 {} 資料。"
+
+#: settings/network_test.py:100
+msgid "Ethernet"
+msgstr "有線網路"
+
+#: settings/network_test.py:120
+msgid "Stop"
+msgstr "停止"
+
+#: settings/network_test.py:121
+msgid "Test again"
+msgstr "再次測試"
+
+#: settings/network_test.py:138
+msgid "Testing…"
+msgstr "正在測試…"
+
+#: settings/network_test.py:145
+#, python-brace-format
+msgid "Tested {} with Cloudflare's speed test. Used {} of data."
+msgstr "{} 已用 Cloudflare 的速度測試測量。使用了 {} 資料。"
+
+#: settings/network_test.py:147
+#, python-brace-format
+msgid "Stopped early. Used {} of data."
+msgstr "已提前停止。使用了 {} 資料。"
+
+#: settings/network_test.py:155
+#, python-brace-format
+msgid "Uses up to {} of data. Leaving this page stops the test."
+msgstr "最多使用 {} 資料。離開此頁面會停止測試。"
+
+#: settings/network_test.py:158
+#, python-brace-format
+msgid "Uses Cloudflare's speed test and up to {} of cellular data."
+msgstr "使用 Cloudflare 的速度測試，最多使用 {} 行動網路資料。"
+
+#: settings/network_test.py:154
+#, python-brace-format
+msgid "Uses up to {} of cellular data. Leaving this page stops the test."
+msgstr "最多使用 {} 行動網路資料。離開此頁面會停止測試。"
+
+#: settings/network_test.py:169
+msgid "Measuring…"
+msgstr "正在測量…"
+
+#: settings/power.py:26
+msgid "Stock"
+msgstr "預設"
+
+#: settings/power.py:26
+msgid "Custom"
+msgstr "自訂"
+
+#: settings/power.py:28
+msgid "Offroad"
+msgstr "停車"
+
+#: settings/power.py:28
+msgid "Onroad"
+msgstr "行駛"
+
+#: settings/power.py:74
+#, python-brace-format
+msgid "Turn the comma off below {} while parked?"
+msgstr "停車時低於 {} 就關閉 comma？"
+
+#: settings/power.py:169
+#: settings/power.py:138
+#: settings/search.py:183
+msgid "Parked Power"
+msgstr "停車電源"
+
+#: settings/power.py:169
+#: settings/search.py:183
+msgid "Turn the comma off after a long park or a low battery"
+msgstr "長時間停車或電瓶電量低時關閉 comma"
+
+#: settings/power.py:172
+#: settings/power.py:173
+#: settings/search.py:184
+msgid "Maximum Parked Time"
+msgstr "最長停車時間"
+
+#: settings/power.py:172
+#: settings/search.py:184
+msgid "Then it turns off, sparing the car's battery"
+msgstr "之後關機，保護汽車電瓶"
+
+#: settings/power.py:175
+#: settings/power.py:176
+#: settings/search.py:185
+msgid "Low-Voltage Cutoff"
+msgstr "低電壓斷電"
+
+#: settings/power.py:175
+#: settings/search.py:185
+msgid "Turns off sooner if the battery drops this low"
+msgstr "電瓶降到這麼低時會更早關機"
+
+#: settings/power.py:184
+#: settings/search.py:188
+msgid "Drive State"
+msgstr "行駛狀態"
+
+#: settings/power.py:184
+#: settings/search.py:188
+msgid "Auto follows the car; force offroad or onroad for testing"
+msgstr "自動跟隨汽車；測試時可強制停車或行駛"
+
+#: settings/power.py:71
+msgid "Go back to the stock parked limits?"
+msgstr "恢復預設停車限制？"
+
+#: settings/power.py:73
+#, python-brace-format
+msgid "Turn the comma off after {} parked? Other protections can turn it off sooner."
+msgstr "停車 {} 後關閉 comma？其他保護可能會更早關閉它。"
+
+#: settings/power.py:180
+#: settings/search.py:186
+msgid "Aggressive Cooling"
+msgstr "強力散熱"
+
+#: settings/power.py:180
+#: settings/search.py:186
+msgid "Fan runs sooner and harder: 10 to 16 °C cooler, more noise"
+msgstr "風扇更早、更強地運轉：降溫 10 到 16 °C，噪音更大"
+
+#: settings/power.py:188
+msgid "The car's battery while parked, cooling, and drive state"
+msgstr "停車時的汽車電瓶、散熱和行駛狀態"
+
+#: settings/power.py:189
+msgid "New parked limits are confirmed before they save."
+msgstr "新的停車限制會在儲存前確認。"
+
+#: settings/power.py:70
+#, python-brace-format
+msgid "Turn the comma off after {} parked, or below {}? Other protections can turn it off sooner."
+msgstr "停車 {} 後或低於 {} 時關閉 comma？其他保護可能會更早關閉它。"
+
+#: settings/power.py:167
+#: settings/power.py:167
+msgid "Force Offroad"
+msgstr "強制停車"
+
+#: settings/power.py:167
+msgid "Switch to Offroad and stop driving services?"
+msgstr "切換到停車並停止駕駛服務？"
+
+#: settings/ram.py:51
+#, python-brace-format
+msgid "{} · {}%"
+msgstr "{} · {}%"
+
+#: settings/ram.py:32
+#: settings/storage.py:105
+#, python-brace-format
+msgid "{} MB"
+msgstr "{} MB"
+
+#: settings/ram.py:40
+#, python-brace-format
+msgid "Today {}"
+msgstr "今天 {}"
+
+#: settings/ram.py:42
+#, python-brace-format
+msgid "Yesterday {}"
+msgstr "昨天 {}"
+
+#: settings/ram.py:75
+msgid "Other processes and the system"
+msgstr "其他程序與系統"
+
+#: settings/ram.py:103
+#, python-brace-format
+msgid "Now {}% used"
+msgstr "目前已用 {}%"
+
+#: settings/ram.py:112
+msgid "What was using it at each drive's peak, and how much it grew since the drive started."
+msgstr "每次行程高峰時佔用記憶體的程式，以及自行程開始以來增加了多少。"
+
+#: settings/ram.py:114
+msgid "The last three drives are kept and added to Report a Problem. A reboot clears RAM."
+msgstr "保留最近三次行程，並附在問題回報中。重新開機可釋放記憶體。"
+
+#: settings/ram.py:110
+msgid "No drive has run low on RAM yet."
+msgstr "還沒有行程出現記憶體不足。"
+
+#: settings/report.py:20
+msgid "Acceleration felt harsh or jerky"
+msgstr "加速生硬或頓挫"
+
+#: settings/report.py:20
+msgid "Braking was too sudden"
+msgstr "煞車過於突然"
+
+#: settings/report.py:20
+msgid "It disengaged when I didn't expect it"
+msgstr "意外退出"
+
+#: settings/report.py:21
+msgid "It felt slow to respond"
+msgstr "反應遲緩"
+
+#: settings/report.py:21
+msgid "An alert was unclear"
+msgstr "警報不清楚"
+
+#: settings/report.py:21
+msgid "My steering wheel buttons aren't working"
+msgstr "方向盤按鈕無法使用"
+
+#: settings/report.py:21
+msgid "Something else"
+msgstr "其他問題"
+
+#: settings/report.py:97
+msgid "Sent. Thank you!"
+msgstr "已傳送，謝謝！"
+
+#: settings/report.py:97
+msgid "Send report"
+msgstr "傳送回報"
+
+#: settings/report.py:105
+msgid "Details (optional)"
+msgstr "詳細資訊（選填）"
+
+#: settings/report.py:105
+msgid "Where and when it happened"
+msgstr "發生地點與時間"
+
+#: settings/report.py:107
+msgid "Discord name (optional)"
+msgstr "Discord 名稱（選填）"
+
+#: settings/report.py:107
+msgid "So we can follow up"
+msgstr "方便後續聯絡"
+
+#: settings/report.py:121
+msgid "The report could not be sent. Try again."
+msgstr "報告未能傳送。請再試一次。"
+
+#: settings/report.py:101
+msgid "What happened?"
+msgstr "發生了什麼？"
+
+#: settings/report.py:106
+msgid "Details"
+msgstr "詳細資訊"
+
+#: settings/report.py:108
+msgid "Discord name"
+msgstr "Discord 名稱"
+
+#: settings/search.py:25
+#: settings/window.py:31
+msgid "Connections"
+msgstr "連線"
+
+#: settings/search.py:30
+#: settings/search.py:149
+#: settings/tuner.py:239
+msgid "Steering"
+msgstr "轉向"
+
+#: settings/search.py:30
+#: settings/search.py:153
+#: settings/tuner.py:245
+msgid "Gas & Brake"
+msgstr "油門與煞車"
+
+#: settings/search.py:30
+#: settings/search.py:155
+#: settings/tuner.py:309
+msgid "Following & Stops"
+msgstr "跟車與停車"
+
+#: settings/search.py:30
+#: settings/search.py:157
+#: settings/tuner.py:333
+msgid "Bundle Overrides"
+msgstr "套件單項設定"
+
+#: settings/search.py:81
+#: settings/speed_steering.py:293
+msgid "Driving style, speed limits, lane changes and steering"
+msgstr "駕駛風格、速限、變換車道與轉向"
+
+#: settings/search.py:82
+#: settings/speed_steering.py:254
+msgid "Driving Style"
+msgstr "駕駛風格"
+
+#: settings/search.py:82
+#: settings/speed_steering.py:255
+msgid "Sets following gap, acceleration and braking together"
+msgstr "同時設定跟車距離、加速與煞車"
+
+#: settings/search.py:83
+#: settings/speed_steering.py:278
+msgid "Speed Limits"
+msgstr "速限"
+
+#: settings/search.py:83
+#: settings/speed_steering.py:278
+msgid "Match sets cruise to the posted limit"
+msgstr "依速限調整會將巡航速度設為標示速限"
+
+#: settings/search.py:84
+#: settings/speed_steering.py:272
+msgid "Limit sources"
+msgstr "速限來源"
+
+#: settings/search.py:84
+#: settings/speed_steering.py:272
+msgid "Where limits come from, in order"
+msgstr "速限從哪裡取得，依順序"
+
+#: settings/search.py:85
+#: settings/speed_steering.py:257
+msgid "Offset"
+msgstr "偏移量"
+
+#: settings/search.py:85
+#: settings/speed_steering.py:257
+msgid "Added to every matched limit"
+msgstr "加到每個採用的速限上"
+
+#: settings/search.py:86
+#: settings/speed_steering.py:260
+msgid "Higher limits"
+msgstr "速限提高"
+
+#: settings/search.py:86
+#: settings/speed_steering.py:260
+msgid "When a posted limit goes up"
+msgstr "標示速限提高時"
+
+#: settings/search.py:87
+#: settings/speed_steering.py:263
+msgid "Lower limits"
+msgstr "速限降低"
+
+#: settings/search.py:87
+#: settings/speed_steering.py:263
+msgid "When a posted limit goes down"
+msgstr "標示速限降低時"
+
+#: settings/search.py:88
+#: settings/speed_steering.py:266
+msgid "MAX follows limits"
+msgstr "MAX 依速限調整"
+
+#: settings/search.py:88
+#: settings/speed_steering.py:266
+msgid "Each new limit sets MAX, so it slows promptly for lower ones"
+msgstr "每個新速限都設定 MAX，速限降低時會及時減速"
+
+#: settings/search.py:90
+#: settings/speed_steering.py:285
+msgid "Lane Changes"
+msgstr "變換車道"
+
+#: settings/search.py:90
+msgid "Nudge or Auto"
+msgstr "輕推或自動"
+
+#: settings/search.py:91
+#: settings/speed_steering.py:287
+msgid "Smart Slowdowns"
+msgstr "智慧減速"
+
+#: settings/search.py:91
+#: settings/speed_steering.py:287
+msgid "Slows for curves, stop lights and stopped traffic on its own"
+msgstr "自動為彎道、號誌與停止的車流減速"
+
+#: settings/search.py:92
+#: settings/speed_steering.py:289
+msgid "Always-On Steering"
+msgstr "持續轉向"
+
+#: settings/search.py:92
+msgid "Keeps steering with cruise off"
+msgstr "巡航關閉後仍維持轉向"
+
+#: settings/search.py:93
+#: settings/speed_steering.py:316
+msgid "Rain, snow and storms ahead, from local weather"
+msgstr "依當地天氣提示前方的雨、雪與雷雨"
+
+#: settings/search.py:94
+#: settings/speed_steering.py:314
+msgid "Warns before rain, snow or storms start, and says when they should stop"
+msgstr "雨雪或風暴開始前提醒，並告知預計結束時間"
+
+#: settings/search.py:98
+msgid "Routes only from downloaded maps, never online"
+msgstr "只用已下載的地圖規劃路線，從不連線"
+
+#: settings/search.py:99
+msgid "Online or downloaded maps first, with a fallback"
+msgstr "優先線上或已下載地圖，並有備援"
+
+#: settings/search.py:103
+msgid "Mapbox, or Google for live traffic"
+msgstr "Mapbox，或用 Google 取得即時路況"
+
+#: settings/search.py:104
+msgid "Tolls, highways or ferries when planning routes"
+msgstr "規劃路線時的收費路段、高速公路或渡輪"
+
+#: settings/search.py:105
+msgid "Where the car's position comes from: the comma, the car or your phone"
+msgstr "車輛位置的來源：comma、車輛或你的手機"
+
+#: settings/search.py:106
+msgid "The Mapbox and Google keys for search and routes"
+msgstr "用於搜尋與路線的 Mapbox 和 Google 金鑰"
+
+#: settings/search.py:108
+msgid "Text size, the driving screen, the path and the turn signal"
+msgstr "文字大小、駕駛螢幕、路徑和方向燈"
+
+#: settings/search.py:123
+msgid "Volume and the optional chimes"
+msgstr "音量與選用提示音"
+
+#: settings/search.py:124
+msgid "One volume for everything, or each group on its own"
+msgstr "所有聲音共用音量，或按群組分別設定"
+
+#: settings/search.py:130
+msgid "The model that drives, and downloading others"
+msgstr "用於駕駛的模型及下載其他模型"
+
+#: settings/search.py:131
+msgid "StarPilot's default driving model"
+msgstr "StarPilot 的預設駕駛模型"
+
+#: settings/search.py:132
+msgid "Your car, its steering wheel buttons and car-specific options"
+msgstr "您的車輛、方向盤按鈕與車型專屬選項"
+
+#: settings/search.py:133
+#: settings/vehicle.py:265
+msgid "Steering Wheel Buttons"
+msgstr "方向盤按鈕"
+
+#: settings/search.py:133
+msgid "What the car's own buttons do while driving"
+msgstr "車輛原有按鈕在駕駛時的操作"
+
+#: settings/search.py:134
+#: settings/vehicle.py:247
+msgid "Auto-Lock Doors"
+msgstr "自動鎖車門"
+
+#: settings/search.py:134
+#: settings/vehicle.py:247
+msgid "Locks when you shift out of park"
+msgstr "排離 P 檔時上鎖"
+
+#: settings/search.py:135
+#: settings/vehicle.py:249
+msgid "Auto-Unlock Doors"
+msgstr "自動解鎖車門"
+
+#: settings/search.py:135
+#: settings/vehicle.py:249
+msgid "Unlocks when you shift into park"
+msgstr "排入 P 檔時解鎖"
+
+#: settings/search.py:136
+#: settings/vehicle.py:264
+#: settings/vehicle.py:316
+msgid "More for your car"
+msgstr "更多車輛功能"
+
+#: settings/search.py:136
+#: settings/vehicle.py:264
+msgid "Features specific to your make and model"
+msgstr "品牌與車型專屬功能"
+
+#: settings/search.py:137
+msgid "openpilot's core switches and driver monitoring"
+msgstr "openpilot 核心開關與駕駛監控"
+
+#: settings/search.py:138
+msgid "Adaptive cruise and lane keeping"
+msgstr "主動式定速巡航與車道維持"
+
+#: settings/search.py:139
+#: settings/speed_steering.py:403
+msgid "Disengage on Gas Pedal"
+msgstr "踩油門時退出"
+
+#: settings/search.py:139
+#: settings/speed_steering.py:403
+msgid "Pressing the accelerator turns openpilot off"
+msgstr "踩下油門踏板會關閉 openpilot"
+
+#: settings/search.py:140
+#: settings/speed_steering.py:404
+msgid "Lane Departure Warnings"
+msgstr "車道偏離警告"
+
+#: settings/search.py:140
+msgid "Alerts when you drift over a lane line without signaling"
+msgstr "未打方向燈越過車道線時警告"
+
+#: settings/search.py:141
+#: settings/speed_steering.py:405
+msgid "Safe Mode"
+msgstr "安全模式"
+
+#: settings/search.py:141
+msgid "Stock tuning, the default model and Relaxed"
+msgstr "原廠調校、預設模型與舒適風格"
+
+#: settings/search.py:142
+#: settings/speed_steering.py:413
+msgid "Always-On Driver Monitoring"
+msgstr "持續駕駛監控"
+
+#: settings/search.py:142
+#: settings/speed_steering.py:413
+msgid "Watches for distraction even when openpilot is off"
+msgstr "openpilot 關閉時也監控分心情況"
+
+#: settings/search.py:143
+msgid "Check that it can see your face"
+msgstr "檢查能否看清您的臉部"
+
+#: settings/search.py:145
+#: settings/speed_steering.py:417
+msgid "Sentry Mode"
+msgstr "哨兵模式"
+
+#: settings/search.py:145
+#: settings/speed_steering.py:417
+msgid "Pictures in Galaxy if the parked car is bumped"
+msgstr "停放車輛受到碰撞時可在 Galaxy 查看照片"
+
+#: settings/search.py:146
+#: settings/speed_steering.py:419
+msgid "Sensitivity"
+msgstr "靈敏度"
+
+#: settings/search.py:146
+#: settings/speed_steering.py:419
+msgid "High notices smaller bumps"
+msgstr "高靈敏度可偵測更輕微的碰撞"
+
+#: settings/search.py:147
+msgid "Fine-tuning screens for steering, gas, brake and following"
+msgstr "轉向、油門、煞車與跟車的微調頁面"
+
+#: settings/search.py:149
+msgid "Lane centering and your car's steering tune"
+msgstr "車道置中與車輛的轉向調校"
+
+#: settings/search.py:151
+#: settings/tuner.py:51
+msgid "Lane Centering"
+msgstr "車道置中"
+
+#: settings/search.py:151
+#: settings/tuner.py:51
+msgid "Steers toward the middle of the lane, not just the model's path"
+msgstr "朝車道中間轉向，而不只是跟隨模型路徑"
+
+#: settings/search.py:153
+msgid "Acceleration and braking profiles, stops and takeoffs"
+msgstr "加速與煞車設定檔、停車與起步"
+
+#: settings/search.py:155
+msgid "Following gaps and how the car stops"
+msgstr "跟車距離與停車方式"
+
+#: settings/search.py:156
+msgid "Following Gaps"
+msgstr "跟車距離"
+
+#: settings/search.py:156
+msgid "Relaxed, Standard, Sport and Traffic"
+msgstr "舒緩、標準、運動與塞車"
+
+#: settings/search.py:157
+msgid "Each item Developer View and Lead Insights set, on its own"
+msgstr "個別設定 Developer View 和 Lead Insights 的每一項"
+
+#: settings/search.py:165
+msgid "Pairing, remote access, calibration, restart and power"
+msgstr "配對、遠端存取、校正、重新啟動與電源"
+
+#: settings/search.py:166
+msgid "comma connect: see drives and change settings on your phone"
+msgstr "comma connect：在手機上查看行程與變更設定"
+
+#: settings/search.py:167
+msgid "Galaxy: reach this device from a web browser"
+msgstr "Galaxy：透過瀏覽器存取此裝置"
+
+#: settings/search.py:168
+msgid "How the device is mounted"
+msgstr "裝置安裝方式"
+
+#: settings/search.py:170
+msgid "Regulatory information"
+msgstr "法規資訊"
+
+#: settings/search.py:171
+msgid "This device's IDs"
+msgstr "此裝置的識別碼"
+
+#: settings/search.py:172
+msgid "The cellular modem's ID"
+msgstr "行動網路數據機識別碼"
+
+#: settings/search.py:173
+msgid "Restart the device"
+msgstr "重新啟動裝置"
+
+#: settings/search.py:174
+msgid "Turn the device off until the car starts"
+msgstr "關閉裝置，直到車輛啟動"
+
+#: settings/search.py:175
+msgid "Units, language, brightness and standby"
+msgstr "單位、語言、亮度與待機"
+
+#: settings/search.py:178
+msgid "Menus and alerts"
+msgstr "選單與警報"
+
+#: settings/search.py:181
+msgid "Parked limits for the car's battery, cooling and drive state"
+msgstr "汽車電瓶、散熱和行駛狀態的停車限制"
+
+#: settings/search.py:190
+msgid "Snapshots of your settings"
+msgstr "設定快照"
+
+#: settings/search.py:191
+msgid "What's using space, and recording and uploads"
+msgstr "空間使用、錄製與上傳"
+
+#: settings/search.py:192
+#: settings/storage.py:176
+msgid "Recorded Drives"
+msgstr "已錄製的行程"
+
+#: settings/search.py:192
+#: settings/storage.py:176
+msgid "Oldest drives are removed when space runs low"
+msgstr "空間不足時刪除最早的行程"
+
+#: settings/search.py:193
+msgid "Delete downloaded map data"
+msgstr "刪除已下載的地圖資料"
+
+#: settings/search.py:194
+#: settings/storage.py:178
+msgid "Unused Models"
+msgstr "未使用的模型"
+
+#: settings/search.py:194
+msgid "Downloaded models that aren't in use"
+msgstr "已下載但未使用的模型"
+
+#: settings/search.py:195
+#: settings/storage.py:180
+msgid "Record Driver Camera"
+msgstr "錄製駕駛攝影機"
+
+#: settings/search.py:195
+msgid "Saved and uploaded with your drives"
+msgstr "隨行程儲存並上傳"
+
+#: settings/search.py:196
+#: settings/storage.py:181
+msgid "Record Microphone"
+msgstr "錄製麥克風"
+
+#: settings/search.py:196
+msgid "Cabin audio in your drive recordings"
+msgstr "行程記錄中的車內聲音"
+
+#: settings/search.py:197
+#: settings/storage.py:182
+msgid "Drive logs and video for debugging"
+msgstr "用於除錯的行程記錄與影片"
+
+#: settings/search.py:198
+#: settings/storage.py:116
+msgid "Uploads on Cellular"
+msgstr "行動網路上傳"
+
+#: settings/search.py:198
+#: settings/storage.py:116
+msgid "Full logs and video on cellular or a metered hotspot. Uses mobile data."
+msgstr "透過行動網路或計量熱點上傳完整記錄和影片。會使用行動數據。"
+
+#: settings/search.py:200
+msgid "Upload more drives to train openpilot's driving models"
+msgstr "上傳更多行程，用於訓練 openpilot 的駕駛模型"
+
+#: settings/search.py:202
+msgid "What was using RAM on drives that ran low"
+msgstr "記憶體不足的行程中佔用記憶體的程式"
+
+#: settings/search.py:203
+msgid "Send what happened to the developers"
+msgstr "向開發者傳送問題經過"
+
+#: settings/search.py:204
+msgid "ADB, SSH and debug modes"
+msgstr "ADB、SSH 與除錯模式"
+
+#: settings/search.py:205
+msgid "Connect over USB or the network"
+msgstr "透過 USB 或網路連接"
+
+#: settings/search.py:206
+msgid "Remote shell access"
+msgstr "遠端終端機存取"
+
+#: settings/search.py:207
+msgid "Adds every public key in a GitHub account"
+msgstr "新增 GitHub 帳號中的所有公開金鑰"
+
+#: settings/search.py:208
+msgid "Drive openpilot's controls from a joystick"
+msgstr "透過搖桿控制 openpilot"
+
+#: settings/search.py:209
+msgid "Turns off the car's emergency braking"
+msgstr "關閉車輛緊急煞車"
+
+#: settings/search.py:212
+msgid "Networks nearby, and joining one"
+msgstr "附近網路與連接"
+
+#: settings/search.py:213
+msgid "IP Address"
+msgstr "IP 位址"
+
+#: settings/search.py:213
+msgid "This device's local address, beside the connected network"
+msgstr "此裝置的區域位址，顯示於已連接網路旁"
+
+#: settings/search.py:214
+msgid "Enter its name and password"
+msgstr "輸入其名稱與密碼"
+
+#. English fallback pending cellular-status translation.
+#: settings/search.py:215
+msgid "Connection status, hotspot, data use, roaming and APN"
+msgstr "連線狀態、熱點、數據用量、漫遊與 APN"
+
+#: settings/search.py:217
+msgid "The name phones see when joining this device"
+msgstr "手機連接此裝置時顯示的名稱"
+
+#. English fallback pending cellular-status translation.
+#: settings/search.py:220
+msgid "Roaming, APN and the cellular IP address"
+msgstr "漫遊、APN 與行動網路 IP 位址"
+
+#. English fallback pending cellular-status translation.
+#: settings/search.py:221
+msgid "The modem's mobile data address"
+msgstr "數據機的行動數據位址"
+
+#: settings/search.py:222
+msgid "A wheel remote's buttons and what they do"
+msgstr "方向盤遙控器的按鈕及其操作"
+
+#: settings/search.py:223
+msgid "Pair and connect phones, speakers and remotes"
+msgstr "配對並連接手機、喇叭與遙控器"
+
+#: settings/search.py:229
+msgid "Download speed, upload speed and ping of this device's connection"
+msgstr "此裝置連線的下載速度、上傳速度和 Ping"
+
+#: settings/search.py:232
+msgid "Updates and the release notes"
+msgstr "更新與版本說明"
+
+#: settings/search.py:233
+#: settings/software.py:205
+msgid "Automatic Updates"
+msgstr "自動更新"
+
+#: settings/search.py:233
+msgid "Download while parked, install when you turn off the car"
+msgstr "停車時下載，關閉車輛時安裝"
+
+#: settings/search.py:234
+#: settings/software.py:202
+msgid "Release Channel"
+msgstr "更新頻道"
+
+#: settings/search.py:234
+msgid "The branch to download updates from"
+msgstr "下載更新所用的分支"
+
+#: settings/search.py:235
+#: settings/software.py:211
+msgid "Reset Settings"
+msgstr "重設設定"
+
+#: settings/search.py:235
+msgid "Back to the Essentials defaults"
+msgstr "還原 Essentials 預設值"
+
+#: settings/search.py:236
+#: settings/software.py:183
+#: settings/software.py:215
+msgid "Uninstall"
+msgstr "解除安裝"
+
+#: settings/search.py:236
+msgid "Remove this software from the device"
+msgstr "從裝置中移除此軟體"
+
+#: settings/search.py:413
+#: settings/search.py:404
+msgid "Search settings"
+msgstr "搜尋設定"
+
+#: settings/search.py:302
+msgid "Say a setting, like speed limit. Tap the mic when you're done."
+msgstr "說出設定名稱，例如速限。說完後點選麥克風。"
+
+#: settings/search.py:384
+#: settings/search.py:343
+#, python-brace-format
+msgid "No settings match “{}”"
+msgstr "沒有符合「{}」的設定"
+
+#: settings/search.py:385
+msgid "Type a setting's name or what it does, like brightness or lane changes"
+msgstr "輸入設定名稱或功能，例如亮度或變換車道"
+
+#: settings/software.py:28
+msgid "Updater unavailable"
+msgstr "更新程式無法使用"
+
+#: settings/software.py:28
+msgid "Park to update"
+msgstr "停車後才能更新"
+
+#: settings/software.py:28
+msgid "Updates are disabled"
+msgstr "更新已關閉"
+
+#: settings/software.py:29
+msgid "Reading software status"
+msgstr "正在讀取軟體狀態"
+
+#: settings/software.py:29
+msgid "Checking for an update"
+msgstr "正在檢查更新"
+
+#: settings/software.py:30
+msgid "Downloading the update"
+msgstr "正在下載更新"
+
+#: settings/software.py:30
+msgid "Getting the update ready"
+msgstr "正在準備更新"
+
+#: settings/software.py:31
+msgid "Restart pending"
+msgstr "等待重新啟動"
+
+#: settings/software.py:105
+msgid "You have the latest version"
+msgstr "已是最新版本"
+
+#: settings/software.py:205
+msgid "Download and install while parked"
+msgstr "停車時下載並安裝"
+
+#: settings/software.py:92
+msgid "Software change could not be saved"
+msgstr "軟體變更未能儲存"
+
+#: settings/software.py:98
+#, python-brace-format
+msgid "{} is ready to install"
+msgstr "{}可以安裝了"
+
+#: settings/software.py:100
+msgid "Couldn't check for updates. Check the connection and try again."
+msgstr "無法檢查更新。請檢查連線後重試。"
+
+#: settings/software.py:102
+msgid "A new version is available to download"
+msgstr "有新版本可供下載"
+
+#: settings/software.py:104
+msgid "Software actions are available while parked"
+msgstr "停車時可進行軟體操作"
+
+#: settings/software.py:108
+msgid "Working…"
+msgstr "正在處理…"
+
+#: settings/software.py:108
+msgid "Try again"
+msgstr "重試"
+
+#: settings/software.py:109
+msgid "Check now"
+msgstr "立即檢查"
+
+#: settings/software.py:167
+#, python-brace-format
+msgid "What's new in {}"
+msgstr "{}的新功能"
+
+#: settings/software.py:183
+msgid "Uninstall openpilot?"
+msgstr "解除安裝 openpilot？"
+
+#: settings/software.py:183
+msgid "The device removes openpilot and starts its setup again."
+msgstr "裝置將移除 openpilot 並重新開始設定。"
+
+#: settings/software.py:209
+msgid "Reset settings?"
+msgstr "重設設定？"
+
+#: settings/software.py:209
+msgid "Every setting goes back to the Essentials default. Your backups are kept."
+msgstr "所有設定還原為 Essentials 預設值。備份會保留。"
+
+#: settings/software.py:64
+msgid "Unknown version"
+msgstr "未知版本"
+
+#: settings/software.py:95
+#, python-brace-format
+msgid "{}% downloaded"
+msgstr "已下載 {}%"
+
+#: settings/software.py:96
+#: settings/software.py:85
+msgid "Updating"
+msgstr "正在更新"
+
+#: settings/software.py:139
+#: settings/software.py:139
+#: settings/software.py:139
+msgid "Stable"
+msgstr "穩定版"
+
+#: settings/software.py:202
+msgid "Choose another branch"
+msgstr "選擇其他分支"
+
+#: settings/software.py:202
+msgid "Other branches are in Tuner Mode"
+msgstr "其他分支位於調校模式"
+
+#: settings/software.py:211
+msgid "Back to the Essentials defaults. Backups are kept."
+msgstr "還原 Essentials 預設值，備份會保留。"
+
+#: settings/software.py:212
+msgid "Park to reset settings"
+msgstr "停車後才能重設設定"
+
+#: settings/software.py:85
+msgid "Ready to install"
+msgstr "可供安裝"
+
+#: settings/software.py:85
+msgid "Check failed"
+msgstr "檢查失敗"
+
+#: settings/software.py:86
+msgid "Update available"
+msgstr "有可用更新"
+
+#: settings/software.py:98
+#: software.py:78
+msgid "A new version"
+msgstr "新版本"
+
+#: settings/software.py:139
+msgid "Beta"
+msgstr "測試版"
+
+#: settings/software.py:194
+#, python-brace-format
+msgid "Version {}"
+msgstr "版本{}"
+
+#: settings/software.py:198
+msgid "What's new"
+msgstr "新功能"
+
+#: settings/speed_steering.py:29
+#: setup.py:48
+msgid "Show"
+msgstr "顯示"
+
+#: settings/speed_steering.py:30
+msgid "Update automatically"
+msgstr "自動更新"
+
+#: settings/speed_steering.py:30
+msgid "Tap to confirm"
+msgstr "點選確認"
+
+#: settings/speed_steering.py:31
+msgid "Nudge"
+msgstr "輕推"
+
+#: settings/speed_steering.py:47
+#: settings/storage.py:25
+#: sidebar.py:159
+msgid "Maps"
+msgstr "地圖"
+
+#: settings/speed_steering.py:47
+msgctxt "a speed limit source, after the first in a list"
+msgid "maps"
+msgstr "地圖"
+
+#: settings/speed_steering.py:48
+msgctxt "a speed limit source, after the first in a list"
+msgid "camera"
+msgstr "攝影機"
+
+#: settings/speed_steering.py:49
+msgid "Car"
+msgstr "車輛"
+
+#: settings/speed_steering.py:49
+msgctxt "a speed limit source, after the first in a list"
+msgid "car"
+msgstr "車輛"
+
+#: settings/speed_steering.py:51
+msgid "First"
+msgstr "第一"
+
+#: settings/speed_steering.py:51
+msgid "Used whenever it has a limit"
+msgstr "只要有速限就使用"
+
+#: settings/speed_steering.py:51
+msgid "Second"
+msgstr "第二"
+
+#: settings/speed_steering.py:51
+msgid "When the first has none"
+msgstr "第一個沒有時"
+
+#: settings/speed_steering.py:52
+msgid "Third"
+msgstr "第三"
+
+#: settings/speed_steering.py:52
+msgid "When neither has one"
+msgstr "兩者都沒有時"
+
+#: settings/speed_steering.py:138
+#, python-brace-format
+msgctxt "speed limit sources in order"
+msgid "{}, {}, then {}"
+msgstr "{}、{}，然後{}"
+
+#: settings/speed_steering.py:248
+msgid "Speed limit sources"
+msgstr "速限來源"
+
+#: settings/speed_steering.py:323
+msgid "Low"
+msgstr "低"
+
+#: settings/speed_steering.py:323
+msgid "High"
+msgstr "高"
+
+#: settings/speed_steering.py:137
+#, python-brace-format
+msgctxt "speed limit sources in order"
+msgid "{}, then {}"
+msgstr "{}，然後{}"
+
+#: settings/speed_steering.py:199
+msgid "Starts one lane change per signal on its own."
+msgstr "每次打方向燈自動開始一次變換車道。"
+
+#: settings/speed_steering.py:199
+msgid "Changes lanes only when you nudge the wheel."
+msgstr "只有輕推方向盤時才變換車道。"
+
+#: settings/speed_steering.py:200
+msgid "Change lane changes?"
+msgstr "要變更變換車道方式嗎？"
+
+#: settings/speed_steering.py:246
+msgid "Maps reads your offline maps. Camera reads signs as you pass them. Car uses its own sign reading."
+msgstr "地圖讀取你的離線地圖。攝影機在經過時辨識標誌。車輛使用汽車內建的標誌辨識。"
+
+#: settings/speed_steering.py:248
+msgid "When more than one has a limit, the first one wins"
+msgstr "多個來源都有速限時，第一個優先"
+
+#: settings/speed_steering.py:289
+msgid "Keeps steering with cruise off."
+msgstr "巡航關閉後仍維持轉向。"
+
+#: settings/speed_steering.py:292
+#, python-brace-format
+msgid "{} settings"
+msgstr "{}項設定"
+
+#: settings/speed_steering.py:309
+msgid "Heads-up on"
+msgstr "提前提醒已開啟"
+
+#: settings/speed_steering.py:317
+msgid "Needs an internet connection. Chips show it ahead and while it lasts."
+msgstr "需要連網。狀態標籤會提前及在天氣持續期間顯示。"
+
+#: settings/speed_steering.py:362
+msgid "Gas pedal disengages"
+msgstr "踩油門會退出"
+
+#: settings/speed_steering.py:362
+msgid "Gas pedal doesn't disengage"
+msgstr "踩油門不會退出"
+
+#: settings/speed_steering.py:388
+msgid "Driver monitoring always on"
+msgstr "駕駛監控一律開啟"
+
+#: settings/speed_steering.py:388
+msgid "Driver monitoring while engaged"
+msgstr "啟用時監控駕駛"
+
+#: settings/speed_steering.py:407
+msgid "openpilot's core switches"
+msgstr "openpilot 核心開關"
+
+#: settings/speed_steering.py:422
+msgid "Watches that you're paying attention"
+msgstr "監控您是否專心駕駛"
+
+#: settings/speed_steering.py:254
+msgid "Relaxed while Safe Mode is on"
+msgstr "安全模式開啟時使用舒適風格"
+
+#: settings/speed_steering.py:267
+msgid "Your car's cruise sets MAX on this car; the limit still caps the speed"
+msgstr "這輛車的 MAX 由車輛定速設定；速限仍會限制車速"
+
+#: settings/speed_steering.py:285
+#, python-brace-format
+msgid "Auto starts one change per signal, above {} {}"
+msgstr "自動模式在高於{} {}時，每次打方向燈變換一次車道"
+
+#: settings/speed_steering.py:401
+msgid "Adaptive cruise and lane keeping. Your attention is required at all times."
+msgstr "主動式定速巡航與車道維持。您必須隨時保持注意力。"
+
+#: settings/speed_steering.py:404
+msgid "Alerts when you drift over a lane line without signaling, above 31 mph (50 km/h)"
+msgstr "高於 31 mph（50 km/h）時，未打方向燈越線會警告"
+
+#: settings/speed_steering.py:405
+msgid "Uses stock tuning, the default model and Relaxed until turned off."
+msgstr "關閉前會使用原廠調校、預設模型與舒適風格。"
+
+#: settings/speed_steering.py:416
+msgid "WHILE PARKED"
+msgstr "停車時"
+
+#: settings/speed_steering.py:394
+msgid " Restarts openpilot if the car is on."
+msgstr " 車輛開啟時會重新啟動 openpilot。"
+
+#: settings/speed_steering.py:418
+msgid "Turn off the car to change Sentry Mode"
+msgstr "熄火後才能變更哨兵模式"
+
+#: settings/storage.py:25
+msgid "Drives"
+msgstr "行程"
+
+#: settings/storage.py:25
+msgid "Models"
+msgstr "模型"
+
+#: settings/storage.py:159
+msgid "Delete all"
+msgstr "全部刪除"
+
+#: settings/storage.py:69
+#, python-brace-format
+msgid "{} of {}"
+msgstr "{} / {}"
+
+#: settings/storage.py:71
+#, python-brace-format
+msgid "{} of {} used"
+msgstr "已使用{} / {}"
+
+#: settings/storage.py:137
+msgid "Delete all drives?"
+msgstr "刪除所有行程？"
+
+#: settings/storage.py:137
+msgid "Every recorded drive and its video is removed. This can't be undone."
+msgstr "所有行程記錄及其影片都將刪除。此操作無法復原。"
+
+#: settings/storage.py:143
+#, python-brace-format
+msgid "{} downloaded model not in use"
+msgid_plural "{} downloaded models not in use"
+msgstr[0] "{}個已下載但未使用的模型"
+
+#: settings/storage.py:143
+msgid "Only the models you use are downloaded"
+msgstr "只下載了您使用的模型"
+
+#: settings/storage.py:148
+msgid "Remove unused models?"
+msgstr "移除未使用的模型？"
+
+#: settings/storage.py:149
+#, python-brace-format
+msgid "{} model you aren't using is removed. You can download it again from the model catalog."
+msgid_plural "{} models you aren't using are removed. You can download them again from the model catalog."
+msgstr[0] "將移除{}個未使用的模型。您可從模型目錄重新下載。"
+
+#: settings/storage.py:172
+msgid "Always"
+msgstr "一律"
+
+#: settings/storage.py:185
+msgid "High-quality recording, logging and error logs are in Tuner Mode."
+msgstr "高品質錄製、記錄與錯誤記錄位於調校模式。"
+
+#: settings/storage.py:196
+#, python-brace-format
+msgid "Storage operation could not finish. {}"
+msgstr "儲存空間作業未能完成。{}"
+
+#: settings/storage.py:196
+msgid "Some files could not be removed."
+msgstr "部分檔案未能移除。"
+
+#: settings/storage.py:167
+msgid "Delete offline maps?"
+msgstr "刪除離線地圖？"
+
+#: settings/storage.py:177
+msgid "Speed limits and curves work without a connection"
+msgstr "速限與彎道功能無須連網"
+
+#: settings/storage.py:179
+msgid "RECORDING & UPLOADS"
+msgstr "錄製與上傳"
+
+#: settings/storage.py:180
+msgid "Saved and uploaded with your drives. Restarts openpilot if the car is on."
+msgstr "隨行程儲存並上傳。車輛開啟時會重新啟動 openpilot。"
+
+#: settings/storage.py:181
+msgid "Cabin audio in your drive recordings. Restarts openpilot if the car is on."
+msgstr "在行程記錄中錄製車內聲音。車輛開啟時會重新啟動 openpilot。"
+
+#: settings/tuner.py:312
+msgid "Every Tuner Mode change goes back to StarPilot's default. Your other settings stay as they are."
+msgstr "調校模式中的所有變更都恢復為 StarPilot 預設值。其他設定保持不變。"
+
+#: settings/tuner.py:32
+msgid "From style"
+msgstr "來自風格"
+
+#: settings/tuner.py:52
+msgid "Pause on signal"
+msgstr "打方向燈時暫停"
+
+#: settings/tuner.py:52
+msgid "Lets the car drift while a blinker is on"
+msgstr "打方向燈時允許車輛偏移"
+
+#: settings/tuner.py:53
+msgid "Lane offset"
+msgstr "車道偏移"
+
+#: settings/tuner.py:53
+msgid "Holds left or right of center"
+msgstr "保持在中線偏左或偏右"
+
+#: settings/tuner.py:54
+msgid "Model path preference"
+msgstr "模型路徑優先度"
+
+#: settings/tuner.py:54
+msgid "How much a confident model path can override the lane center"
+msgstr "可靠的模型路徑能在多大程度上取代車道中線"
+
+#: settings/tuner.py:55
+msgid "Lane Centering Strength"
+msgstr "車道置中強度"
+
+#: settings/tuner.py:55
+msgid "100% is normal; lower centers less, higher more"
+msgstr "100% 為正常；調低則置中減弱，調高則增強"
+
+#: settings/tuner.py:56
+msgid "Auto Learn"
+msgstr "自動學習"
+
+#: settings/tuner.py:56
+msgid "Adjusts your car's steering tune as you drive"
+msgstr "在你駕駛時調整車輛的轉向調校"
+
+#: settings/tuner.py:63
+msgid "Traffic"
+msgstr "壅塞"
+
+#: settings/tuner.py:169
+#, python-brace-format
+msgid "{} changed"
+msgstr "已變更{}項"
+
+#: settings/tuner.py:326
+msgid "TUNER MODE"
+msgstr "調校模式"
+
+#: settings/tuner.py:240
+msgid "StarPilot's defaults suit most cars. An override stays until you reset it."
+msgstr "StarPilot 的預設值適合大多數車輛。變更會一直保留，直到你重設。"
+
+#: settings/tuner.py:246
+msgid "Driving Style sets the acceleration and braking profiles."
+msgstr "駕駛風格決定加速與煞車設定檔。"
+
+#: settings/tuner.py:291
+msgid "Following gap by style"
+msgstr "各風格跟車距離"
+
+#: settings/tuner.py:324
+msgid "Reset all tuning?"
+msgstr "重設所有調校？"
+
+#: settings/tuner.py:286
+#, python-brace-format
+msgid "{} gap"
+msgstr "{}車距"
+
+#: settings/tuner.py:286
+msgid "Seconds behind the car ahead in this Driving Style"
+msgstr "此駕駛風格下與前車的時間間隔（秒）"
+
+#: settings/tuner.py:239
+msgid "StarPilot lists your car's steering values once it's detected."
+msgstr "辨識到車輛後，StarPilot 會列出它的轉向數值。"
+
+#: settings/tuner.py:245
+msgid "Gas and brake tuning needs openpilot's speed control."
+msgstr "油門與煞車調校需要 openpilot 的速度控制。"
+
+#: settings/tuner.py:335
+msgid "Reset all tuning"
+msgstr "重設所有調校"
+
+#: settings/tuner.py:190
+#: settings/vehicle.py:285
+msgid "Change"
+msgstr "變更"
+
+#: settings/vehicle.py:87
+msgid "Detected on the first drive"
+msgstr "首次駕駛時偵測"
+
+#: settings/vehicle.py:136
+msgid "Car default"
+msgstr "車輛預設值"
+
+#: settings/vehicle.py:145
+#, python-brace-format
+msgid "{} buttons"
+msgstr "{}個按鍵"
+
+#: settings/vehicle.py:145
+msgid "Car default buttons"
+msgstr "車輛預設按鈕"
+
+#: settings/vehicle.py:265
+msgid "Preset for your car. Tap a button to change what it does."
+msgstr "已為您的車輛預設。點選按鈕可變更其操作。"
+
+#: settings/vehicle.py:205
+msgid "MAKE"
+msgstr "廠牌"
+
+#: settings/vehicle.py:205
+msgid "MODEL"
+msgstr "車型"
+
+#: settings/vehicle.py:221
+msgid "Choose your car"
+msgstr "選擇車輛"
+
+#: settings/vehicle.py:238
+msgid "YOUR CAR"
+msgstr "您的車輛"
+
+#: settings/vehicle.py:289
+#, python-brace-format
+msgid "Turn {} {}?"
+msgstr "{}{}？"
+
+#: settings/vehicle.py:315
+msgid "Nothing extra for this car. Everything it supports is on the Vehicle page."
+msgstr "此車沒有額外選項，所有支援的功能均在車輛頁面。"
+
+#: settings/vehicle.py:316
+msgid "Options only some makes and models have"
+msgstr "僅部分廠牌與車型支援的選項"
+
+#: settings/vehicle.py:222
+msgid "Only needed if detection picked the wrong car. Choosing turns off automatic detection."
+msgstr "僅在車輛辨識錯誤時需要。手動選擇會關閉自動偵測。"
+
+#: settings/vehicle.py:260
+msgid "StarPilot lists your car's buttons once it's detected."
+msgstr "辨識到車輛後，StarPilot 會列出它的按鍵。"
+
+#: settings/vehicle.py:285
+msgid "This changes how StarPilot drives this car."
+msgstr "這會改變 StarPilot 駕駛這輛車的方式。"
+
+#: settings/vehicle.py:298
+#, python-brace-format
+msgid "Change {}?"
+msgstr "要變更{}嗎？"
+
+#: settings/vehicle.py:240
+msgid "Chosen manually"
+msgstr "已手動選擇"
+
+#: settings/vehicle.py:240
+msgid "Detected automatically"
+msgstr "已自動偵測"
+
+#: settings/vehicle.py:289
+msgid "on"
+msgstr "開啟"
+
+#: settings/vehicle.py:289
+msgid "off"
+msgstr "關閉"
+
+#: settings/vehicle.py:243
+msgid "Use detection instead"
+msgstr "改用自動偵測"
+
+#: settings/vehicle.py:243
+msgid "Wrong car? Choose it manually"
+msgstr "車輛不正確？請手動選擇"
+
+#: setup.py:41
+msgid "driving style"
+msgstr "駕駛風格"
+
+#: setup.py:41
+msgid "How should your car drive?"
+msgstr "希望車輛如何駕駛？"
+
+#: setup.py:46
+msgid "speed limits"
+msgstr "速限"
+
+#: setup.py:46
+msgid "What should it do with speed limits?"
+msgstr "如何處理速限？"
+
+#: setup.py:51
+msgid "lane changes"
+msgstr "變換車道"
+
+#: setup.py:51
+msgid "How should lane changes start?"
+msgstr "如何開始變換車道？"
+
+#: setup.py:142
+msgid "You can change all of these later in Settings › Driving."
+msgstr "之後可在設定 › 駕駛中變更這些選項。"
+
+#: setup.py:133
+#, python-brace-format
+msgid "STEP {} OF {}"
+msgstr "第{}步，共{}步"
+
+#: setup.py:143
+#, python-brace-format
+msgid "Next: {}. You can change all of these later."
+msgstr "下一項：{}。之後均可變更。"
+
+#: setup.py:42
+msgid "Longer following gap, gentle starts and early, soft braking."
+msgstr "較大跟車距離，柔和起步，提前輕柔煞車。"
+
+#: setup.py:43
+msgid "Standard · recommended"
+msgstr "標準 · 建議"
+
+#: setup.py:43
+msgid "Keeps pace with traffic. A good fit for most drivers and roads."
+msgstr "跟隨車流，適合多數駕駛與道路。"
+
+#: setup.py:44
+msgid "Shorter gap, quicker acceleration and later braking."
+msgstr "較短車距、更快加速、更晚煞車。"
+
+#: setup.py:47
+msgid "Speed limits aren't shown or used."
+msgstr "不顯示也不使用速限。"
+
+#: setup.py:48
+msgid "Shows the limit next to your speed. You set the speed."
+msgstr "在車速旁顯示速限，由您設定速度。"
+
+#: setup.py:49
+msgid "Match · recommended"
+msgstr "依速限調整 · 建議"
+
+#: setup.py:49
+msgid "Sets cruise to the limit plus 3. Asks before speeding up."
+msgstr "將巡航設為速限加 3，加速前會詢問。"
+
+#: setup.py:52
+msgid "Nudge · recommended"
+msgstr "輕推 · 建議"
+
+#: setup.py:52
+msgid "Signal, then nudge the wheel toward the lane."
+msgstr "打方向燈，再朝目標車道輕推方向盤。"
+
+#: setup.py:53
+msgid "Signal and the car changes lanes when it's clear."
+msgstr "打方向燈，車道安全時車輛會變換車道。"
+
+#: setup.py:121
+msgid "Use defaults"
+msgstr "使用預設值"
+
+#: setup.py:122
+msgid "Back"
+msgstr "返回"
+
+#: setup.py:124
+msgid "Start driving"
+msgstr "開始駕駛"
+
+#: setup.py:143
+msgid ", then "
+msgstr "，接著"
+
+#: sidebar.py:125
+msgid "comma connect"
+msgstr "comma connect"
+
+#: sidebar.py:131
+#: sidebar.py:130
+msgid "Network"
+msgstr "網路"
+
+#: sidebar.py:180
+msgid "Checking"
+msgstr "正在檢查"
+
+#: sidebar.py:209
+#: sidebar.py:211
+msgid "Jetlink"
+msgstr "Jetlink"
+
+#: sidebar.py:211
+msgid "Plugged in"
+msgstr "已插入"
+
+#: sidebar.py:75
+msgid "Settings"
+msgstr "設定"
+
+#: sidebar.py:77
+msgid "Save a clip"
+msgstr "儲存片段"
+
+#: sidebar.py:79
+msgid "Recording audio"
+msgstr "正在錄音"
+
+#: sidebar.py:265
+msgid "Good"
+msgstr "良好"
+
+#: sidebar.py:265
+msgid "Warm"
+msgstr "偏暖"
+
+#: sidebar.py:265
+msgid "Hot"
+msgstr "高溫"
+
+#: software.py:60
+msgid "No release notes for this version."
+msgstr "此版本暫無版本說明。"
+
+#: voice.py:37
+msgid "Didn't catch that. Tap the mic to try again."
+msgstr "未能聽清。點選麥克風重試。"
+
+#: voice.py:38
+msgid "The microphone isn't available right now."
+msgstr "目前無法使用麥克風。"
+
+#: voice.py:39
+msgid "Voice typing can't hear the microphone while driving right now. Try again parked."
+msgstr "目前駕駛時語音輸入無法聽到麥克風。請停車後重試。"
+
+#: voice.py:40
+msgid "Couldn't download the speech model. Check the connection and try again."
+msgstr "無法下載語音模型。請檢查連線後重試。"
+
+#: voice.py:41
+msgid "Voice typing didn't work this time. Try again or type it."
+msgstr "本次語音輸入失敗。請重試或手動輸入。"
+
+#: voice.py:200
+msgid "Type instead"
+msgstr "改用鍵盤輸入"
+
+#: voice.py:214
+msgid "Listening"
+msgstr "正在聆聽"
+
+#: voice.py:209
+msgid "Getting voice typing ready"
+msgstr "正在準備語音輸入"
+
+#: voice.py:209
+msgid "One-time setup for the speech model and voice engine. Everything stays on this device."
+msgstr "一次性設定語音模型與引擎。所有資料保留在此裝置上。"
+
+#: voice.py:211
+msgid "Writing it down"
+msgstr "正在轉寫"
+
+#: voice.py:211
+msgid "This takes a few seconds. You can edit the words after."
+msgstr "需要幾秒鐘，之後可編輯文字。"
+
+#: voice.py:213
+msgid "Voice typing"
+msgstr "語音輸入"
+
+#: selfdrive/ui/layouts/settings/software.py:23
+msgid "checking..."
+msgstr "正在檢查…"
+
+#: selfdrive/ui/layouts/settings/software.py:24
+msgid "downloading..."
+msgstr "正在下載…"
+
+#: selfdrive/ui/layouts/settings/software.py:25
+msgid "finalizing update..."
+msgstr "正在完成更新…"
+
+#: selfdrive/ui/layouts/settings/software.py:31
+msgid "never"
+msgstr "從未"
+
+#: selfdrive/ui/layouts/settings/software.py:42
+msgid "now"
+msgstr "現在"
+
+#: selfdrive/ui/layouts/settings/software.py:108
+msgid "Restore the previous installed version and restart? Automatic downloads will be disabled."
+msgstr "還原先前安裝的版本並重新啟動嗎？自動下載將會關閉。"
+
+#: selfdrive/ui/layouts/settings/software.py:109
+msgid "Download and install the selected branch, then restart?"
+msgstr "下載並安裝所選分支，然後重新啟動嗎？"
+
+#: selfdrive/ui/layouts/settings/software.py:210
+#: selfdrive/ui/layouts/settings/software.py:71
+#: selfdrive/ui/layouts/settings/software.py:166
+msgid "CHECK"
+msgstr "檢查"
+
+#: selfdrive/ui/layouts/settings/software.py:228
+msgid "Are you sure you want to uninstall?"
+msgstr "確定要解除安裝嗎？"
+
+#: selfdrive/ui/layouts/settings/software.py:287
+msgid "Select a branch"
+msgstr "選擇分支"
+
+#: selfdrive/ui/layouts/settings/software.py:45
+#, python-brace-format, drawn
+msgid "{} minute ago"
+msgid_plural "{} minutes ago"
+msgstr[0] "{}分鐘前"
+
+#: selfdrive/ui/layouts/settings/software.py:48
+#, python-brace-format, drawn
+msgid "{} hour ago"
+msgid_plural "{} hours ago"
+msgstr[0] "{}小時前"
+
+#: selfdrive/ui/layouts/settings/software.py:51
+#, python-brace-format, drawn
+msgid "{} day ago"
+msgid_plural "{} days ago"
+msgstr[0] "{}天前"
+
+#: selfdrive/ui/layouts/settings/software.py:59
+msgid "Updates are only downloaded while the car is off."
+msgstr "僅在車輛關閉時下載更新。"
+
+#: selfdrive/ui/layouts/settings/software.py:60
+msgid "Current Version"
+msgstr "目前版本"
+
+#: selfdrive/ui/layouts/settings/software.py:62
+msgid "Automatically Download Updates"
+msgstr "自動下載更新"
+
+#: selfdrive/ui/layouts/settings/software.py:63
+msgid "Automatically download updates while offroad. Manual checks and downloads remain available."
+msgstr "熄火時自動下載更新。仍可手動檢查與下載。"
+
+#: selfdrive/ui/layouts/settings/software.py:69
+msgid "Fast Update"
+msgstr "快速更新"
+
+#: selfdrive/ui/layouts/settings/software.py:69
+#: selfdrive/ui/layouts/settings/software.py:110
+msgid "UPDATE"
+msgstr "更新"
+
+#: selfdrive/ui/layouts/settings/software.py:70
+msgid "Previous Version"
+msgstr "先前版本"
+
+#: selfdrive/ui/layouts/settings/software.py:70
+#: selfdrive/ui/layouts/settings/software.py:110
+msgid "RESTORE"
+msgstr "還原"
+
+#: selfdrive/ui/layouts/settings/software.py:74
+msgid "Install Update"
+msgstr "安裝更新"
+
+#: selfdrive/ui/layouts/settings/software.py:74
+#: selfdrive/ui/layouts/settings/software.py:197
+msgid "INSTALL"
+msgstr "安裝"
+
+#: selfdrive/ui/layouts/settings/software.py:82
+msgid "Target Branch"
+msgstr "目標分支"
+
+#: selfdrive/ui/layouts/settings/software.py:82
+msgid "SELECT"
+msgstr "選擇"
+
+#: selfdrive/ui/layouts/settings/software.py:86
+msgid "UNINSTALL"
+msgstr "解除安裝"
+
+#: selfdrive/ui/layouts/settings/software.py:120
+msgid "Use Download for full update"
+msgstr "完整更新請使用「下載」"
+
+#: selfdrive/ui/layouts/settings/software.py:155
+msgid "Checking for new versions"
+msgstr "正在檢查新版本"
+
+#: selfdrive/ui/layouts/settings/software.py:246
+msgid "OK"
+msgstr "確定"
+
+#: selfdrive/ui/layouts/settings/software.py:165
+msgid "failed to check for update"
+msgstr "檢查更新失敗"
+
+#: selfdrive/ui/layouts/settings/software.py:245
+msgid "No error log found."
+msgstr "找不到錯誤記錄。"
+
+#: selfdrive/ui/layouts/settings/software.py:168
+msgid "update available"
+msgstr "有可用更新"
+
+#: selfdrive/ui/layouts/settings/software.py:169
+msgid "DOWNLOAD"
+msgstr "下載"
+
+#: selfdrive/ui/layouts/settings/software.py:99
+msgid "Error Log"
+msgstr "錯誤記錄"
+
+#: selfdrive/ui/layouts/settings/software.py:99
+#: selfdrive/ui/layouts/settings/device.py:73
+msgid "VIEW"
+msgstr "檢視"
+
+#: selfdrive/ui/layouts/settings/software.py:176
+msgid "up to date, last checked never"
+msgstr "已是最新，從未檢查"
+
+#: selfdrive/ui/layouts/settings/software.py:159
+msgid "Background download"
+msgstr "背景下載"
+
+#: selfdrive/ui/layouts/settings/software.py:174
+#, python-brace-format, drawn
+msgid "up to date, last checked {}"
+msgstr "已是最新，上次檢查{}"
+
+#: selfdrive/ui/layouts/settings/device.py:26
+msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
+msgstr "將裝置與 comma connect（connect.comma.ai）配對並領取 comma prime 優惠。"
+
+#: selfdrive/ui/layouts/settings/device.py:27
+msgid "Preview the cabin camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
+msgstr "預覽車內鏡頭，確保駕駛監控視野良好。（車輛需熄火）"
+
+#: selfdrive/ui/layouts/settings/device.py:28
+msgid "Clears the saved driver monitoring wheel-side calibration."
+msgstr "清除已儲存的駕駛監控方向盤側校正。"
+
+#: selfdrive/ui/layouts/settings/device.py:29
+msgid "openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
+msgstr "openpilot 要求裝置左右偏角不超過 4°，向上不超過 5°，向下不超過 9°。"
+
+#: selfdrive/ui/layouts/settings/device.py:30
+msgid "Review the rules, features, and limitations of openpilot"
+msgstr "檢視 openpilot 的規則、功能與限制"
+
+#: selfdrive/ui/layouts/settings/device.py:178
+msgid "openpilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart openpilot if the car is powered on."
+msgstr "openpilot 會持續校正，通常無須重設。車輛開啟時重設校正會重新啟動 openpilot。"
+
+#: selfdrive/ui/layouts/settings/device.py:101
+msgid "Select a language"
+msgstr "選擇語言"
+
+#: selfdrive/ui/layouts/settings/device.py:117
+msgid "Are you sure you want to reset calibration?"
+msgstr "確定要重設校正嗎？"
+
+#: selfdrive/ui/layouts/settings/device.py:161
+msgid "<br><br>Steering lag calibration is complete."
+msgstr "<br><br>轉向延遲校正已完成。"
+
+#: selfdrive/ui/layouts/settings/device.py:192
+msgid "Are you sure you want to reboot?"
+msgstr "確定要重新啟動嗎？"
+
+#: selfdrive/ui/layouts/settings/device.py:192
+#: selfdrive/ui/layouts/settings/device.py:59
+msgid "Reboot"
+msgstr "重新啟動"
+
+#: selfdrive/ui/layouts/settings/device.py:204
+msgid "Are you sure you want to power off?"
+msgstr "確定要關機嗎？"
+
+#: selfdrive/ui/layouts/settings/device.py:49
+msgid "Pair Device"
+msgstr "配對裝置"
+
+#: selfdrive/ui/layouts/settings/device.py:49
+msgid "PAIR"
+msgstr "配對"
+
+#: selfdrive/ui/layouts/settings/device.py:53
+msgid "Reset Calibration"
+msgstr "重設校正"
+
+#: selfdrive/ui/layouts/settings/device.py:53
+#: selfdrive/ui/layouts/settings/device.py:68
+msgid "RESET"
+msgstr "重設"
+
+#: selfdrive/ui/layouts/settings/device.py:132
+msgid "Are you sure you want to reset driver monitoring calibration?"
+msgstr "確定要重設駕駛監控校正嗎？"
+
+#: selfdrive/ui/layouts/settings/device.py:63
+msgid "Dongle ID"
+msgstr "Dongle ID"
+
+#: selfdrive/ui/layouts/settings/device.py:64
+msgid "Serial"
+msgstr "序號"
+
+#: selfdrive/ui/layouts/settings/device.py:66
+msgid "Cabin Camera"
+msgstr "車內鏡頭"
+
+#: selfdrive/ui/layouts/settings/device.py:66
+msgid "PREVIEW"
+msgstr "預覽"
+
+#: selfdrive/ui/layouts/settings/device.py:68
+msgid "Reset Driver Monitoring"
+msgstr "重設駕駛監控"
+
+#: selfdrive/ui/layouts/settings/device.py:71
+msgid "Review Training Guide"
+msgstr "檢視訓練指南"
+
+#: selfdrive/ui/layouts/settings/device.py:71
+msgid "REVIEW"
+msgstr "檢視"
+
+#: selfdrive/ui/layouts/settings/device.py:74
+msgid "Change Language"
+msgstr "變更語言"
+
+#: selfdrive/ui/layouts/settings/device.py:74
+msgid "CHANGE"
+msgstr "變更"
+
+#: selfdrive/ui/layouts/settings/device.py:107
+msgid "Disengage to Reset Calibration"
+msgstr "退出駕駛輔助後才能重設校正"
+
+#: selfdrive/ui/layouts/settings/device.py:159
+#, python-brace-format, drawn
+msgid "<br><br>Steering lag calibration is {}% complete."
+msgstr "<br><br>轉向延遲校正已完成{}%。"
+
+#: selfdrive/ui/layouts/settings/device.py:185
+msgid "Disengage to Reboot"
+msgstr "解除後重新開機"
+
+#: selfdrive/ui/layouts/settings/device.py:197
+msgid "Disengage to Power Off"
+msgstr "退出駕駛輔助後才能關機"
+
+#: selfdrive/ui/layouts/settings/device.py:63
+#: selfdrive/ui/layouts/settings/device.py:64
+msgid "N/A"
+msgstr "不適用"
+
+#: selfdrive/ui/layouts/settings/device.py:173
+msgid " Steering torque response calibration is complete."
+msgstr " 轉向扭力反應校正已完成。"
+
+#: selfdrive/ui/layouts/settings/device.py:146
+#, python-brace-format, drawn
+msgid " Your device is pointed {}° {} and {}° {}."
+msgstr " 裝置朝{1}偏轉{0}°，朝{3}偏轉{2}°。"
+
+#: selfdrive/ui/layouts/settings/device.py:146
+msgid "down"
+msgstr "下方"
+
+#: selfdrive/ui/layouts/settings/device.py:146
+msgid "up"
+msgstr "上方"
+
+#: selfdrive/ui/layouts/settings/device.py:147
+msgid "left"
+msgstr "左側"
+
+#: selfdrive/ui/layouts/settings/device.py:147
+msgid "right"
+msgstr "右側"
+
+#: selfdrive/ui/layouts/settings/device.py:171
+#, python-brace-format, drawn
+msgid " Steering torque response calibration is {}% complete."
+msgstr " 轉向扭力反應校正已完成{}%。"
+
+#: selfdrive/ui/layouts/settings/developer.py:21
+msgid "ADB (Android Debug Bridge) allows connecting to your device over USB or over the network. See https://docs.comma.ai/how-to/connect-to-comma for more info."
+msgstr "ADB（Android Debug Bridge）可透過 USB 或網路連接裝置。更多資訊請參閱 https://docs.comma.ai/how-to/connect-to-comma。"
+
+#: selfdrive/ui/layouts/settings/developer.py:25
+msgid "Warning: This grants SSH access to all public keys in your GitHub settings. Never enter a GitHub username other than your own. A comma employee will NEVER ask you to add their GitHub username."
+msgstr "警告：此操作會向 GitHub 設定中的所有公開金鑰授予 SSH 存取權限。切勿輸入您本人以外的 GitHub 使用者名稱。comma 員工絕不會要求您新增他們的 GitHub 使用者名稱。"
+
+#: selfdrive/ui/layouts/settings/developer.py:29
+msgid "<b>WARNING: openpilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. This saves a request for openpilot longitudinal control; an exact vehicle check and verified takeover are required at startup. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha. Changing this setting will restart openpilot if the car is powered on."
+msgstr "<b>警告：這輛車上的 openpilot 縱向控制仍是 alpha 版，可能會關閉自動緊急煞車（AEB）。</b><br><br>在這輛車上，openpilot 預設使用車輛內建的 ACC，而不是 openpilot 的縱向控制。此設定會儲存一次 openpilot 縱向控制請求；啟動時需要精確的車輛檢查與經過驗證的接管。啟用 openpilot 縱向控制 alpha 時，建議同時啟用實驗模式。車輛通電時變更此設定會重新啟動 openpilot。"
+
+#: selfdrive/ui/layouts/settings/developer.py:36
+msgid "Hang up cellular data and don't redial. The modem stays registered and the SIM is untouched. Remote access over cellular data is unavailable while this is enabled."
+msgstr "中斷行動數據且不重新撥號。數據機保持註冊，SIM 卡不受影響。開啟期間無法透過行動數據遠端存取。"
+
+#: selfdrive/ui/layouts/settings/developer.py:51
+msgid "Enable ADB"
+msgstr "啟用 ADB"
+
+#: selfdrive/ui/layouts/settings/developer.py:60
+msgid "Enable SSH"
+msgstr "啟用 SSH"
+
+#: selfdrive/ui/layouts/settings/developer.py:76
+#: selfdrive/selfdrived/events.py:404
+msgid "Longitudinal Maneuver Mode"
+msgstr "縱向操控模式"
+
+#: selfdrive/ui/layouts/settings/developer.py:83
+#: selfdrive/selfdrived/events.py:419
+msgid "Lateral Maneuver Mode"
+msgstr "橫向操控模式"
+
+#: selfdrive/ui/layouts/settings/developer.py:90
+msgid "openpilot Longitudinal Control (Alpha)"
+msgstr "openpilot 縱向控制（Alpha）"
+
+#: selfdrive/ui/layouts/settings/developer.py:111
+msgid "Disable Cellular"
+msgstr "關閉行動數據"
+
+#: selfdrive/ui/layouts/settings/developer.py:246
+msgid "Enable"
+msgstr "啟用"
+
+#: selfdrive/ui/layouts/settings/developer.py:118
+msgid "OPEN"
+msgstr "開啟"
+
+#: selfdrive/ui/onroad/alert_renderer.py:51
+#: selfdrive/selfdrived/events.py:152
+msgid "openpilot Unavailable"
+msgstr "openpilot 無法使用"
+
+#: selfdrive/ui/onroad/alert_renderer.py:52
+msgid "Waiting to start"
+msgstr "等待啟動"
+
+#: selfdrive/ui/onroad/alert_renderer.py:58
+#: selfdrive/selfdrived/events.py:164
+#: selfdrive/selfdrived/events.py:179
+msgid "TAKE CONTROL IMMEDIATELY"
+msgstr "請立即接管"
+
+#: selfdrive/ui/onroad/alert_renderer.py:59
+#: selfdrive/ui/onroad/alert_renderer.py:65
+msgid "System Unresponsive"
+msgstr "系統沒有回應"
+
+#: selfdrive/ui/onroad/alert_renderer.py:66
+msgid "Reboot Device"
+msgstr "請重新啟動裝置"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_TemperatureTooHigh
+#, python-brace-format, drawn
+msgid "Device temperature too high. System cooling down before starting. Current internal component temperature: {}"
+msgstr "裝置溫度過高。系統正在冷卻，冷卻後才會啟動。目前內部元件溫度：{}"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ConnectivityNeededPrompt
+#, python-brace-format, drawn
+msgid "Immediately connect to the internet to check for updates. If you do not connect to the internet, openpilot won't engage in {}"
+msgstr "請立即連網檢查更新。若不連網，openpilot 將在{}後無法啟用"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ConnectivityNeeded
+msgid "Connect to internet to check for updates. openpilot won't automatically start until it connects to internet to check for updates."
+msgstr "請連網檢查更新。連接網際網路並檢查更新前，openpilot 不會自動啟動。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_UpdateFailed
+#, python-brace-format, drawn
+msgid "Unable to download updates\n{}"
+msgstr "無法下載更新\n{}"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutBranch
+msgid "Chestnut detected! Switch to the release-chestnut branch to use chestnut-class models."
+msgstr "偵測到 Chestnut！切換到 release-chestnut 分支以使用 chestnut 等級的模型。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutModelError
+msgid "Chestnut model error. Restart the car to retry."
+msgstr "Chestnut 模型發生錯誤。重新發動車輛後再試。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutNotDetected
+msgid "Chestnut not detected. Check USB and 12V connections, then restart the car."
+msgstr "未偵測到 Chestnut。檢查 USB 與 12V 連接，然後重新發動車輛。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutOverheated
+msgid "Chestnut overheated. Ensure good airflow."
+msgstr "Chestnut 過熱。請保持通風良好。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutUpdateFailed
+msgid "Chestnut update failed. Check the USB cable."
+msgstr "Chestnut 更新失敗，請檢查 USB 纜線。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutUsbSlow
+#, python-brace-format, drawn
+msgid "Chestnut USB link is slow. Check the USB cable. The current speed is {}."
+msgstr "Chestnut USB 連線速度慢，請檢查 USB 纜線。目前速度為{}。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_JetlinkUnavailable
+#, python-brace-format, drawn
+msgid "Jetlink unavailable: {}"
+msgstr "Jetlink 無法使用：{}"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_UnregisteredHardware
+msgid "Failed to register with comma.ai backend. It will not connect or upload to comma.ai servers, and receives no support from comma.ai. If this is a device purchased at comma.ai/shop, open a ticket at https://comma.ai/support."
+msgstr "向 comma.ai 後端註冊失敗。裝置將無法連接或上傳至 comma.ai 伺服器，也無法取得 comma.ai 支援。若裝置購自 comma.ai/shop，請在 https://comma.ai/support 提交支援單。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_UploadsIgnored
+msgid "Uploads ignored due to a potential detected safety policy violation. Contact comma.ai/support if you believe this was made in error."
+msgstr "偵測到可能違反安全政策，上傳已被忽略。如認為有誤，請聯絡 comma.ai/support。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_CarUnrecognized
+msgid "openpilot was unable to identify your car. Your car is either unsupported or its ECUs are not recognized. Please submit a pull request to add the firmware versions to the proper vehicle. Need help? Join discord.comma.ai."
+msgstr "openpilot 無法辨識您的車輛。可能不支援此車型，或其 ECU 未被辨識。請提交 Pull Request，為對應車輛新增韌體版本。需要協助？請加入 discord.comma.ai。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_Recalibration
+msgid "openpilot detected a change in the device's mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield."
+msgstr "openpilot 偵測到裝置安裝位置變更。請確認裝置完全裝入支架，且支架牢固固定於擋風玻璃上。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_DriverMonitoringUncertain
+msgid "Poor visibility detected for driver monitoring. Ensure the device has a clear view of the driver. This can be checked in the device settings. Extreme lighting conditions and/or unconventional mounting positions may also trigger this alert."
+msgstr "駕駛監控視野不佳。請確保裝置能清楚看到駕駛，可在裝置設定中檢查。極端光線或非常規安裝位置也可能觸發此警報。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ExcessiveActuation
+#, python-brace-format, drawn
+msgid "Excessive {} actuation detected on your last drive. Please contact support at https://comma.ai/support and share your device's Dongle ID for troubleshooting."
+msgstr "上次行程偵測到過度的{}控制。請透過 https://comma.ai/support 聯絡支援，並提供裝置的 Dongle ID 以便排查。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_Pairing
+msgid "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes."
+msgstr "完成設定。將裝置與 comma connect 配對，即可查看近期行程與加入書籤的路線。"
+
+#: selfdrive/selfdrived/events.py:174
+msgid "openpilot will disengage"
+msgstr "openpilot 即將解除"
+
+#: selfdrive/selfdrived/events.py:201
+msgid "Always keep hands on wheel and eyes on road"
+msgstr "隨時雙手握住方向盤，眼睛注視道路"
+
+#: selfdrive/selfdrived/events.py:244
+msgid "WARNING: This branch is not tested"
+msgstr "警告：此分支尚未測試"
+
+#: selfdrive/selfdrived/events.py:247
+#, python-brace-format, drawn
+msgid "Drive above {} to engage"
+msgstr "車速超過 {} 後才能啟用"
+
+#: selfdrive/selfdrived/events.py:252
+#, python-brace-format, drawn
+msgid "Steer Assist Unavailable Below {}"
+msgstr "低於{}時轉向輔助無法使用"
+
+#: selfdrive/selfdrived/events.py:261
+#, python-brace-format, drawn
+msgid "Calibrating: {}%"
+msgstr "正在校正：{}%"
+
+#: selfdrive/selfdrived/events.py:261
+#, python-brace-format, drawn
+msgid "Recalibrating: {}%"
+msgstr "正在重新校正：{}%"
+
+#: selfdrive/selfdrived/events.py:262
+#, python-brace-format, drawn
+msgid "Drive Above {}"
+msgstr "請以超過 {} 的速度行駛"
+
+#: selfdrive/selfdrived/events.py:270
+msgid "Too Distracted"
+msgstr "注意力過於分散"
+
+#: selfdrive/selfdrived/events.py:270
+#, python-brace-format, drawn
+msgid "{} minute Left"
+msgid_plural "{} minutes Left"
+msgstr[0] "剩餘 {} 分鐘"
+
+#: selfdrive/selfdrived/events.py:271
+msgid "Pay Attention to Engage"
+msgstr "請專心注意路況以啟用"
+
+#: selfdrive/selfdrived/events.py:278
+#: selfdrive/selfdrived/events.py:776
+msgid "Out of Storage"
+msgstr "儲存空間已滿"
+
+#: selfdrive/selfdrived/events.py:278
+#, python-brace-format, drawn
+msgid "{}% full"
+msgstr "已占用 {}%"
+
+#: selfdrive/selfdrived/events.py:285
+#, python-brace-format, drawn
+msgid "Speed Error: {} m/s"
+msgstr "速度誤差：{} m/s"
+
+#: selfdrive/selfdrived/events.py:285
+#: selfdrive/selfdrived/events.py:900
+msgid "Posenet Speed Invalid"
+msgstr "Posenet 速度無效"
+
+#: selfdrive/selfdrived/events.py:291
+#: selfdrive/selfdrived/events.py:872
+msgid "Process Not Running"
+msgstr "程序未執行"
+
+#: selfdrive/selfdrived/events.py:297
+#: selfdrive/selfdrived/events.py:856
+msgid "Communication Issue Between Processes"
+msgstr "程序間通訊異常"
+
+#: selfdrive/selfdrived/events.py:303
+#: selfdrive/selfdrived/events.py:637
+msgid "Camera Malfunction"
+msgstr "攝影機故障"
+
+#: selfdrive/selfdrived/events.py:311
+msgid "Calibration Invalid"
+msgstr "校正無效"
+
+#: selfdrive/selfdrived/events.py:311
+#, python-brace-format, drawn
+msgid "Remount Device (Pitch: {}°, Yaw: {}°)"
+msgstr "請重新安裝裝置（俯仰：{}°，偏航：{}°）"
+
+#: selfdrive/selfdrived/events.py:328
+#: selfdrive/selfdrived/events.py:670
+msgid "paramsd Temporary Error"
+msgstr "paramsd 暫時性錯誤"
+
+#: selfdrive/selfdrived/events.py:330
+msgid "Steer ratio mismatch"
+msgstr "轉向傳動比不符"
+
+#: selfdrive/selfdrived/events.py:330
+msgid "Abnormal tire stiffness"
+msgstr "輪胎剛性異常"
+
+#: selfdrive/selfdrived/events.py:330
+msgid "Steering misalignment detected"
+msgstr "偵測到轉向偏移"
+
+#: selfdrive/selfdrived/events.py:330
+#, python-brace-format, drawn
+msgid "Angle offset too high (Offset: {}°)"
+msgstr "轉角偏移過大（偏移：{}°）"
+
+#: selfdrive/selfdrived/events.py:330
+#, python-brace-format, drawn
+msgid "Steering rack geometry may be off (Ratio: {})"
+msgstr "轉向齒條幾何參數可能有誤（傳動比：{}）"
+
+#: selfdrive/selfdrived/events.py:330
+#, python-brace-format, drawn
+msgid "Check tires, pressure, or alignment (Factor: {})"
+msgstr "請檢查輪胎、胎壓或定位（係數：{}）"
+
+#: selfdrive/selfdrived/events.py:336
+#: selfdrive/selfdrived/events.py:804
+#: selfdrive/selfdrived/events.py:805
+msgid "System Overheated"
+msgstr "系統過熱"
+
+#. Preserve the standard unit and numeric value.
+#: selfdrive/selfdrived/events.py:336
+#, python-brace-format, drawn
+msgid "{} °C"
+msgstr "{} °C"
+
+#: selfdrive/selfdrived/events.py:340
+msgid "Low Memory"
+msgstr "記憶體不足"
+
+#: selfdrive/selfdrived/events.py:340
+#, python-brace-format, drawn
+msgid "{}% used"
+msgstr "已使用 {}%"
+
+#: selfdrive/selfdrived/events.py:344
+#: selfdrive/selfdrived/events.py:889
+#: selfdrive/selfdrived/events.py:890
+msgid "Driving Model Lagging"
+msgstr "駕駛模型延遲"
+
+#: selfdrive/selfdrived/events.py:344
+#, python-brace-format, drawn
+msgid "{}% frames dropped"
+msgstr "已捨棄 {}% 的影格"
+
+#: selfdrive/selfdrived/events.py:351
+msgid "Enable Main Switch to Engage"
+msgstr "請開啟主開關以啟用"
+
+#: selfdrive/selfdrived/events.py:351
+msgid "Enable Adaptive Cruise to Engage"
+msgstr "請開啟主動式巡航以啟用"
+
+#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:399
+msgid "Joystick Mode"
+msgstr "搖桿模式"
+
+#: selfdrive/selfdrived/events.py:358
+#, python-brace-format, drawn
+msgid "Gas: {}%, Steer: {}%"
+msgstr "油門：{}%，轉向：{}%"
+
+#: selfdrive/selfdrived/events.py:373
+#, python-brace-format, drawn
+msgid "Driving Personality: {}"
+msgstr "駕駛風格：{}"
+
+#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:457
+msgid "Invalid LKAS setting"
+msgstr "LKAS 設定無效"
+
+#: selfdrive/selfdrived/events.py:384
+msgid "Enable your car's LKAS to engage"
+msgstr "請開啟車輛的 LKAS 以啟用"
+
+#: selfdrive/selfdrived/events.py:384
+msgid "Toggle stock LKAS on or off to engage"
+msgstr "請切換原廠 LKAS 的開關狀態以啟用"
+
+#: selfdrive/selfdrived/events.py:384
+msgid "Disable your car's stock LKAS to engage"
+msgstr "請關閉車輛的原廠 LKAS 以啟用"
+
+#: selfdrive/selfdrived/events.py:384
+msgid "Switch to Traffic-Aware Cruise Control to engage"
+msgstr "請切換至交通感知巡航控制以啟用"
+
+#: selfdrive/selfdrived/events.py:405
+msgid "Ensure road ahead is clear"
+msgstr "請確認前方道路暢通"
+
+#: selfdrive/selfdrived/events.py:409
+msgid "Big Model Loading"
+msgstr "正在載入大型模型"
+
+#: selfdrive/selfdrived/events.py:413
+msgid "Big Model Failed"
+msgstr "大型模型故障"
+
+#: selfdrive/selfdrived/events.py:414
+msgid "Big Model Failed "
+msgstr "大模型失敗 "
+
+#: selfdrive/selfdrived/events.py:414
+msgid "Restart the car to retry,\nsmall model is still available"
+msgstr "重新啟動車輛後重試，\n小型模型仍可使用"
+
+#: selfdrive/selfdrived/events.py:423
+#: selfdrive/selfdrived/events.py:424
+msgid "System Initializing"
+msgstr "系統正在初始化"
+
+#: selfdrive/selfdrived/events.py:428
+msgid "Be ready to take over at any time"
+msgstr "隨時準備接管車輛"
+
+#: selfdrive/selfdrived/events.py:436
+#: selfdrive/selfdrived/events.py:437
+msgid "Dashcam mode"
+msgstr "行車記錄器模式"
+
+#: selfdrive/selfdrived/events.py:441
+msgid "Dashcam mode for unsupported car"
+msgstr "不支援車型的行車記錄器模式"
+
+#: selfdrive/selfdrived/events.py:445
+#: selfdrive/selfdrived/events.py:451
+#: selfdrive/selfdrived/events.py:468
+msgid "Dashcam Mode"
+msgstr "行車記錄器模式"
+
+#: selfdrive/selfdrived/events.py:446
+msgid "Security Key Not Available"
+msgstr "安全金鑰無法使用"
+
+#: selfdrive/selfdrived/events.py:469
+msgid "Car Unrecognized"
+msgstr "無法辨識車輛"
+
+#: selfdrive/selfdrived/events.py:475
+#: selfdrive/selfdrived/events.py:484
+#: selfdrive/selfdrived/events.py:497
+msgid "BRAKE!"
+msgstr "煞車！"
+
+#: selfdrive/selfdrived/events.py:476
+msgid "Emergency Braking: Risk of Collision"
+msgstr "緊急煞車：碰撞風險"
+
+#: selfdrive/selfdrived/events.py:479
+msgid "AEB: Risk of Collision"
+msgstr "AEB：碰撞風險"
+
+#: selfdrive/selfdrived/events.py:485
+#: selfdrive/selfdrived/events.py:488
+msgid "Stock AEB: Risk of Collision"
+msgstr "原廠 AEB：碰撞風險"
+
+#: selfdrive/selfdrived/events.py:492
+msgid "Stock LKAS: Lane Departure Detected"
+msgstr "原廠 LKAS：偵測到偏離車道"
+
+#: selfdrive/selfdrived/events.py:498
+msgid "Risk of Collision"
+msgstr "碰撞風險"
+
+#: selfdrive/selfdrived/events.py:505
+msgid "Lane Departure Detected"
+msgstr "偵測到車道偏離"
+
+#: selfdrive/selfdrived/events.py:515
+#: selfdrive/selfdrived/events.py:765
+msgid "Steering Assist Temporarily Unavailable"
+msgstr "轉向輔助暫時無法使用"
+
+#: selfdrive/selfdrived/events.py:523
+#: selfdrive/selfdrived/events.py:531
+#: selfdrive/selfdrived/events.py:1024
+msgid "Pay Attention"
+msgstr "請注意路況"
+
+#: selfdrive/selfdrived/events.py:532
+#: selfdrive/selfdrived/events.py:540
+#: selfdrive/selfdrived/events.py:1032
+msgid "Driver Distracted"
+msgstr "駕駛注意力分散"
+
+#: selfdrive/selfdrived/events.py:539
+#: selfdrive/selfdrived/events.py:563
+msgid "DISENGAGE IMMEDIATELY"
+msgstr "請立即停用系統"
+
+#: selfdrive/selfdrived/events.py:547
+msgid "Touch Steering Wheel: No Face Detected"
+msgstr "請觸碰方向盤：未偵測到臉部"
+
+#: selfdrive/selfdrived/events.py:555
+msgid "Touch Steering Wheel"
+msgstr "請觸碰方向盤"
+
+#: selfdrive/selfdrived/events.py:556
+#: selfdrive/selfdrived/events.py:564
+msgid "Driver Unresponsive"
+msgstr "駕駛沒有回應"
+
+#: selfdrive/selfdrived/events.py:571
+msgid "TAKE CONTROL"
+msgstr "請接管"
+
+#: selfdrive/selfdrived/events.py:572
+msgid "Resume Driving Manually"
+msgstr "請恢復手動駕駛"
+
+#: selfdrive/selfdrived/events.py:579
+msgid "Press Resume to Exit Standstill"
+msgstr "按 Resume 從靜止狀態起步"
+
+#: selfdrive/selfdrived/events.py:591
+msgid "Steer Left to Start Lane Change Once Safe"
+msgstr "確認安全後向左轉動方向盤以開始變換車道"
+
+#: selfdrive/selfdrived/events.py:599
+msgid "Steer Right to Start Lane Change Once Safe"
+msgstr "確認安全後向右轉動方向盤以開始變換車道"
+
+#: selfdrive/selfdrived/events.py:607
+msgid "Car Detected in Blindspot"
+msgstr "偵測到盲點有車輛"
+
+#: selfdrive/selfdrived/events.py:615
+msgid "Changing Lanes"
+msgstr "正在變換車道"
+
+#: selfdrive/selfdrived/events.py:623
+msgid "Take Control"
+msgstr "請接管"
+
+#: selfdrive/selfdrived/events.py:624
+msgid "Turn Exceeds Steering Limit"
+msgstr "彎道超出轉向能力"
+
+#: selfdrive/selfdrived/events.py:631
+msgid "Fan Malfunction"
+msgstr "風扇故障"
+
+#: selfdrive/selfdrived/events.py:631
+#: selfdrive/selfdrived/events.py:786
+#: selfdrive/selfdrived/events.py:978
+msgid "Contact comma.ai/support"
+msgstr "請聯絡 comma.ai/support"
+
+#: selfdrive/selfdrived/events.py:638
+msgid "Camera Malfunction: Reboot Your Device"
+msgstr "攝影機故障：請重新啟動裝置"
+
+#: selfdrive/selfdrived/events.py:642
+#: selfdrive/selfdrived/events.py:643
+msgid "Camera Frame Rate Low"
+msgstr "攝影機影格率過低"
+
+#: selfdrive/selfdrived/events.py:642
+msgid "Reboot your Device"
+msgstr "請重新啟動裝置"
+
+#: selfdrive/selfdrived/events.py:644
+msgid "Camera Frame Rate Low: Reboot Your Device"
+msgstr "攝影機影格率過低：請重新啟動裝置"
+
+#: selfdrive/selfdrived/events.py:650
+#: selfdrive/selfdrived/events.py:651
+msgid "locationd Temporary Error"
+msgstr "locationd 暫時性錯誤"
+
+#: selfdrive/selfdrived/events.py:655
+#: selfdrive/selfdrived/events.py:656
+#: selfdrive/selfdrived/events.py:657
+msgid "locationd Permanent Error"
+msgstr "locationd 永久性錯誤"
+
+#: selfdrive/selfdrived/events.py:674
+#: selfdrive/selfdrived/events.py:675
+#: selfdrive/selfdrived/events.py:676
+msgid "paramsd Permanent Error"
+msgstr "paramsd 永久性錯誤"
+
+#: selfdrive/selfdrived/events.py:695
+msgid "Cancel Pressed"
+msgstr "已按下取消按鈕"
+
+#: selfdrive/selfdrived/events.py:700
+msgid "Press Resume to Exit Brake Hold"
+msgstr "按 Resume 解除煞車保持"
+
+#: selfdrive/selfdrived/events.py:708
+msgid "Parking Brake Engaged"
+msgstr "駐車煞車已啟用"
+
+#: selfdrive/selfdrived/events.py:713
+msgid "Pedal Pressed"
+msgstr "已踩下踏板"
+
+#: selfdrive/selfdrived/events.py:719
+msgid "Steering Pressed"
+msgstr "駕駛已操作方向盤"
+
+#: selfdrive/selfdrived/events.py:724
+msgid "Release Brake to Engage"
+msgstr "放開煞車以啟用"
+
+#: selfdrive/selfdrived/events.py:752
+msgid "Press Set to Engage"
+msgstr "按 Set 以啟用"
+
+#: selfdrive/selfdrived/events.py:756
+msgid "Car Not Ready"
+msgstr "車輛未就緒"
+
+#: selfdrive/selfdrived/events.py:761
+msgid "Adaptive Cruise Disabled"
+msgstr "主動式巡航已停用"
+
+#: selfdrive/selfdrived/events.py:766
+msgid "Steering Temporarily Unavailable"
+msgstr "轉向暫時無法使用"
+
+#: selfdrive/selfdrived/events.py:770
+#: selfdrive/selfdrived/events.py:771
+msgid "Vehicle Steering Time Limit"
+msgstr "達到車輛轉向時間限制"
+
+#: selfdrive/selfdrived/events.py:785
+#: selfdrive/selfdrived/events.py:789
+#: selfdrive/selfdrived/events.py:790
+msgid "Sensor Data Invalid"
+msgstr "感測器資料無效"
+
+#: selfdrive/selfdrived/events.py:798
+#: selfdrive/selfdrived/events.py:799
+msgid "Excessive Actuation"
+msgstr "控制輸出過大"
+
+#: selfdrive/selfdrived/events.py:809
+#: selfdrive/selfdrived/events.py:810
+msgid "Gear not D"
+msgstr "檔位不在 D 檔"
+
+#: selfdrive/selfdrived/events.py:820
+#: selfdrive/selfdrived/events.py:821
+msgid "Calibration Invalid: Remount Device & Recalibrate"
+msgstr "校正無效：請重新安裝裝置並校正"
+
+#: selfdrive/selfdrived/events.py:826
+#: selfdrive/selfdrived/events.py:1073
+msgid "Calibration Incomplete"
+msgstr "校正尚未完成"
+
+#: selfdrive/selfdrived/events.py:827
+msgid "Calibration in Progress"
+msgstr "正在進行校正"
+
+#: selfdrive/selfdrived/events.py:832
+msgid "Device Remount Detected: Recalibrating"
+msgstr "偵測到裝置重新安裝：正在重新校正"
+
+#: selfdrive/selfdrived/events.py:833
+msgid "Remount Detected: Recalibrating"
+msgstr "偵測到重新安裝：正在重新校正"
+
+#: selfdrive/selfdrived/events.py:837
+#: selfdrive/selfdrived/events.py:838
+msgid "Door Open"
+msgstr "車門未關"
+
+#: selfdrive/selfdrived/events.py:842
+#: selfdrive/selfdrived/events.py:843
+msgid "Seatbelt Unlatched"
+msgstr "安全帶未繫妥"
+
+#: selfdrive/selfdrived/events.py:847
+#: selfdrive/selfdrived/events.py:848
+msgid "Electronic Stability Control Disabled"
+msgstr "電子穩定控制已關閉"
+
+#: selfdrive/selfdrived/events.py:860
+#: selfdrive/selfdrived/events.py:861
+msgid "Low Communication Rate Between Processes"
+msgstr "程序間通訊頻率過低"
+
+#: selfdrive/selfdrived/events.py:865
+msgid "System Lagging"
+msgstr "系統延遲"
+
+#: selfdrive/selfdrived/events.py:866
+msgid "Selfdrive Process Lagging: Reboot Your Device"
+msgstr "Selfdrive 程序延遲：請重新啟動裝置"
+
+#: selfdrive/selfdrived/events.py:876
+#: selfdrive/selfdrived/events.py:877
+msgid "Radar Error: Restart the Car"
+msgstr "雷達錯誤：請重新啟動車輛"
+
+#: selfdrive/selfdrived/events.py:881
+#: selfdrive/selfdrived/events.py:882
+msgid "Radar Temporarily Unavailable"
+msgstr "雷達暫時無法使用"
+
+#: selfdrive/selfdrived/events.py:905
+#: selfdrive/selfdrived/events.py:907
+msgid "Low Memory: Reboot Your Device"
+msgstr "記憶體不足：請重新啟動裝置"
+
+#: selfdrive/selfdrived/events.py:911
+#: selfdrive/selfdrived/events.py:913
+msgid "Cruise Fault: Restart the Car"
+msgstr "巡航故障：請重新啟動車輛"
+
+#: selfdrive/selfdrived/events.py:912
+msgid "Cruise Fault: Restart the car to engage"
+msgstr "巡航故障：重新啟動車輛後才能啟用"
+
+#: selfdrive/selfdrived/events.py:917
+#: selfdrive/selfdrived/events.py:918
+msgid "Electronic Stability Control Active"
+msgstr "電子穩定控制正在介入"
+
+#: selfdrive/selfdrived/events.py:922
+#: selfdrive/selfdrived/events.py:923
+msgid "Controls Mismatch"
+msgstr "控制訊號不符"
+
+#: selfdrive/selfdrived/events.py:931
+#: selfdrive/selfdrived/events.py:933
+#: selfdrive/selfdrived/events.py:937
+msgid "Unknown Vehicle Variant"
+msgstr "未知車輛版本"
+
+#: selfdrive/selfdrived/events.py:941
+msgid "CAN Bus Disconnected"
+msgstr "CAN 匯流排中斷"
+
+#: selfdrive/selfdrived/events.py:943
+msgid "CAN Bus Disconnected: Likely Faulty Cable"
+msgstr "CAN 匯流排中斷：可能是線材故障"
+
+#: selfdrive/selfdrived/events.py:947
+msgid "CAN Bus Disconnected: Check Connections"
+msgstr "CAN 匯流排中斷：請檢查連線"
+
+#: selfdrive/selfdrived/events.py:951
+#: selfdrive/selfdrived/events.py:953
+msgid "LKAS Fault: Restart the Car"
+msgstr "LKAS 故障：請重新啟動車輛"
+
+#: selfdrive/selfdrived/events.py:952
+msgid "LKAS Fault: Restart the car to engage"
+msgstr "LKAS 故障：重新啟動車輛後才能啟用"
+
+#: selfdrive/selfdrived/events.py:958
+msgid "Reverse\nGear"
+msgstr "倒車\n檔位"
+
+#: selfdrive/selfdrived/events.py:962
+#: selfdrive/selfdrived/events.py:963
+msgid "Reverse Gear"
+msgstr "倒車檔位"
+
+#: selfdrive/selfdrived/events.py:969
+msgid "Cruise Is Off"
+msgstr "巡航已關閉"
+
+#: selfdrive/selfdrived/events.py:977
+#: selfdrive/selfdrived/events.py:978
+#: selfdrive/selfdrived/events.py:979
+msgid "Harness Relay Malfunction"
+msgstr "線束繼電器故障"
+
+#: selfdrive/selfdrived/events.py:984
+msgid "openpilot Canceled"
+msgstr "openpilot 已取消"
+
+#: selfdrive/selfdrived/events.py:985
+msgid "Speed too low"
+msgstr "速度過低"
+
+#: selfdrive/selfdrived/events.py:993
+msgid "Speed Too High"
+msgstr "速度過高"
+
+#: selfdrive/selfdrived/events.py:994
+msgid "Model uncertain at this speed"
+msgstr "模型在此速度下不確定"
+
+#: selfdrive/selfdrived/events.py:997
+msgid "Slow down to engage"
+msgstr "請減速後啟用"
+
+#: selfdrive/selfdrived/events.py:1001
+msgid "Vehicle Sensors Invalid"
+msgstr "車輛感測器無效"
+
+#: selfdrive/selfdrived/events.py:1002
+#: selfdrive/selfdrived/events.py:1003
+msgid "Vehicle Sensors Calibrating"
+msgstr "車輛感測器正在校正"
+
+#: selfdrive/selfdrived/events.py:1002
+msgid "Drive to Calibrate"
+msgstr "請行駛以校正"
+
+#: selfdrive/selfdrived/events.py:1011
+#: selfdrive/selfdrived/events.py:1015
+msgid "Bookmark Saved"
+msgstr "標記已儲存"
+
+#: selfdrive/selfdrived/events.py:1015
+msgid "pair to connect\nto view"
+msgstr "配對後\n查看"
+
+#: selfdrive/selfdrived/events.py:1038
+msgid "Press Resume"
+msgstr "請按 Resume"
+
+#: selfdrive/selfdrived/events.py:1045
+msgid "Steer Left"
+msgstr "請向左轉向"
+
+#: selfdrive/selfdrived/events.py:1046
+#: selfdrive/selfdrived/events.py:1053
+msgid "Confirm Lane Change"
+msgstr "請確認變換車道"
+
+#: selfdrive/selfdrived/events.py:1052
+msgid "Steer Right"
+msgstr "請向右轉向"
+
+#: selfdrive/selfdrived/events.py:1059
+msgid "Car in Blindspot"
+msgstr "盲點有車輛"
+
+#: selfdrive/selfdrived/events.py:1066
+msgid "take control"
+msgstr "請接管"
+
+#: selfdrive/selfdrived/events.py:1067
+msgid "turn exceeds limit"
+msgstr "彎道超出轉向能力"
+
+#: selfdrive/selfdrived/events.py:1078
+#: selfdrive/selfdrived/events.py:1082
+#: selfdrive/selfdrived/events.py:1083
+msgid "Reverse"
+msgstr "倒車"

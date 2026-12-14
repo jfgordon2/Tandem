@@ -1,78 +1,51 @@
-Tandem 2026.11.16
-========================
-* New Network Test in Connections: measures download speed, upload speed and ping
-* Turn Wi-Fi, cellular and Bluetooth on or off from their sections in Connections
-* Uses less memory while parked and driving, mostly from smaller fonts
-* Street names get more room on the driving screen, and trip estimates take turns when Text Size needs the space
-* The driving compass keeps its last reliable heading
+# StarPilot 7.0 — Domathon development
 
-Tandem 2026.11.11
-========================
-* Fixed a memory leak in navigation turn status during drives
-* New Whimsy turn signal: a unicorn riding a galloping triceratops (Display › Turn Signal)
-* Text Size: a larger driving screen that's easier to read from your seat, with Reduce Motion to keep long text still
-* Long street names and turn instructions scroll instead of ending in "…"
+The openpilot rebase is in progress. Domathon is not yet a completed StarPilot release, and feature or vehicle presence alone does not establish full parity with Dom.
 
-Tandem 2026.11.06
-========================
-* Live cellular connection and signal status in Cellular and APN settings
-* APN changes show connection progress without leaving the page
-* Cellular settings distinguish no signal, no SIM and Wi-Fi use, and show the cellular IP address
+See the [project overview](README.md) for the current development entry points and the [history guide](docs/DEVELOPMENT_HISTORY.md) for the upstream boundary and feature organization. Release-specific support and validation will be recorded when a release is prepared.
 
-Tandem 2026.11.05
-========================
-* Offline navigation for saved places without a data connection
-* Choose Offline maps only, or prefer online or offline routing with automatic fallback
-* Region updates manage road and routing maps together, reusing current data and keeping shared tiles
-* Download and installation progress track selected regions, with Ready after verification
-* The routing service starts when needed and exits when idle to save memory
+# Upstream openpilot release history
 
-Tandem 2026.11.04
-========================
-* Offline maps: choose any US states for offline routing
-* Update your selection to reuse current routing data and remove unchecked states
-* Uncheck every state and choose Update maps to clear offline routing data
+The entries below are retained upstream release notes. They describe openpilot releases, not completed StarPilot 7.0 milestones.
 
-Tandem 2026.11.03
+Version 0.11.3 (2026-XX-XX)
 ========================
-* Steering controller: Vehicle default uses StarPilot's normal controller for your car
-  * New setups and tuning resets use Vehicle default; Auto is now named NNFF auto
-* Navigation search: four suggestions in two rows above a shorter keyboard
-* Translations: complete Developer View labels in all twelve languages, with better spacing and font coverage
-* Maintenance: cleaner separation from StarPilot for easier future updates
-* GitHub README: a one-minute tour of the Tandem interface
+* Autospeed
+  * On supported cars, openpilot will intelligently decide what speed to drive based on the scene, including:
+    * stopping at red lights, and going at green lights
+    * slowing down for curves
+    * adjusting speed based on surrounding traffic
+  * This behavior was previously available with openpilot's "Experimental mode", but is now out of beta and always enabled
+  * With openpilot deciding which speed to drive, the car's cruise speed is treated as a maximum speed openpilot will not exceed
 
-Tandem 2026.11.02
+Version 0.11.2 (2026-10-14)
+=======================
+* New driving model
+  * Big model with 880M parameters
+* Support for big models running on an external GPU
+* Live stream cameras from comma connect
+* Generate dashcam clips from comma connect
+* Remote comma body control from comma connect
+* New alert sounds
+* CUPRA Born 2021-2023 support thanks to DaHansi!
+* Volkswagen ID.4 2021-2025 support thanks to DaHansi!
+
+Version 0.11.1 (2026-05-18)
 ========================
-* Essentials: a new look for every screen, in Figtree
-* Settings: four tabs (Driving, Device, Connections, Software)
-  * Driving hub: Speed & Steering, Display, Alerts, Driving Model, Vehicle and Assistance
-  * Search settings from the hub
-  * Tuner Mode for fine tuning; Developer View and Lead Insights as one switch each
-* Driving screen: the speed, sign and a bar with Menu, MAX, the street and Engage
-  * The car ahead has a gap tag with an anchor and a short entrance transition; Developer View keeps the additional lead data
-  * MAX follows each new speed limit, so the car slows promptly when the limit drops
-  * Choose whether higher and lower speed limits apply on their own or ask first
-  * Status chips say why the car is slowing, stopping or paused
-  * Weather heads-up: a chip before rain, snow or storms start and until when they should stop
-* Parked screen: the next 12 hours of weather, with what's coming and when
-* Bluetooth: enables the radio while parked and keeps scanning while its Connections page is open
-* Hotspot: view and edit its name under Connections > Cellular
-* CAN test recorder: start a passive log and mark manual lock/unlock actions under Device > Developer
-  * Keeps full and focused logs locally, with tap timestamps on the CAN clock
-  * Abort deletes the current test and resets the recorder for a clean retry
-  * Bolt OBD input: two-minute tests with a separate frame count and automatic input restoration
-* Navigation settings show whether a Mapbox key is saved, with steps to add one
-  * The steering arc warns before steering runs out, with Help steer at the limit
-  * Alerts in three levels: info, warning and critical
-  * Turn Signal: chevrons by the speed, or a jumping frog, pouncing cat or bouncing ball
-* Where to?: destination search, favorites and a route preview with arrival time
-  * A Where to? button in the driving bar, to set a destination while driving
-* Voice typing, parked or driving: tap the mic and say a place, a setting or any text but a password
-* Voice typing: fixed a speech-decoder failure on the comma 3X
-* Faster voice typing, with an offline CPU speech engine
-* First-run setup: three questions, or Essentials defaults
-* Automatic crash and diagnostics reports are off; reports you send are kept
+* New driver monitoring model
+* Improved image processing pipeline for driver camera
+* Improved thermal policy for comma four
+* Acura MDX 2022-24 support thanks to mvl-boston!
+* Rivian R1S and R1T 2025 support thanks to lukasloetkolben!
+
+Version 0.11.0 (2026-03-17)
+========================
+* New driving model #36798
+  * Fully trained using a learned simulator
+  * Improved longitudinal performance in Experimental mode
+* Reduce comma four standby power usage by 77% to 52 mW
+* Kia K7 2017 support thanks to royjr!
+* Lexus LS 2018 support thanks to Hacheoy!
 
 Version 0.10.3 (2025-12-17)
 ========================
@@ -826,7 +799,7 @@ Version 0.5.10 (2019-03-19)
  * New Driver Monitoring Model
  * Support QR codes for login using comma connect
  * Refactor comma pedal FW and use CRC-8 checksum algorithm for safety. Reflashing pedal is required.
-   Please see `#hw-pedal` on [discord](discord.comma.ai) for assistance updating comma pedal.
+   Please see `#hw-pedal` on [discord](https://discord.comma.ai) for assistance updating comma pedal.
  * Additional speed limit rules for Germany thanks to arne182
  * Allow negative speed limit offsets
 
@@ -1159,7 +1132,7 @@ Version 0.2.1  (2016-12-14)
 
 Version 0.2  (2016-12-12)
 =========================
- * Car/Radar abstraction layers have shipped, see cereal/car.capnp
+ * Car/Radar abstraction layers have shipped, see openpilot/cereal/car.capnp
  * controlsd has been refactored
  * Shipped plant model and testing maneuvers
  * visiond exits more gracefully now

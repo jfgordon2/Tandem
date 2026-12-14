@@ -1,0 +1,7435 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=(0);\n"
+"X-Source: Tandem (selfdrive/ui/tandem/tools/translations.py)\n"
+
+#: controls.py:200
+#: settings/android_auto.py:148
+#: settings/navigation.py:52
+msgid "On"
+msgstr "オン"
+
+#: controls.py:200
+#: controls.py:203
+#: settings/android_auto.py:147
+msgid "Off"
+msgstr "オフ"
+
+#: controls.py:325
+msgid "RECOMMENDED"
+msgstr "おすすめ"
+
+#: controls.py:628
+#: settings/tuner.py:32
+msgid "Default"
+msgstr "デフォルト"
+
+#: dates.py:17
+msgctxt "clock: 24-hour for a 24-hour clock"
+msgid "12-hour"
+msgstr "24-hour"
+
+#: dates.py:13
+msgctxt "month"
+msgid "Jan"
+msgstr "1月"
+
+#: dates.py:13
+msgctxt "month"
+msgid "Feb"
+msgstr "2月"
+
+#: dates.py:13
+msgctxt "month"
+msgid "Mar"
+msgstr "3月"
+
+#: dates.py:13
+msgctxt "month"
+msgid "Apr"
+msgstr "4月"
+
+#: dates.py:14
+msgctxt "month"
+msgid "May"
+msgstr "5月"
+
+#: dates.py:14
+msgctxt "month"
+msgid "Jun"
+msgstr "6月"
+
+#: dates.py:14
+msgctxt "month"
+msgid "Jul"
+msgstr "7月"
+
+#: dates.py:14
+msgctxt "month"
+msgid "Aug"
+msgstr "8月"
+
+#: dates.py:15
+msgctxt "month"
+msgid "Sep"
+msgstr "9月"
+
+#: dates.py:15
+msgctxt "month"
+msgid "Oct"
+msgstr "10月"
+
+#: dates.py:15
+msgctxt "month"
+msgid "Nov"
+msgstr "11月"
+
+#: dates.py:15
+msgctxt "month"
+msgid "Dec"
+msgstr "12月"
+
+#: dates.py:18
+msgctxt "clock"
+msgid "AM"
+msgstr "午前"
+
+#: dates.py:18
+msgctxt "clock"
+msgid "PM"
+msgstr "午後"
+
+#: dates.py:27
+#, python-brace-format
+msgctxt "date: month, day"
+msgid "{} {}"
+msgstr "{0}{1}日"
+
+#: dates.py:36
+#, python-brace-format
+msgctxt "date: month, day, year"
+msgid "{} {}, {}"
+msgstr "{2}年{0}{1}日"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: destinations.py:492
+msgid "Road data still supplies speed limits"
+msgstr "制限速度は引き続き道路データから取得します"
+
+#: destinations.py:218
+#: settings/search.py:301
+msgid "Search"
+msgstr "検索"
+
+#: destinations.py:358
+#: home.py:133
+msgid "Where to?"
+msgstr "どこへ？"
+
+#: destinations.py:219
+msgid "Say a place or an address. Tap the mic when you're done."
+msgstr "場所か住所を話してください。終わったらマイクをタップします。"
+
+#: destinations.py:231
+msgid "Offline maps"
+msgstr "オフラインマップ"
+
+#: destinations.py:253
+#: settings/network_test.py:121
+msgid "Start"
+msgstr "開始"
+
+#: destinations.py:365
+msgid "Offline maps ready"
+msgstr "オフラインマップの準備完了"
+
+#: destinations.py:423
+msgid "Search needs the public Mapbox key · see Settings › Driving › Speed & Steering › Navigation"
+msgstr "検索には Mapbox の公開キーが必要です · 設定 › 運転 › 速度とステアリング › ナビゲーション"
+
+#: destinations.py:480
+msgid "Arrive"
+msgstr "到着"
+
+#: destinations.py:480
+msgid "Time"
+msgstr "時間"
+
+#: destinations.py:480
+msgid "Distance"
+msgstr "距離"
+
+#: destinations.py:495
+msgid "Slows ahead of turns on the route"
+msgstr "ルート上の曲がり角の手前で減速します"
+
+#: destinations.py:166
+msgid "Search for a place or address"
+msgstr "場所や住所を検索"
+
+#: destinations.py:233
+msgid "Turns and speed follow the route automatically while navigating"
+msgstr "ナビ中は曲がる場所と速度が自動でルートに従います"
+
+#: destinations.py:257
+#: settings/maps.py:239
+msgid "Choose regions"
+msgstr "地域を選ぶ"
+
+#: destinations.py:387
+msgid "RECENT"
+msgstr "最近"
+
+#: destinations.py:229
+msgid "Add favorite"
+msgstr "お気に入りに追加"
+
+#: destinations.py:229
+msgid "Search for a place"
+msgstr "場所を検索"
+
+#: destinations.py:380
+msgid "ON A ROUTE"
+msgstr "ルート案内中"
+
+#: destinations.py:381
+#, python-brace-format
+msgid "To {}"
+msgstr "{}へ"
+
+#: destinations.py:384
+msgid "FAVORITES"
+msgstr "お気に入り"
+
+#: destinations.py:394
+msgid "Places you navigate to show up here."
+msgstr "ナビした場所がここに表示されます。"
+
+#: destinations.py:426
+msgid "Type a place or address"
+msgstr "場所か住所を入力"
+
+#: destinations.py:426
+#, python-brace-format
+msgid "Results show as you type, from {} letters"
+msgstr "{} 文字から入力中に結果が表示されます"
+
+#: destinations.py:223
+#: settings/navigation.py:57
+msgid "Home"
+msgstr "自宅"
+
+#: destinations.py:223
+msgid "Set Home"
+msgstr "自宅を設定"
+
+#: destinations.py:224
+msgid "Search for your home address"
+msgstr "自宅の住所を検索"
+
+#: destinations.py:226
+#: settings/navigation.py:58
+msgid "Work"
+msgstr "職場"
+
+#: destinations.py:226
+msgid "Set Work"
+msgstr "職場を設定"
+
+#: destinations.py:227
+msgid "Search for your work address"
+msgstr "職場の住所を検索"
+
+#: destinations.py:382
+#: onroad/layers.py:120
+msgid "End route"
+msgstr "ルート終了"
+
+#: drivercamera.py:19
+msgid "Sit as you do to drive. The box should follow your face."
+msgstr "運転するときの姿勢で座ってください。枠が顔を追うはずです。"
+
+#: drivercamera.py:53
+msgid "Face found · driver monitoring can see you"
+msgstr "顔を検出 · ドライバーモニタリングが認識しています"
+
+#: drivercamera.py:53
+msgid "Looking for your face"
+msgstr "顔を探しています"
+
+#: drivercamera.py:44
+msgid "Starting the camera…"
+msgstr "カメラを起動中…"
+
+#: forecast.py:38
+#: forecast.py:38
+#: onroad/status.py:291
+msgid "Fog"
+msgstr "霧"
+
+#: forecast.py:39
+#: forecast.py:41
+#: forecast.py:44
+msgid "Light rain"
+msgstr "小雨"
+
+#: forecast.py:39
+#: forecast.py:39
+msgid "Drizzle"
+msgstr "霧雨"
+
+#: forecast.py:40
+#: forecast.py:40
+msgid "Freezing drizzle"
+msgstr "着氷性の霧雨"
+
+#: forecast.py:41
+#: onroad/status.py:288
+msgid "Rain"
+msgstr "雨"
+
+#: forecast.py:41
+#: forecast.py:44
+#: onroad/status.py:289
+msgid "Heavy rain"
+msgstr "大雨"
+
+#: forecast.py:42
+#: forecast.py:42
+msgid "Freezing rain"
+msgstr "着氷性の雨"
+
+#: forecast.py:43
+msgid "Light snow"
+msgstr "小雪"
+
+#: forecast.py:43
+#: onroad/status.py:290
+msgid "Snow"
+msgstr "雪"
+
+#: forecast.py:43
+#: forecast.py:45
+msgid "Heavy snow"
+msgstr "大雪"
+
+#: forecast.py:43
+msgid "Fine, icy snow"
+msgstr "細かく凍った雪"
+
+#: forecast.py:44
+msgid "Rain showers"
+msgstr "にわか雨"
+
+#: forecast.py:45
+msgid "Light snow flurries"
+msgstr "にわか雪"
+
+#: forecast.py:46
+msgid "Thunderstorm"
+msgstr "雷雨"
+
+#: forecast.py:46
+#: forecast.py:46
+msgid "Storm with hail"
+msgstr "ひょうを伴う雷雨"
+
+#: forecast.py:51
+msgid "Sunny"
+msgstr "晴れ"
+
+#: forecast.py:51
+msgid "Clear"
+msgstr "快晴"
+
+#: forecast.py:51
+msgid "Mostly sunny"
+msgstr "おおむね晴れ"
+
+#: forecast.py:51
+msgid "Mostly clear"
+msgstr "おおむね快晴"
+
+#: forecast.py:51
+#: forecast.py:51
+msgid "Partly cloudy"
+msgstr "晴れ時々曇り"
+
+#: forecast.py:52
+#: forecast.py:52
+msgid "Cloudy"
+msgstr "曇り"
+
+#: forecast.py:177
+#, python-brace-format
+msgid "{} in {} min"
+msgstr "{0}まであと{1}分"
+
+#: forecast.py:178
+#: forecast.py:354
+#, python-brace-format
+msgid "{} until {}"
+msgstr "{0}は{1}まで"
+
+#: forecast.py:360
+msgid "No rain or snow ahead"
+msgstr "この先 雨や雪はありません"
+
+#: forecast.py:356
+#, python-brace-format
+msgid "{} from {}"
+msgstr "{0}は{1}から"
+
+#: forecast.py:356
+#, python-brace-format
+msgid " to {}"
+msgstr "～{}"
+
+#: home.py:34
+msgid "READY"
+msgstr "準備完了"
+
+#: home.py:154
+#: home_alerts.py:161
+msgid "Update ready"
+msgstr "アップデートの準備完了"
+
+#: home.py:154
+#: settings/search.py:25
+#: settings/search.py:232
+msgid "Software"
+msgstr "ソフトウェア"
+
+#: home.py:160
+#: settings/software.py:108
+msgid "Restart to install"
+msgstr "再起動してインストール"
+
+#: home.py:33
+msgid "NEEDS ATTENTION"
+msgstr "要確認"
+
+#: home.py:33
+#, python-brace-format
+msgid "Check {} alert"
+msgid_plural "Check {} alerts"
+msgstr[0] "{}件のアラートを確認"
+
+#: home.py:34
+msgid "Press cruise to engage"
+msgstr "クルーズを押して作動"
+
+#: home.py:34
+msgid "Start the car to drive"
+msgstr "車を始動して運転"
+
+#: home.py:77
+#, python-brace-format
+msgid "Forecast · updated {}"
+msgstr "予報 · {} 更新"
+
+#: home.py:136
+msgid "Notes"
+msgstr "メモ"
+
+#: home.py:162
+#, python-brace-format
+msgid "Up to date · {}"
+msgstr "最新 · {}"
+
+#: home.py:162
+#: settings/software.py:86
+msgid "Up to date"
+msgstr "最新"
+
+#: home.py:133
+msgid "Home · Work · Recent"
+msgstr "自宅 · 職場 · 履歴"
+
+#: home_alerts.py:23
+msgid "Cooling down"
+msgstr "冷却中"
+
+#: home_alerts.py:24
+msgid "Connect soon"
+msgstr "近いうちに接続してください"
+
+#: home_alerts.py:25
+msgid "Needs a connection"
+msgstr "接続が必要です"
+
+#: home_alerts.py:26
+msgid "Update failed"
+msgstr "アップデートに失敗しました"
+
+#: home_alerts.py:27
+msgid "Chestnut not found"
+msgstr "Chestnut が見つかりません"
+
+#: home_alerts.py:28
+msgid "Chestnut too hot"
+msgstr "Chestnut が高温です"
+
+#: home_alerts.py:29
+msgid "Chestnut unavailable"
+msgstr "Chestnut を使用できません"
+
+#: home_alerts.py:30
+msgid "Chestnut update failed"
+msgstr "Chestnut のアップデートに失敗しました"
+
+#: home_alerts.py:31
+msgid "Chestnut link is slow"
+msgstr "Chestnut の接続が遅いです"
+
+#: home_alerts.py:32
+msgid "Not registered"
+msgstr "未登録"
+
+#: home_alerts.py:33
+msgid "Car not recognized"
+msgstr "車両を認識できません"
+
+#: home_alerts.py:34
+msgid "Device mount changed"
+msgstr "デバイスの取り付けが変わりました"
+
+#: home_alerts.py:35
+msgid "Driver camera can't see well"
+msgstr "ドライバーカメラがよく見えません"
+
+#: home_alerts.py:36
+msgid "Excessive actuation"
+msgstr "過剰な制御"
+
+#: home_alerts.py:162
+msgid "Restart and update"
+msgstr "再起動してアップデート"
+
+#: home_alerts.py:188
+msgid "Automatic installation is scheduled while parked."
+msgstr "自動インストールは駐車中に予定されています。"
+
+#: home_alerts.py:121
+#, python-brace-format
+msgid "{} alert"
+msgid_plural "{} alerts"
+msgstr[0] "{}件のアラート"
+
+#: home_alerts.py:122
+msgid "openpilot may not start until these are sorted out"
+msgstr "これらを解決するまで openpilot が起動しない場合があります"
+
+#: home_layout.py:22
+#: settings/speed_steering.py:28
+#: settings/tuner.py:63
+msgid "Sport"
+msgstr "スポーツ"
+
+#: home_layout.py:22
+#: settings/display.py:48
+#: settings/display.py:39
+msgid "Standard"
+msgstr "標準"
+
+#: home_layout.py:22
+#: settings/speed_steering.py:28
+#: settings/tuner.py:62
+msgid "Relaxed"
+msgstr "ゆったり"
+
+#: home_layout.py:28
+#, python-brace-format
+msgid "{} style"
+msgstr "{}スタイル"
+
+#: home_layout.py:30
+#: settings/speed_steering.py:223
+msgid "Matching speed limits"
+msgstr "制限速度に合わせています"
+
+#: home_layout.py:37
+#, python-brace-format
+msgid "{} style · {} · {}"
+msgstr "{}スタイル · {} · {}"
+
+#: home_layout.py:31
+#: settings/speed_steering.py:223
+msgid "Showing speed limits"
+msgstr "制限速度を表示中"
+
+#: home_layout.py:31
+#: settings/speed_steering.py:223
+msgid "Speed limits off"
+msgstr "制限速度オフ"
+
+#: home_layout.py:35
+#: settings/speed_steering.py:219
+msgid "Auto lane change"
+msgstr "自動車線変更"
+
+#: home_layout.py:35
+#: settings/speed_steering.py:219
+msgid "Nudge to change lanes"
+msgstr "ハンドルを軽く切って車線変更"
+
+#: home_layout.py:91
+msgid "Acknowledge excessive actuation"
+msgstr "過剰な制御を確認"
+
+#: home_layout.py:92
+msgid "Snooze update"
+msgstr "アップデートを延期"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: keyboard.py:44
+msgid "ABC"
+msgstr "ABC"
+
+#: keyboard.py:44
+msgid "space"
+msgstr "空白"
+
+#: keyboard.py:129
+#: map_keys.py:73
+#: routing_status.py:9
+msgid "Done"
+msgstr "完了"
+
+#: keyboard.py:130
+#: voice.py:196
+msgid "Speak now. Tap the mic when you're done."
+msgstr "話してください。終わったらマイクをタップします。"
+
+#: keyboard.py:135
+#: overlays.py:174
+#: settings/bluetooth_tab.py:259
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: map_keys.py:45
+msgid "The keys stay on this device. Search and routes work as soon as they're saved."
+msgstr "キーはこのデバイスに保存されます。保存するとすぐに検索とルートが使えます。"
+
+#: map_keys.py:23
+msgid "Make a Mapbox account"
+msgstr "Mapbox アカウントを作成"
+
+#: map_keys.py:23
+msgid "At account.mapbox.com. The free tier covers personal driving."
+msgstr "account.mapbox.com で作成します。個人の運転なら無料プランで足ります。"
+
+#: map_keys.py:24
+msgid "Copy the public token"
+msgstr "公開トークンをコピー"
+
+#: map_keys.py:24
+msgid "Under Access tokens, the Default public token, which starts with pk. A secret token isn't needed."
+msgstr "Access tokens にある、pk. で始まる Default public token です。シークレットトークンは不要です。"
+
+#: map_keys.py:25
+msgid "Open Galaxy"
+msgstr "Galaxy を開く"
+
+#: map_keys.py:25
+msgid "On this device: Device › This Device › Remote Access › Set Up, then open its link on your phone."
+msgstr "このデバイスで：デバイス › このデバイス › リモートアクセス › 設定 を開き、そのリンクをスマホで開きます。"
+
+#: map_keys.py:26
+msgid "Paste it while parked"
+msgstr "駐車中に貼り付け"
+
+#: map_keys.py:26
+msgid "In Galaxy: Navigation › Setup › Mapbox key. A Google key goes there too."
+msgstr "Galaxy の Navigation › Setup › Mapbox key に入力します。Google のキーも同じ場所です。"
+
+#: map_keys.py:39
+msgid "Not added · needed for place search and routes"
+msgstr "未追加 · 場所の検索とルートに必要です"
+
+#: map_keys.py:72
+msgid "Add a map key"
+msgstr "地図のキーを追加"
+
+#: map_keys.py:72
+msgid "Mapbox finds places and plans routes. Google is optional, for traffic."
+msgstr "Mapbox は場所の検索とルート作成を行います。Google は渋滞情報用で任意です。"
+
+#: map_keys.py:38
+msgid "Mapbox and Google added"
+msgstr "Mapbox と Google を追加済み"
+
+#: map_keys.py:38
+msgid "Mapbox added · Google optional"
+msgstr "Mapbox 追加済み · Google は任意"
+
+#: onroad/binding.py:23
+msgid "map"
+msgstr "地図"
+
+#: onroad/binding.py:24
+msgid "dashboard"
+msgstr "ダッシュボード"
+
+#: onroad/binding.py:25
+msgid "camera"
+msgstr "カメラ"
+
+#: onroad/binding.py:26
+msgid "online maps"
+msgstr "オンライン地図"
+
+#: onroad/binding.py:76
+msgid "speed limit source"
+msgstr "制限速度の情報源"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:101
+msgid "idle"
+msgstr "待機"
+
+#: onroad/developer.py:102
+#: onroad/developer.py:157
+msgid "none"
+msgstr "なし"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:106
+msgid "0.0 m/s²"
+msgstr "0.0 m/s²"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:107
+msgid "0.00 s"
+msgstr "0.00 s"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:60
+msgid "accel"
+msgstr "加速"
+
+#: onroad/developer.py:60
+msgid "Acceleration now"
+msgstr "現在の加速度"
+
+#. Requested acceleration, not a desire; short label in Developer View. Machine draft, needs native review.
+#: onroad/developer.py:61
+msgid "want"
+msgstr "目標"
+
+#: onroad/developer.py:61
+msgid "Acceleration openpilot asks for"
+msgstr "openpilot が求める加速度"
+
+#. Lateral acceleration, not latitude; short label in Developer View. Machine draft, needs native review.
+#: onroad/developer.py:62
+msgid "lat"
+msgstr "横加速"
+
+#: onroad/developer.py:62
+msgid "Lateral acceleration"
+msgstr "横加速度"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:63
+msgid "delay"
+msgstr "遅延"
+
+#: onroad/developer.py:63
+msgid "Steering delay"
+msgstr "ステアリング遅延"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:64
+msgid "steer"
+msgstr "舵角"
+
+#: onroad/developer.py:64
+msgid "Steering wheel angle"
+msgstr "ハンドル角度"
+
+#: onroad/developer.py:65
+msgid "torque"
+msgstr "トルク"
+
+#: onroad/developer.py:65
+msgid "Steering torque used"
+msgstr "使用中の操舵トルク"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:66
+msgid "ratio"
+msgstr "比率"
+
+#: onroad/developer.py:66
+msgid "Steer ratio"
+msgstr "ステアリング比"
+
+#: onroad/developer.py:152
+msgid "Lead"
+msgstr "先行車"
+
+#: onroad/developer.py:166
+#: settings/search.py:25
+#: settings/window.py:31
+msgid "Device"
+msgstr "デバイス"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/developer.py:170
+msgid "FPS"
+msgstr "FPS"
+
+#: onroad/developer.py:171
+msgid "Controls"
+msgstr "制御"
+
+#: onroad/developer.py:172
+msgid "curve spd"
+msgstr "カーブ速度"
+
+#: onroad/developer.py:173
+msgid "limit src"
+msgstr "制限の情報源"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
+#, python-brace-format
+msgid "{} m"
+msgstr "{} m"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:266
+#: onroad/lead.py:150
+#: onroad/lead.py:160
+#, python-brace-format
+msgid "{} ft"
+msgstr "{} ft"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:268
+#: onroad/developer.py:311
+#: onroad/lead.py:161
+#, python-brace-format
+msgid "{} s"
+msgstr "{} s"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:293
+#: settings/ram.py:32
+#: settings/storage.py:105
+#, python-brace-format
+msgid "{} GB"
+msgstr "{} GB"
+
+#: onroad/developer.py:298
+#, python-brace-format
+msgid "active · {} {}"
+msgstr "動作中 · {} {}"
+
+#. Unit notation; keep as written.
+#: onroad/developer.py:309
+#, python-brace-format
+msgid "{} m/s²"
+msgstr "{} m/s²"
+
+#: onroad/developer.py:155
+msgid "distance"
+msgstr "距離"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:155
+msgid "gap"
+msgstr "車間"
+
+#: onroad/developer.py:156
+msgid "rel speed"
+msgstr "相対速度"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:157
+msgid "source"
+msgstr "情報源"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/developer.py:167
+msgid "CPU"
+msgstr "CPU"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/developer.py:168
+msgid "GPU"
+msgstr "GPU"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/developer.py:169
+#: settings/ram.py:121
+#: settings/ram.py:111
+msgid "RAM"
+msgstr "RAM"
+
+#. Short automotive label in Developer View; machine draft, needs native review.
+#: onroad/developer.py:269
+msgid "radar"
+msgstr "レーダー"
+
+#: onroad/developer.py:269
+msgid "vision"
+msgstr "カメラ"
+
+#: onroad/extras.py:105
+msgid "Loading model"
+msgstr "モデルを読み込み中"
+
+#: onroad/extras.py:106
+msgid "Big model"
+msgstr "大きいモデル"
+
+#: onroad/extras.py:107
+msgid "Big model failed"
+msgstr "大きいモデルが失敗しました"
+
+#: onroad/extras.py:108
+msgid "Small model in use"
+msgstr "小さいモデルを使用中"
+
+#: onroad/layers.py:500
+msgid "Help steer"
+msgstr "ハンドル操作を手伝って"
+
+#: onroad/layers.py:500
+msgid "Steering is at its limit for this curve"
+msgstr "このカーブではステアリングが限界です"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: onroad/layers.py:171
+msgid "MAX"
+msgstr "MAX"
+
+#: onroad/layers.py:202
+msgid "ARRIVE"
+msgstr "到着"
+
+#: onroad/layers.py:203
+msgid "LEFT"
+msgstr "残り"
+
+#: onroad/layers.py:585
+#, python-brace-format
+msgid "New limit {}"
+msgstr "新しい制限 {}"
+
+#: onroad/layers.py:586
+msgid "Slow down"
+msgstr "減速"
+
+#: onroad/layers.py:586
+msgid "Speed up"
+msgstr "加速"
+
+#: onroad/layers.py:587
+#, python-brace-format
+msgid "{} to {} {}?"
+msgstr "{1} {2}に{0}？"
+
+#: onroad/layers.py:588
+#, python-brace-format
+msgid "From {} · ignored in {} s"
+msgstr "{0}から · {1}秒後に無視"
+
+#: onroad/layers.py:558
+#: settings/speed_steering.py:29
+msgid "Match"
+msgstr "合わせる"
+
+#: onroad/layers.py:560
+msgid "Ignore"
+msgstr "無視"
+
+#. Unit notation; keep as written.
+#: onroad/state.py:113
+#, python-brace-format
+msgid "{} km"
+msgstr "{} km"
+
+#. Unit notation; keep as written.
+#: onroad/state.py:113
+#, python-brace-format
+msgid "{} mi"
+msgstr "{} mi"
+
+#: onroad/state.py:114
+#, python-brace-format
+msgid "{} min · {}"
+msgstr "{}分 · {}"
+
+#: onroad/status.py:126
+#: onroad/status.py:131
+msgid "Stopped"
+msgstr "停止中"
+
+#: onroad/status.py:126
+msgid "Stopping"
+msgstr "停止しています"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:208
+#: onroad/status.py:210
+msgid "Recalculating route"
+msgstr "ルートを再計算中"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:208
+msgid "Finding route"
+msgstr "ルートを検索中"
+
+#: onroad/status.py:100
+#: onroad/status.py:112
+msgid "Steering paused"
+msgstr "ステアリング一時停止"
+
+#: onroad/status.py:114
+msgid "Speed control paused"
+msgstr "速度制御一時停止"
+
+#: onroad/status.py:119
+msgid "Lane change blocked"
+msgstr "車線変更できません"
+
+#: onroad/status.py:124
+#: onroad/status.py:154
+msgid "Light is green"
+msgstr "信号が青です"
+
+#: onroad/status.py:133
+msgid "Slowing for curve"
+msgstr "カーブのため減速中"
+
+#: onroad/status.py:135
+msgid "Slowing for turn"
+msgstr "曲がるため減速中"
+
+#: onroad/status.py:138
+msgid "Turning left"
+msgstr "左折中"
+
+#: onroad/status.py:142
+msgid "Slowing for traffic"
+msgstr "前方車両のため減速中"
+
+#: onroad/status.py:144
+#, python-brace-format
+msgid "Matching limit {}"
+msgstr "制限 {} に合わせています"
+
+#: onroad/status.py:146
+msgid "Coasting"
+msgstr "惰性走行"
+
+#: onroad/status.py:152
+#, python-brace-format
+msgid "{} · longer gap"
+msgstr "{} · 車間を広げています"
+
+#: onroad/status.py:156
+msgid "Car ahead moved"
+msgstr "前の車が発進しました"
+
+#: onroad/status.py:158
+msgid "Ready · tap resume"
+msgstr "準備完了 · 再開をタップ"
+
+#: onroad/status.py:160
+msgid "Steering only"
+msgstr "ステアリングのみ"
+
+#: onroad/status.py:166
+#, python-brace-format
+msgid "Low on RAM · {}% used"
+msgstr "RAM不足 · {}% 使用中"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:212
+msgid "Waiting for GPS"
+msgstr "GPS を待っています"
+
+#: onroad/status.py:121
+#, python-brace-format
+msgid "Changing lanes {}"
+msgstr "車線変更中 {}"
+
+#: onroad/status.py:128
+#, python-brace-format
+msgid "{} for stop sign"
+msgstr "一時停止標識のため{}"
+
+#: onroad/status.py:140
+msgid "Turning right"
+msgstr "右折中"
+
+#: onroad/status.py:148
+msgid "Pulse & glide · gliding"
+msgstr "パルス＆グライド · 惰性中"
+
+#: onroad/status.py:148
+msgid "Pulse & glide"
+msgstr "パルス＆グライド"
+
+#: onroad/status.py:106
+msgid "Steering paused for signal"
+msgstr "ウインカーのためステアリング一時停止"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:220
+msgid "Using offline maps"
+msgstr "オフラインマップを使用中"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:220
+msgid "Using online maps"
+msgstr "オンライン地図を使用中"
+
+#: onroad/status.py:108
+msgid "Steering paused after turn"
+msgstr "曲がった後のためステアリング一時停止"
+
+#: onroad/status.py:131
+msgid "Stopping ahead"
+msgstr "この先で停止"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:224
+msgid "Offline maps unavailable"
+msgstr "オフラインマップを利用できません"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: onroad/status.py:224
+#: routing_status.py:37
+msgid "Route unavailable"
+msgstr "ルートを利用できません"
+
+#: onroad/status.py:110
+#, python-brace-format
+msgid "Steering paused · under {} {}"
+msgstr "ステアリング一時停止 · {} {}未満"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "St"
+msgstr "St"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Ave"
+msgstr "Ave"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Rd"
+msgstr "Rd"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Blvd"
+msgstr "Blvd"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Dr"
+msgstr "Dr"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Ln"
+msgstr "Ln"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Ct"
+msgstr "Ct"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:14
+msgid "Pl"
+msgstr "Pl"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Ter"
+msgstr "Ter"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Pkwy"
+msgstr "Pkwy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Hwy"
+msgstr "Hwy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Expy"
+msgstr "Expy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Fwy"
+msgstr "Fwy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Cir"
+msgstr "Cir"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:15
+msgid "Trl"
+msgstr "Trl"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Sq"
+msgstr "Sq"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Xing"
+msgstr "Xing"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Tpke"
+msgstr "Tpke"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Hts"
+msgstr "Hts"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Ctr"
+msgstr "Ctr"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Plz"
+msgstr "Plz"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:16
+msgid "Pt"
+msgstr "Pt"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Mtn"
+msgstr "Mtn"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Jct"
+msgstr "Jct"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Cres"
+msgstr "Cres"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Aly"
+msgstr "Aly"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Cswy"
+msgstr "Cswy"
+
+#. US street-name abbreviation; keep as written.
+#: onroad/streets.py:17
+msgid "Byp"
+msgstr "Byp"
+
+#: onroad/turn_signals.py:22
+msgid "Jumping frog"
+msgstr "跳ねるカエル"
+
+#: onroad/turn_signals.py:22
+msgid "Pouncing cat"
+msgstr "飛びかかるネコ"
+
+#: onroad/turn_signals.py:22
+msgid "Bouncing ball"
+msgstr "弾むボール"
+
+#: onroad/turn_signals.py:23
+msgid "Unicorn rider"
+msgstr "ユニコーンライダー"
+
+#: places.py:153
+msgid "Searching…"
+msgstr "検索中…"
+
+#: places.py:153
+msgid "Looking up places"
+msgstr "場所を検索中"
+
+#: places.py:155
+msgid "Search unavailable"
+msgstr "検索できません"
+
+#: places.py:157
+msgid "Nothing found"
+msgstr "見つかりませんでした"
+
+#: places.py:157
+msgid "Try a different place or address"
+msgstr "別の場所や住所をお試しください"
+
+#: ram.py:44
+msgid "Driving model"
+msgstr "運転モデル"
+
+#: ram.py:45
+msgid "Driver monitoring model"
+msgstr "ドライバー監視モデル"
+
+#: ram.py:46
+msgid "This screen"
+msgstr "この画面"
+
+#: ram.py:47
+msgid "Driving decisions"
+msgstr "運転の判断"
+
+#: ram.py:48
+msgid "Steering and speed control"
+msgstr "ステアリングと速度制御"
+
+#: ram.py:49
+msgid "Speed planning"
+msgstr "速度の計画"
+
+#: ram.py:50
+msgid "Radar"
+msgstr "レーダー"
+
+#: ram.py:51
+msgid "Position and heading"
+msgstr "位置と向き"
+
+#: ram.py:52
+msgid "Car calibration"
+msgstr "車のキャリブレーション"
+
+#: ram.py:53
+msgid "Camera calibration"
+msgstr "カメラのキャリブレーション"
+
+#: ram.py:54
+msgid "Cameras"
+msgstr "カメラ"
+
+#: ram.py:55
+msgid "Video recording"
+msgstr "ビデオ録画"
+
+#: ram.py:56
+msgid "Drive logging"
+msgstr "走行ログ"
+
+#: ram.py:57
+#: settings/search.py:197
+#: settings/storage.py:182
+msgid "Uploads"
+msgstr "アップロード"
+
+#: ram.py:58
+#: ram.py:59
+#: ram.py:69
+msgid "Remote access"
+msgstr "リモートアクセス"
+
+#: ram.py:60
+msgid "Speed limits and curves"
+msgstr "制限速度とカーブ"
+
+#: ram.py:61
+#: ram.py:62
+#: ram.py:63
+msgid "Routing"
+msgstr "ルート検索"
+
+#: ram.py:64
+msgid "Sounds"
+msgstr "サウンド"
+
+#: ram.py:65
+msgid "Car interface"
+msgstr "車のインターフェース"
+
+#: ram.py:66
+msgid "Starts and stops the rest"
+msgstr "他の処理を起動・停止"
+
+#: ram.py:67
+msgid "StarPilot's planning"
+msgstr "StarPilotの計画"
+
+#: ram.py:68
+msgid "Speed limit sign reading"
+msgstr "速度標識の読み取り"
+
+#: ram.py:70
+msgid "Power and temperature"
+msgstr "電源と温度"
+
+#: ram.py:71
+msgid "Bluetooth remote"
+msgstr "Bluetoothリモコン"
+
+#: ram.py:72
+msgid "Car connection"
+msgstr "車との接続"
+
+#: routemap.py:129
+#: routing_status.py:7
+#: routing_status.py:8
+msgid "Finding a route…"
+msgstr "ルートを検索中…"
+
+#: routemap.py:130
+msgid "Needs a GPS fix to plan the route"
+msgstr "ルートを計画するには GPS の測位が必要です"
+
+#: routemap.py:131
+msgid "Couldn't find a route. Check the connection."
+msgstr "ルートが見つかりませんでした。接続を確認してください。"
+
+#: routemap.py:132
+msgid "Routes need a Mapbox or Google key: see Settings › Driving › Speed & Steering › Navigation"
+msgstr "ルートには Mapbox か Google のキーが必要です：設定 › 運転 › 速度とステアリング › ナビゲーション"
+
+#: routemap.py:51
+#, python-brace-format
+msgid "{} min"
+msgstr "{}分"
+
+#: routemap.py:51
+#, python-brace-format
+msgid "{} h {} min"
+msgstr "{}時間{}分"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:10
+msgid "Installation failed. Check the connection and package."
+msgstr "インストールに失敗しました。接続とパッケージを確認してください。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:11
+msgid "Online routing is selected"
+msgstr "オンラインのルート検索を選択中"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:12
+msgid "Offline routing data ready"
+msgstr "オフラインのルートデータの準備完了"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:13
+#: routing_status.py:14
+msgid "Download maps for this region"
+msgstr "この地域の地図をダウンロードしてください"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:15
+msgid "Routing data needs to be installed again"
+msgstr "ルートデータを再インストールする必要があります"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:16
+msgid "This trip needs more routing data"
+msgstr "この移動にはさらにルートデータが必要です"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:17
+msgid "No offline route found for this trip"
+msgstr "この移動のオフラインルートが見つかりません"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:18
+msgid "Routing is busy. Trying again…"
+msgstr "ルート検索が混み合っています。再試行中…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:19
+msgid "The route took too long. Trying again…"
+msgstr "ルートに時間がかかりすぎました。再試行中…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:20
+msgid "Routing is unavailable. Trying again…"
+msgstr "ルート検索を利用できません。再試行中…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:21
+msgid "Routing returned an unusable route"
+msgstr "ルート検索が使えないルートを返しました"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:22
+msgid "This place has no usable coordinates"
+msgstr "この場所には使える座標がありません"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:23
+msgid "Waiting for a fresh GPS fix"
+msgstr "新しい GPS 測位を待っています"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:24
+msgid "Finding another offline route…"
+msgstr "別のオフラインルートを検索中…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:25
+msgid "Park and end the route to change routing data"
+msgstr "ルートデータを変更するには、駐車してルートを終了してください"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:26
+msgid "There is not enough storage for this package"
+msgstr "このパッケージに必要な空き容量がありません"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:27
+msgid "This package is already installed with different data"
+msgstr "このパッケージは別のデータでインストール済みです"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:28
+msgid "Installation cancelled"
+msgstr "インストールを中止しました"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:29
+msgid "Finding the updated route…"
+msgstr "更新されたルートを検索中…"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:30
+msgid "Map downloads are unavailable. Try again when connected."
+msgstr "地図のダウンロードは利用できません。接続中にもう一度お試しください。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:31
+msgid "Map download failed. Existing maps are kept."
+msgstr "地図のダウンロードに失敗しました。既存の地図は残ります。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:32
+msgid "Road data download did not finish. Try again when connected."
+msgstr "道路データのダウンロードが完了しませんでした。接続中にもう一度お試しください。"
+
+#: routing_status.py:33
+msgid "Road data downloads aren't available right now. Try again in a moment."
+msgstr "道路データは今はダウンロードできません。少し後でもう一度お試しください。"
+
+#: routing_status.py:34
+msgid "Another road data download is running. Try again when it finishes."
+msgstr "別の道路データをダウンロード中です。終わってからもう一度お試しください。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:35
+#: settings/maps.py:531
+msgid "Paused. Downloads continue when parked on Wi-Fi."
+msgstr "一時停止中。Wi-Fi 接続で駐車中にダウンロードを続けます。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:36
+msgid "Offline routes are not available for every selected region."
+msgstr "選んだ地域の一部ではオフラインルートを利用できません。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:38
+msgid "Online routing is unavailable"
+msgstr "オンラインのルート検索を利用できません"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: routing_status.py:43
+msgid "Routing is unavailable"
+msgstr "ルート検索を利用できません"
+
+#: settings/alerts.py:58
+#: settings/alerts.py:124
+#: settings/alerts.py:211
+msgid "Auto"
+msgstr "自動"
+
+#: settings/alerts.py:58
+#: settings/alerts.py:195
+msgid "Quiet"
+msgstr "小"
+
+#: settings/alerts.py:58
+#: settings/alerts.py:195
+msgid "Normal"
+msgstr "標準"
+
+#: settings/alerts.py:58
+#: settings/alerts.py:195
+msgid "Loud"
+msgstr "大"
+
+#: settings/alerts.py:51
+msgid "Engage and disengage chimes"
+msgstr "作動・解除のチャイム"
+
+#: settings/alerts.py:51
+msgid "When openpilot turns on or off"
+msgstr "openpilot がオン・オフになったとき"
+
+#: settings/alerts.py:52
+msgid "Prompts and reminders"
+msgstr "案内とリマインダー"
+
+#: settings/alerts.py:52
+msgid "Gentle nudges, like when openpilot can't turn on"
+msgstr "openpilot がオンにできないときなどの控えめな通知"
+
+#: settings/alerts.py:54
+msgid "Driver attention"
+msgstr "ドライバーの注意"
+
+#: settings/alerts.py:54
+msgid "The chime that asks you to look at the road"
+msgstr "道路を見るよう促すチャイム"
+
+#: settings/alerts.py:56
+msgid "Take control warnings"
+msgstr "操作を引き継ぐ警告"
+
+#: settings/alerts.py:56
+msgid "When you need to steer or brake now"
+msgstr "今すぐハンドルかブレーキの操作が必要なとき"
+
+#: settings/alerts.py:61
+#: settings/search.py:125
+msgid "Green Light"
+msgstr "青信号"
+
+#: settings/alerts.py:61
+#: settings/search.py:125
+msgid "When the light turns green and you are stopped"
+msgstr "停止中に信号が青になったとき"
+
+#: settings/alerts.py:62
+#: settings/search.py:126
+msgid "Lead Departure"
+msgstr "先行車の発進"
+
+#: settings/alerts.py:62
+#: settings/search.py:126
+msgid "When the car ahead pulls away"
+msgstr "前の車が発進したとき"
+
+#: settings/alerts.py:63
+#: settings/search.py:127
+msgid "Loud Blind Spot"
+msgstr "死角の警告音（大）"
+
+#: settings/alerts.py:63
+#: settings/search.py:127
+msgid "Signalling into an occupied lane, even when paused"
+msgstr "車がいる車線にウインカーを出したとき（一時停止中も）"
+
+#: settings/alerts.py:64
+#: settings/search.py:94
+#: settings/search.py:129
+msgid "Weather heads-up"
+msgstr "天気の予告"
+
+#: settings/alerts.py:64
+#: settings/search.py:129
+msgid "Once, when rain, snow or storms are coming"
+msgstr "雨・雪・嵐が近づくと一度だけ"
+
+#: settings/alerts.py:255
+#: settings/alerts.py:274
+#: settings/search.py:128
+msgid "Sound Pack"
+msgstr "サウンドパック"
+
+#: settings/alerts.py:255
+#: settings/search.py:128
+msgid "The sounds every alert plays"
+msgstr "すべてのアラートの音"
+
+#: settings/alerts.py:259
+#: settings/driving_tab.py:208
+#: settings/search.py:26
+msgid "Alerts"
+msgstr "アラート"
+
+#: settings/alerts.py:259
+msgid "One volume for everything. Safety warnings never go below 25%."
+msgstr "すべてに共通の音量です。安全警告は 25% を下回りません。"
+
+#: settings/alerts.py:271
+#: settings/alerts.py:189
+msgid "Play sample"
+msgstr "サンプルを再生"
+
+#: settings/alerts.py:131
+msgid "Custom volume"
+msgstr "カスタム音量"
+
+#: settings/alerts.py:131
+#, python-brace-format
+msgid "{} volume"
+msgstr "音量 {}"
+
+#: settings/alerts.py:135
+msgid "No extra chimes"
+msgstr "追加のチャイムなし"
+
+#: settings/alerts.py:218
+msgid "Plays through your car speakers if they're connected."
+msgstr "接続されていれば車のスピーカーから鳴ります。"
+
+#: settings/alerts.py:222
+msgid "Changing a level sets the Alert Volume preset to Custom."
+msgstr "レベルを変えると音量プリセットがカスタムになります。"
+
+#: settings/alerts.py:235
+msgid "Park to change alert volumes."
+msgstr "アラート音量の変更は駐車中に行ってください。"
+
+#: settings/alerts.py:237
+msgid "Auto follows cabin noise. Tap a level to set it yourself."
+msgstr "自動は車内の騒音に合わせます。レベルをタップすると自分で設定できます。"
+
+#: settings/alerts.py:238
+msgid "Custom levels. Pick a preset to reset them."
+msgstr "カスタムレベルです。プリセットを選ぶとリセットされます。"
+
+#: settings/alerts.py:238
+msgid "Tap a level to fine-tune it."
+msgstr "レベルをタップして微調整します。"
+
+#: settings/alerts.py:258
+msgid "Chimes"
+msgstr "チャイム"
+
+#: settings/alerts.py:275
+msgid "The sounds every alert plays. Play sample uses the chosen pack."
+msgstr "すべてのアラートの音。「サンプルを再生」は選んだパックで鳴ります。"
+
+#: settings/alerts.py:196
+msgid "Reset to Normal"
+msgstr "標準に戻す"
+
+#: settings/alerts.py:242
+#: settings/search.py:124
+msgid "Volume"
+msgstr "音量"
+
+#: settings/alerts.py:194
+#, python-brace-format
+msgid "Minimum {}% for safety alerts"
+msgstr "安全警告は最低 {}%"
+
+#: settings/android_auto.py:35
+msgid "Built-in wireless"
+msgstr "内蔵ワイヤレス"
+
+#: settings/android_auto.py:35
+msgid "Wireless adapter"
+msgstr "ワイヤレスアダプター"
+
+#: settings/android_auto.py:35
+msgid "USB cable"
+msgstr "USBケーブル"
+
+#: settings/android_auto.py:35
+msgid "Tablet app"
+msgstr "タブレットアプリ"
+
+#: settings/android_auto.py:157
+#: settings/search.py:226
+msgid "StarPilot on your car's screen, through StarPort"
+msgstr "StarPortで車の画面にStarPilotを表示"
+
+#: settings/android_auto.py:170
+#: settings/search.py:228
+msgid "Shows StarPilot on your car's Android Auto screen"
+msgstr "車のAndroid Auto画面にStarPilotを表示します"
+
+#: settings/android_auto.py:199
+msgid "Added"
+msgstr "追加済み"
+
+#: settings/android_auto.py:210
+msgid "Parked, over Bluetooth"
+msgstr "駐車中にBluetoothで"
+
+#: settings/android_auto.py:274
+#: settings/android_auto.py:298
+msgid "Set up on your phone"
+msgstr "スマートフォンで設定"
+
+#: settings/android_auto.py:295
+#: settings/search.py:228
+msgid "StarPort"
+msgstr "StarPort"
+
+#: settings/android_auto.py:145
+#: settings/device.py:283
+msgid "Not set up"
+msgstr "未設定"
+
+#: settings/android_auto.py:148
+#: settings/bluetooth_tab.py:451
+#: settings/bluetooth_tab.py:464
+msgid "Connected"
+msgstr "接続済み"
+
+#: settings/android_auto.py:154
+msgid "Connected · showing on your car"
+msgstr "接続済み · 車に表示中"
+
+#: settings/android_auto.py:167
+msgid "Not available on this device"
+msgstr "このデバイスでは使えません"
+
+#: settings/android_auto.py:169
+msgid "Add the Android Auto app first"
+msgstr "先にAndroid Autoアプリを追加してください"
+
+#: settings/android_auto.py:196
+msgid "Google's app file, from your phone · Not added"
+msgstr "Googleのアプリファイル、スマートフォンから · 未追加"
+
+#: settings/android_auto.py:198
+#, python-brace-format
+msgid "Added · good for {} more day"
+msgid_plural "Added · good for {} more days"
+msgstr[0] "追加済み · あと{}日有効"
+
+#: settings/android_auto.py:202
+msgid "Built-in, an adapter, a USB cable or a tablet"
+msgstr "内蔵、アダプター、USBケーブル、またはタブレット"
+
+#: settings/android_auto.py:207
+#, python-brace-format
+msgid "Paired with {}"
+msgstr "{}とペアリング済み"
+
+#: settings/android_auto.py:209
+msgid "No pairing needed for this connection"
+msgstr "この接続ではペアリングは不要です"
+
+#: settings/android_auto.py:274
+msgid "Galaxy walks you through adding the app and pairing your car"
+msgstr "Galaxyがアプリの追加と車のペアリングを案内します"
+
+#: settings/android_auto.py:305
+#: settings/android_auto.py:286
+#: settings/connections.py:105
+msgid "Android Auto"
+msgstr "Android Auto"
+
+#: settings/android_auto.py:270
+msgid "Scan with your phone's camera. It opens StarPort setup in Galaxy."
+msgstr "スマートフォンのカメラで読み取ってください。GalaxyでStarPortの設定が開きます。"
+
+#: settings/android_auto.py:271
+msgid "Set up Remote Access first if Galaxy asks you to sign in."
+msgstr "Galaxyでサインインを求められたら、先にリモートアクセスを設定してください。"
+
+#: settings/android_auto.py:273
+msgid "Connect to Wi-Fi or set up Remote Access to get a code"
+msgstr "コードを表示するにはWi-Fiに接続するか、リモートアクセスを設定してください"
+
+#: settings/android_auto.py:286
+msgid "StarPort needs Bluetooth. Park to turn it on."
+msgstr "StarPortにはBluetoothが必要です。駐車してからオンにしてください。"
+
+#: settings/android_auto.py:293
+msgid "Turn on Bluetooth?"
+msgstr "Bluetoothをオンにしますか？"
+
+#: settings/android_auto.py:293
+msgid "StarPort needs Bluetooth to reach your car."
+msgstr "StarPortが車とつながるにはBluetoothが必要です。"
+
+#: settings/android_auto.py:293
+msgid "Turn On"
+msgstr "オンにする"
+
+#: settings/android_auto.py:301
+msgid "SETUP"
+msgstr "設定"
+
+#: settings/android_auto.py:302
+msgid "Add the Android Auto app"
+msgstr "Android Autoアプリを追加"
+
+#: settings/android_auto.py:303
+msgid "Choose how your car connects"
+msgstr "車の接続方法を選ぶ"
+
+#: settings/android_auto.py:304
+msgid "Pair your car"
+msgstr "車とペアリング"
+
+#: settings/auto_learn.py:49
+#: settings/auto_learn.py:36
+#: settings/auto_learn.py:101
+msgid "Not running right now"
+msgstr "現在は動作していません"
+
+#: settings/auto_learn.py:62
+#, python-brace-format
+msgid "Last change {}"
+msgstr "最終変更 {}"
+
+#: settings/auto_learn.py:33
+msgid "Off: your steering tune stays as it is"
+msgstr "オフ：ステアリング調整はそのままです"
+
+#: settings/auto_learn.py:39
+msgid "Waiting for the car to turn off"
+msgstr "車の電源が切れるのを待っています"
+
+#: settings/auto_learn.py:41
+msgid "Needs more driving before it suggests a change"
+msgstr "変更を提案するには、もっと走行が必要です"
+
+#: settings/auto_learn.py:43
+msgid "Learning from this drive"
+msgstr "この走行から学習中"
+
+#: settings/auto_learn.py:46
+#, python-brace-format
+msgid "Checking your last drive ({} of {})"
+msgstr "前回の走行を確認中（{}/{}）"
+
+#: settings/auto_learn.py:48
+msgid "Checking your last drive"
+msgstr "前回の走行を確認中"
+
+#: settings/auto_learn.py:61
+msgid "No changes yet"
+msgstr "まだ変更はありません"
+
+#. English fallback pending cellular-status translation.
+#: settings/auto_learn.py:93
+#: settings/network_tab.py:280
+#: settings/network_tab.py:273
+msgid "Checking…"
+msgstr "確認中…"
+
+#: settings/backups.py:94
+#, python-brace-format
+msgid "Backup {}"
+msgstr "バックアップ {}"
+
+#: settings/backups.py:95
+#: settings/backups.py:96
+msgid "Restore"
+msgstr "復元"
+
+#: settings/backups.py:97
+#: settings/backups.py:97
+#: settings/storage.py:170
+msgid "Delete"
+msgstr "削除"
+
+#: settings/backups.py:106
+msgid "Back up now"
+msgstr "今すぐバックアップ"
+
+#: settings/backups.py:108
+#: settings/backups.py:90
+#: settings/essentials.py:170
+msgid "Backups"
+msgstr "バックアップ"
+
+#: settings/backups.py:108
+msgid "Snapshots of your settings. Drives aren't included."
+msgstr "設定のスナップショットです。ドライブは含まれません。"
+
+#: settings/backups.py:90
+#, python-brace-format
+msgid "Backup operation could not finish. {}"
+msgstr "バックアップを完了できませんでした。{}"
+
+#: settings/backups.py:95
+msgid "Restore this backup?"
+msgstr "このバックアップを復元しますか？"
+
+#: settings/backups.py:95
+#, python-brace-format
+msgid "Your current settings are replaced with {}."
+msgstr "現在の設定が {} に置き換わります。"
+
+#: settings/backups.py:97
+msgid "Delete this backup?"
+msgstr "このバックアップを削除しますか？"
+
+#: settings/backups.py:97
+#, python-brace-format
+msgid "{} can't be recovered."
+msgstr "{} は元に戻せません。"
+
+#: settings/backups.py:105
+msgid "No backups yet."
+msgstr "バックアップはまだありません。"
+
+#: settings/backups.py:108
+msgid "SAVED"
+msgstr "保存済み"
+
+#: settings/bluetooth_sources.py:235
+#: settings/bluetooth_sources.py:257
+#: settings/bluetooth_tab.py:344
+#, python-brace-format
+msgid "Button {}"
+msgstr "ボタン {}"
+
+#: settings/bluetooth_tab.py:308
+msgid "Press any button to find it"
+msgstr "どれかのボタンを押して見つけます"
+
+#: settings/bluetooth_tab.py:445
+#: settings/bluetooth_tab.py:450
+#: settings/bluetooth_tab.py:445
+msgid "Forget"
+msgstr "削除"
+
+#: settings/bluetooth_tab.py:63
+msgid "Not set"
+msgstr "未設定"
+
+#: settings/bluetooth_tab.py:81
+msgid "No remote connected"
+msgstr "リモコンが接続されていません"
+
+#: settings/bluetooth_tab.py:88
+#, python-brace-format
+msgid "{} wheel button"
+msgid_plural "{} wheel buttons"
+msgstr[0] "ハンドルボタン {} 個"
+
+#: settings/bluetooth_tab.py:88
+msgid "No wheel buttons"
+msgstr "ハンドルボタンなし"
+
+#: settings/bluetooth_tab.py:177
+msgid "Remove another button to free an action slot, then try again."
+msgstr "別のボタンを削除して枠を空けてから、もう一度お試しください。"
+
+#: settings/bluetooth_tab.py:194
+#, python-brace-format
+msgid "{} detected"
+msgstr "{}を検出"
+
+#: settings/bluetooth_tab.py:194
+msgid "Press a different button on the remote to change it."
+msgstr "変更するにはリモコンの別のボタンを押してください。"
+
+#: settings/bluetooth_tab.py:209
+msgid "STEP 1 · PRESS IT"
+msgstr "ステップ 1 · 押す"
+
+#: settings/bluetooth_tab.py:215
+#, python-brace-format
+msgid "Listening stops after {} s."
+msgstr "{}秒で待ち受けを終了します。"
+
+#: settings/bluetooth_tab.py:218
+msgid "STEP 2 · CHOOSE WHAT IT DOES"
+msgstr "ステップ 2 · 動作を選ぶ"
+
+#: settings/bluetooth_tab.py:220
+msgid "StarPilot lists what a button can do on this car."
+msgstr "この車でボタンにできることは StarPilot が表示します。"
+
+#: settings/bluetooth_tab.py:319
+#: settings/connections.py:102
+#: settings/search.py:33
+msgid "Bluetooth Remote"
+msgstr "Bluetooth リモコン"
+
+#: settings/bluetooth_tab.py:320
+#: settings/bluetooth_tab.py:477
+msgid "Bluetooth is off"
+msgstr "Bluetooth はオフです"
+
+#: settings/bluetooth_tab.py:378
+msgid "That button isn't assigned yet. Tap to add it."
+msgstr "このボタンはまだ割り当てられていません。タップして追加します。"
+
+#: settings/bluetooth_tab.py:378
+msgid "Add a button"
+msgstr "ボタンを追加"
+
+#: settings/bluetooth_tab.py:405
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: settings/bluetooth_tab.py:414
+msgid "Bluetooth device"
+msgstr "Bluetooth デバイス"
+
+#: settings/bluetooth_tab.py:449
+#: settings/bluetooth_tab.py:449
+#: settings/search.py:224
+msgid "Disconnect"
+msgstr "切断"
+
+#: settings/bluetooth_tab.py:449
+#: settings/search.py:224
+msgid "It reconnects the next time you choose it"
+msgstr "次に選んだときに再接続します"
+
+#: settings/bluetooth_tab.py:450
+#: settings/search.py:225
+msgid "Removes the pairing. Change it with the car off."
+msgstr "ペアリングを削除します。車の電源を切って変更してください。"
+
+#: settings/bluetooth_tab.py:475
+msgid "PAIRED"
+msgstr "ペアリング済み"
+
+#: settings/bluetooth_tab.py:188
+msgid "Couldn't assign this button"
+msgstr "このボタンを割り当てられませんでした"
+
+#: settings/bluetooth_tab.py:190
+msgid "All button slots are in use"
+msgstr "ボタンの枠がすべて使用中です"
+
+#: settings/bluetooth_tab.py:190
+msgid "Remove a button to add another."
+msgstr "別のボタンを追加するには、ボタンを削除してください。"
+
+#: settings/bluetooth_tab.py:193
+msgid "Press the button on your remote"
+msgstr "リモコンのボタンを押してください"
+
+#: settings/bluetooth_tab.py:193
+#, python-brace-format
+msgid "Listening{}."
+msgstr "待ち受け中{}。"
+
+#: settings/bluetooth_tab.py:259
+msgid "Assign a button"
+msgstr "ボタンを割り当て"
+
+#: settings/bluetooth_tab.py:269
+msgid "Buttons don't run their actions while this screen is open."
+msgstr "この画面を開いている間、ボタンの動作は実行されません。"
+
+#: settings/bluetooth_tab.py:353
+msgid "PRESSED"
+msgstr "押されました"
+
+#: settings/bluetooth_tab.py:418
+#, python-brace-format
+msgid "Pairing with {}"
+msgstr "{}とペアリング中"
+
+#: settings/bluetooth_tab.py:424
+#, python-brace-format
+msgid "Enter the {} for {}"
+msgstr "{1}の{0}を入力"
+
+#: settings/bluetooth_tab.py:424
+msgid "It's shown on the device, or in its manual"
+msgstr "デバイス本体か説明書に記載されています"
+
+#: settings/bluetooth_tab.py:432
+#, python-brace-format
+msgid "Check that the device shows {}."
+msgstr "デバイスに {} と表示されているか確認してください。"
+
+#: settings/bluetooth_tab.py:432
+msgid "The device is asking to pair."
+msgstr "デバイスがペアリングを求めています。"
+
+#: settings/bluetooth_tab.py:445
+#, python-brace-format
+msgid "Forget {}?"
+msgstr "{}を削除しますか？"
+
+#: settings/bluetooth_tab.py:445
+msgid "You'll need to pair it again to use it."
+msgstr "使うにはもう一度ペアリングが必要です。"
+
+#: settings/bluetooth_tab.py:235
+msgid "This button shares its slot. Remove it and add it again to change it."
+msgstr "このボタンは枠を共有しています。変更するには削除してから追加し直してください。"
+
+#: settings/bluetooth_tab.py:418
+msgid "Follow the steps on the device."
+msgstr "デバイスの手順に従ってください。"
+
+#: settings/bluetooth_tab.py:423
+#: settings/bluetooth_tab.py:433
+#: settings/bluetooth_tab.py:468
+msgid "Pair"
+msgstr "ペアリング"
+
+#: settings/bluetooth_tab.py:433
+#, python-brace-format
+msgid "Pair with {}?"
+msgstr "{}とペアリングしますか？"
+
+#: settings/bluetooth_tab.py:462
+msgid "Options"
+msgstr "オプション"
+
+#: settings/bluetooth_tab.py:462
+#: settings/bluetooth_tab.py:468
+#: settings/network_tab.py:140
+msgid "Connect"
+msgstr "接続"
+
+#: settings/bluetooth_tab.py:464
+#: settings/bluetooth_tab.py:470
+#: settings/device.py:266
+msgid "Paired"
+msgstr "ペアリング済み"
+
+#: settings/bluetooth_tab.py:480
+msgid "Scanning…"
+msgstr "検索中…"
+
+#: settings/bluetooth_tab.py:481
+msgid "Nothing paired yet."
+msgstr "まだペアリングしたものはありません。"
+
+#: settings/bluetooth_tab.py:482
+msgid "No devices found yet."
+msgstr "デバイスはまだ見つかっていません。"
+
+#: settings/bluetooth_tab.py:193
+#, python-brace-format
+msgid " · {} s left"
+msgstr " · 残り {} 秒"
+
+#: settings/bluetooth_tab.py:241
+msgid "Button"
+msgstr "ボタン"
+
+#: settings/bluetooth_tab.py:487
+msgid "Pairing waits until you're parked."
+msgstr "ペアリングは駐車中に行います。"
+
+#: settings/bluetooth_tab.py:259
+#: settings/essentials.py:73
+#: settings/network_tab.py:36
+msgid "Save"
+msgstr "保存"
+
+#: settings/bluetooth_tab.py:485
+msgid "NEARBY"
+msgstr "近く"
+
+#: settings/bluetooth_tab.py:244
+#: settings/vehicle.py:234
+msgid "What this button does while driving"
+msgstr "運転中のこのボタンの動作"
+
+#: settings/bluetooth_tab.py:245
+#: settings/developer.py:71
+#: settings/maps.py:236
+msgid "Remove"
+msgstr "削除"
+
+#: settings/bundle_overrides.py:35
+#: settings/tuner.py:32
+#: settings/tuner.py:202
+msgid "Override"
+msgstr "上書き"
+
+#: settings/bundle_overrides.py:36
+#: settings/search.py:158
+msgid "The side panel with lead, device and controls data"
+msgstr "前方車両・デバイス・制御のデータを表示するサイドパネル"
+
+#: settings/bundle_overrides.py:37
+#: settings/search.py:161
+msgid "The marker under the car ahead"
+msgstr "前方車両の下のマーカー"
+
+#: settings/bundle_overrides.py:38
+#: settings/search.py:162
+msgid "Its distance above the marker"
+msgstr "マーカーの上に表示する車間距離"
+
+#: settings/bundle_overrides.py:39
+#: settings/search.py:163
+msgid "The pedals beside the speed"
+msgstr "速度の横に表示するペダル"
+
+#: settings/bundle_overrides.py:185
+#: settings/bundle_overrides.py:256
+#: settings/search.py:159
+msgid "Bar metrics"
+msgstr "バーの数値"
+
+#: settings/bundle_overrides.py:234
+msgid "Turning Lead Insights off or on again sets all three."
+msgstr "Lead Insightsをオフにして再度オンにすると3つすべてが戻ります。"
+
+#: settings/bundle_overrides.py:232
+msgid "The panel's device and controls sections show whenever the sidebar is on; StarPilot 7 has no switch for each."
+msgstr "サイドパネルがオンの間、デバイスと制御のセクションは常に表示されます。StarPilot 7には個別のスイッチがありません。"
+
+#: settings/bundle_overrides.py:91
+#: settings/speed_steering.py:132
+msgid "None"
+msgstr "なし"
+
+#: settings/bundle_overrides.py:186
+#, python-brace-format
+msgid "{} of {} picked. They spread evenly across the bar; pick none to hide it."
+msgstr "{}/{}個選択中。バー全体に均等に並びます。何も選ばないとバーは非表示になります。"
+
+#: settings/bundle_overrides.py:217
+msgid "Bundle on"
+msgstr "バンドルオン"
+
+#: settings/bundle_overrides.py:217
+msgid "Bundle off"
+msgstr "バンドルオフ"
+
+#: settings/bundle_overrides.py:235
+#, python-brace-format
+msgid "{} of {} items differs from the bundle."
+msgid_plural "{} of {} items differ from the bundle."
+msgstr[0] "{}/{}項目がバンドルと異なります。"
+
+#: settings/bundle_overrides.py:254
+msgid "Choose"
+msgstr "選ぶ"
+
+#: settings/bundle_overrides.py:256
+#: settings/search.py:159
+msgid "Up to five numbers in a strip above the bar"
+msgstr "バーの上の帯に最大5つの数値"
+
+#: settings/bundles.py:50
+#: settings/search.py:117
+msgid "Developer View"
+msgstr "開発者ビュー"
+
+#: settings/bundles.py:50
+msgid "Side panel with live system and controls data"
+msgstr "システムと制御のライブデータを表示するサイドパネル"
+
+#: settings/bundles.py:54
+#: settings/search.py:118
+msgid "Lead Insights"
+msgstr "先行車の詳細"
+
+#: settings/bundles.py:54
+msgid "Distance to the car ahead, and the pedals on screen"
+msgstr "先行車との距離と、画面上のペダル"
+
+#: settings/bundles.py:51
+#: settings/search.py:158
+msgid "Developer sidebar"
+msgstr "開発者サイドバー"
+
+#: settings/bundles.py:55
+#: settings/search.py:161
+msgid "Lead indicator"
+msgstr "先行車インジケーター"
+
+#: settings/bundles.py:56
+#: settings/search.py:162
+msgid "Lead distance"
+msgstr "先行車との距離"
+
+#: settings/bundles.py:57
+#: settings/search.py:163
+msgid "Gas and brake"
+msgstr "アクセルとブレーキ"
+
+#: settings/can_recorder.py:19
+#: settings/map_source.py:169
+#: settings/maps.py:353
+msgid "Ready"
+msgstr "準備完了"
+
+#: settings/can_recorder.py:19
+msgid "Starting…"
+msgstr "開始中…"
+
+#: settings/can_recorder.py:19
+msgid "Recording"
+msgstr "記録中"
+
+#: settings/can_recorder.py:20
+#: settings/network_tab.py:377
+msgid "Saving…"
+msgstr "保存中…"
+
+#: settings/can_recorder.py:20
+#: settings/network_tab.py:119
+msgid "Saved"
+msgstr "保存済み"
+
+#: settings/can_recorder.py:20
+#: sidebar.py:125
+msgid "Error"
+msgstr "エラー"
+
+#: settings/can_recorder.py:21
+msgid "Discarding…"
+msgstr "削除中…"
+
+#: settings/can_recorder.py:21
+msgid "Discarded"
+msgstr "削除済み"
+
+#: settings/can_recorder.py:47
+msgid "Start logging"
+msgstr "記録を開始"
+
+#: settings/can_recorder.py:49
+msgid "Stop logging"
+msgstr "記録を停止"
+
+#: settings/can_recorder.py:51
+msgid "Abort"
+msgstr "中止"
+
+#: settings/can_recorder.py:54
+msgid "Mark lock"
+msgstr "ロックをマーク"
+
+#: settings/can_recorder.py:55
+msgid "Mark unlock"
+msgstr "ロック解除をマーク"
+
+#: settings/can_recorder.py:64
+msgid "OBD frames"
+msgstr "OBDフレーム"
+
+#: settings/can_recorder.py:106
+msgid "Test discarded. Start a new test."
+msgstr "テストを削除しました。新しいテストを開始してください。"
+
+#: settings/can_recorder.py:116
+msgid "Couldn't save the log. Check storage and try again."
+msgstr "ログを保存できませんでした。空き容量を確認して、もう一度お試しください。"
+
+#: settings/can_recorder.py:118
+msgid "Saved: the car is no longer parked."
+msgstr "保存済み：車が駐車状態ではなくなりました。"
+
+#: settings/can_recorder.py:120
+msgid "Saved: storage is running low."
+msgstr "保存済み：空き容量が少なくなりました。"
+
+#: settings/can_recorder.py:122
+msgid "Saved: the recording limit was reached."
+msgstr "保存済み：記録の上限で停止しました。"
+
+#: settings/can_recorder.py:124
+msgid "Saved: OBD test ended and normal input restored."
+msgstr "保存済み：OBDテストを終了し、通常の入力に戻しました。"
+
+#: settings/can_recorder.py:127
+#, python-brace-format
+msgid "Last marker: {} at {}"
+msgstr "最後のマーク：{}、{}"
+
+#: settings/can_recorder.py:129
+msgid "Waiting for OBD traffic. Check the RJ45 cable."
+msgstr "OBDデータを待っています。RJ45ケーブルを確認してください。"
+
+#: settings/can_recorder.py:131
+msgid "Waiting for CAN traffic. Some channels sleep with the car off."
+msgstr "CANデータを待っています。車の電源が切れていると一部の通信は休止します。"
+
+#: settings/can_recorder.py:132
+msgid "No markers yet."
+msgstr "まだマークがありません。"
+
+#: settings/can_recorder.py:132
+#: settings/can_recorder.py:115
+msgid "Park the car to start a test."
+msgstr "テストを始めるには車を駐車してください。"
+
+#: settings/can_recorder.py:45
+#: settings/speed_steering.py:48
+msgid "Camera"
+msgstr "カメラ"
+
+#: settings/can_recorder.py:45
+msgid "OBD"
+msgstr "OBD"
+
+#: settings/can_recorder.py:63
+msgid "Test controls"
+msgstr "テスト操作"
+
+#: settings/can_recorder.py:76
+msgid "Test status"
+msgstr "テスト状態"
+
+#: settings/can_recorder.py:78
+msgid "CAN test recorder"
+msgstr "CANテスト記録"
+
+#: settings/can_recorder.py:78
+msgid "Device › Developer"
+msgstr "デバイス › 開発者"
+
+#: settings/can_recorder.py:109
+msgid "Couldn't delete the log. Try Abort again."
+msgstr "ログを削除できませんでした。もう一度「中止」をタップしてください。"
+
+#: settings/can_recorder.py:111
+msgid "Couldn't restore the input. Restart the device before another test."
+msgstr "入力を元に戻せませんでした。次のテストの前にデバイスを再起動してください。"
+
+#: settings/can_recorder.py:113
+#: settings/can_recorder.py:115
+msgid "OBD needs the RJ45 cable and this Bolt on, in Park."
+msgstr "OBDにはRJ45ケーブル接続と、このBoltの電源がオンでPに入っていることが必要です。"
+
+#: settings/can_recorder.py:126
+msgid "Lock"
+msgstr "ロック"
+
+#: settings/can_recorder.py:126
+msgid "Unlock"
+msgstr "ロック解除"
+
+#: settings/can_recorder.py:57
+msgid "Tap a marker, then press the car's lock control."
+msgstr "マークをタップしてから車のロック操作をしてください。"
+
+#: settings/can_recorder.py:67
+msgid "Elapsed"
+msgstr "経過時間"
+
+#: settings/can_recorder.py:68
+msgid "CAN frames"
+msgstr "CANフレーム"
+
+#: settings/can_recorder.py:70
+msgid "Lock markers"
+msgstr "ロックのマーク"
+
+#: settings/can_recorder.py:71
+msgid "Unlock markers"
+msgstr "ロック解除のマーク"
+
+#: settings/can_recorder.py:75
+msgid "Full and focused logs stay on this device."
+msgstr "完全ログとフィルタ済みログはこのデバイスに保存されます。"
+
+#: settings/can_recorder.py:58
+msgid "Input"
+msgstr "入力"
+
+#: settings/can_recorder.py:61
+msgid "Abort deletes this test. OBD stops after 2 minutes."
+msgstr "中止するとこのテストを削除します。OBDは2分後に停止します。"
+
+#: settings/can_recorder.py:62
+msgid "Stops after 10 minutes. Abort deletes this test."
+msgstr "10分後に停止します。中止するとこのテストを削除します。"
+
+#: settings/can_recorder.py:73
+#, python-brace-format
+msgid "Log: {}"
+msgstr "ログ：{}"
+
+#: settings/can_recorder.py:73
+msgid "Start logging to create a new test log."
+msgstr "記録を開始すると新しいテストログが作成されます。"
+
+#: settings/connections.py:65
+#, python-brace-format
+msgid "{} button"
+msgid_plural "{} buttons"
+msgstr[0] "ボタン {} 個"
+
+#: settings/connections.py:98
+msgid "CONNECTIONS"
+msgstr "接続"
+
+#: settings/connections.py:99
+#: settings/map_source.py:235
+#: settings/network_tab.py:367
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: settings/connections.py:101
+#: settings/network_tab.py:387
+#: settings/network_test.py:99
+msgid "Cellular"
+msgstr "モバイル通信"
+
+#: settings/connections.py:104
+#: settings/search.py:33
+#: settings/search.py:223
+msgid "Bluetooth Devices"
+msgstr "Bluetooth デバイス"
+
+#: settings/connections.py:107
+#: settings/network_test.py:172
+#: settings/search.py:33
+msgid "Network Test"
+msgstr "ネットワークテスト"
+
+#: settings/developer.py:67
+#: settings/search.py:209
+msgid "openpilot Longitudinal (Alpha)"
+msgstr "openpilot の縦制御（アルファ）"
+
+#: settings/developer.py:68
+msgid "Turns off the car's emergency braking. Off while engaged."
+msgstr "車の緊急ブレーキをオフにします。作動中はオフ。"
+
+#: settings/developer.py:73
+#: settings/search.py:208
+#: selfdrive/ui/layouts/settings/developer.py:68
+msgid "Joystick Debug Mode"
+msgstr "ジョイスティックデバッグモード"
+
+#: settings/developer.py:74
+msgid "Drive openpilot's controls from a joystick. Change it with the car off."
+msgstr "ジョイスティックで openpilot を操作します。車の電源を切って変更してください。"
+
+#: settings/developer.py:55
+msgid "Getting keys from GitHub…"
+msgstr "GitHub からキーを取得中…"
+
+#: settings/developer.py:58
+#, python-brace-format
+msgid "Keys from GitHub user {}"
+msgstr "GitHub ユーザー {} のキー"
+
+#: settings/developer.py:58
+msgid "Adds every public key in a GitHub account. Never use someone else's."
+msgstr "GitHub アカウントの公開キーをすべて追加します。他人のものは使わないでください。"
+
+#: settings/developer.py:84
+#: settings/essentials.py:175
+#: settings/search.py:32
+msgid "Developer"
+msgstr "開発者"
+
+#: settings/developer.py:84
+msgid "openpilot's developer options. They're only here with Tuner Mode on."
+msgstr "openpilot の開発者向けオプションです。チューナーモードがオンのときだけ表示されます。"
+
+#: settings/developer.py:50
+msgid "GitHub username"
+msgstr "GitHub ユーザー名"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/developer.py:77
+#: settings/search.py:205
+msgid "ADB"
+msgstr "ADB"
+
+#: settings/developer.py:77
+msgid "Connect over USB or the network (docs.comma.ai). Change it with the car off."
+msgstr "USB またはネットワークで接続します（docs.comma.ai）。車の電源を切って変更してください。"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/developer.py:79
+#: settings/search.py:206
+msgid "SSH"
+msgstr "SSH"
+
+#: settings/developer.py:79
+msgid "Remote shell access with the keys below"
+msgstr "下のキーでリモートシェルにアクセス"
+
+#: settings/developer.py:80
+#: settings/search.py:207
+#: selfdrive/ui/layouts/settings/developer.py:65
+msgid "SSH Keys"
+msgstr "SSH キー"
+
+#: settings/developer.py:83
+#: settings/search.py:210
+#: selfdrive/ui/layouts/settings/developer.py:103
+msgid "UI Debug Mode"
+msgstr "UI デバッグモード"
+
+#: settings/developer.py:83
+#: settings/search.py:210
+msgid "Shows touches and the frame rate"
+msgstr "タッチとフレームレートを表示します"
+
+#: settings/developer.py:71
+msgid "Adding…"
+msgstr "追加中…"
+
+#: settings/developer.py:71
+msgid "Add"
+msgstr "追加"
+
+#: settings/device.py:46
+msgid "Calibrated"
+msgstr "キャリブレーション済み"
+
+#: settings/device.py:47
+#: selfdrive/selfdrived/events.py:1074
+msgid "Calibrating"
+msgstr "キャリブレーション中"
+
+#: settings/device.py:48
+msgid "Not calibrated yet"
+msgstr "まだキャリブレーションされていません"
+
+#: settings/device.py:33
+msgid "Preview"
+msgstr "プレビュー"
+
+#: settings/device.py:35
+#: settings/device.py:36
+#: settings/software.py:209
+msgid "Reset"
+msgstr "リセット"
+
+#: settings/device.py:151
+#: settings/device_owner.py:187
+#: settings/model.py:167
+msgid "Not available"
+msgstr "利用できません"
+
+#: settings/device.py:154
+#, python-brace-format
+msgid "{} · Paired"
+msgstr "{} · ペアリング済み"
+
+#: settings/device.py:154
+#, python-brace-format
+msgid "{} · see drives and change settings on your phone"
+msgstr "{} · スマホでドライブ履歴の確認と設定の変更"
+
+#: settings/device.py:158
+msgid "Open connect.comma.ai"
+msgstr "connect.comma.ai を開く"
+
+#: settings/device.py:158
+msgid "Bookmark it to your home screen to use it like an app"
+msgstr "ホーム画面に追加するとアプリのように使えます"
+
+#: settings/device.py:159
+msgid "Tap Add new device"
+msgstr "新しいデバイスを追加をタップ"
+
+#: settings/device.py:159
+msgid "Sign in first if it asks"
+msgstr "求められたら先にサインイン"
+
+#: settings/device.py:160
+#: settings/device.py:164
+msgid "Scan the code"
+msgstr "コードをスキャン"
+
+#: settings/device.py:160
+msgid "The Phone App row shows Paired when it's done"
+msgstr "完了するとスマホアプリの行に「ペアリング済み」と表示されます"
+
+#: settings/device.py:163
+msgid "Choose a password"
+msgstr "パスワードを決める"
+
+#: settings/device.py:163
+msgid "At least 6 characters. Galaxy asks for it when you sign in"
+msgstr "6 文字以上。Galaxy にサインインするときに使います"
+
+#: settings/device.py:164
+msgid "It opens this device's page in Galaxy"
+msgstr "Galaxy でこのデバイスのページが開きます"
+
+#: settings/device.py:165
+msgid "Bookmark the page"
+msgstr "ページをブックマーク"
+
+#: settings/device.py:165
+msgid "The link stays the same until you unpair"
+msgstr "ペアリングを解除するまでリンクは変わりません"
+
+#: settings/device.py:268
+msgid "Pair the phone app"
+msgstr "スマホアプリとペアリング"
+
+#: settings/device.py:268
+msgid "Change settings and see drives from your phone"
+msgstr "スマホから設定変更やドライブの確認ができます"
+
+#: settings/device.py:276
+msgctxt "action"
+msgid "Set up"
+msgstr "設定"
+
+#: settings/device.py:279
+#: settings/device.py:280
+msgid "Unpair"
+msgstr "ペアリング解除"
+
+#: settings/device.py:295
+#: settings/device.py:124
+#: settings/search.py:167
+msgid "Remote Access"
+msgstr "リモートアクセス"
+
+#: settings/device.py:295
+msgid "Reach this device from the Galaxy web app"
+msgstr "Galaxy のウェブアプリからこのデバイスにアクセス"
+
+#: settings/device.py:308
+msgid "DEVICE"
+msgstr "デバイス"
+
+#: settings/device.py:40
+#: settings/search.py:143
+msgid "Driver Camera"
+msgstr "ドライバーカメラ"
+
+#: settings/device.py:40
+msgid "Check that it can see your face. The car must be off."
+msgstr "顔が見えているか確認します。車の電源は切ってください。"
+
+#: settings/device.py:41
+#: settings/search.py:144
+#: settings/speed_steering.py:422
+msgid "Driver Monitoring"
+msgstr "ドライバーモニタリング"
+
+#: settings/device.py:41
+#: settings/search.py:144
+msgid "Forget which side of the car the driver sits on"
+msgstr "運転席がどちら側かを忘れます"
+
+#: settings/device.py:109
+#: settings/device.py:109
+#: settings/search.py:174
+msgid "Power Off"
+msgstr "電源オフ"
+
+#: settings/device.py:112
+#: settings/device.py:113
+#: settings/search.py:173
+msgid "Restart"
+msgstr "再起動"
+
+#: settings/device.py:114
+#: settings/device.py:116
+msgid "Recalibrate"
+msgstr "再キャリブレーション"
+
+#: settings/device.py:153
+msgid "comma connect · Paired"
+msgstr "comma connect · ペアリング済み"
+
+#: settings/device.py:153
+msgid "comma connect · see drives and change settings on your phone"
+msgstr "comma connect · スマホでドライブの確認や設定変更"
+
+#: settings/device.py:258
+#: settings/device.py:131
+#: settings/search.py:170
+msgid "Regulatory"
+msgstr "規制情報"
+
+#: settings/device.py:293
+msgid "Choosing a password creates this device's link"
+msgstr "パスワードを決めるとこのデバイスのリンクが作られます"
+
+#: settings/device.py:35
+msgid "Reset driver monitoring?"
+msgstr "ドライバーモニタリングをリセットしますか？"
+
+#: settings/device.py:36
+msgid "It forgets which side of the car the driver sits on and learns it again on the next drive."
+msgstr "運転席がどちら側かを忘れ、次のドライブで覚え直します。"
+
+#: settings/device.py:109
+msgid "Power off?"
+msgstr "電源を切りますか？"
+
+#: settings/device.py:109
+msgid "The device stays off until the car starts again."
+msgstr "車が再び始動するまでデバイスはオフのままです。"
+
+#: settings/device.py:112
+msgid "Restart the device?"
+msgstr "デバイスを再起動しますか？"
+
+#: settings/device.py:112
+msgid "openpilot shuts down and starts again. This takes about a minute."
+msgstr "openpilot を終了して再起動します。1 分ほどかかります。"
+
+#: settings/device.py:114
+msgid "Recalibrate the camera?"
+msgstr "カメラを再キャリブレーションしますか？"
+
+#: settings/device.py:115
+msgid "Calibration starts over. openpilot relearns how the device is mounted over your next few minutes of driving."
+msgstr "キャリブレーションをやり直します。次の数分間の運転で、openpilot がデバイスの取り付け位置を学び直します。"
+
+#: settings/device.py:134
+#: settings/device.py:308
+#: settings/essentials.py:147
+msgid "This Device"
+msgstr "このデバイス"
+
+#: settings/device.py:264
+#, python-brace-format
+msgid "Open {}"
+msgstr "{}を開く"
+
+#: settings/device.py:265
+msgid "ON YOUR PHONE"
+msgstr "スマホで"
+
+#: settings/device.py:266
+msgid "A new code every 5 minutes"
+msgstr "5 分ごとに新しいコード"
+
+#: settings/device.py:267
+msgid "Getting a code…"
+msgstr "コードを取得中…"
+
+#: settings/device.py:279
+msgid "Unpair from Galaxy?"
+msgstr "Galaxy とのペアリングを解除しますか？"
+
+#: settings/device.py:279
+msgid "The link stops working. Setting up again makes a new one."
+msgstr "リンクは使えなくなります。設定し直すと新しいリンクが作られます。"
+
+#: settings/device.py:283
+msgid "Set up · protected by your password"
+msgstr "設定済み · パスワードで保護"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/device.py:285
+msgid "GALAXY"
+msgstr "GALAXY"
+
+#: settings/device.py:294
+msgid "Your code appears here once you choose a password"
+msgstr "パスワードを決めるとここにコードが表示されます"
+
+#: settings/device.py:121
+#: settings/search.py:166
+msgid "Phone App"
+msgstr "スマホアプリ"
+
+#: settings/device.py:127
+#: settings/search.py:168
+msgid "Camera Calibration"
+msgstr "カメラのキャリブレーション"
+
+#: settings/device.py:129
+#: settings/search.py:169
+msgid "How It Works"
+msgstr "しくみ"
+
+#: settings/device.py:129
+#: settings/search.py:169
+msgid "Rules, features and limits"
+msgstr "ルール、機能、制限"
+
+#: settings/device.py:130
+msgid "MORE"
+msgstr "その他"
+
+#: settings/device.py:132
+#: settings/search.py:171
+msgid "Device ID and Serial"
+msgstr "デバイス ID とシリアル番号"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/device.py:133
+#: settings/search.py:172
+msgid "IMEI"
+msgstr "IMEI"
+
+#: settings/device.py:129
+msgid "Review"
+msgstr "確認"
+
+#: settings/device.py:124
+msgid "Galaxy · Set up"
+msgstr "Galaxy · 設定済み"
+
+#: settings/device.py:124
+msgid "Galaxy · reach this device from a web browser"
+msgstr "Galaxy · ブラウザからこのデバイスにアクセス"
+
+#: settings/device.py:131
+msgid "View"
+msgstr "表示"
+
+#: settings/device_owner.py:229
+msgid "Manage"
+msgstr "管理"
+
+#: settings/device_owner.py:229
+msgid "Set Up"
+msgstr "設定"
+
+#: settings/display.py:254
+msgid "Every screen changes size when the screen restarts. Later, it changes the next time you start the car."
+msgstr "画面を再起動すると、すべての画面の大きさが変わります。後でにすると、次に車を始動したときに変わります。"
+
+#: settings/display.py:255
+msgid "Home, settings, the keyboard, alerts and the driving screen follow it. Lists scroll, and controls that don't fit go under their names."
+msgstr "ホーム、設定、キーボード、通知、運転画面がこれに従います。リストはスクロールし、収まらない操作は名前の下に移ります。"
+
+#: settings/display.py:48
+msgid "Larger"
+msgstr "大きく"
+
+#: settings/display.py:169
+#: settings/search.py:117
+msgid "Side panel with system and controls data."
+msgstr "システムと制御のデータを表示するサイドパネル。"
+
+#: settings/display.py:170
+#: settings/search.py:118
+msgid "Distance to the car ahead, and the pedals on screen."
+msgstr "先行車との距離と、画面上のペダル。"
+
+#: settings/display.py:39
+msgid "A calm blue path"
+msgstr "落ち着いた青の走行ライン"
+
+#: settings/display.py:40
+msgid "Rainbow"
+msgstr "レインボー"
+
+#: settings/display.py:40
+msgid "A rainbow path"
+msgstr "虹色のパス"
+
+#: settings/display.py:41
+msgid "Acceleration"
+msgstr "加速度"
+
+#: settings/display.py:41
+msgid "openpilot's path, colored by gas and braking"
+msgstr "加速と減速で色分けされた openpilot の走行ライン"
+
+#: settings/display.py:45
+msgid "Wide"
+msgstr "広角"
+
+#: settings/display.py:166
+#, python-brace-format
+msgid "{} path"
+msgstr "{}パス"
+
+#: settings/display.py:303
+#: settings/display.py:294
+#: settings/search.py:119
+msgid "Path Style"
+msgstr "パスのスタイル"
+
+#: settings/display.py:303
+#: settings/display.py:295
+#: settings/search.py:119
+msgid "How the path ahead is drawn"
+msgstr "前方の走行ラインの描き方"
+
+#: settings/display.py:305
+#: settings/display.py:299
+#: settings/search.py:120
+msgid "Turn Signal"
+msgstr "ウインカー"
+
+#: settings/display.py:305
+#: settings/search.py:120
+msgid "Chevrons by the speed, or a whimsical animation"
+msgstr "速度横の矢印、または遊び心のあるアニメーション"
+
+#: settings/display.py:163
+msgid "Style banner shown"
+msgstr "スタイルバナーを表示"
+
+#: settings/display.py:163
+msgid "Style banner hidden"
+msgstr "スタイルバナーを非表示"
+
+#: settings/display.py:206
+msgid "Switching off turns these back off."
+msgstr "オフにすると、これらもオフに戻ります。"
+
+#: settings/display.py:215
+#, python-brace-format
+msgid "{} sets"
+msgstr "{} の設定内容"
+
+#: settings/display.py:216
+msgid "One switch for the details most drivers never need"
+msgstr "ほとんどのドライバーに不要な詳細をまとめて切り替え"
+
+#: settings/display.py:251
+#: settings/driving_tab.py:178
+#: settings/search.py:29
+msgid "Driving Screen"
+msgstr "運転画面"
+
+#: settings/display.py:251
+msgid "StarPilot changes the camera, banner and highlights only while parked."
+msgstr "StarPilot はカメラ、バナー、強調表示を駐車中にのみ変更します。"
+
+#: settings/display.py:288
+#: settings/driving_tab.py:177
+#: settings/search.py:29
+msgid "All Screens"
+msgstr "すべての画面"
+
+#: settings/display.py:306
+#: settings/driving_tab.py:179
+#: settings/search.py:29
+msgid "Theme"
+msgstr "テーマ"
+
+#: settings/display.py:408
+msgid "Acceleration is openpilot's own path, colored by gas and braking."
+msgstr "加速表示は、加速と減速で色分けされた openpilot の走行ラインです。"
+
+#: settings/display.py:543
+msgid "Whimsy animations cross the road above the bar while you signal; the chevrons by the speed stay."
+msgstr "ウインカー中は遊び心のあるアニメーションがバーの上の道路を横切ります。速度横の矢印はそのままです。"
+
+#: settings/display.py:230
+#: settings/display.py:233
+#, python-brace-format
+msgid "Sets {} options"
+msgstr "{} 項目を設定"
+
+#: settings/display.py:236
+#: settings/search.py:110
+msgid "Reduce Motion"
+msgstr "動きを減らす"
+
+#: settings/display.py:236
+#: settings/search.py:110
+msgid "Long street names end in … instead of scrolling"
+msgstr "長い通り名はスクロールせず … で省略します"
+
+#: settings/display.py:244
+#: settings/search.py:114
+msgid "Compass"
+msgstr "方位"
+
+#: settings/display.py:244
+#: settings/search.py:114
+msgid "Heading beside the street name, like NE"
+msgstr "通りの名前の横に NE などの方角を表示"
+
+#: settings/display.py:247
+#: settings/search.py:116
+msgid "Lead Car Tag"
+msgstr "先行車のタグ"
+
+#: settings/display.py:247
+#: settings/search.py:116
+msgid "Numbers above the car ahead. Off keeps only the bar under it"
+msgstr "前の車の上の数値。オフにすると下のバーだけになります"
+
+#: settings/display.py:248
+#: settings/driving_tab.py:193
+msgid "POWER USER"
+msgstr "上級者向け"
+
+#: settings/display.py:283
+msgid "Restart the screen?"
+msgstr "画面を再起動しますか？"
+
+#: settings/display.py:283
+msgid "Restart now"
+msgstr "今すぐ再起動"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Text Size"
+msgstr "文字サイズ"
+
+#: settings/display.py:287
+#: settings/search.py:109
+msgid "Larger text, icons and buttons on every screen"
+msgstr "すべての画面で文字・アイコン・ボタンを大きく"
+
+#: settings/display.py:456
+msgid "No preview"
+msgstr "プレビューなし"
+
+#: settings/display.py:523
+msgid "ESSENTIALS"
+msgstr "ESSENTIALS"
+
+#: settings/display.py:523
+msgid "WHIMSY"
+msgstr "遊び心"
+
+#: settings/display.py:238
+#: settings/search.py:111
+msgid "Camera View"
+msgstr "カメラビュー"
+
+#: settings/display.py:238
+#: settings/search.py:111
+msgid "Wide shows more of the road at low speed"
+msgstr "広角では低速時に道路を広く表示します"
+
+#: settings/display.py:240
+#: settings/search.py:112
+msgid "Driver Camera in Reverse"
+msgstr "後退時にドライバーカメラ"
+
+#: settings/display.py:240
+#: settings/search.py:112
+msgid "Shows the inside camera while backing up"
+msgstr "バック中に車内カメラを表示します"
+
+#: settings/display.py:242
+#: settings/search.py:113
+msgid "Driving Style Banner"
+msgstr "運転スタイルのバナー"
+
+#: settings/display.py:242
+#: settings/search.py:113
+msgid "Shows the current style when it changes"
+msgstr "スタイルが変わると現在のスタイルを表示します"
+
+#: settings/display.py:245
+#: settings/search.py:115
+msgid "Blind Spot Highlights"
+msgstr "死角の強調表示"
+
+#: settings/display.py:245
+#: settings/search.py:115
+msgid "Colors the screen edge when a car is beside you"
+msgstr "横に車がいると画面の縁に色を付けます"
+
+#: settings/display.py:283
+msgid "Later"
+msgstr "後で"
+
+#: settings/display.py:300
+msgid "Plays beside the speed while a blinker is on"
+msgstr "ウインカー点灯中に速度の横で再生されます"
+
+#: settings/driving_tab.py:193
+msgid "Extra detail and fine tuning, each behind one switch"
+msgstr "詳細表示と微調整を、それぞれスイッチ1つで"
+
+#: settings/driving_tab.py:205
+#: settings/search.py:25
+#: settings/window.py:31
+msgid "Driving"
+msgstr "運転"
+
+#: settings/driving_tab.py:205
+msgid "Good defaults are on. Change only what matters to you."
+msgstr "おすすめの設定がオンになっています。必要なものだけ変えてください。"
+
+#: settings/driving_tab.py:158
+#: settings/driving_tab.py:194
+#: settings/search.py:26
+msgid "Tuner Mode"
+msgstr "チューナーモード"
+
+#: settings/driving_tab.py:160
+msgid "SPEED & STEERING"
+msgstr "速度とステアリング"
+
+#: settings/driving_tab.py:176
+msgid "DISPLAY"
+msgstr "表示"
+
+#: settings/driving_tab.py:206
+#: settings/search.py:26
+#: settings/search.py:81
+msgid "Speed & Steering"
+msgstr "速度とステアリング"
+
+#: settings/driving_tab.py:207
+#: settings/search.py:26
+#: settings/search.py:108
+msgid "Display"
+msgstr "表示"
+
+#: settings/driving_tab.py:209
+#: settings/essentials.py:232
+#: settings/model.py:336
+msgid "Driving Model"
+msgstr "運転モデル"
+
+#: settings/driving_tab.py:210
+#: settings/search.py:27
+#: settings/search.py:132
+msgid "Vehicle"
+msgstr "車両"
+
+#: settings/driving_tab.py:211
+#: settings/search.py:27
+#: settings/search.py:137
+msgid "Assistance"
+msgstr "アシスト"
+
+#: settings/driving_tab.py:161
+#: settings/search.py:28
+#: settings/speed_steering.py:293
+msgid "Everyday"
+msgstr "日常"
+
+#: settings/driving_tab.py:162
+#: settings/search.py:28
+#: settings/search.py:93
+msgid "Weather"
+msgstr "天気"
+
+#: settings/driving_tab.py:163
+#: settings/navigation.py:150
+#: settings/navigation.py:141
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+#: settings/editors.py:104
+#, python-brace-format
+msgid "Steps of {}{}. Hold − or + to move faster."
+msgstr "{}{} 刻み。− か + を長押しすると速く変わります。"
+
+#: settings/editors.py:97
+msgid "Reset to default"
+msgstr "デフォルトに戻す"
+
+#: settings/editors.py:114
+msgid "Quick picks"
+msgstr "クイック選択"
+
+#: settings/essentials.py:56
+msgid "Galaxy password"
+msgstr "Galaxy のパスワード"
+
+#: settings/essentials.py:56
+msgid "Use your existing Galaxy password, or set a new one"
+msgstr "今の Galaxy パスワードを使うか、新しく設定してください"
+
+#: settings/essentials.py:74
+msgid "Optional"
+msgstr "任意"
+
+#: settings/essentials.py:168
+#: settings/general.py:51
+#: settings/search.py:31
+msgid "General"
+msgstr "一般"
+
+#: settings/essentials.py:169
+#: settings/power.py:188
+#: settings/search.py:31
+msgid "Power"
+msgstr "電源"
+
+#: settings/essentials.py:171
+#: settings/search.py:31
+#: settings/search.py:191
+msgid "Storage & Data"
+msgstr "ストレージとデータ"
+
+#: settings/essentials.py:172
+#: settings/firehose.py:139
+#: settings/search.py:31
+msgid "Firehose"
+msgstr "Firehose"
+
+#: settings/essentials.py:174
+#: settings/report.py:121
+#: settings/search.py:31
+msgid "Report a Problem"
+msgstr "問題を報告"
+
+#: settings/essentials.py:55
+msgid "Set up"
+msgstr "設定"
+
+#: settings/firehose.py:32
+msgid "On Wi-Fi without a data limit, so comma can pull your drives"
+msgstr "データ上限のないWi-Fiに接続中のため、commaが走行データを取得できます"
+
+#: settings/firehose.py:33
+msgid "Connect to Wi-Fi or another network without a data limit"
+msgstr "Wi-Fiまたはデータ上限のない別のネットワークに接続してください"
+
+#: settings/firehose.py:126
+msgid "openpilot learns to drive by watching people drive. Firehose uploads more of your drives so comma can train bigger, better driving models."
+msgstr "openpilotは人の運転を見て運転を学びます。Firehoseはより多くの走行をアップロードし、commaがより大きく優れた運転モデルを学習できるようにします。"
+
+#: settings/firehose.py:24
+msgid "Can I turn it off?"
+msgstr "オフにできますか？"
+
+#: settings/firehose.py:24
+msgid "Not with a switch: comma asks for drives over Wi-Fi on its own, separately from Storage & Data › Uploads. Save Data pauses it on a network, and cellular sends nothing unless Uploads on Cellular is on."
+msgstr "スイッチはありません。commaはストレージとデータ › アップロードとは別に、Wi-Fiで自動的にドライブを取得します。データ節約のネットワークでは一時停止し、モバイル通信でのアップロードがオンでなければモバイル通信では何も送りません。"
+
+#: settings/firehose.py:27
+msgid "Does it matter how or where I drive?"
+msgstr "運転の仕方や場所は関係ありますか？"
+
+#: settings/firehose.py:27
+msgid "No, just drive as you normally would."
+msgstr "いいえ、いつも通り運転してください。"
+
+#: settings/firehose.py:28
+msgid "Are all of my drives uploaded?"
+msgstr "すべての走行がアップロードされますか？"
+
+#: settings/firehose.py:28
+msgid "No, comma pulls a selection of them."
+msgstr "いいえ、commaが一部を選んで取得します。"
+
+#: settings/firehose.py:29
+msgid "What's a good USB-C charger?"
+msgstr "良いUSB-C充電器とは？"
+
+#: settings/firehose.py:29
+msgid "Any fast phone or laptop charger is fine."
+msgstr "スマホやノートPC用の急速充電器なら何でも大丈夫です。"
+
+#: settings/firehose.py:30
+msgid "Does it matter which software I run?"
+msgstr "使うソフトウェアは関係ありますか？"
+
+#: settings/firehose.py:30
+msgid "Yes. Only openpilot and some forks can be used for training."
+msgstr "はい。学習に使えるのはopenpilotと一部のフォークだけです。"
+
+#: settings/firehose.py:131
+msgid "GET THE MOST FROM IT"
+msgstr "最大限に活用するには"
+
+#: settings/firehose.py:132
+msgid "• Once a week, bring the device inside on a fast USB-C charger and Wi-Fi."
+msgstr "• 週に一度、デバイスを屋内で急速USB-C充電器とWi-Fiにつないでください。"
+
+#: settings/firehose.py:134
+msgid "• It also works while driving on a hotspot or an unlimited SIM."
+msgstr "• 運転中もテザリングや無制限SIMで機能します。"
+
+#: settings/firehose.py:136
+msgid "QUESTIONS"
+msgstr "よくある質問"
+
+#: settings/firehose.py:139
+msgid "Training data for openpilot's driving models"
+msgstr "openpilotの運転モデル用の学習データ"
+
+#: settings/firehose.py:88
+msgid "Active"
+msgstr "有効"
+
+#: settings/firehose.py:88
+msgid "Inactive"
+msgstr "無効"
+
+#: settings/general.py:26
+#: settings/general.py:41
+#: settings/search.py:178
+msgid "Language"
+msgstr "言語"
+
+#: settings/general.py:37
+#: settings/search.py:176
+msgid "Units"
+msgstr "単位"
+
+#: settings/general.py:37
+#: settings/search.py:176
+msgid "Speed and distance everywhere"
+msgstr "速度と距離の表示すべて"
+
+#: settings/general.py:39
+#: settings/search.py:177
+#: sidebar.py:271
+msgid "Temperature"
+msgstr "気温"
+
+#: settings/general.py:39
+#: settings/search.py:177
+msgid "For the weather forecast"
+msgstr "天気予報に使います"
+
+#: settings/general.py:42
+#: settings/search.py:179
+msgid "Screen Brightness"
+msgstr "画面の明るさ"
+
+#: settings/general.py:42
+#: settings/search.py:179
+msgid "Auto follows ambient light, day and night"
+msgstr "自動は昼夜の周囲の明るさに合わせます"
+
+#: settings/general.py:44
+#: settings/search.py:180
+msgid "Standby"
+msgstr "スタンバイ"
+
+#: settings/general.py:44
+#: settings/search.py:180
+msgid "Screen sleeps while driving, wakes for alerts"
+msgstr "運転中は画面がスリープし、アラートで点灯します"
+
+#: settings/general.py:28
+msgid "For menus and alerts"
+msgstr "メニューとアラートに使います"
+
+#: settings/general_owner.py:16
+msgid "Dimmer"
+msgstr "暗く"
+
+#: settings/general_owner.py:16
+msgid "Brighter"
+msgstr "明るく"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:21
+msgid "Midwest"
+msgstr "中西部"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:21
+msgid "Northeast"
+msgstr "北東部"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:21
+msgid "South"
+msgstr "南部"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:21
+msgid "West"
+msgstr "西部"
+
+#: settings/map_source.py:22
+msgid "Territories"
+msgstr "準州"
+
+#: settings/map_source.py:138
+#, python-brace-format, drawn
+msgid "{} region"
+msgid_plural "{} regions"
+msgstr[0] "{} 地域"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:197
+msgid "Download selected maps"
+msgstr "選んだ地図をダウンロード"
+
+#. English fallback for new map-selection wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:133
+msgid "None selected"
+msgstr "未選択"
+
+#: settings/map_source.py:135
+#: settings/map_source.py:110
+msgid "Whole U.S."
+msgstr "米国全土"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:181
+#: settings/maps.py:444
+#: settings/maps.py:457
+msgid "All maps ready"
+msgstr "すべての地図の準備完了"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:182
+msgid "Choose where you drive"
+msgstr "運転する地域を選んでください"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:192
+#: settings/maps.py:234
+msgid "Update maps"
+msgstr "地図を更新"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:194
+msgid "Download road data"
+msgstr "道路データをダウンロード"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:196
+#, python-brace-format
+msgid "Download {} MiB"
+msgstr "{} MiB をダウンロード"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/map_source.py:224
+msgid "All selected regions are installed together."
+msgstr "選んだ地域はまとめてインストールされます。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:157
+msgid "Road data ready"
+msgstr "道路データの準備完了"
+
+#: settings/map_source.py:157
+#: sidebar.py:159
+msgid "Not downloaded"
+msgstr "未ダウンロード"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:158
+#: settings/maps.py:295
+msgid "Routes ready"
+msgstr "ルートの準備完了"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:168
+msgid "Already downloaded"
+msgstr "ダウンロード済み"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:168
+msgid "Download missing road data"
+msgstr "不足している道路データをダウンロード"
+
+#. English fallback for new map-selection wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:169
+msgid "Removed on update"
+msgstr "更新時に削除"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:171
+msgid "Routing coverage is not available for every selected region."
+msgstr "選んだ地域の一部はルートの対象外です。"
+
+#. English fallback for new map-selection wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:172
+msgid "Updates offline routes to match this selection."
+msgstr "この選択に合わせてオフラインルートを更新します。"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/map_source.py:225
+msgid "Road data and offline routes are ready."
+msgstr "道路データとオフラインルートの準備ができました。"
+
+#: settings/map_source.py:235
+#: settings/storage.py:172
+msgid "Parked"
+msgstr "駐車中"
+
+#: settings/map_source.py:110
+msgid "Every state and territory"
+msgstr "すべての州と準州"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:159
+msgid "Routes not downloaded"
+msgstr "ルート未ダウンロード"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:159
+msgid "Routes not available yet"
+msgstr "ルートはまだ利用できません"
+
+#. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:219
+msgid "Maps download one region at a time."
+msgstr "地図は1地域ずつダウンロードされます。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:170
+msgid "Not available for this region"
+msgstr "この地域では利用できません"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:170
+#: settings/maps.py:247
+#, python-brace-format
+msgid "{} MiB"
+msgstr "{} MiB"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/map_source.py:226
+msgid "Some map data is shared between these states."
+msgstr "一部の地図データはこれらの州で共有されています。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/map_source.py:227
+msgid "Road data ready; offline routes downloading."
+msgstr "道路データの準備完了。オフラインルートをダウンロード中。"
+
+#: settings/map_source.py:111
+#, python-brace-format
+msgid "{} states"
+msgstr "{}州"
+
+#: settings/maps.py:35
+#: settings/storage.py:167
+msgid "Remove all downloaded maps from this device. Your regions stay chosen."
+msgstr "このデバイスからダウンロード済みの地図をすべて削除します。選んだ地域はそのままです。"
+
+#: settings/maps.py:354
+msgid "Pauses if you start driving or lose Wi-Fi, and picks up where it stopped. Keep the device powered."
+msgstr "運転を始めるか Wi-Fi が切れると一時停止し、止まったところから再開します。デバイスの電源は入れたままにしてください。"
+
+#: settings/maps.py:353
+msgid "Prepare"
+msgstr "準備"
+
+#: settings/maps.py:353
+#: settings/model.py:167
+#: settings/network_test.py:40
+msgid "Download"
+msgstr "ダウンロード"
+
+#: settings/maps.py:353
+msgid "Install"
+msgstr "インストール"
+
+#: settings/maps.py:34
+msgid "Weekly"
+msgstr "毎週"
+
+#: settings/maps.py:34
+msgid "Monthly"
+msgstr "毎月"
+
+#: settings/maps.py:236
+msgid "Remove maps"
+msgstr "地図を削除"
+
+#: settings/maps.py:263
+#: settings/navigation.py:128
+#: settings/search.py:101
+msgid "Offline Maps"
+msgstr "オフラインマップ"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:263
+#: settings/search.py:101
+msgid "Routes, speed limits and street names without a connection"
+msgstr "接続なしでルート、制限速度、通り名"
+
+#: settings/maps.py:302
+msgid "U.S. regions"
+msgstr "米国の地域"
+
+#: settings/maps.py:302
+msgid "U.S. states"
+msgstr "米国の州"
+
+#: settings/maps.py:302
+msgid "Other countries"
+msgstr "その他の国"
+
+#: settings/maps.py:439
+msgid "You can leave this screen. It keeps going in the background."
+msgstr "この画面を離れても、バックグラウンドで続きます。"
+
+#: settings/maps.py:189
+msgid "Choose at least one region"
+msgstr "地域を1つ以上選んでください"
+
+#: settings/maps.py:227
+#, python-brace-format
+msgid "{} of {} files · {}. Pauses if you drive or lose the connection."
+msgstr "{1} 件中 {0} 件のファイル · {2}。運転するか接続が切れると一時停止します。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:433
+#, python-brace-format
+msgid "{} download stopped"
+msgstr "{}のダウンロードが停止しました"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:437
+#, python-brace-format
+msgid "{} ready"
+msgstr "{}の準備完了"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:467
+msgid " · Download stopped"
+msgstr " · ダウンロード停止"
+
+#: settings/maps.py:469
+#, python-brace-format
+msgid " · about {} min left"
+msgstr " · 残り約 {} 分"
+
+#: settings/maps.py:190
+#, python-brace-format
+msgid "Waiting: {}"
+msgstr "待機中：{}"
+
+#: settings/maps.py:209
+#: settings/maps.py:401
+msgid "Cancel download"
+msgstr "ダウンロードを中止"
+
+#: settings/maps.py:236
+msgid "Remove offline maps?"
+msgstr "オフラインマップを削除しますか？"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:241
+msgid "DOWNLOADED REGIONS"
+msgstr "ダウンロード済みの地域"
+
+#: settings/maps.py:254
+msgid "Keep up to date"
+msgstr "最新に保つ"
+
+#: settings/maps.py:257
+msgid "One schedule for road data and offline routes, while parked on Wi-Fi."
+msgstr "道路データとオフラインルートを1つのスケジュールで、駐車中のWi-Fi接続時に更新します。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:261
+msgid "Updates keep the current maps until the new maps are ready."
+msgstr "更新中は、新しい地図の準備ができるまで今の地図を使います。"
+
+#: settings/maps.py:308
+msgid "Add map regions"
+msgstr "地図の地域を追加"
+
+#. English fallback for new map-selection wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:308
+msgid "Pick where you drive. Maps for routes, speed limits and street names."
+msgstr "運転する地域を選んでください。ルート、制限速度、通り名のための地図です。"
+
+#: settings/maps.py:309
+#: settings/maps.py:492
+msgid "REGIONS"
+msgstr "地域"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:322
+#: settings/maps.py:243
+msgid "Road data"
+msgstr "道路データ"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:325
+#: settings/maps.py:247
+msgid "Offline routes"
+msgstr "オフラインルート"
+
+#: settings/maps.py:331
+msgid "SELECTED"
+msgstr "選択済み"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:402
+msgid "Retry download"
+msgstr "ダウンロードを再試行"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:433
+#, python-brace-format
+msgid "{} maps ready"
+msgstr "{}の地図の準備完了"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:454
+msgid "Download complete · Building maps"
+msgstr "ダウンロード完了 · 地図を作成中"
+
+#. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:491
+#, python-brace-format
+msgid "REGIONS · {} OF {} DOWNLOADED"
+msgstr "地域 · {} / {} ダウンロード済み"
+
+#: settings/maps.py:504
+#, python-brace-format
+msgid "+{} more"
+msgstr "他 {} 件"
+
+#. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:533
+msgid "Maps are ready. Existing saved places stay saved."
+msgstr "地図の準備ができました。保存した場所はそのままです。"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:534
+msgid "Both map sets are ready. Existing saved places stay saved."
+msgstr "両方の地図の準備ができました。保存した場所はそのままです。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:243
+msgid "Speed limits and street names"
+msgstr "制限速度と通り名"
+
+#: settings/maps.py:260
+#: settings/model.py:361
+msgid "Storage"
+msgstr "ストレージ"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:434
+#, python-brace-format
+msgid "Preparing {} maps"
+msgstr "{}の地図を準備中"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:444
+#: settings/maps.py:457
+msgid "Both map sets ready"
+msgstr "両方の地図の準備完了"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:455
+msgid "Download complete · Checking maps"
+msgstr "ダウンロード完了 · 地図を確認中"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:455
+msgid "Download complete · Installing maps"
+msgstr "ダウンロード完了 · 地図をインストール中"
+
+#: settings/maps.py:492
+#, python-brace-format
+msgid "REGIONS · {} OF {} DONE"
+msgstr "地域 · {1} 中 {0} 完了"
+
+#. English fallback for approved map-progress wording; translation pending.
+#: settings/maps.py:434
+#, python-brace-format
+msgid "Installing {}"
+msgstr "{}をインストール中"
+
+#: settings/maps.py:435
+#, python-brace-format
+msgid "Downloading {}"
+msgstr "{}をダウンロード中"
+
+#. English fallback for new map-progress wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:460
+#, python-brace-format
+msgid "{} · {} of {}"
+msgstr "{} · {} / {}"
+
+#: settings/maps.py:461
+#: settings/maps.py:465
+msgid "Getting ready"
+msgstr "準備中"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:463
+#, python-brace-format
+msgid "Offline routes · {} of {} MiB"
+msgstr "オフラインルート · {} / {} MiB"
+
+#: settings/maps.py:315
+msgid "No regions available."
+msgstr "利用できる地域がありません。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/maps.py:465
+#, python-brace-format
+msgid "Road data · {} of {} files"
+msgstr "道路データ · {} / {} ファイル"
+
+#: settings/model.py:336
+msgid "The neural network that steers and judges speed"
+msgstr "ハンドル操作と速度判断を行うニューラルネットワーク"
+
+#: settings/model.py:344
+msgid "All models"
+msgstr "すべてのモデル"
+
+#: settings/model.py:344
+msgid "Community picks"
+msgstr "コミュニティのおすすめ"
+
+#: settings/model.py:344
+#: settings/model.py:192
+#: settings/model.py:190
+msgid "On device"
+msgstr "デバイス上"
+
+#: settings/model.py:78
+msgid "Default model"
+msgstr "デフォルトのモデル"
+
+#: settings/model.py:130
+#: settings/model.py:188
+msgid "Recommended"
+msgstr "おすすめ"
+
+#: settings/model.py:134
+#: sidebar.py:156
+msgid "Downloading"
+msgstr "ダウンロード中"
+
+#: settings/model.py:135
+msgid "StarPilot's default"
+msgstr "StarPilot の既定"
+
+#: settings/model.py:135
+msgid "Chosen by you"
+msgstr "あなたが選択"
+
+#: settings/model.py:167
+#: settings/model.py:164
+msgid "Use"
+msgstr "使う"
+
+#. English fallback pending cellular-status translation.
+#: settings/model.py:184
+#: settings/navigation.py:117
+#: settings/network_tab.py:255
+#, python-brace-format
+msgid "{} · {}"
+msgstr "{} · {}"
+
+#: settings/model.py:328
+msgid "Browse all"
+msgstr "すべて見る"
+
+#: settings/model.py:381
+msgid "Driving models"
+msgstr "運転モデル"
+
+#: settings/model.py:477
+msgid "Park to remove models"
+msgstr "モデルを削除するには駐車してください"
+
+#: settings/model.py:479
+msgid "Wait for the download to finish"
+msgstr "ダウンロードが終わるまでお待ちください"
+
+#: settings/model.py:163
+#: settings/model.py:319
+msgid "ACTIVE"
+msgstr "有効"
+
+#: settings/model.py:191
+#, python-brace-format
+msgid "Downloading · {}"
+msgstr "ダウンロード中 · {}"
+
+#: settings/model.py:193
+msgid "Needs an eGPU"
+msgstr "eGPU が必要"
+
+#: settings/model.py:190
+msgid "Recommended · On device"
+msgstr "おすすめ · デバイス上"
+
+#: settings/model.py:194
+msgid "Community pick"
+msgstr "コミュニティのおすすめ"
+
+#: settings/model.py:194
+msgid "Available to download"
+msgstr "ダウンロード可能"
+
+#: settings/model.py:330
+msgid "OTHER MODELS"
+msgstr "その他のモデル"
+
+#: settings/model.py:332
+msgid "Available when Use recommended is off. A new model applies on your next drive."
+msgstr "「おすすめを使う」がオフのときに選べます。新しいモデルは次の運転から使われます。"
+
+#: settings/model.py:355
+#, python-brace-format
+msgid "Remove unused models ({})"
+msgstr "未使用のモデルを削除（{}）"
+
+#: settings/model.py:355
+msgid "Remove unused models"
+msgstr "未使用のモデルを削除"
+
+#: settings/model.py:455
+msgid "starting"
+msgstr "開始中"
+
+#: settings/model.py:455
+msgid "checking"
+msgstr "確認中"
+
+#: settings/model.py:455
+msgid "installing"
+msgstr "インストール中"
+
+#: settings/model.py:324
+#: settings/search.py:131
+msgid "Use recommended"
+msgstr "おすすめを使う"
+
+#: settings/model.py:324
+msgid "Turn off to pick your own"
+msgstr "オフにすると自分で選べます"
+
+#: settings/model.py:321
+msgid "StarPilot's default model, used until you pick another."
+msgstr "別のモデルを選ぶまで使われる StarPilot の既定モデル。"
+
+#: settings/model.py:322
+msgid "Picked by you"
+msgstr "あなたが選択"
+
+#: settings/model.py:365
+msgid "GOOD TO KNOW"
+msgstr "知っておくと便利"
+
+#: settings/model.py:366
+msgid "One download at a time, paused while driving."
+msgstr "ダウンロードは1つずつで、運転中は一時停止します。"
+
+#: settings/model.py:367
+msgid "A new model applies on your next drive."
+msgstr "新しいモデルは次のドライブから使われます。"
+
+#: settings/model.py:353
+msgid "No models here yet."
+msgstr "ここにはまだモデルがありません。"
+
+#: settings/navigation.py:22
+msgid "Mapbox"
+msgstr "Mapbox"
+
+#: settings/navigation.py:22
+msgid "Turn-by-turn with lane arrows"
+msgstr "車線矢印付きのターンバイターン案内"
+
+#: settings/navigation.py:23
+msgid "Google"
+msgstr "Google"
+
+#: settings/navigation.py:23
+msgid "Follows live traffic. No lane arrows."
+msgstr "リアルタイムの渋滞を反映。車線矢印なし。"
+
+#: settings/navigation.py:24
+msgid "Tolls"
+msgstr "有料道路"
+
+#: settings/navigation.py:24
+msgid "Highways"
+msgstr "高速道路"
+
+#: settings/navigation.py:24
+msgid "Ferries"
+msgstr "フェリー"
+
+#: settings/navigation.py:25
+msgid "Phone backup"
+msgstr "スマホを予備に"
+
+#: settings/navigation.py:25
+msgid "The phone fills in when the comma and car have no fix"
+msgstr "comma と車に測位がないときはスマホで補います"
+
+#: settings/navigation.py:26
+msgid "No phone"
+msgstr "スマホを使わない"
+
+#: settings/navigation.py:26
+msgid "Only the comma's and car's GPS"
+msgstr "comma と車の GPS のみ"
+
+#: settings/navigation.py:27
+msgid "Phone first"
+msgstr "スマホを優先"
+
+#: settings/navigation.py:27
+msgid "The phone whenever it has a recent fix"
+msgstr "最近の測位があればいつでもスマホ"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:119
+#: settings/search.py:99
+msgid "Preferred maps (when available)"
+msgstr "優先する地図（利用できる場合）"
+
+#: settings/navigation.py:62
+#: settings/search.py:97
+msgid "Home, Work and favorites from Where to?"
+msgstr "「どこへ？」の自宅、職場、お気に入り"
+
+#: settings/navigation.py:77
+msgid "Mapbox, with lane arrows. Google needs its key."
+msgstr "Mapbox（車線矢印付き）。Google にはキーが必要です。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:110
+msgid "Used when Offline maps only is off."
+msgstr "「オフラインマップのみ」がオフのときに使われます。"
+
+#: settings/navigation.py:116
+#, python-brace-format
+msgid "{} · routes, speed limits and street names ready"
+msgstr "{} · ルート、制限速度、通り名の準備完了"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:124
+#: settings/search.py:98
+msgid "Offline maps only"
+msgstr "オフラインマップのみ"
+
+#: settings/navigation.py:150
+msgid "While a route is active, the car slows for turns on it"
+msgstr "ルート案内中は、ルート上の曲がり角の手前で減速します"
+
+#: settings/navigation.py:61
+#, python-brace-format
+msgid "{} favorite"
+msgid_plural "{} favorites"
+msgstr[0] "お気に入り {} 件"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:111
+msgid "Try online first; fall back to downloaded maps."
+msgstr "まずオンライン。使えなければダウンロード済みの地図。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:111
+msgid "Try downloaded maps first; fall back to online."
+msgstr "まずダウンロード済みの地図。使えなければオンライン。"
+
+#: settings/navigation.py:120
+#: sidebar.py:125
+msgid "Online"
+msgstr "オンライン"
+
+#: settings/navigation.py:120
+#: sidebar.py:125
+#: sidebar.py:130
+msgid "Offline"
+msgstr "オフライン"
+
+#: settings/navigation.py:141
+#: settings/search.py:96
+msgid "Turn guidance on the driving screen"
+msgstr "運転画面での曲がり角の案内"
+
+#: settings/navigation.py:142
+#: settings/search.py:97
+msgid "Saved Places"
+msgstr "保存した場所"
+
+#: settings/navigation.py:144
+#: settings/search.py:103
+msgid "Directions"
+msgstr "経路"
+
+#: settings/navigation.py:145
+#: settings/search.py:104
+msgid "Avoid"
+msgstr "回避"
+
+#: settings/navigation.py:145
+msgid "When planning routes"
+msgstr "ルート作成時"
+
+#: settings/navigation.py:146
+#: settings/search.py:105
+msgid "Position"
+msgstr "位置情報"
+
+#: settings/navigation.py:147
+#: settings/search.py:106
+msgid "Map Keys"
+msgstr "地図のキー"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:124
+msgid "Never use online routing."
+msgstr "オンラインのルート検索は使いません。"
+
+#. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
+#: settings/navigation.py:125
+msgid "Use the preferred maps, with a fallback if needed."
+msgstr "優先する地図を使い、必要なら代替を使います。"
+
+#: settings/navigation.py:148
+msgid "How to change"
+msgstr "変更方法"
+
+#: settings/navigation.py:148
+msgid "How to add"
+msgstr "追加方法"
+
+#: settings/network_tab.py:279
+#: settings/network_tab.py:118
+msgid "Connecting…"
+msgstr "接続中…"
+
+#: settings/network_tab.py:279
+#: settings/network_tab.py:276
+#: settings/network_tab.py:223
+msgid "Not connected"
+msgstr "未接続"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:280
+msgid "No SIM"
+msgstr "SIM なし"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:280
+msgid "No signal"
+msgstr "圏外"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:280
+msgid "Wi-Fi in use"
+msgstr "Wi-Fi 使用中"
+
+#: settings/network_tab.py:281
+#: settings/network_tab.py:292
+msgid "Couldn’t change cellular"
+msgstr "モバイル通信を切り替えられませんでした"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:284
+msgid "Cellular data is connected."
+msgstr "モバイルデータに接続しています。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:285
+msgid "APN saved. Waiting for a cellular data connection."
+msgstr "APN を保存しました。モバイルデータの接続を待っています。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:286
+msgid "Cellular data is not connected. Check your APN, signal and carrier account."
+msgstr "モバイルデータに接続していません。APN、電波、通信会社の契約を確認してください。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:287
+msgid "No SIM detected. Insert a SIM to use cellular data."
+msgstr "SIM が検出されません。モバイルデータを使うには SIM を入れてください。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:288
+msgid "SIM detected. No cellular service. Your APN is saved."
+msgstr "SIM を検出しました。モバイル通信はありません。APN は保存済みです。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:289
+msgid "Wi-Fi is connected. Cellular data is not confirmed yet."
+msgstr "Wi-Fi に接続しています。モバイルデータはまだ確認できていません。"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:290
+msgid "Waiting for current modem status."
+msgstr "モデムの現在の状態を待っています。"
+
+#: settings/network_tab.py:291
+#: settings/network_tab.py:243
+msgid "Mobile broadband is off"
+msgstr "モバイル通信はオフです"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:294
+msgid "Poor signal"
+msgstr "電波が弱い"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:294
+msgid "Moderate signal"
+msgstr "電波は普通"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:294
+msgid "Good signal"
+msgstr "電波は良好"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:294
+msgid "Great signal"
+msgstr "電波はとても良好"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:259
+msgid "SIM detected"
+msgstr "SIM を検出"
+
+#: settings/network_tab.py:139
+#, python-brace-format
+msgid "for \"{}\""
+msgstr "「{}」用"
+
+#: settings/network_tab.py:152
+msgid "Network name"
+msgstr "ネットワーク名"
+
+#: settings/network_tab.py:152
+#: setup.py:124
+msgid "Next"
+msgstr "次へ"
+
+#: settings/network_tab.py:166
+#, python-brace-format
+msgid "{} · Couldn't save"
+msgstr "{} · 保存できませんでした"
+
+#: settings/network_tab.py:186
+msgid "Connected devices will need to reconnect."
+msgstr "接続中のデバイスは再接続が必要です。"
+
+#: settings/network_tab.py:189
+msgid "Hotspot password"
+msgstr "ホットスポットのパスワード"
+
+#. Name, identifier, keyboard keys or command; keep as written.
+#: settings/network_tab.py:218
+#: settings/network_tab.py:393
+msgid "APN"
+msgstr "APN"
+
+#: settings/network_tab.py:218
+msgid "Leave empty for automatic"
+msgstr "空欄で自動"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:246
+msgid "Reading cellular status"
+msgstr "モバイル通信の状態を読み込み中"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:248
+msgid "Cellular data unavailable"
+msgstr "モバイルデータを利用できません"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:250
+msgid "SIM detected · No cellular service"
+msgstr "SIM を検出 · モバイル通信なし"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:258
+#, python-brace-format
+msgid "SIM detected · {}"
+msgstr "SIM を検出 · {}"
+
+#: settings/network_tab.py:379
+#: settings/network_tab.py:377
+#: settings/network_tab.py:393
+msgid "Edit"
+msgstr "編集"
+
+#: settings/network_tab.py:396
+#: settings/network_tab.py:387
+#: settings/search.py:220
+msgid "Roaming, APN and IP address"
+msgstr "ローミング、APN、IP アドレス"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:396
+msgid "Status updates automatically while this page is open."
+msgstr "このページを開いている間、状態は自動で更新されます。"
+
+#: settings/network_tab.py:139
+msgid "Wrong password"
+msgstr "パスワードが違います"
+
+#: settings/network_tab.py:139
+#: settings/network_tab.py:150
+msgid "Enter password"
+msgstr "パスワードを入力"
+
+#: settings/network_tab.py:173
+#: settings/network_tab.py:383
+#: settings/search.py:217
+msgid "Hotspot name"
+msgstr "ホットスポット名"
+
+#: settings/network_tab.py:180
+msgid "A saved network already uses this name"
+msgstr "保存済みのネットワークがこの名前を使用しています"
+
+#: settings/network_tab.py:362
+#: settings/search.py:214
+msgid "Join a hidden network"
+msgstr "非公開ネットワークに接続"
+
+#: settings/network_tab.py:382
+#: settings/search.py:216
+msgid "Hotspot"
+msgstr "ホットスポット"
+
+#: settings/network_tab.py:382
+#: settings/search.py:216
+msgid "Share this device's connection"
+msgstr "このデバイスの接続を共有"
+
+#: settings/network_tab.py:385
+#: settings/search.py:218
+msgid "Hotspot Password"
+msgstr "ホットスポットのパスワード"
+
+#: settings/network_tab.py:385
+#: settings/search.py:218
+msgid "For phones joining this device's hotspot"
+msgstr "このデバイスのホットスポットにつなぐスマホ用"
+
+#: settings/network_tab.py:386
+#: settings/search.py:219
+msgid "Save Data"
+msgstr "データ節約"
+
+#: settings/network_tab.py:386
+#: settings/search.py:219
+msgid "No large uploads on cellular or phone hotspots"
+msgstr "モバイル通信やスマホのホットスポットでは大きなアップロードをしません"
+
+#: settings/network_tab.py:392
+msgid "Roaming"
+msgstr "ローミング"
+
+#: settings/network_tab.py:392
+msgid "Use cellular data outside your carrier's network"
+msgstr "契約キャリアの圏外でもモバイル通信を使う"
+
+#. English fallback pending cellular-status translation.
+#: settings/network_tab.py:395
+#: settings/search.py:221
+msgid "Cellular IP address"
+msgstr "モバイル通信の IP アドレス"
+
+#: settings/network_tab.py:150
+#, python-brace-format
+msgid "for \"{}\", or leave empty for an open network"
+msgstr "「{}」用。オープンネットワークなら空欄"
+
+#: settings/network_tab.py:366
+msgid "Couldn’t change Wi-Fi"
+msgstr "Wi-Fi を切り替えられませんでした"
+
+#: settings/network_tab.py:177
+msgid "Enter a hotspot name"
+msgstr "ホットスポット名を入力してください"
+
+#: settings/network_tab.py:177
+msgid "Name is too long. Use a shorter name."
+msgstr "名前が長すぎます。短い名前にしてください。"
+
+#: settings/network_tab.py:178
+msgid "Use letters, numbers, spaces or punctuation"
+msgstr "文字、数字、スペース、記号を使ってください"
+
+#: settings/network_tab.py:351
+msgid "Secured"
+msgstr "保護あり"
+
+#: settings/network_tab.py:351
+msgid "Open"
+msgstr "オープン"
+
+#: settings/network_tab.py:361
+msgid "Scanning for networks…"
+msgstr "ネットワークを検索中…"
+
+#: settings/network_tab.py:364
+msgid "Wi-Fi is off"
+msgstr "Wi-Fi はオフです"
+
+#: settings/network_tab.py:393
+msgid "Automatic"
+msgstr "自動"
+
+#: settings/network_test.py:43
+msgid "Couldn't reach the speed test. Check the connection and try again."
+msgstr "速度テストに接続できませんでした。接続を確認して、もう一度お試しください。"
+
+#: settings/network_test.py:44
+msgid "The connection dropped during the test. Try again."
+msgstr "テスト中に接続が切れました。もう一度お試しください。"
+
+#: settings/network_test.py:45
+msgid "The speed test turned the request down. Try again later."
+msgstr "速度テストがリクエストを拒否しました。後でもう一度お試しください。"
+
+#: settings/network_test.py:65
+#, python-brace-format
+msgid "{} Mbps"
+msgstr "{} Mbps"
+
+#: settings/network_test.py:69
+#, python-brace-format
+msgid "{} ms"
+msgstr "{} ms"
+
+#: settings/network_test.py:40
+msgid "Maps, models and updates coming in"
+msgstr "受信する地図、モデル、アップデート"
+
+#: settings/network_test.py:41
+msgid "Upload"
+msgstr "アップロード"
+
+#: settings/network_test.py:41
+msgid "Drive video and logs going out"
+msgstr "送信するドライブ動画とログ"
+
+#: settings/network_test.py:42
+msgid "Ping"
+msgstr "Ping"
+
+#: settings/network_test.py:42
+msgid "How quickly the internet answers"
+msgstr "インターネットの応答の速さ"
+
+#: settings/network_test.py:73
+msgid "under 1 MB"
+msgstr "1 MB 未満"
+
+#: settings/network_test.py:159
+#, python-brace-format
+msgid "Uses Cloudflare's speed test and up to {} of data."
+msgstr "Cloudflare の速度テストを使い、最大 {} のデータを使用します。"
+
+#: settings/network_test.py:100
+msgid "Ethernet"
+msgstr "イーサネット"
+
+#: settings/network_test.py:120
+msgid "Stop"
+msgstr "停止"
+
+#: settings/network_test.py:121
+msgid "Test again"
+msgstr "もう一度テスト"
+
+#: settings/network_test.py:138
+msgid "Testing…"
+msgstr "テスト中…"
+
+#: settings/network_test.py:145
+#, python-brace-format
+msgid "Tested {} with Cloudflare's speed test. Used {} of data."
+msgstr "{} に Cloudflare の速度テストで測定しました。{} のデータを使用しました。"
+
+#: settings/network_test.py:147
+#, python-brace-format
+msgid "Stopped early. Used {} of data."
+msgstr "完了前に停止しました。{} のデータを使用しました。"
+
+#: settings/network_test.py:155
+#, python-brace-format
+msgid "Uses up to {} of data. Leaving this page stops the test."
+msgstr "最大 {} のデータを使用します。このページを離れるとテストは停止します。"
+
+#: settings/network_test.py:158
+#, python-brace-format
+msgid "Uses Cloudflare's speed test and up to {} of cellular data."
+msgstr "Cloudflare の速度テストを使い、最大 {} のモバイルデータを使用します。"
+
+#: settings/network_test.py:154
+#, python-brace-format
+msgid "Uses up to {} of cellular data. Leaving this page stops the test."
+msgstr "最大 {} のモバイルデータを使用します。このページを離れるとテストは停止します。"
+
+#: settings/network_test.py:169
+msgid "Measuring…"
+msgstr "測定中…"
+
+#: settings/power.py:26
+msgid "Stock"
+msgstr "標準"
+
+#: settings/power.py:26
+msgid "Custom"
+msgstr "カスタム"
+
+#: settings/power.py:28
+msgid "Offroad"
+msgstr "オフロード"
+
+#: settings/power.py:28
+msgid "Onroad"
+msgstr "オンロード"
+
+#: settings/power.py:74
+#, python-brace-format
+msgid "Turn the comma off below {} while parked?"
+msgstr "駐車中に{}を下回ったらcommaをオフにしますか？"
+
+#: settings/power.py:169
+#: settings/power.py:138
+#: settings/search.py:183
+msgid "Parked Power"
+msgstr "駐車中の電源"
+
+#: settings/power.py:169
+#: settings/search.py:183
+msgid "Turn the comma off after a long park or a low battery"
+msgstr "長時間の駐車やバッテリー低下でcommaをオフにします"
+
+#: settings/power.py:172
+#: settings/power.py:173
+#: settings/search.py:184
+msgid "Maximum Parked Time"
+msgstr "最大駐車時間"
+
+#: settings/power.py:172
+#: settings/search.py:184
+msgid "Then it turns off, sparing the car's battery"
+msgstr "その後オフになり、車のバッテリーを守ります"
+
+#: settings/power.py:175
+#: settings/power.py:176
+#: settings/search.py:185
+msgid "Low-Voltage Cutoff"
+msgstr "低電圧カットオフ"
+
+#: settings/power.py:175
+#: settings/search.py:185
+msgid "Turns off sooner if the battery drops this low"
+msgstr "バッテリーがここまで下がると早めにオフになります"
+
+#: settings/power.py:184
+#: settings/search.py:188
+msgid "Drive State"
+msgstr "走行状態"
+
+#: settings/power.py:184
+#: settings/search.py:188
+msgid "Auto follows the car; force offroad or onroad for testing"
+msgstr "自動は車に従います。テスト用にオフロードかオンロードを強制できます"
+
+#: settings/power.py:71
+msgid "Go back to the stock parked limits?"
+msgstr "標準の駐車制限に戻しますか？"
+
+#: settings/power.py:73
+#, python-brace-format
+msgid "Turn the comma off after {} parked? Other protections can turn it off sooner."
+msgstr "駐車して{}後にcommaをオフにしますか？ほかの保護機能でより早くオフになることがあります。"
+
+#: settings/power.py:180
+#: settings/search.py:186
+msgid "Aggressive Cooling"
+msgstr "強力冷却"
+
+#: settings/power.py:180
+#: settings/search.py:186
+msgid "Fan runs sooner and harder: 10 to 16 °C cooler, more noise"
+msgstr "ファンが早く強く回ります。10〜16 °C低く、音は大きくなります"
+
+#: settings/power.py:188
+msgid "The car's battery while parked, cooling, and drive state"
+msgstr "駐車中の車のバッテリー、冷却、走行状態"
+
+#: settings/power.py:189
+msgid "New parked limits are confirmed before they save."
+msgstr "新しい駐車制限は保存前に確認します。"
+
+#: settings/power.py:70
+#, python-brace-format
+msgid "Turn the comma off after {} parked, or below {}? Other protections can turn it off sooner."
+msgstr "駐車して{}後、または{}を下回ったらcommaをオフにしますか？ほかの保護機能でより早くオフになることがあります。"
+
+#: settings/power.py:167
+#: settings/power.py:167
+msgid "Force Offroad"
+msgstr "オフロードを強制"
+
+#: settings/power.py:167
+msgid "Switch to Offroad and stop driving services?"
+msgstr "オフロードに切り替えて運転サービスを停止しますか？"
+
+#: settings/ram.py:51
+#, python-brace-format
+msgid "{} · {}%"
+msgstr "{} · {}%"
+
+#: settings/ram.py:32
+#: settings/storage.py:105
+#, python-brace-format
+msgid "{} MB"
+msgstr "{} MB"
+
+#: settings/ram.py:40
+#, python-brace-format
+msgid "Today {}"
+msgstr "今日 {}"
+
+#: settings/ram.py:42
+#, python-brace-format
+msgid "Yesterday {}"
+msgstr "昨日 {}"
+
+#: settings/ram.py:75
+msgid "Other processes and the system"
+msgstr "その他のプロセスとシステム"
+
+#: settings/ram.py:103
+#, python-brace-format
+msgid "Now {}% used"
+msgstr "現在 {}% 使用中"
+
+#: settings/ram.py:112
+msgid "What was using it at each drive's peak, and how much it grew since the drive started."
+msgstr "各走行のピーク時にRAMを使っていたものと、走行開始からの増加量。"
+
+#: settings/ram.py:114
+msgid "The last three drives are kept and added to Report a Problem. A reboot clears RAM."
+msgstr "直近3回の走行を保存し、問題の報告に添付します。再起動するとRAMが解放されます。"
+
+#: settings/ram.py:110
+msgid "No drive has run low on RAM yet."
+msgstr "RAMが不足した走行はまだありません。"
+
+#: settings/report.py:20
+msgid "Acceleration felt harsh or jerky"
+msgstr "加速が急だった、またはぎくしゃくした"
+
+#: settings/report.py:20
+msgid "Braking was too sudden"
+msgstr "ブレーキが急すぎた"
+
+#: settings/report.py:20
+msgid "It disengaged when I didn't expect it"
+msgstr "予期せず解除された"
+
+#: settings/report.py:21
+msgid "It felt slow to respond"
+msgstr "反応が遅く感じた"
+
+#: settings/report.py:21
+msgid "An alert was unclear"
+msgstr "アラートがわかりにくかった"
+
+#: settings/report.py:21
+msgid "My steering wheel buttons aren't working"
+msgstr "ハンドルのボタンが効かない"
+
+#: settings/report.py:21
+msgid "Something else"
+msgstr "その他"
+
+#: settings/report.py:97
+msgid "Sent. Thank you!"
+msgstr "送信しました。ありがとうございます！"
+
+#: settings/report.py:97
+msgid "Send report"
+msgstr "レポートを送信"
+
+#: settings/report.py:105
+msgid "Details (optional)"
+msgstr "詳細（任意）"
+
+#: settings/report.py:105
+msgid "Where and when it happened"
+msgstr "いつどこで起きたか"
+
+#: settings/report.py:107
+msgid "Discord name (optional)"
+msgstr "Discord の名前（任意）"
+
+#: settings/report.py:107
+msgid "So we can follow up"
+msgstr "こちらから連絡するため"
+
+#: settings/report.py:121
+msgid "The report could not be sent. Try again."
+msgstr "レポートを送信できませんでした。もう一度お試しください。"
+
+#: settings/report.py:101
+msgid "What happened?"
+msgstr "何が起きましたか？"
+
+#: settings/report.py:106
+msgid "Details"
+msgstr "詳細"
+
+#: settings/report.py:108
+msgid "Discord name"
+msgstr "Discord の名前"
+
+#: settings/search.py:25
+#: settings/window.py:31
+msgid "Connections"
+msgstr "接続"
+
+#: settings/search.py:30
+#: settings/search.py:149
+#: settings/tuner.py:239
+msgid "Steering"
+msgstr "ステアリング"
+
+#: settings/search.py:30
+#: settings/search.py:153
+#: settings/tuner.py:245
+msgid "Gas & Brake"
+msgstr "アクセルとブレーキ"
+
+#: settings/search.py:30
+#: settings/search.py:155
+#: settings/tuner.py:309
+msgid "Following & Stops"
+msgstr "追従と停止"
+
+#: settings/search.py:30
+#: settings/search.py:157
+#: settings/tuner.py:333
+msgid "Bundle Overrides"
+msgstr "バンドルの個別設定"
+
+#: settings/search.py:81
+#: settings/speed_steering.py:293
+msgid "Driving style, speed limits, lane changes and steering"
+msgstr "運転スタイル、制限速度、車線変更、ステアリング"
+
+#: settings/search.py:82
+#: settings/speed_steering.py:254
+msgid "Driving Style"
+msgstr "運転スタイル"
+
+#: settings/search.py:82
+#: settings/speed_steering.py:255
+msgid "Sets following gap, acceleration and braking together"
+msgstr "車間・加速・ブレーキをまとめて設定します"
+
+#: settings/search.py:83
+#: settings/speed_steering.py:278
+msgid "Speed Limits"
+msgstr "制限速度"
+
+#: settings/search.py:83
+#: settings/speed_steering.py:278
+msgid "Match sets cruise to the posted limit"
+msgstr "「合わせる」でクルーズを標識の制限速度にします"
+
+#: settings/search.py:84
+#: settings/speed_steering.py:272
+msgid "Limit sources"
+msgstr "制限速度の情報源"
+
+#: settings/search.py:84
+#: settings/speed_steering.py:272
+msgid "Where limits come from, in order"
+msgstr "制限速度をどこから得るか、順番に"
+
+#: settings/search.py:85
+#: settings/speed_steering.py:257
+msgid "Offset"
+msgstr "オフセット"
+
+#: settings/search.py:85
+#: settings/speed_steering.py:257
+msgid "Added to every matched limit"
+msgstr "合わせた制限速度に毎回加算します"
+
+#: settings/search.py:86
+#: settings/speed_steering.py:260
+msgid "Higher limits"
+msgstr "制限速度が上がるとき"
+
+#: settings/search.py:86
+#: settings/speed_steering.py:260
+msgid "When a posted limit goes up"
+msgstr "標識の制限速度が上がったとき"
+
+#: settings/search.py:87
+#: settings/speed_steering.py:263
+msgid "Lower limits"
+msgstr "制限速度が下がるとき"
+
+#: settings/search.py:87
+#: settings/speed_steering.py:263
+msgid "When a posted limit goes down"
+msgstr "標識の制限速度が下がったとき"
+
+#: settings/search.py:88
+#: settings/speed_steering.py:266
+msgid "MAX follows limits"
+msgstr "MAX を制限速度に合わせる"
+
+#: settings/search.py:88
+#: settings/speed_steering.py:266
+msgid "Each new limit sets MAX, so it slows promptly for lower ones"
+msgstr "新しい制限速度ごとに MAX を設定し、低い制限ではすぐ減速します"
+
+#: settings/search.py:90
+#: settings/speed_steering.py:285
+msgid "Lane Changes"
+msgstr "車線変更"
+
+#: settings/search.py:90
+msgid "Nudge or Auto"
+msgstr "軽い操作または自動"
+
+#: settings/search.py:91
+#: settings/speed_steering.py:287
+msgid "Smart Slowdowns"
+msgstr "スマート減速"
+
+#: settings/search.py:91
+#: settings/speed_steering.py:287
+msgid "Slows for curves, stop lights and stopped traffic on its own"
+msgstr "カーブ、信号、停止車両で自動的に減速します"
+
+#: settings/search.py:92
+#: settings/speed_steering.py:289
+msgid "Always-On Steering"
+msgstr "常時ステアリング"
+
+#: settings/search.py:92
+msgid "Keeps steering with cruise off"
+msgstr "クルーズがオフでもステアリングを続けます"
+
+#: settings/search.py:93
+#: settings/speed_steering.py:316
+msgid "Rain, snow and storms ahead, from local weather"
+msgstr "現地の天気から、この先の雨、雪、嵐"
+
+#: settings/search.py:94
+#: settings/speed_steering.py:314
+msgid "Warns before rain, snow or storms start, and says when they should stop"
+msgstr "雨・雪・嵐が始まる前に知らせ、やむ見込みの時刻も伝えます"
+
+#: settings/search.py:98
+msgid "Routes only from downloaded maps, never online"
+msgstr "ルートはダウンロード済みの地図のみ。オンラインは使いません"
+
+#: settings/search.py:99
+msgid "Online or downloaded maps first, with a fallback"
+msgstr "オンラインかダウンロード済みの地図を優先し、代替あり"
+
+#: settings/search.py:103
+msgid "Mapbox, or Google for live traffic"
+msgstr "Mapbox、またはリアルタイム渋滞の Google"
+
+#: settings/search.py:104
+msgid "Tolls, highways or ferries when planning routes"
+msgstr "ルート作成時の有料道路、高速道路、フェリー"
+
+#: settings/search.py:105
+msgid "Where the car's position comes from: the comma, the car or your phone"
+msgstr "車の位置情報の取得元：comma、車、スマホ"
+
+#: settings/search.py:106
+msgid "The Mapbox and Google keys for search and routes"
+msgstr "検索とルート用の Mapbox と Google のキー"
+
+#: settings/search.py:108
+msgid "Text size, the driving screen, the path and the turn signal"
+msgstr "文字の大きさ、運転画面、走行ライン、ウインカー"
+
+#: settings/search.py:123
+msgid "Volume and the optional chimes"
+msgstr "音量と任意のチャイム"
+
+#: settings/search.py:124
+msgid "One volume for everything, or each group on its own"
+msgstr "すべて同じ音量、またはグループごとに設定"
+
+#: settings/search.py:130
+msgid "The model that drives, and downloading others"
+msgstr "運転するモデルと、他のモデルのダウンロード"
+
+#: settings/search.py:131
+msgid "StarPilot's default driving model"
+msgstr "StarPilot の既定の運転モデル"
+
+#: settings/search.py:132
+msgid "Your car, its steering wheel buttons and car-specific options"
+msgstr "車、ハンドルのボタン、車種別のオプション"
+
+#: settings/search.py:133
+#: settings/vehicle.py:265
+msgid "Steering Wheel Buttons"
+msgstr "ハンドルのボタン"
+
+#: settings/search.py:133
+msgid "What the car's own buttons do while driving"
+msgstr "運転中に車のボタンが何をするか"
+
+#: settings/search.py:134
+#: settings/vehicle.py:247
+msgid "Auto-Lock Doors"
+msgstr "自動ドアロック"
+
+#: settings/search.py:134
+#: settings/vehicle.py:247
+msgid "Locks when you shift out of park"
+msgstr "P レンジから出すとロックします"
+
+#: settings/search.py:135
+#: settings/vehicle.py:249
+msgid "Auto-Unlock Doors"
+msgstr "ドアの自動解錠"
+
+#: settings/search.py:135
+#: settings/vehicle.py:249
+msgid "Unlocks when you shift into park"
+msgstr "P レンジに入れるとロックを解除します"
+
+#: settings/search.py:136
+#: settings/vehicle.py:264
+#: settings/vehicle.py:316
+msgid "More for your car"
+msgstr "あなたの車向けの機能"
+
+#: settings/search.py:136
+#: settings/vehicle.py:264
+msgid "Features specific to your make and model"
+msgstr "メーカーと車種に固有の機能"
+
+#: settings/search.py:137
+msgid "openpilot's core switches and driver monitoring"
+msgstr "openpilot の基本スイッチとドライバーモニタリング"
+
+#: settings/search.py:138
+msgid "Adaptive cruise and lane keeping"
+msgstr "アダプティブクルーズと車線維持"
+
+#: settings/search.py:139
+#: settings/speed_steering.py:403
+msgid "Disengage on Gas Pedal"
+msgstr "アクセルで解除"
+
+#: settings/search.py:139
+#: settings/speed_steering.py:403
+msgid "Pressing the accelerator turns openpilot off"
+msgstr "アクセルを踏むと openpilot がオフになります"
+
+#: settings/search.py:140
+#: settings/speed_steering.py:404
+msgid "Lane Departure Warnings"
+msgstr "車線逸脱警報"
+
+#: settings/search.py:140
+msgid "Alerts when you drift over a lane line without signaling"
+msgstr "ウインカーなしで車線を越えると警告します"
+
+#: settings/search.py:141
+#: settings/speed_steering.py:405
+msgid "Safe Mode"
+msgstr "セーフモード"
+
+#: settings/search.py:141
+msgid "Stock tuning, the default model and Relaxed"
+msgstr "純正のチューニング、デフォルトのモデル、ゆったり"
+
+#: settings/search.py:142
+#: settings/speed_steering.py:413
+msgid "Always-On Driver Monitoring"
+msgstr "常時ドライバーモニタリング"
+
+#: settings/search.py:142
+#: settings/speed_steering.py:413
+msgid "Watches for distraction even when openpilot is off"
+msgstr "openpilot がオフでもわき見を監視します"
+
+#: settings/search.py:143
+msgid "Check that it can see your face"
+msgstr "顔が見えているか確認します"
+
+#: settings/search.py:145
+#: settings/speed_steering.py:417
+msgid "Sentry Mode"
+msgstr "センチネルモード"
+
+#: settings/search.py:145
+#: settings/speed_steering.py:417
+msgid "Pictures in Galaxy if the parked car is bumped"
+msgstr "駐車中の車に衝撃があると Galaxy に写真"
+
+#: settings/search.py:146
+#: settings/speed_steering.py:419
+msgid "Sensitivity"
+msgstr "感度"
+
+#: settings/search.py:146
+#: settings/speed_steering.py:419
+msgid "High notices smaller bumps"
+msgstr "高にすると小さな衝撃も検知します"
+
+#: settings/search.py:147
+msgid "Fine-tuning screens for steering, gas, brake and following"
+msgstr "ステアリング、アクセル、ブレーキ、追従の微調整画面"
+
+#: settings/search.py:149
+msgid "Lane centering and your car's steering tune"
+msgstr "車線中央維持と車のステアリング調整"
+
+#: settings/search.py:151
+#: settings/tuner.py:51
+msgid "Lane Centering"
+msgstr "車線センタリング"
+
+#: settings/search.py:151
+#: settings/tuner.py:51
+msgid "Steers toward the middle of the lane, not just the model's path"
+msgstr "モデルの経路だけでなく、車線の中央に向けて操舵します"
+
+#: settings/search.py:153
+msgid "Acceleration and braking profiles, stops and takeoffs"
+msgstr "加速と減速のプロファイル、停止と発進"
+
+#: settings/search.py:155
+msgid "Following gaps and how the car stops"
+msgstr "車間距離と停止のしかた"
+
+#: settings/search.py:156
+msgid "Following Gaps"
+msgstr "車間距離"
+
+#: settings/search.py:156
+msgid "Relaxed, Standard, Sport and Traffic"
+msgstr "リラックス、標準、スポーツ、渋滞"
+
+#: settings/search.py:157
+msgid "Each item Developer View and Lead Insights set, on its own"
+msgstr "Developer ViewとLead Insightsが設定する各項目を個別に"
+
+#: settings/search.py:165
+msgid "Pairing, remote access, calibration, restart and power"
+msgstr "ペアリング、リモートアクセス、キャリブレーション、再起動、電源"
+
+#: settings/search.py:166
+msgid "comma connect: see drives and change settings on your phone"
+msgstr "comma connect：スマホでドライブの確認や設定変更"
+
+#: settings/search.py:167
+msgid "Galaxy: reach this device from a web browser"
+msgstr "Galaxy：ブラウザからこのデバイスにアクセス"
+
+#: settings/search.py:168
+msgid "How the device is mounted"
+msgstr "デバイスの取り付け状態"
+
+#: settings/search.py:170
+msgid "Regulatory information"
+msgstr "規制情報"
+
+#: settings/search.py:171
+msgid "This device's IDs"
+msgstr "このデバイスの ID"
+
+#: settings/search.py:172
+msgid "The cellular modem's ID"
+msgstr "モバイルモデムの ID"
+
+#: settings/search.py:173
+msgid "Restart the device"
+msgstr "デバイスを再起動"
+
+#: settings/search.py:174
+msgid "Turn the device off until the car starts"
+msgstr "車が始動するまでデバイスをオフにします"
+
+#: settings/search.py:175
+msgid "Units, language, brightness and standby"
+msgstr "単位、言語、明るさ、スタンバイ"
+
+#: settings/search.py:178
+msgid "Menus and alerts"
+msgstr "メニューとアラート"
+
+#: settings/search.py:181
+msgid "Parked limits for the car's battery, cooling and drive state"
+msgstr "車のバッテリー、冷却、走行状態の駐車制限"
+
+#: settings/search.py:190
+msgid "Snapshots of your settings"
+msgstr "設定のスナップショット"
+
+#: settings/search.py:191
+msgid "What's using space, and recording and uploads"
+msgstr "容量の使用状況、録画とアップロード"
+
+#: settings/search.py:192
+#: settings/storage.py:176
+msgid "Recorded Drives"
+msgstr "記録したドライブ"
+
+#: settings/search.py:192
+#: settings/storage.py:176
+msgid "Oldest drives are removed when space runs low"
+msgstr "空き容量が少なくなると古いドライブから削除されます"
+
+#: settings/search.py:193
+msgid "Delete downloaded map data"
+msgstr "ダウンロードした地図データを削除"
+
+#: settings/search.py:194
+#: settings/storage.py:178
+msgid "Unused Models"
+msgstr "未使用のモデル"
+
+#: settings/search.py:194
+msgid "Downloaded models that aren't in use"
+msgstr "使っていないダウンロード済みモデル"
+
+#: settings/search.py:195
+#: settings/storage.py:180
+msgid "Record Driver Camera"
+msgstr "ドライバーカメラを録画"
+
+#: settings/search.py:195
+msgid "Saved and uploaded with your drives"
+msgstr "ドライブと一緒に保存・アップロード"
+
+#: settings/search.py:196
+#: settings/storage.py:181
+msgid "Record Microphone"
+msgstr "マイクを録音"
+
+#: settings/search.py:196
+msgid "Cabin audio in your drive recordings"
+msgstr "ドライブの録画に車内の音声"
+
+#: settings/search.py:197
+#: settings/storage.py:182
+msgid "Drive logs and video for debugging"
+msgstr "デバッグ用のドライブログと動画"
+
+#: settings/search.py:198
+#: settings/storage.py:116
+msgid "Uploads on Cellular"
+msgstr "モバイル通信でのアップロード"
+
+#: settings/search.py:198
+#: settings/storage.py:116
+msgid "Full logs and video on cellular or a metered hotspot. Uses mobile data."
+msgstr "完全なログと動画をモバイル通信や従量制のホットスポットで送ります。モバイルデータを使います。"
+
+#: settings/search.py:200
+msgid "Upload more drives to train openpilot's driving models"
+msgstr "openpilotの運転モデルを学習させるため、より多くの走行をアップロード"
+
+#: settings/search.py:202
+msgid "What was using RAM on drives that ran low"
+msgstr "RAMが不足した走行でRAMを使っていたもの"
+
+#: settings/search.py:203
+msgid "Send what happened to the developers"
+msgstr "起きたことを開発者に送ります"
+
+#: settings/search.py:204
+msgid "ADB, SSH and debug modes"
+msgstr "ADB、SSH、デバッグモード"
+
+#: settings/search.py:205
+msgid "Connect over USB or the network"
+msgstr "USB またはネットワークで接続"
+
+#: settings/search.py:206
+msgid "Remote shell access"
+msgstr "リモートシェルアクセス"
+
+#: settings/search.py:207
+msgid "Adds every public key in a GitHub account"
+msgstr "GitHub アカウントの公開キーをすべて追加"
+
+#: settings/search.py:208
+msgid "Drive openpilot's controls from a joystick"
+msgstr "ジョイスティックで openpilot を操作"
+
+#: settings/search.py:209
+msgid "Turns off the car's emergency braking"
+msgstr "車の緊急ブレーキをオフにします"
+
+#: settings/search.py:212
+msgid "Networks nearby, and joining one"
+msgstr "近くのネットワークと接続"
+
+#: settings/search.py:213
+msgid "IP Address"
+msgstr "IP アドレス"
+
+#: settings/search.py:213
+msgid "This device's local address, beside the connected network"
+msgstr "接続中のネットワークの横に、このデバイスのローカルアドレス"
+
+#: settings/search.py:214
+msgid "Enter its name and password"
+msgstr "名前とパスワードを入力"
+
+#. English fallback pending cellular-status translation.
+#: settings/search.py:215
+msgid "Connection status, hotspot, data use, roaming and APN"
+msgstr "接続状態、テザリング、データ使用量、ローミング、APN"
+
+#: settings/search.py:217
+msgid "The name phones see when joining this device"
+msgstr "スマートフォンをこのデバイスに接続するときに表示される名前"
+
+#. English fallback pending cellular-status translation.
+#: settings/search.py:220
+msgid "Roaming, APN and the cellular IP address"
+msgstr "ローミング、APN、モバイル通信の IP アドレス"
+
+#. English fallback pending cellular-status translation.
+#: settings/search.py:221
+msgid "The modem's mobile data address"
+msgstr "モデムのモバイルデータのアドレス"
+
+#: settings/search.py:222
+msgid "A wheel remote's buttons and what they do"
+msgstr "ハンドル用リモコンのボタンとその動作"
+
+#: settings/search.py:223
+msgid "Pair and connect phones, speakers and remotes"
+msgstr "スマホ、スピーカー、リモコンのペアリングと接続"
+
+#: settings/search.py:229
+msgid "Download speed, upload speed and ping of this device's connection"
+msgstr "このデバイスの接続のダウンロード速度、アップロード速度、Ping"
+
+#: settings/search.py:232
+msgid "Updates and the release notes"
+msgstr "アップデートとリリースノート"
+
+#: settings/search.py:233
+#: settings/software.py:205
+msgid "Automatic Updates"
+msgstr "自動アップデート"
+
+#: settings/search.py:233
+msgid "Download while parked, install when you turn off the car"
+msgstr "駐車中にダウンロードし、車の電源を切るとインストール"
+
+#: settings/search.py:234
+#: settings/software.py:202
+msgid "Release Channel"
+msgstr "リリースチャンネル"
+
+#: settings/search.py:234
+msgid "The branch to download updates from"
+msgstr "アップデートをダウンロードするブランチ"
+
+#: settings/search.py:235
+#: settings/software.py:211
+msgid "Reset Settings"
+msgstr "設定をリセット"
+
+#: settings/search.py:235
+msgid "Back to the Essentials defaults"
+msgstr "Essentials のデフォルトに戻す"
+
+#: settings/search.py:236
+#: settings/software.py:183
+#: settings/software.py:215
+msgid "Uninstall"
+msgstr "アンインストール"
+
+#: settings/search.py:236
+msgid "Remove this software from the device"
+msgstr "このソフトウェアをデバイスから削除"
+
+#: settings/search.py:413
+#: settings/search.py:404
+msgid "Search settings"
+msgstr "設定を検索"
+
+#: settings/search.py:302
+msgid "Say a setting, like speed limit. Tap the mic when you're done."
+msgstr "「制限速度」などの設定名を話してください。終わったらマイクをタップします。"
+
+#: settings/search.py:384
+#: settings/search.py:343
+#, python-brace-format
+msgid "No settings match “{}”"
+msgstr "「{}」に一致する設定はありません"
+
+#: settings/search.py:385
+msgid "Type a setting's name or what it does, like brightness or lane changes"
+msgstr "設定の名前か機能を入力してください（例：明るさ、車線変更）"
+
+#: settings/software.py:28
+msgid "Updater unavailable"
+msgstr "アップデーターを利用できません"
+
+#: settings/software.py:28
+msgid "Park to update"
+msgstr "更新は駐車中に"
+
+#: settings/software.py:28
+msgid "Updates are disabled"
+msgstr "更新は無効です"
+
+#: settings/software.py:29
+msgid "Reading software status"
+msgstr "ソフトウェアの状態を読み込み中"
+
+#: settings/software.py:29
+msgid "Checking for an update"
+msgstr "アップデートを確認中"
+
+#: settings/software.py:30
+msgid "Downloading the update"
+msgstr "アップデートをダウンロード中"
+
+#: settings/software.py:30
+msgid "Getting the update ready"
+msgstr "アップデートを準備中"
+
+#: settings/software.py:31
+msgid "Restart pending"
+msgstr "再起動待ち"
+
+#: settings/software.py:105
+msgid "You have the latest version"
+msgstr "最新バージョンです"
+
+#: settings/software.py:205
+msgid "Download and install while parked"
+msgstr "駐車中にダウンロードしてインストール"
+
+#: settings/software.py:92
+msgid "Software change could not be saved"
+msgstr "ソフトウェアの変更を保存できませんでした"
+
+#: settings/software.py:98
+#, python-brace-format
+msgid "{} is ready to install"
+msgstr "{}をインストールできます"
+
+#: settings/software.py:100
+msgid "Couldn't check for updates. Check the connection and try again."
+msgstr "アップデートを確認できませんでした。接続を確認してもう一度お試しください。"
+
+#: settings/software.py:102
+msgid "A new version is available to download"
+msgstr "新しいバージョンをダウンロードできます"
+
+#: settings/software.py:104
+msgid "Software actions are available while parked"
+msgstr "ソフトウェアの操作は駐車中に行えます"
+
+#: settings/software.py:108
+msgid "Working…"
+msgstr "処理中…"
+
+#: settings/software.py:108
+msgid "Try again"
+msgstr "もう一度試す"
+
+#: settings/software.py:109
+msgid "Check now"
+msgstr "今すぐ確認"
+
+#: settings/software.py:167
+#, python-brace-format
+msgid "What's new in {}"
+msgstr "{} の新機能"
+
+#: settings/software.py:183
+msgid "Uninstall openpilot?"
+msgstr "openpilot をアンインストールしますか？"
+
+#: settings/software.py:183
+msgid "The device removes openpilot and starts its setup again."
+msgstr "デバイスから openpilot を削除し、セットアップをやり直します。"
+
+#: settings/software.py:209
+msgid "Reset settings?"
+msgstr "設定をリセットしますか？"
+
+#: settings/software.py:209
+msgid "Every setting goes back to the Essentials default. Your backups are kept."
+msgstr "すべての設定が Essentials のデフォルトに戻ります。バックアップは残ります。"
+
+#: settings/software.py:64
+msgid "Unknown version"
+msgstr "不明なバージョン"
+
+#: settings/software.py:95
+#, python-brace-format
+msgid "{}% downloaded"
+msgstr "{}% ダウンロード済み"
+
+#: settings/software.py:96
+#: settings/software.py:85
+msgid "Updating"
+msgstr "更新中"
+
+#: settings/software.py:139
+#: settings/software.py:139
+#: settings/software.py:139
+msgid "Stable"
+msgstr "安定版"
+
+#: settings/software.py:202
+msgid "Choose another branch"
+msgstr "別のブランチを選ぶ"
+
+#: settings/software.py:202
+msgid "Other branches are in Tuner Mode"
+msgstr "他のブランチはチューナーモードにあります"
+
+#: settings/software.py:211
+msgid "Back to the Essentials defaults. Backups are kept."
+msgstr "Essentials のデフォルトに戻します。バックアップは残ります。"
+
+#: settings/software.py:212
+msgid "Park to reset settings"
+msgstr "設定のリセットは駐車中に"
+
+#: settings/software.py:85
+msgid "Ready to install"
+msgstr "インストールの準備完了"
+
+#: settings/software.py:85
+msgid "Check failed"
+msgstr "確認に失敗"
+
+#: settings/software.py:86
+msgid "Update available"
+msgstr "アップデートあり"
+
+#: settings/software.py:98
+#: software.py:78
+msgid "A new version"
+msgstr "新しいバージョン"
+
+#: settings/software.py:139
+msgid "Beta"
+msgstr "ベータ"
+
+#: settings/software.py:194
+#, python-brace-format
+msgid "Version {}"
+msgstr "バージョン {}"
+
+#: settings/software.py:198
+msgid "What's new"
+msgstr "新機能"
+
+#: settings/speed_steering.py:29
+#: setup.py:48
+msgid "Show"
+msgstr "表示"
+
+#: settings/speed_steering.py:30
+msgid "Update automatically"
+msgstr "自動で更新"
+
+#: settings/speed_steering.py:30
+msgid "Tap to confirm"
+msgstr "タップで確認"
+
+#: settings/speed_steering.py:31
+msgid "Nudge"
+msgstr "軽い操作"
+
+#: settings/speed_steering.py:47
+#: settings/storage.py:25
+#: sidebar.py:159
+msgid "Maps"
+msgstr "地図"
+
+#: settings/speed_steering.py:47
+msgctxt "a speed limit source, after the first in a list"
+msgid "maps"
+msgstr "地図"
+
+#: settings/speed_steering.py:48
+msgctxt "a speed limit source, after the first in a list"
+msgid "camera"
+msgstr "カメラ"
+
+#: settings/speed_steering.py:49
+msgid "Car"
+msgstr "車"
+
+#: settings/speed_steering.py:49
+msgctxt "a speed limit source, after the first in a list"
+msgid "car"
+msgstr "車"
+
+#: settings/speed_steering.py:51
+msgid "First"
+msgstr "1番目"
+
+#: settings/speed_steering.py:51
+msgid "Used whenever it has a limit"
+msgstr "制限速度があれば常に使います"
+
+#: settings/speed_steering.py:51
+msgid "Second"
+msgstr "2番目"
+
+#: settings/speed_steering.py:51
+msgid "When the first has none"
+msgstr "1番目にないとき"
+
+#: settings/speed_steering.py:52
+msgid "Third"
+msgstr "3番目"
+
+#: settings/speed_steering.py:52
+msgid "When neither has one"
+msgstr "どちらにもないとき"
+
+#: settings/speed_steering.py:138
+#, python-brace-format
+msgctxt "speed limit sources in order"
+msgid "{}, {}, then {}"
+msgstr "{}、{}、次に{}"
+
+#: settings/speed_steering.py:248
+msgid "Speed limit sources"
+msgstr "制限速度の情報源"
+
+#: settings/speed_steering.py:323
+msgid "Low"
+msgstr "低"
+
+#: settings/speed_steering.py:323
+msgid "High"
+msgstr "高"
+
+#: settings/speed_steering.py:137
+#, python-brace-format
+msgctxt "speed limit sources in order"
+msgid "{}, then {}"
+msgstr "{}、次に{}"
+
+#: settings/speed_steering.py:199
+msgid "Starts one lane change per signal on its own."
+msgstr "ウインカー1回につき1回、自動で車線変更します。"
+
+#: settings/speed_steering.py:199
+msgid "Changes lanes only when you nudge the wheel."
+msgstr "ハンドルを軽く押したときだけ車線変更します。"
+
+#: settings/speed_steering.py:200
+msgid "Change lane changes?"
+msgstr "車線変更の設定を変えますか？"
+
+#: settings/speed_steering.py:246
+msgid "Maps reads your offline maps. Camera reads signs as you pass them. Car uses its own sign reading."
+msgstr "地図はオフライン地図を読みます。カメラは通過する標識を読みます。車は車自体の標識認識を使います。"
+
+#: settings/speed_steering.py:248
+msgid "When more than one has a limit, the first one wins"
+msgstr "複数に制限速度があるときは、1番目が優先されます"
+
+#: settings/speed_steering.py:289
+msgid "Keeps steering with cruise off."
+msgstr "クルーズがオフでもステアリングを続けます。"
+
+#: settings/speed_steering.py:292
+#, python-brace-format
+msgid "{} settings"
+msgstr "{} 項目"
+
+#: settings/speed_steering.py:309
+msgid "Heads-up on"
+msgstr "事前通知オン"
+
+#: settings/speed_steering.py:317
+msgid "Needs an internet connection. Chips show it ahead and while it lasts."
+msgstr "インターネット接続が必要です。始まる前と続いている間はチップに表示されます。"
+
+#: settings/speed_steering.py:362
+msgid "Gas pedal disengages"
+msgstr "アクセルで解除"
+
+#: settings/speed_steering.py:362
+msgid "Gas pedal doesn't disengage"
+msgstr "アクセルで解除しない"
+
+#: settings/speed_steering.py:388
+msgid "Driver monitoring always on"
+msgstr "ドライバーモニタリング常時オン"
+
+#: settings/speed_steering.py:388
+msgid "Driver monitoring while engaged"
+msgstr "作動中のみドライバーモニタリング"
+
+#: settings/speed_steering.py:407
+msgid "openpilot's core switches"
+msgstr "openpilot の基本スイッチ"
+
+#: settings/speed_steering.py:422
+msgid "Watches that you're paying attention"
+msgstr "注意を払っているか見守ります"
+
+#: settings/speed_steering.py:254
+msgid "Relaxed while Safe Mode is on"
+msgstr "セーフモード中はゆったり"
+
+#: settings/speed_steering.py:267
+msgid "Your car's cruise sets MAX on this car; the limit still caps the speed"
+msgstr "この車では MAX は車のクルーズが設定します。制限速度は引き続き上限になります"
+
+#: settings/speed_steering.py:285
+#, python-brace-format
+msgid "Auto starts one change per signal, above {} {}"
+msgstr "自動ではウインカー1回につき1回車線変更します（{} {} 以上）"
+
+#: settings/speed_steering.py:401
+msgid "Adaptive cruise and lane keeping. Your attention is required at all times."
+msgstr "アダプティブクルーズと車線維持です。常に注意を払ってください。"
+
+#: settings/speed_steering.py:404
+msgid "Alerts when you drift over a lane line without signaling, above 31 mph (50 km/h)"
+msgstr "時速 50 km（31 mph）以上でウインカーなしに車線を越えると警告します"
+
+#: settings/speed_steering.py:405
+msgid "Uses stock tuning, the default model and Relaxed until turned off."
+msgstr "オフにするまで純正チューニング、デフォルトのモデル、ゆったりを使います。"
+
+#: settings/speed_steering.py:416
+msgid "WHILE PARKED"
+msgstr "駐車中"
+
+#: settings/speed_steering.py:394
+msgid " Restarts openpilot if the car is on."
+msgstr " 車がオンなら openpilot が再起動します。"
+
+#: settings/speed_steering.py:418
+msgid "Turn off the car to change Sentry Mode"
+msgstr "センチネルモードの変更は車を止めてから"
+
+#: settings/storage.py:25
+msgid "Drives"
+msgstr "ドライブ"
+
+#: settings/storage.py:25
+msgid "Models"
+msgstr "モデル"
+
+#: settings/storage.py:159
+msgid "Delete all"
+msgstr "すべて削除"
+
+#: settings/storage.py:69
+#, python-brace-format
+msgid "{} of {}"
+msgstr "{} / {}"
+
+#: settings/storage.py:71
+#, python-brace-format
+msgid "{} of {} used"
+msgstr "{1} 中 {0} 使用"
+
+#: settings/storage.py:137
+msgid "Delete all drives?"
+msgstr "すべてのドライブを削除しますか？"
+
+#: settings/storage.py:137
+msgid "Every recorded drive and its video is removed. This can't be undone."
+msgstr "記録したすべてのドライブと動画が削除されます。元に戻せません。"
+
+#: settings/storage.py:143
+#, python-brace-format
+msgid "{} downloaded model not in use"
+msgid_plural "{} downloaded models not in use"
+msgstr[0] "未使用のダウンロード済みモデル {} 個"
+
+#: settings/storage.py:143
+msgid "Only the models you use are downloaded"
+msgstr "使うモデルだけがダウンロードされています"
+
+#: settings/storage.py:148
+msgid "Remove unused models?"
+msgstr "未使用のモデルを削除しますか？"
+
+#: settings/storage.py:149
+#, python-brace-format
+msgid "{} model you aren't using is removed. You can download it again from the model catalog."
+msgid_plural "{} models you aren't using are removed. You can download them again from the model catalog."
+msgstr[0] "使っていないモデル {} 個を削除します。モデルカタログから再ダウンロードできます。"
+
+#: settings/storage.py:172
+msgid "Always"
+msgstr "常に"
+
+#: settings/storage.py:185
+msgid "High-quality recording, logging and error logs are in Tuner Mode."
+msgstr "高画質録画、ログ、エラーログはチューナーモードにあります。"
+
+#: settings/storage.py:196
+#, python-brace-format
+msgid "Storage operation could not finish. {}"
+msgstr "ストレージ操作を完了できませんでした。{}"
+
+#: settings/storage.py:196
+msgid "Some files could not be removed."
+msgstr "一部のファイルを削除できませんでした。"
+
+#: settings/storage.py:167
+msgid "Delete offline maps?"
+msgstr "オフラインマップを削除しますか？"
+
+#: settings/storage.py:177
+msgid "Speed limits and curves work without a connection"
+msgstr "制限速度とカーブが接続なしで使えます"
+
+#: settings/storage.py:179
+msgid "RECORDING & UPLOADS"
+msgstr "録画とアップロード"
+
+#: settings/storage.py:180
+msgid "Saved and uploaded with your drives. Restarts openpilot if the car is on."
+msgstr "ドライブと一緒に保存・アップロードされます。車がオンなら openpilot が再起動します。"
+
+#: settings/storage.py:181
+msgid "Cabin audio in your drive recordings. Restarts openpilot if the car is on."
+msgstr "ドライブの録画に車内の音声を含めます。車がオンなら openpilot が再起動します。"
+
+#: settings/tuner.py:312
+msgid "Every Tuner Mode change goes back to StarPilot's default. Your other settings stay as they are."
+msgstr "チューナーモードの変更はすべて StarPilot の既定に戻ります。他の設定はそのままです。"
+
+#: settings/tuner.py:32
+msgid "From style"
+msgstr "スタイルから"
+
+#: settings/tuner.py:52
+msgid "Pause on signal"
+msgstr "ウインカー中は一時停止"
+
+#: settings/tuner.py:52
+msgid "Lets the car drift while a blinker is on"
+msgstr "ウインカーを出している間は車が寄るのを許します"
+
+#: settings/tuner.py:53
+msgid "Lane offset"
+msgstr "車線内オフセット"
+
+#: settings/tuner.py:53
+msgid "Holds left or right of center"
+msgstr "中央より左か右に寄せて保ちます"
+
+#: settings/tuner.py:54
+msgid "Model path preference"
+msgstr "モデル経路の優先度"
+
+#: settings/tuner.py:54
+msgid "How much a confident model path can override the lane center"
+msgstr "確かなモデル経路が車線中央をどれだけ上書きできるか"
+
+#: settings/tuner.py:55
+msgid "Lane Centering Strength"
+msgstr "車線センタリングの強さ"
+
+#: settings/tuner.py:55
+msgid "100% is normal; lower centers less, higher more"
+msgstr "100%が標準。下げると弱く、上げると強く中央に寄せます"
+
+#: settings/tuner.py:56
+msgid "Auto Learn"
+msgstr "自動学習"
+
+#: settings/tuner.py:56
+msgid "Adjusts your car's steering tune as you drive"
+msgstr "走行しながら車のステアリング調整を合わせます"
+
+#: settings/tuner.py:63
+msgid "Traffic"
+msgstr "渋滞"
+
+#: settings/tuner.py:169
+#, python-brace-format
+msgid "{} changed"
+msgstr "{} 件変更"
+
+#: settings/tuner.py:326
+msgid "TUNER MODE"
+msgstr "チューナーモード"
+
+#: settings/tuner.py:240
+msgid "StarPilot's defaults suit most cars. An override stays until you reset it."
+msgstr "StarPilot の既定はほとんどの車に合います。変更はリセットするまで保持されます。"
+
+#: settings/tuner.py:246
+msgid "Driving Style sets the acceleration and braking profiles."
+msgstr "運転スタイルで加速と減速のプロファイルが決まります。"
+
+#: settings/tuner.py:291
+msgid "Following gap by style"
+msgstr "スタイル別の車間"
+
+#: settings/tuner.py:324
+msgid "Reset all tuning?"
+msgstr "すべてのチューニングをリセットしますか？"
+
+#: settings/tuner.py:286
+#, python-brace-format
+msgid "{} gap"
+msgstr "{}の車間"
+
+#: settings/tuner.py:286
+msgid "Seconds behind the car ahead in this Driving Style"
+msgstr "この運転スタイルでの前の車との秒数"
+
+#: settings/tuner.py:239
+msgid "StarPilot lists your car's steering values once it's detected."
+msgstr "車が検出されると StarPilot がステアリングの値を表示します。"
+
+#: settings/tuner.py:245
+msgid "Gas and brake tuning needs openpilot's speed control."
+msgstr "アクセルとブレーキの調整には openpilot の速度制御が必要です。"
+
+#: settings/tuner.py:335
+msgid "Reset all tuning"
+msgstr "すべてのチューニングをリセット"
+
+#: settings/tuner.py:190
+#: settings/vehicle.py:285
+msgid "Change"
+msgstr "変更"
+
+#: settings/vehicle.py:87
+msgid "Detected on the first drive"
+msgstr "最初のドライブで検出"
+
+#: settings/vehicle.py:136
+msgid "Car default"
+msgstr "車のデフォルト"
+
+#: settings/vehicle.py:145
+#, python-brace-format
+msgid "{} buttons"
+msgstr "ボタン {} 個"
+
+#: settings/vehicle.py:145
+msgid "Car default buttons"
+msgstr "車のデフォルトのボタン"
+
+#: settings/vehicle.py:265
+msgid "Preset for your car. Tap a button to change what it does."
+msgstr "あなたの車向けのプリセットです。ボタンをタップすると動作を変えられます。"
+
+#: settings/vehicle.py:205
+msgid "MAKE"
+msgstr "メーカー"
+
+#: settings/vehicle.py:205
+msgid "MODEL"
+msgstr "車種"
+
+#: settings/vehicle.py:221
+msgid "Choose your car"
+msgstr "車を選ぶ"
+
+#: settings/vehicle.py:238
+msgid "YOUR CAR"
+msgstr "あなたの車"
+
+#: settings/vehicle.py:289
+#, python-brace-format
+msgid "Turn {} {}?"
+msgstr "{} {}？"
+
+#: settings/vehicle.py:315
+msgid "Nothing extra for this car. Everything it supports is on the Vehicle page."
+msgstr "この車向けの追加機能はありません。対応する機能はすべて車両ページにあります。"
+
+#: settings/vehicle.py:316
+msgid "Options only some makes and models have"
+msgstr "一部のメーカーと車種だけのオプション"
+
+#: settings/vehicle.py:222
+msgid "Only needed if detection picked the wrong car. Choosing turns off automatic detection."
+msgstr "検出された車が違う場合だけ必要です。選ぶと自動検出がオフになります。"
+
+#: settings/vehicle.py:260
+msgid "StarPilot lists your car's buttons once it's detected."
+msgstr "車が検出されると StarPilot がボタンを表示します。"
+
+#: settings/vehicle.py:285
+msgid "This changes how StarPilot drives this car."
+msgstr "StarPilot のこの車の運転のしかたが変わります。"
+
+#: settings/vehicle.py:298
+#, python-brace-format
+msgid "Change {}?"
+msgstr "{}を変更しますか？"
+
+#: settings/vehicle.py:240
+msgid "Chosen manually"
+msgstr "手動で選択"
+
+#: settings/vehicle.py:240
+msgid "Detected automatically"
+msgstr "自動で検出"
+
+#: settings/vehicle.py:289
+msgid "on"
+msgstr "オンにする："
+
+#: settings/vehicle.py:289
+msgid "off"
+msgstr "オフにする："
+
+#: settings/vehicle.py:243
+msgid "Use detection instead"
+msgstr "自動検出を使う"
+
+#: settings/vehicle.py:243
+msgid "Wrong car? Choose it manually"
+msgstr "車が違いますか？手動で選んでください"
+
+#: setup.py:41
+msgid "driving style"
+msgstr "運転スタイル"
+
+#: setup.py:41
+msgid "How should your car drive?"
+msgstr "車にどう走ってほしいですか？"
+
+#: setup.py:46
+msgid "speed limits"
+msgstr "制限速度"
+
+#: setup.py:46
+msgid "What should it do with speed limits?"
+msgstr "制限速度をどう扱いますか？"
+
+#: setup.py:51
+msgid "lane changes"
+msgstr "車線変更"
+
+#: setup.py:51
+msgid "How should lane changes start?"
+msgstr "車線変更をどう始めますか？"
+
+#: setup.py:142
+msgid "You can change all of these later in Settings › Driving."
+msgstr "これらは後で 設定 › 運転 から変更できます。"
+
+#: setup.py:133
+#, python-brace-format
+msgid "STEP {} OF {}"
+msgstr "ステップ {0}/{1}"
+
+#: setup.py:143
+#, python-brace-format
+msgid "Next: {}. You can change all of these later."
+msgstr "次は{}です。これらは後で変更できます。"
+
+#: setup.py:42
+msgid "Longer following gap, gentle starts and early, soft braking."
+msgstr "車間を広めに、発進は穏やかに、ブレーキは早めでやさしく。"
+
+#: setup.py:43
+msgid "Standard · recommended"
+msgstr "標準 · おすすめ"
+
+#: setup.py:43
+msgid "Keeps pace with traffic. A good fit for most drivers and roads."
+msgstr "流れに合わせて走ります。ほとんどのドライバーと道路に合います。"
+
+#: setup.py:44
+msgid "Shorter gap, quicker acceleration and later braking."
+msgstr "車間を短めに、加速は速く、ブレーキは遅めに。"
+
+#: setup.py:47
+msgid "Speed limits aren't shown or used."
+msgstr "制限速度は表示も使用もしません。"
+
+#: setup.py:48
+msgid "Shows the limit next to your speed. You set the speed."
+msgstr "速度の横に制限速度を表示します。速度は自分で設定します。"
+
+#: setup.py:49
+msgid "Match · recommended"
+msgstr "合わせる · おすすめ"
+
+#: setup.py:49
+msgid "Sets cruise to the limit plus 3. Asks before speeding up."
+msgstr "クルーズを制限速度 +3 に設定します。加速する前に確認します。"
+
+#: setup.py:52
+msgid "Nudge · recommended"
+msgstr "軽い操作 · おすすめ"
+
+#: setup.py:52
+msgid "Signal, then nudge the wheel toward the lane."
+msgstr "ウインカーを出し、ハンドルを車線の方へ軽く切ります。"
+
+#: setup.py:53
+msgid "Signal and the car changes lanes when it's clear."
+msgstr "ウインカーを出すと、空いたときに車が車線変更します。"
+
+#: setup.py:121
+msgid "Use defaults"
+msgstr "デフォルトを使う"
+
+#: setup.py:122
+msgid "Back"
+msgstr "戻る"
+
+#: setup.py:124
+msgid "Start driving"
+msgstr "運転を始める"
+
+#: setup.py:143
+msgid ", then "
+msgstr "、次に"
+
+#: sidebar.py:125
+msgid "comma connect"
+msgstr "comma connect"
+
+#: sidebar.py:131
+#: sidebar.py:130
+msgid "Network"
+msgstr "ネットワーク"
+
+#: sidebar.py:180
+msgid "Checking"
+msgstr "確認中"
+
+#: sidebar.py:209
+#: sidebar.py:211
+msgid "Jetlink"
+msgstr "Jetlink"
+
+#: sidebar.py:211
+msgid "Plugged in"
+msgstr "ケーブル接続"
+
+#: sidebar.py:75
+msgid "Settings"
+msgstr "設定"
+
+#: sidebar.py:77
+msgid "Save a clip"
+msgstr "クリップを保存"
+
+#: sidebar.py:79
+msgid "Recording audio"
+msgstr "音声を録音中"
+
+#: sidebar.py:265
+msgid "Good"
+msgstr "良好"
+
+#: sidebar.py:265
+msgid "Warm"
+msgstr "やや高温"
+
+#: sidebar.py:265
+msgid "Hot"
+msgstr "高温"
+
+#: software.py:60
+msgid "No release notes for this version."
+msgstr "このバージョンのリリースノートはありません。"
+
+#: voice.py:37
+msgid "Didn't catch that. Tap the mic to try again."
+msgstr "聞き取れませんでした。マイクをタップしてもう一度お試しください。"
+
+#: voice.py:38
+msgid "The microphone isn't available right now."
+msgstr "今はマイクを使えません。"
+
+#: voice.py:39
+msgid "Voice typing can't hear the microphone while driving right now. Try again parked."
+msgstr "運転中は今、音声入力がマイクを使えません。駐車中にもう一度お試しください。"
+
+#: voice.py:40
+msgid "Couldn't download the speech model. Check the connection and try again."
+msgstr "音声モデルをダウンロードできませんでした。接続を確認してもう一度お試しください。"
+
+#: voice.py:41
+msgid "Voice typing didn't work this time. Try again or type it."
+msgstr "今回は音声入力がうまくいきませんでした。もう一度試すか、入力してください。"
+
+#: voice.py:200
+msgid "Type instead"
+msgstr "キーボードで入力"
+
+#: voice.py:214
+msgid "Listening"
+msgstr "聞いています"
+
+#: voice.py:209
+msgid "Getting voice typing ready"
+msgstr "音声入力を準備中"
+
+#: voice.py:209
+msgid "One-time setup for the speech model and voice engine. Everything stays on this device."
+msgstr "音声モデルと音声エンジンの初回セットアップです。すべてこのデバイス内で処理されます。"
+
+#: voice.py:211
+msgid "Writing it down"
+msgstr "文字にしています"
+
+#: voice.py:211
+msgid "This takes a few seconds. You can edit the words after."
+msgstr "数秒かかります。あとで文字を編集できます。"
+
+#: voice.py:213
+msgid "Voice typing"
+msgstr "音声入力"
+
+#: selfdrive/ui/layouts/settings/software.py:23
+msgid "checking..."
+msgstr "確認中..."
+
+#: selfdrive/ui/layouts/settings/software.py:24
+msgid "downloading..."
+msgstr "ダウンロード中..."
+
+#: selfdrive/ui/layouts/settings/software.py:25
+msgid "finalizing update..."
+msgstr "アップデートを仕上げ中..."
+
+#: selfdrive/ui/layouts/settings/software.py:31
+msgid "never"
+msgstr "なし"
+
+#: selfdrive/ui/layouts/settings/software.py:42
+msgid "now"
+msgstr "今"
+
+#: selfdrive/ui/layouts/settings/software.py:108
+msgid "Restore the previous installed version and restart? Automatic downloads will be disabled."
+msgstr "以前にインストールしたバージョンに戻して再起動しますか？自動ダウンロードは無効になります。"
+
+#: selfdrive/ui/layouts/settings/software.py:109
+msgid "Download and install the selected branch, then restart?"
+msgstr "選んだブランチをダウンロードしてインストールし、再起動しますか？"
+
+#: selfdrive/ui/layouts/settings/software.py:210
+#: selfdrive/ui/layouts/settings/software.py:71
+#: selfdrive/ui/layouts/settings/software.py:166
+msgid "CHECK"
+msgstr "確認"
+
+#: selfdrive/ui/layouts/settings/software.py:228
+msgid "Are you sure you want to uninstall?"
+msgstr "本当にアンインストールしますか？"
+
+#: selfdrive/ui/layouts/settings/software.py:287
+msgid "Select a branch"
+msgstr "ブランチを選択"
+
+#: selfdrive/ui/layouts/settings/software.py:45
+#, python-brace-format, drawn
+msgid "{} minute ago"
+msgid_plural "{} minutes ago"
+msgstr[0] "{} 分前"
+
+#: selfdrive/ui/layouts/settings/software.py:48
+#, python-brace-format, drawn
+msgid "{} hour ago"
+msgid_plural "{} hours ago"
+msgstr[0] "{} 時間前"
+
+#: selfdrive/ui/layouts/settings/software.py:51
+#, python-brace-format, drawn
+msgid "{} day ago"
+msgid_plural "{} days ago"
+msgstr[0] "{} 日前"
+
+#: selfdrive/ui/layouts/settings/software.py:59
+msgid "Updates are only downloaded while the car is off."
+msgstr "アップデートは車両の電源が切れている間のみダウンロードされます。"
+
+#: selfdrive/ui/layouts/settings/software.py:60
+msgid "Current Version"
+msgstr "現在のバージョン"
+
+#: selfdrive/ui/layouts/settings/software.py:62
+msgid "Automatically Download Updates"
+msgstr "更新を自動でダウンロード"
+
+#: selfdrive/ui/layouts/settings/software.py:63
+msgid "Automatically download updates while offroad. Manual checks and downloads remain available."
+msgstr "車の停止中に更新を自動でダウンロードします。手動の確認とダウンロードも使えます。"
+
+#: selfdrive/ui/layouts/settings/software.py:69
+msgid "Fast Update"
+msgstr "高速アップデート"
+
+#: selfdrive/ui/layouts/settings/software.py:69
+#: selfdrive/ui/layouts/settings/software.py:110
+msgid "UPDATE"
+msgstr "更新"
+
+#: selfdrive/ui/layouts/settings/software.py:70
+msgid "Previous Version"
+msgstr "以前のバージョン"
+
+#: selfdrive/ui/layouts/settings/software.py:70
+#: selfdrive/ui/layouts/settings/software.py:110
+msgid "RESTORE"
+msgstr "復元"
+
+#: selfdrive/ui/layouts/settings/software.py:74
+msgid "Install Update"
+msgstr "アップデートをインストール"
+
+#: selfdrive/ui/layouts/settings/software.py:74
+#: selfdrive/ui/layouts/settings/software.py:197
+msgid "INSTALL"
+msgstr "インストール"
+
+#: selfdrive/ui/layouts/settings/software.py:82
+msgid "Target Branch"
+msgstr "対象ブランチ"
+
+#: selfdrive/ui/layouts/settings/software.py:82
+msgid "SELECT"
+msgstr "選択"
+
+#: selfdrive/ui/layouts/settings/software.py:86
+msgid "UNINSTALL"
+msgstr "アンインストール"
+
+#: selfdrive/ui/layouts/settings/software.py:120
+msgid "Use Download for full update"
+msgstr "完全な更新には「ダウンロード」を使ってください"
+
+#: selfdrive/ui/layouts/settings/software.py:155
+msgid "Checking for new versions"
+msgstr "新しいバージョンを確認中"
+
+#: selfdrive/ui/layouts/settings/software.py:246
+msgid "OK"
+msgstr "OK"
+
+#: selfdrive/ui/layouts/settings/software.py:165
+msgid "failed to check for update"
+msgstr "アップデートの確認に失敗しました"
+
+#: selfdrive/ui/layouts/settings/software.py:245
+msgid "No error log found."
+msgstr "エラーログが見つかりません。"
+
+#: selfdrive/ui/layouts/settings/software.py:168
+msgid "update available"
+msgstr "更新があります"
+
+#: selfdrive/ui/layouts/settings/software.py:169
+msgid "DOWNLOAD"
+msgstr "ダウンロード"
+
+#: selfdrive/ui/layouts/settings/software.py:99
+msgid "Error Log"
+msgstr "エラーログ"
+
+#: selfdrive/ui/layouts/settings/software.py:99
+#: selfdrive/ui/layouts/settings/device.py:73
+msgid "VIEW"
+msgstr "表示"
+
+#: selfdrive/ui/layouts/settings/software.py:176
+msgid "up to date, last checked never"
+msgstr "最新です。最終確認: なし"
+
+#: selfdrive/ui/layouts/settings/software.py:159
+msgid "Background download"
+msgstr "バックグラウンドでダウンロード"
+
+#: selfdrive/ui/layouts/settings/software.py:174
+#, python-brace-format, drawn
+msgid "up to date, last checked {}"
+msgstr "最新です。最終確認: {}"
+
+#: selfdrive/ui/layouts/settings/device.py:26
+msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
+msgstr "デバイスを comma connect（connect.comma.ai）とペアリングして、comma prime 特典を受け取りましょう。"
+
+#: selfdrive/ui/layouts/settings/device.py:27
+msgid "Preview the cabin camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
+msgstr "車内カメラをプレビューし、ドライバーモニタリングがよく見えるか確認します。（車の電源はオフ）"
+
+#: selfdrive/ui/layouts/settings/device.py:28
+msgid "Clears the saved driver monitoring wheel-side calibration."
+msgstr "保存されたドライバーモニタリングのハンドル側キャリブレーションを消去します。"
+
+#: selfdrive/ui/layouts/settings/device.py:29
+msgid "openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
+msgstr "openpilotでは、デバイスの取り付け角度が左右±4°、上方向5°以内、下方向9°以内である必要があります。"
+
+#: selfdrive/ui/layouts/settings/device.py:30
+msgid "Review the rules, features, and limitations of openpilot"
+msgstr "openpilotのルール、機能、制限を確認"
+
+#: selfdrive/ui/layouts/settings/device.py:178
+msgid "openpilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart openpilot if the car is powered on."
+msgstr "openpilot は常にキャリブレーションを行っているため、リセットは通常必要ありません。車両の電源がオンの場合、キャリブレーションをリセットすると openpilot が再起動します。"
+
+#: selfdrive/ui/layouts/settings/device.py:101
+msgid "Select a language"
+msgstr "言語を選択"
+
+#: selfdrive/ui/layouts/settings/device.py:117
+msgid "Are you sure you want to reset calibration?"
+msgstr "本当にキャリブレーションをリセットしますか？"
+
+#: selfdrive/ui/layouts/settings/device.py:161
+msgid "<br><br>Steering lag calibration is complete."
+msgstr "<br><br>ステアリング遅延のキャリブレーションが完了しました。"
+
+#: selfdrive/ui/layouts/settings/device.py:192
+msgid "Are you sure you want to reboot?"
+msgstr "本当に再起動しますか？"
+
+#: selfdrive/ui/layouts/settings/device.py:192
+#: selfdrive/ui/layouts/settings/device.py:59
+msgid "Reboot"
+msgstr "再起動"
+
+#: selfdrive/ui/layouts/settings/device.py:204
+msgid "Are you sure you want to power off?"
+msgstr "本当に電源をオフにしますか？"
+
+#: selfdrive/ui/layouts/settings/device.py:49
+msgid "Pair Device"
+msgstr "デバイスをペアリング"
+
+#: selfdrive/ui/layouts/settings/device.py:49
+msgid "PAIR"
+msgstr "ペアリング"
+
+#: selfdrive/ui/layouts/settings/device.py:53
+msgid "Reset Calibration"
+msgstr "キャリブレーションをリセット"
+
+#: selfdrive/ui/layouts/settings/device.py:53
+#: selfdrive/ui/layouts/settings/device.py:68
+msgid "RESET"
+msgstr "リセット"
+
+#: selfdrive/ui/layouts/settings/device.py:132
+msgid "Are you sure you want to reset driver monitoring calibration?"
+msgstr "ドライバーモニタリングのキャリブレーションをリセットしますか？"
+
+#: selfdrive/ui/layouts/settings/device.py:63
+msgid "Dongle ID"
+msgstr "ドングルID"
+
+#: selfdrive/ui/layouts/settings/device.py:64
+msgid "Serial"
+msgstr "シリアル"
+
+#: selfdrive/ui/layouts/settings/device.py:66
+msgid "Cabin Camera"
+msgstr "車内カメラ"
+
+#: selfdrive/ui/layouts/settings/device.py:66
+msgid "PREVIEW"
+msgstr "プレビュー"
+
+#: selfdrive/ui/layouts/settings/device.py:68
+msgid "Reset Driver Monitoring"
+msgstr "ドライバーモニタリングをリセット"
+
+#: selfdrive/ui/layouts/settings/device.py:71
+msgid "Review Training Guide"
+msgstr "トレーニングガイドを確認"
+
+#: selfdrive/ui/layouts/settings/device.py:71
+msgid "REVIEW"
+msgstr "確認"
+
+#: selfdrive/ui/layouts/settings/device.py:74
+msgid "Change Language"
+msgstr "言語を変更"
+
+#: selfdrive/ui/layouts/settings/device.py:74
+msgid "CHANGE"
+msgstr "変更"
+
+#: selfdrive/ui/layouts/settings/device.py:107
+msgid "Disengage to Reset Calibration"
+msgstr "解除してキャリブレーションをリセット"
+
+#: selfdrive/ui/layouts/settings/device.py:159
+#, python-brace-format, drawn
+msgid "<br><br>Steering lag calibration is {}% complete."
+msgstr "<br><br>ステアリング遅延のキャリブレーションは{}%完了しました。"
+
+#: selfdrive/ui/layouts/settings/device.py:185
+msgid "Disengage to Reboot"
+msgstr "解除して再起動"
+
+#: selfdrive/ui/layouts/settings/device.py:197
+msgid "Disengage to Power Off"
+msgstr "解除して電源オフ"
+
+#: selfdrive/ui/layouts/settings/device.py:63
+#: selfdrive/ui/layouts/settings/device.py:64
+msgid "N/A"
+msgstr "なし"
+
+#: selfdrive/ui/layouts/settings/device.py:173
+msgid " Steering torque response calibration is complete."
+msgstr " ステアリングトルク応答のキャリブレーションが完了しました。"
+
+#: selfdrive/ui/layouts/settings/device.py:146
+#, python-brace-format, drawn
+msgid " Your device is pointed {}° {} and {}° {}."
+msgstr " デバイスは{}°{}、{}°{}の向きです。"
+
+#: selfdrive/ui/layouts/settings/device.py:146
+msgid "down"
+msgstr "下"
+
+#: selfdrive/ui/layouts/settings/device.py:146
+msgid "up"
+msgstr "上"
+
+#: selfdrive/ui/layouts/settings/device.py:147
+msgid "left"
+msgstr "左"
+
+#: selfdrive/ui/layouts/settings/device.py:147
+msgid "right"
+msgstr "右"
+
+#: selfdrive/ui/layouts/settings/device.py:171
+#, python-brace-format, drawn
+msgid " Steering torque response calibration is {}% complete."
+msgstr " ステアリングトルク応答のキャリブレーションは{}%完了しました。"
+
+#: selfdrive/ui/layouts/settings/developer.py:21
+msgid "ADB (Android Debug Bridge) allows connecting to your device over USB or over the network. See https://docs.comma.ai/how-to/connect-to-comma for more info."
+msgstr "ADB（Android Debug Bridge）を使うと、USB またはネットワーク経由でデバイスに接続できます。詳しくは https://docs.comma.ai/how-to/connect-to-comma をご覧ください。"
+
+#: selfdrive/ui/layouts/settings/developer.py:25
+msgid "Warning: This grants SSH access to all public keys in your GitHub settings. Never enter a GitHub username other than your own. A comma employee will NEVER ask you to add their GitHub username."
+msgstr "警告：GitHub の設定にあるすべての公開キーに SSH アクセスが付与されます。自分以外の GitHub ユーザー名は絶対に入力しないでください。comma の従業員が自分の GitHub ユーザー名を追加するよう依頼することは絶対にありません。"
+
+#: selfdrive/ui/layouts/settings/developer.py:29
+msgid "<b>WARNING: openpilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. This saves a request for openpilot longitudinal control; an exact vehicle check and verified takeover are required at startup. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha. Changing this setting will restart openpilot if the car is powered on."
+msgstr "<b>警告：この車の openpilot の縦方向制御はアルファ版で、自動緊急ブレーキ（AEB）が無効になることがあります。</b><br><br>この車では、openpilot は既定で openpilot の縦方向制御ではなく車の ACC を使います。この設定は openpilot の縦方向制御の要求を保存します。起動時には正確な車両確認と確認済みの引き継ぎが必要です。openpilot の縦方向制御アルファを有効にするときは、実験モードの有効化をおすすめします。車の電源が入っていると、この設定の変更で openpilot が再起動します。"
+
+#: selfdrive/ui/layouts/settings/developer.py:36
+msgid "Hang up cellular data and don't redial. The modem stays registered and the SIM is untouched. Remote access over cellular data is unavailable while this is enabled."
+msgstr "モバイルデータを切断し、再接続しません。モデムは登録されたままで、SIM はそのままです。有効な間はモバイルデータでのリモートアクセスは使えません。"
+
+#: selfdrive/ui/layouts/settings/developer.py:51
+msgid "Enable ADB"
+msgstr "ADBを有効化"
+
+#: selfdrive/ui/layouts/settings/developer.py:60
+msgid "Enable SSH"
+msgstr "SSHを有効化"
+
+#: selfdrive/ui/layouts/settings/developer.py:76
+#: selfdrive/selfdrived/events.py:404
+msgid "Longitudinal Maneuver Mode"
+msgstr "前後方向の試験モード"
+
+#: selfdrive/ui/layouts/settings/developer.py:83
+#: selfdrive/selfdrived/events.py:419
+msgid "Lateral Maneuver Mode"
+msgstr "横方向の試験モード"
+
+#: selfdrive/ui/layouts/settings/developer.py:90
+msgid "openpilot Longitudinal Control (Alpha)"
+msgstr "openpilot 縦制御（アルファ）"
+
+#: selfdrive/ui/layouts/settings/developer.py:111
+msgid "Disable Cellular"
+msgstr "モバイル通信を無効化"
+
+#: selfdrive/ui/layouts/settings/developer.py:246
+msgid "Enable"
+msgstr "有効化"
+
+#: selfdrive/ui/layouts/settings/developer.py:118
+msgid "OPEN"
+msgstr "開く"
+
+#: selfdrive/ui/onroad/alert_renderer.py:51
+#: selfdrive/selfdrived/events.py:152
+msgid "openpilot Unavailable"
+msgstr "openpilotは利用できません"
+
+#: selfdrive/ui/onroad/alert_renderer.py:52
+msgid "Waiting to start"
+msgstr "開始を待機中"
+
+#: selfdrive/ui/onroad/alert_renderer.py:58
+#: selfdrive/selfdrived/events.py:164
+#: selfdrive/selfdrived/events.py:179
+msgid "TAKE CONTROL IMMEDIATELY"
+msgstr "直ちに運転を引き継いでください"
+
+#: selfdrive/ui/onroad/alert_renderer.py:59
+#: selfdrive/ui/onroad/alert_renderer.py:65
+msgid "System Unresponsive"
+msgstr "システムが応答していません"
+
+#: selfdrive/ui/onroad/alert_renderer.py:66
+msgid "Reboot Device"
+msgstr "デバイスを再起動してください"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_TemperatureTooHigh
+#, python-brace-format, drawn
+msgid "Device temperature too high. System cooling down before starting. Current internal component temperature: {}"
+msgstr "デバイスの温度が高すぎます。起動前に冷却しています。現在の内部温度：{}"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ConnectivityNeededPrompt
+#, python-brace-format, drawn
+msgid "Immediately connect to the internet to check for updates. If you do not connect to the internet, openpilot won't engage in {}"
+msgstr "今すぐインターネットに接続してアップデートを確認してください。接続しないと {} 後に openpilot が作動しなくなります"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ConnectivityNeeded
+msgid "Connect to internet to check for updates. openpilot won't automatically start until it connects to internet to check for updates."
+msgstr "インターネットに接続してアップデートを確認してください。確認できるまで openpilot は自動で起動しません。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_UpdateFailed
+#, python-brace-format, drawn
+msgid "Unable to download updates\n{}"
+msgstr "アップデートをダウンロードできません\n{}"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutBranch
+msgid "Chestnut detected! Switch to the release-chestnut branch to use chestnut-class models."
+msgstr "Chestnut を検出しました。chestnut クラスのモデルを使うには release-chestnut ブランチに切り替えてください。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutModelError
+msgid "Chestnut model error. Restart the car to retry."
+msgstr "Chestnut モデルのエラーです。車を再始動してやり直してください。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutNotDetected
+msgid "Chestnut not detected. Check USB and 12V connections, then restart the car."
+msgstr "Chestnut が検出されません。USB と 12V の接続を確認し、車を再始動してください。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutOverheated
+msgid "Chestnut overheated. Ensure good airflow."
+msgstr "Chestnut が過熱しています。風通しを確保してください。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutUpdateFailed
+msgid "Chestnut update failed. Check the USB cable."
+msgstr "Chestnut のアップデートに失敗しました。USB ケーブルを確認してください。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutUsbSlow
+#, python-brace-format, drawn
+msgid "Chestnut USB link is slow. Check the USB cable. The current speed is {}."
+msgstr "Chestnut の USB 接続が遅いです。USB ケーブルを確認してください。現在の速度は {} です。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_JetlinkUnavailable
+#, python-brace-format, drawn
+msgid "Jetlink unavailable: {}"
+msgstr "Jetlink を利用できません：{}"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_UnregisteredHardware
+msgid "Failed to register with comma.ai backend. It will not connect or upload to comma.ai servers, and receives no support from comma.ai. If this is a device purchased at comma.ai/shop, open a ticket at https://comma.ai/support."
+msgstr "comma.ai への登録に失敗しました。comma.ai のサーバーへの接続やアップロードはされず、サポートも受けられません。comma.ai/shop で購入したデバイスの場合は https://comma.ai/support でお問い合わせください。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_UploadsIgnored
+msgid "Uploads ignored due to a potential detected safety policy violation. Contact comma.ai/support if you believe this was made in error."
+msgstr "安全ポリシー違反の可能性が検出されたため、アップロードは無視されます。誤りだと思われる場合は comma.ai/support に連絡してください。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_CarUnrecognized
+msgid "openpilot was unable to identify your car. Your car is either unsupported or its ECUs are not recognized. Please submit a pull request to add the firmware versions to the proper vehicle. Need help? Join discord.comma.ai."
+msgstr "openpilot が車両を特定できませんでした。非対応の車両か、ECU を認識できません。正しい車両にファームウェアのバージョンを追加するプルリクエストを送ってください。お困りなら discord.comma.ai へ。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_Recalibration
+msgid "openpilot detected a change in the device's mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield."
+msgstr "openpilot がデバイスの取り付け位置の変化を検出しました。デバイスがマウントにしっかり収まり、マウントがフロントガラスに固定されているか確認してください。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_DriverMonitoringUncertain
+msgid "Poor visibility detected for driver monitoring. Ensure the device has a clear view of the driver. This can be checked in the device settings. Extreme lighting conditions and/or unconventional mounting positions may also trigger this alert."
+msgstr "ドライバーモニタリングの視界が悪いです。デバイスからドライバーがよく見えるようにしてください（デバイス設定で確認できます）。極端な明るさや変わった取り付け位置でもこのアラートが出ることがあります。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_ExcessiveActuation
+#, python-brace-format, drawn
+msgid "Excessive {} actuation detected on your last drive. Please contact support at https://comma.ai/support and share your device's Dongle ID for troubleshooting."
+msgstr "前回のドライブで {} の過剰な制御が検出されました。https://comma.ai/support に連絡し、デバイスの Dongle ID をお伝えください。"
+
+#: selfdrive/selfdrived/alerts_offroad.json:Offroad_Pairing
+msgid "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes."
+msgstr "セットアップを完了してください。デバイスを comma connect とペアリングすると、最近のドライブとブックマークしたルートを見られます。"
+
+#: selfdrive/selfdrived/events.py:174
+msgid "openpilot will disengage"
+msgstr "openpilotは解除されます"
+
+#: selfdrive/selfdrived/events.py:201
+msgid "Always keep hands on wheel and eyes on road"
+msgstr "常にハンドルに手を、道路に目を向けてください"
+
+#: selfdrive/selfdrived/events.py:244
+msgid "WARNING: This branch is not tested"
+msgstr "警告：このブランチは未検証です"
+
+#: selfdrive/selfdrived/events.py:247
+#, python-brace-format, drawn
+msgid "Drive above {} to engage"
+msgstr "有効にするには{}を超えて走行してください"
+
+#: selfdrive/selfdrived/events.py:252
+#, python-brace-format, drawn
+msgid "Steer Assist Unavailable Below {}"
+msgstr "{}未満ではステアリング補助を利用できません"
+
+#: selfdrive/selfdrived/events.py:261
+#, python-brace-format, drawn
+msgid "Calibrating: {}%"
+msgstr "較正中：{}%"
+
+#: selfdrive/selfdrived/events.py:261
+#, python-brace-format, drawn
+msgid "Recalibrating: {}%"
+msgstr "再較正中：{}%"
+
+#: selfdrive/selfdrived/events.py:262
+#, python-brace-format, drawn
+msgid "Drive Above {}"
+msgstr "{}を超えて走行してください"
+
+#: selfdrive/selfdrived/events.py:270
+msgid "Too Distracted"
+msgstr "わき見が多すぎます"
+
+#: selfdrive/selfdrived/events.py:270
+#, python-brace-format, drawn
+msgid "{} minute Left"
+msgid_plural "{} minutes Left"
+msgstr[0] "残り{}分"
+
+#: selfdrive/selfdrived/events.py:271
+msgid "Pay Attention to Engage"
+msgstr "有効にするには前方に注意してください"
+
+#: selfdrive/selfdrived/events.py:278
+#: selfdrive/selfdrived/events.py:776
+msgid "Out of Storage"
+msgstr "ストレージがいっぱいです"
+
+#: selfdrive/selfdrived/events.py:278
+#, python-brace-format, drawn
+msgid "{}% full"
+msgstr "使用率{}%"
+
+#: selfdrive/selfdrived/events.py:285
+#, python-brace-format, drawn
+msgid "Speed Error: {} m/s"
+msgstr "速度誤差：{} m/s"
+
+#: selfdrive/selfdrived/events.py:285
+#: selfdrive/selfdrived/events.py:900
+msgid "Posenet Speed Invalid"
+msgstr "Posenetの速度が無効です"
+
+#: selfdrive/selfdrived/events.py:291
+#: selfdrive/selfdrived/events.py:872
+msgid "Process Not Running"
+msgstr "プロセスが実行されていません"
+
+#: selfdrive/selfdrived/events.py:297
+#: selfdrive/selfdrived/events.py:856
+msgid "Communication Issue Between Processes"
+msgstr "プロセス間の通信異常"
+
+#: selfdrive/selfdrived/events.py:303
+#: selfdrive/selfdrived/events.py:637
+msgid "Camera Malfunction"
+msgstr "カメラの故障"
+
+#: selfdrive/selfdrived/events.py:311
+msgid "Calibration Invalid"
+msgstr "較正が無効です"
+
+#: selfdrive/selfdrived/events.py:311
+#, python-brace-format, drawn
+msgid "Remount Device (Pitch: {}°, Yaw: {}°)"
+msgstr "デバイスを付け直してください（ピッチ：{}°、ヨー：{}°）"
+
+#: selfdrive/selfdrived/events.py:328
+#: selfdrive/selfdrived/events.py:670
+msgid "paramsd Temporary Error"
+msgstr "paramsdの一時的なエラー"
+
+#: selfdrive/selfdrived/events.py:330
+msgid "Steer ratio mismatch"
+msgstr "ステアリング比が一致しません"
+
+#: selfdrive/selfdrived/events.py:330
+msgid "Abnormal tire stiffness"
+msgstr "タイヤ剛性の異常"
+
+#: selfdrive/selfdrived/events.py:330
+msgid "Steering misalignment detected"
+msgstr "ステアリングのずれを検出"
+
+#: selfdrive/selfdrived/events.py:330
+#, python-brace-format, drawn
+msgid "Angle offset too high (Offset: {}°)"
+msgstr "角度のずれが大きすぎます（ずれ：{}°）"
+
+#: selfdrive/selfdrived/events.py:330
+#, python-brace-format, drawn
+msgid "Steering rack geometry may be off (Ratio: {})"
+msgstr "ステアリング機構の形状に問題がある可能性（比率：{}）"
+
+#: selfdrive/selfdrived/events.py:330
+#, python-brace-format, drawn
+msgid "Check tires, pressure, or alignment (Factor: {})"
+msgstr "タイヤ、空気圧、アライメントを点検してください（係数：{}）"
+
+#: selfdrive/selfdrived/events.py:336
+#: selfdrive/selfdrived/events.py:804
+#: selfdrive/selfdrived/events.py:805
+msgid "System Overheated"
+msgstr "システムが過熱しています"
+
+#. Preserve the standard unit and numeric value.
+#: selfdrive/selfdrived/events.py:336
+#, python-brace-format, drawn
+msgid "{} °C"
+msgstr "{} °C"
+
+#: selfdrive/selfdrived/events.py:340
+msgid "Low Memory"
+msgstr "メモリ不足"
+
+#: selfdrive/selfdrived/events.py:340
+#, python-brace-format, drawn
+msgid "{}% used"
+msgstr "{}%使用中"
+
+#: selfdrive/selfdrived/events.py:344
+#: selfdrive/selfdrived/events.py:889
+#: selfdrive/selfdrived/events.py:890
+msgid "Driving Model Lagging"
+msgstr "運転モデルが遅延しています"
+
+#: selfdrive/selfdrived/events.py:344
+#, python-brace-format, drawn
+msgid "{}% frames dropped"
+msgstr "{}%のフレームが欠落"
+
+#: selfdrive/selfdrived/events.py:351
+msgid "Enable Main Switch to Engage"
+msgstr "有効にするにはメインスイッチを入れてください"
+
+#: selfdrive/selfdrived/events.py:351
+msgid "Enable Adaptive Cruise to Engage"
+msgstr "有効にするにはアダプティブクルーズを入れてください"
+
+#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:399
+msgid "Joystick Mode"
+msgstr "ジョイスティックモード"
+
+#: selfdrive/selfdrived/events.py:358
+#, python-brace-format, drawn
+msgid "Gas: {}%, Steer: {}%"
+msgstr "アクセル：{}%、操舵：{}%"
+
+#: selfdrive/selfdrived/events.py:373
+#, python-brace-format, drawn
+msgid "Driving Personality: {}"
+msgstr "運転スタイル：{}"
+
+#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:457
+msgid "Invalid LKAS setting"
+msgstr "LKAS設定が無効です"
+
+#: selfdrive/selfdrived/events.py:384
+msgid "Enable your car's LKAS to engage"
+msgstr "有効にするには車両のLKASをオンにしてください"
+
+#: selfdrive/selfdrived/events.py:384
+msgid "Toggle stock LKAS on or off to engage"
+msgstr "有効にするには純正LKASのオン・オフを切り替えてください"
+
+#: selfdrive/selfdrived/events.py:384
+msgid "Disable your car's stock LKAS to engage"
+msgstr "有効にするには車両の純正LKASをオフにしてください"
+
+#: selfdrive/selfdrived/events.py:384
+msgid "Switch to Traffic-Aware Cruise Control to engage"
+msgstr "有効にするにはトラフィックアウェアクルーズに切り替えてください"
+
+#: selfdrive/selfdrived/events.py:405
+msgid "Ensure road ahead is clear"
+msgstr "前方の道路に障害物がないことを確認してください"
+
+#: selfdrive/selfdrived/events.py:409
+msgid "Big Model Loading"
+msgstr "大規模モデルを読み込み中"
+
+#: selfdrive/selfdrived/events.py:413
+msgid "Big Model Failed"
+msgstr "大規模モデルの動作に失敗"
+
+#: selfdrive/selfdrived/events.py:414
+msgid "Big Model Failed "
+msgstr "大型モデルの失敗 "
+
+#: selfdrive/selfdrived/events.py:414
+msgid "Restart the car to retry,\nsmall model is still available"
+msgstr "再試行するには車両を再始動してください。\n小規模モデルは引き続き利用できます"
+
+#: selfdrive/selfdrived/events.py:423
+#: selfdrive/selfdrived/events.py:424
+msgid "System Initializing"
+msgstr "システムを初期化中"
+
+#: selfdrive/selfdrived/events.py:428
+msgid "Be ready to take over at any time"
+msgstr "いつでも操作を引き継げるようにしてください"
+
+#: selfdrive/selfdrived/events.py:436
+#: selfdrive/selfdrived/events.py:437
+msgid "Dashcam mode"
+msgstr "ドライブレコーダーモード"
+
+#: selfdrive/selfdrived/events.py:441
+msgid "Dashcam mode for unsupported car"
+msgstr "未対応車両のドライブレコーダーモード"
+
+#: selfdrive/selfdrived/events.py:445
+#: selfdrive/selfdrived/events.py:451
+#: selfdrive/selfdrived/events.py:468
+msgid "Dashcam Mode"
+msgstr "ドライブレコーダーモード"
+
+#: selfdrive/selfdrived/events.py:446
+msgid "Security Key Not Available"
+msgstr "セキュリティキーを利用できません"
+
+#: selfdrive/selfdrived/events.py:469
+msgid "Car Unrecognized"
+msgstr "車両を認識できません"
+
+#: selfdrive/selfdrived/events.py:475
+#: selfdrive/selfdrived/events.py:484
+#: selfdrive/selfdrived/events.py:497
+msgid "BRAKE!"
+msgstr "ブレーキ！"
+
+#: selfdrive/selfdrived/events.py:476
+msgid "Emergency Braking: Risk of Collision"
+msgstr "緊急ブレーキ：衝突の危険"
+
+#: selfdrive/selfdrived/events.py:479
+msgid "AEB: Risk of Collision"
+msgstr "AEB：衝突の危険"
+
+#: selfdrive/selfdrived/events.py:485
+#: selfdrive/selfdrived/events.py:488
+msgid "Stock AEB: Risk of Collision"
+msgstr "純正AEB：衝突の危険"
+
+#: selfdrive/selfdrived/events.py:492
+msgid "Stock LKAS: Lane Departure Detected"
+msgstr "純正 LKAS：車線逸脱を検出"
+
+#: selfdrive/selfdrived/events.py:498
+msgid "Risk of Collision"
+msgstr "衝突の危険"
+
+#: selfdrive/selfdrived/events.py:505
+msgid "Lane Departure Detected"
+msgstr "車線逸脱を検出"
+
+#: selfdrive/selfdrived/events.py:515
+#: selfdrive/selfdrived/events.py:765
+msgid "Steering Assist Temporarily Unavailable"
+msgstr "操舵支援を一時的に利用できません"
+
+#: selfdrive/selfdrived/events.py:523
+#: selfdrive/selfdrived/events.py:531
+#: selfdrive/selfdrived/events.py:1024
+msgid "Pay Attention"
+msgstr "前方に注意してください"
+
+#: selfdrive/selfdrived/events.py:532
+#: selfdrive/selfdrived/events.py:540
+#: selfdrive/selfdrived/events.py:1032
+msgid "Driver Distracted"
+msgstr "ドライバーがわき見しています"
+
+#: selfdrive/selfdrived/events.py:539
+#: selfdrive/selfdrived/events.py:563
+msgid "DISENGAGE IMMEDIATELY"
+msgstr "直ちにシステムを解除してください"
+
+#: selfdrive/selfdrived/events.py:547
+msgid "Touch Steering Wheel: No Face Detected"
+msgstr "ハンドルに触れてください：顔を検出できません"
+
+#: selfdrive/selfdrived/events.py:555
+msgid "Touch Steering Wheel"
+msgstr "ハンドルに触れてください"
+
+#: selfdrive/selfdrived/events.py:556
+#: selfdrive/selfdrived/events.py:564
+msgid "Driver Unresponsive"
+msgstr "ドライバーが応答していません"
+
+#: selfdrive/selfdrived/events.py:571
+msgid "TAKE CONTROL"
+msgstr "運転を引き継いでください"
+
+#: selfdrive/selfdrived/events.py:572
+msgid "Resume Driving Manually"
+msgstr "手動で運転を再開してください"
+
+#: selfdrive/selfdrived/events.py:579
+msgid "Press Resume to Exit Standstill"
+msgstr "停止状態から発進するにはResumeを押してください"
+
+#: selfdrive/selfdrived/events.py:591
+msgid "Steer Left to Start Lane Change Once Safe"
+msgstr "安全を確認して左に操舵すると車線変更を開始します"
+
+#: selfdrive/selfdrived/events.py:599
+msgid "Steer Right to Start Lane Change Once Safe"
+msgstr "安全を確認して右に操舵すると車線変更を開始します"
+
+#: selfdrive/selfdrived/events.py:607
+msgid "Car Detected in Blindspot"
+msgstr "死角に車両を検出"
+
+#: selfdrive/selfdrived/events.py:615
+msgid "Changing Lanes"
+msgstr "車線変更中"
+
+#: selfdrive/selfdrived/events.py:623
+msgid "Take Control"
+msgstr "運転を引き継いでください"
+
+#: selfdrive/selfdrived/events.py:624
+msgid "Turn Exceeds Steering Limit"
+msgstr "カーブが操舵能力を超えています"
+
+#: selfdrive/selfdrived/events.py:631
+msgid "Fan Malfunction"
+msgstr "ファンの故障"
+
+#: selfdrive/selfdrived/events.py:631
+#: selfdrive/selfdrived/events.py:786
+#: selfdrive/selfdrived/events.py:978
+msgid "Contact comma.ai/support"
+msgstr "comma.ai/support に連絡してください"
+
+#: selfdrive/selfdrived/events.py:638
+msgid "Camera Malfunction: Reboot Your Device"
+msgstr "カメラの故障：デバイスを再起動してください"
+
+#: selfdrive/selfdrived/events.py:642
+#: selfdrive/selfdrived/events.py:643
+msgid "Camera Frame Rate Low"
+msgstr "カメラのフレームレートが低下"
+
+#: selfdrive/selfdrived/events.py:642
+msgid "Reboot your Device"
+msgstr "デバイスを再起動してください"
+
+#: selfdrive/selfdrived/events.py:644
+msgid "Camera Frame Rate Low: Reboot Your Device"
+msgstr "カメラのフレームレートが低下：デバイスを再起動してください"
+
+#: selfdrive/selfdrived/events.py:650
+#: selfdrive/selfdrived/events.py:651
+msgid "locationd Temporary Error"
+msgstr "locationdの一時的なエラー"
+
+#: selfdrive/selfdrived/events.py:655
+#: selfdrive/selfdrived/events.py:656
+#: selfdrive/selfdrived/events.py:657
+msgid "locationd Permanent Error"
+msgstr "locationdの永続的なエラー"
+
+#: selfdrive/selfdrived/events.py:674
+#: selfdrive/selfdrived/events.py:675
+#: selfdrive/selfdrived/events.py:676
+msgid "paramsd Permanent Error"
+msgstr "paramsdの永続的なエラー"
+
+#: selfdrive/selfdrived/events.py:695
+msgid "Cancel Pressed"
+msgstr "キャンセルボタンが押されました"
+
+#: selfdrive/selfdrived/events.py:700
+msgid "Press Resume to Exit Brake Hold"
+msgstr "ブレーキ保持を解除するにはResumeを押してください"
+
+#: selfdrive/selfdrived/events.py:708
+msgid "Parking Brake Engaged"
+msgstr "パーキングブレーキがかかっています"
+
+#: selfdrive/selfdrived/events.py:713
+msgid "Pedal Pressed"
+msgstr "ペダルが踏まれました"
+
+#: selfdrive/selfdrived/events.py:719
+msgid "Steering Pressed"
+msgstr "ハンドルが操作されました"
+
+#: selfdrive/selfdrived/events.py:724
+msgid "Release Brake to Engage"
+msgstr "有効にするにはブレーキを離してください"
+
+#: selfdrive/selfdrived/events.py:752
+msgid "Press Set to Engage"
+msgstr "有効にするにはSetを押してください"
+
+#: selfdrive/selfdrived/events.py:756
+msgid "Car Not Ready"
+msgstr "車の準備ができていません"
+
+#: selfdrive/selfdrived/events.py:761
+msgid "Adaptive Cruise Disabled"
+msgstr "アダプティブクルーズが無効です"
+
+#: selfdrive/selfdrived/events.py:766
+msgid "Steering Temporarily Unavailable"
+msgstr "操舵を一時的に利用できません"
+
+#: selfdrive/selfdrived/events.py:770
+#: selfdrive/selfdrived/events.py:771
+msgid "Vehicle Steering Time Limit"
+msgstr "車両の操舵時間制限"
+
+#: selfdrive/selfdrived/events.py:785
+#: selfdrive/selfdrived/events.py:789
+#: selfdrive/selfdrived/events.py:790
+msgid "Sensor Data Invalid"
+msgstr "センサーデータが無効です"
+
+#: selfdrive/selfdrived/events.py:798
+#: selfdrive/selfdrived/events.py:799
+msgid "Excessive Actuation"
+msgstr "過度な制御出力"
+
+#: selfdrive/selfdrived/events.py:809
+#: selfdrive/selfdrived/events.py:810
+msgid "Gear not D"
+msgstr "ギアがDではありません"
+
+#: selfdrive/selfdrived/events.py:820
+#: selfdrive/selfdrived/events.py:821
+msgid "Calibration Invalid: Remount Device & Recalibrate"
+msgstr "較正が無効です：デバイスを付け直して再較正してください"
+
+#: selfdrive/selfdrived/events.py:826
+#: selfdrive/selfdrived/events.py:1073
+msgid "Calibration Incomplete"
+msgstr "較正が完了していません"
+
+#: selfdrive/selfdrived/events.py:827
+msgid "Calibration in Progress"
+msgstr "較正を実行中"
+
+#: selfdrive/selfdrived/events.py:832
+msgid "Device Remount Detected: Recalibrating"
+msgstr "デバイスの付け直しを検出：再較正中"
+
+#: selfdrive/selfdrived/events.py:833
+msgid "Remount Detected: Recalibrating"
+msgstr "付け直しを検出：再較正中"
+
+#: selfdrive/selfdrived/events.py:837
+#: selfdrive/selfdrived/events.py:838
+msgid "Door Open"
+msgstr "ドアが開いています"
+
+#: selfdrive/selfdrived/events.py:842
+#: selfdrive/selfdrived/events.py:843
+msgid "Seatbelt Unlatched"
+msgstr "シートベルトが外れています"
+
+#: selfdrive/selfdrived/events.py:847
+#: selfdrive/selfdrived/events.py:848
+msgid "Electronic Stability Control Disabled"
+msgstr "横滑り防止装置が無効です"
+
+#: selfdrive/selfdrived/events.py:860
+#: selfdrive/selfdrived/events.py:861
+msgid "Low Communication Rate Between Processes"
+msgstr "プロセス間の通信頻度が低下"
+
+#: selfdrive/selfdrived/events.py:865
+msgid "System Lagging"
+msgstr "システムが遅延しています"
+
+#: selfdrive/selfdrived/events.py:866
+msgid "Selfdrive Process Lagging: Reboot Your Device"
+msgstr "Selfdriveプロセスが遅延：デバイスを再起動してください"
+
+#: selfdrive/selfdrived/events.py:876
+#: selfdrive/selfdrived/events.py:877
+msgid "Radar Error: Restart the Car"
+msgstr "レーダーエラー：車両を再始動してください"
+
+#: selfdrive/selfdrived/events.py:881
+#: selfdrive/selfdrived/events.py:882
+msgid "Radar Temporarily Unavailable"
+msgstr "レーダーを一時的に利用できません"
+
+#: selfdrive/selfdrived/events.py:905
+#: selfdrive/selfdrived/events.py:907
+msgid "Low Memory: Reboot Your Device"
+msgstr "メモリ不足：デバイスを再起動してください"
+
+#: selfdrive/selfdrived/events.py:911
+#: selfdrive/selfdrived/events.py:913
+msgid "Cruise Fault: Restart the Car"
+msgstr "クルーズ異常：車両を再始動してください"
+
+#: selfdrive/selfdrived/events.py:912
+msgid "Cruise Fault: Restart the car to engage"
+msgstr "クルーズ異常：有効にするには車両を再始動してください"
+
+#: selfdrive/selfdrived/events.py:917
+#: selfdrive/selfdrived/events.py:918
+msgid "Electronic Stability Control Active"
+msgstr "横滑り防止装置が作動中"
+
+#: selfdrive/selfdrived/events.py:922
+#: selfdrive/selfdrived/events.py:923
+msgid "Controls Mismatch"
+msgstr "制御の不一致"
+
+#: selfdrive/selfdrived/events.py:931
+#: selfdrive/selfdrived/events.py:933
+#: selfdrive/selfdrived/events.py:937
+msgid "Unknown Vehicle Variant"
+msgstr "不明な車両バリアント"
+
+#: selfdrive/selfdrived/events.py:941
+msgid "CAN Bus Disconnected"
+msgstr "CANバスが切断されています"
+
+#: selfdrive/selfdrived/events.py:943
+msgid "CAN Bus Disconnected: Likely Faulty Cable"
+msgstr "CANバスが切断されています：ケーブル故障の可能性"
+
+#: selfdrive/selfdrived/events.py:947
+msgid "CAN Bus Disconnected: Check Connections"
+msgstr "CANバスが切断されています：接続を確認してください"
+
+#: selfdrive/selfdrived/events.py:951
+#: selfdrive/selfdrived/events.py:953
+msgid "LKAS Fault: Restart the Car"
+msgstr "LKAS異常：車両を再始動してください"
+
+#: selfdrive/selfdrived/events.py:952
+msgid "LKAS Fault: Restart the car to engage"
+msgstr "LKAS異常：有効にするには車両を再始動してください"
+
+#: selfdrive/selfdrived/events.py:958
+msgid "Reverse\nGear"
+msgstr "リバース\nギア"
+
+#: selfdrive/selfdrived/events.py:962
+#: selfdrive/selfdrived/events.py:963
+msgid "Reverse Gear"
+msgstr "リバースギア"
+
+#: selfdrive/selfdrived/events.py:969
+msgid "Cruise Is Off"
+msgstr "クルーズがオフです"
+
+#: selfdrive/selfdrived/events.py:977
+#: selfdrive/selfdrived/events.py:978
+#: selfdrive/selfdrived/events.py:979
+msgid "Harness Relay Malfunction"
+msgstr "ハーネスリレーの故障"
+
+#: selfdrive/selfdrived/events.py:984
+msgid "openpilot Canceled"
+msgstr "openpilotがキャンセルされました"
+
+#: selfdrive/selfdrived/events.py:985
+msgid "Speed too low"
+msgstr "速度が低すぎます"
+
+#: selfdrive/selfdrived/events.py:993
+msgid "Speed Too High"
+msgstr "速度が高すぎます"
+
+#: selfdrive/selfdrived/events.py:994
+msgid "Model uncertain at this speed"
+msgstr "この速度ではモデルの確信度が低下"
+
+#: selfdrive/selfdrived/events.py:997
+msgid "Slow down to engage"
+msgstr "有効にするには減速してください"
+
+#: selfdrive/selfdrived/events.py:1001
+msgid "Vehicle Sensors Invalid"
+msgstr "車両センサーが無効です"
+
+#: selfdrive/selfdrived/events.py:1002
+#: selfdrive/selfdrived/events.py:1003
+msgid "Vehicle Sensors Calibrating"
+msgstr "車両センサーを較正中"
+
+#: selfdrive/selfdrived/events.py:1002
+msgid "Drive to Calibrate"
+msgstr "較正するには走行してください"
+
+#: selfdrive/selfdrived/events.py:1011
+#: selfdrive/selfdrived/events.py:1015
+msgid "Bookmark Saved"
+msgstr "ブックマークを保存しました"
+
+#: selfdrive/selfdrived/events.py:1015
+msgid "pair to connect\nto view"
+msgstr "ペアリングして\n表示"
+
+#: selfdrive/selfdrived/events.py:1038
+msgid "Press Resume"
+msgstr "Resumeを押してください"
+
+#: selfdrive/selfdrived/events.py:1045
+msgid "Steer Left"
+msgstr "左に操舵してください"
+
+#: selfdrive/selfdrived/events.py:1046
+#: selfdrive/selfdrived/events.py:1053
+msgid "Confirm Lane Change"
+msgstr "車線変更を確認してください"
+
+#: selfdrive/selfdrived/events.py:1052
+msgid "Steer Right"
+msgstr "右に操舵してください"
+
+#: selfdrive/selfdrived/events.py:1059
+msgid "Car in Blindspot"
+msgstr "死角に車両があります"
+
+#: selfdrive/selfdrived/events.py:1066
+msgid "take control"
+msgstr "運転を引き継いでください"
+
+#: selfdrive/selfdrived/events.py:1067
+msgid "turn exceeds limit"
+msgstr "カーブが操舵能力を超えています"
+
+#: selfdrive/selfdrived/events.py:1078
+#: selfdrive/selfdrived/events.py:1082
+#: selfdrive/selfdrived/events.py:1083
+msgid "Reverse"
+msgstr "後退"
