@@ -104,6 +104,8 @@ class BuildMetadata:
     starpilot_origins = ('github.com/starpilothq/starpilot', 'github.com/firestar5683/starpilot', 'gitlab.com/starpilothq/starpilot')
     if self.openpilot.git_normalized_origin.lower() in starpilot_origins:
       return self.channel in ('stable', 'StarPilot', 'Dom', 'testing')
+    if self.openpilot.git_normalized_origin.lower() == 'github.com/jfgordon2/tandem':
+      return self.channel == 'release'
     return self.openpilot.comma_remote and self.tested_channel
 
   @property

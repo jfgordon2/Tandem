@@ -19,6 +19,10 @@ from openpilot.common.version import build_metadata_from_dict
   ("https://github.com/commaai/openpilot.git", "release-tizi", True),
   ("https://github.com/commaai/openpilot.git", "master", False),
   ("https://github.com/StarPilotHQ/StarPilot.git", "replay", False),
+  ("https://github.com/jfgordon2/Tandem.git", "release", True),
+  ("git@github.com:jfgordon2/tandem.git", "release", True),
+  ("https://github.com/jfgordon2/Tandem.git", "development", False),
+  ("https://github.com/other/Tandem.git", "release", False),
 ])
 def test_standard_startup(origin, channel, expected):
   metadata = build_metadata_from_dict({"channel": channel, "openpilot": {"git_origin": origin}})
