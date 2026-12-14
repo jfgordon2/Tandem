@@ -1,0 +1,1142 @@
+{
+  "entries": [
+    {
+      "mock": "hub",
+      "title": "Driving hub",
+      "note": "Matches the mock. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "assistance",
+      "title": "Driving › Assistance",
+      "note": "openpilot's core switches beside Driver Monitoring: Always-On Driver Monitoring, the Driver Camera preview, the reset, and While parked (Sentry Mode, and its Sensitivity as a sub-row). Rows keep the standard height, so While parked scrolls into view instead of fitting as in the mock. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "search",
+      "title": "Settings search",
+      "note": "Matches the layout. The results are the build's real ones for \"gas\", best first; Search lists them all without the keyboard. The mic key sits beside 123, as on destination search. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "driving",
+      "title": "Speed & Steering › Everyday",
+      "note": "Matches, including Higher and Lower limits and MAX follows limits under Match, the settings count and dividers. Adds an Assistance section and a Tuner Mode button. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "driving-limitsources",
+      "title": "Everyday, Limit sources",
+      "note": "Matches: Limit sources under Speed Limits (Show or Match), with StarPilot's three speed limit sources in order on its button.",
+      "match": true
+    },
+    {
+      "mock": "speedlimitsources",
+      "title": "Speed limit sources",
+      "note": "Matches: StarPilot's SLCPriority1-3 as First, Second and Third; Maps, Camera and Car are its Map Data, Vision and Dashboard, and only the sources StarPilot offers for the car appear. StarPilot checks each choice against what it offered.",
+      "match": true
+    },
+    {
+      "mock": "drivingvehicle",
+      "title": "Speed & Steering › Vehicle Profile",
+      "note": "Matches: tiles fill the panel, no line under the title. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "drivingweather",
+      "title": "Speed & Steering › Weather",
+      "note": "Matches: the four conditions are icon cards. Auto also writes preset amounts. Adds the Weather heads-up switch. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "drivingnav",
+      "title": "Speed & Steering › Navigation",
+      "note": "The new offline-routing variant adds its management row and clarifies map data. See drivingnavrouting for the current layout; the approved original mock is unchanged.",
+      "match": false,
+      "built": "drivingnavrouting"
+    },
+    {
+      "mock": "stage5-drivingnav",
+      "title": "Navigation settings (StarPilot 7)",
+      "note": "Matches: the switch, Saved Places (opens Where to?), Offline maps only, Preferred maps, Offline Maps, Directions, Avoid, Position and Map Keys, each writing StarPilot 7's navigation settings or Tandem's routing policy. Rows are 57 px against the mock's 58, as the shared panel header is a little taller. The list scrolls to its last rows (stage5-drivingnav-end).",
+      "match": true
+    },
+    {
+      "mock": "stage5-drivingnav-end",
+      "title": "Navigation settings, scrolled (StarPilot 7)",
+      "note": "Matches: the list's last rows, Preferred maps to Map Keys.",
+      "match": true
+    },
+    {
+      "mock": "stage5-mapboxkey",
+      "title": "Map key help (StarPilot 7)",
+      "note": "Matches: one public Mapbox token, pasted in Galaxy › Navigation › Setup while parked; a Google key is optional.",
+      "match": true
+    },
+    {
+      "mock": "mapboxkey",
+      "title": "Mapbox key help",
+      "note": "Matches: four steps from an account to pasting both keys on Galaxy's App Keys page, with the secret token's scopes. Opens from Navigation's Mapbox Keys row. The mock bolds pk. and sk.; the wrapped text can't.",
+      "match": true
+    },
+    {
+      "mock": "display",
+      "title": "Display › Driving Screen",
+      "note": "Matches: Text Size (Standard or Larger) and Reduce Motion first, then Camera View, Driver Camera in Reverse, Driving Style Banner, Compass, Blind Spot Highlights and Lead Car Tag, then the power-user bundles. The rows are taller than the mock's, so the panel scrolls. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "displaytheme",
+      "title": "Display › Theme & Startup",
+      "note": "Path Style and Turn Signal under Theme. StarPilot 7 dropped boot logos and the startup message, so those rows and \"& Startup\" are gone. Page ground uses true black (#000000).",
+      "match": false
+    },
+    {
+      "mock": "bootlogo",
+      "title": "Tandem boot logo",
+      "note": "Matches the HTML source. The shipped 2160×1080 JPEG uses a true-black background; decoded outer margins are RGB (0, 0, 0), so they can test the OLED's black level during boot.",
+      "match": true
+    },
+    {
+      "mock": "displaymap",
+      "title": "Display › Map",
+      "note": "StarPilot 7: not built. Turn-by-Turn on Screen and the sign style were StarPilot 6 settings StarPilot 7 dropped; Offline Maps is in Speed & Steering › Navigation.",
+      "match": false
+    },
+    {
+      "mock": "pathstylepicker",
+      "title": "Path Style picker",
+      "note": "Matches: a drawn preview of each style.",
+      "match": true
+    },
+    {
+      "mock": "signalpicker",
+      "title": "Turn Signal picker",
+      "note": "Matches: Standard, then the Whimsy animations, each shown by a frame from the middle of its pack. On the road they cross above the bar while signalling (signal_<pack>.png); the chevrons by the speed stay. StarPilot 7 has no signal animations, so the choice and the four packs are Tandem's own.",
+      "match": true
+    },
+    {
+      "mock": "signalunicorn",
+      "title": "Unicorn rider turn signal",
+      "built": [
+        "signalpicker",
+        "signal_unicorn_rider"
+      ],
+      "note": "Matches: the frames are the mock's own (tools/make_unicorn_rider_signals.py), crossing above the bar and mirrored for right turns; its Whimsy card shows a frame from the middle of the gallop, as the other cards do, where the mock shows the reaching pose.",
+      "match": true
+    },
+    {
+      "mock": "alerts",
+      "title": "Alerts",
+      "note": "Matches: Volume and Chimes side by side. The presets add Auto. Chimes include Weather heads-up. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "alerts-soundpack",
+      "title": "Alerts, Sound Pack",
+      "note": "Matches: Sound Pack is the last row of Chimes, StarPilot's SoundPack, changed only while parked. Chime rows are 60 px tall so it fits.",
+      "match": true
+    },
+    {
+      "mock": "soundpack",
+      "title": "Sound Pack picker",
+      "note": "Matches: the packs installed on the device, as StarPilot names them; tapping one saves it and Play sample plays the engage chime in it. The shared option list highlights the chosen row rather than drawing dividers, as on every picker sheet.",
+      "match": true
+    },
+    {
+      "mock": "volumeeditor",
+      "title": "Volume editor",
+      "note": "Matches: the slider marks Quiet at 25% and Normal at this group's 60%, as in the mock. Loud sits at the group's real level, not the mock's placeholder.",
+      "match": true
+    },
+    {
+      "mock": "model",
+      "title": "Driving Model",
+      "note": "Matches: the active model on an accent card, other models beside it. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "modelcatalog",
+      "title": "Model catalog",
+      "note": "Matches, with the shared storage bar. The first tab is All models: StarPilot doesn't filter models by car. The bottom bar replaces the mock's back button. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "modelcatalog-released",
+      "title": "Model catalog, newest first",
+      "note": "Built to the mock: every tab lists models newest first by StarPilot's release date, written in the driver's language at the end of each line; a download keeps its progress line. The recommended model reads Recommended. The Driving Model page's rows keep their approved lines.",
+      "match": true
+    },
+    {
+      "mock": "vehicle",
+      "title": "Vehicle",
+      "note": "Matches: your car and Auto-Lock on the left, wheel buttons on the right. Adds a \"More for your car\" row. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "vehiclepicker",
+      "title": "Choose your car",
+      "note": "Matches the mock. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "mapdata",
+      "title": "Offline Maps",
+      "note": "Matches the two columns, with the same storage bar as Storage & Data. Adds Update now. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "mapregions",
+      "title": "Choose map regions",
+      "note": "Matches: region cards, the selection and its checks beside them. No YOUR REGION badge or size estimates. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "mapdownloading",
+      "title": "Map download progress",
+      "note": "Matches: percent, files and time left, the four steps, and a tile per region from mapd's per-location counts. It shows in place of Offline Maps while a download runs; Back is in the bottom bar. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "tuner",
+      "title": "Tuner › Steering",
+      "note": "Matches the five controller choices and selected-choice explanation. Vehicle default matches StarPilot and is applied by Essentials setup and tuning resets. Settings keep standard row heights, so the controller row can scroll into view.",
+      "match": true
+    },
+    {
+      "mock": "tuner-lanecentering",
+      "title": "Tuner › Steering, Lane Centering",
+      "note": "Matches: the Lane Centering switch (StarPilot's LaneCentering) leads Steering, then its four rows in Tandem's words. Reset all tuning leaves the switch alone. Rows keep Tuner's standard height, so the list scrolls, and Model path preference's description is cut short at the device's width.",
+      "match": true
+    },
+    {
+      "mock": "tuner-autolearn",
+      "title": "Tuner › Steering, Auto Learn",
+      "note": "Matches: StarPilot's Auto Learn switch, its line read from StarPilot's learner report and saved history (as Galaxy's Tuner reads them) in plain words, every few seconds off the drawing thread. Reset all tuning leaves the switch alone. Friction and Lateral acceleration show StarPilot's own descriptions on the device; the sample data has none.",
+      "match": true
+    },
+    {
+      "mock": "steeringcontroller",
+      "title": "Steering controller",
+      "note": "Matches the five controller choices and selected-choice explanation. Vehicle default matches StarPilot and is applied by Essentials setup and tuning resets. Settings keep standard row heights, so the controller row can scroll into view.",
+      "match": true,
+      "built": "steeringcontroller"
+    },
+    {
+      "mock": "tunergas",
+      "title": "Tuner › Gas & Brake",
+      "note": "Matches: each profile shows its value, FROM STYLE or OVERRIDE, and Override or Reset. Built keeps a title and separate Start and Stop Acceleration rows. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "tunerfollowing",
+      "title": "Tuner › Following & Stops",
+      "note": "Matches: the four gaps in one row of cells; a changed gap shows in amber and a tap edits it. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "tunerbundles",
+      "title": "Tuner Mode › Bundle Overrides",
+      "note": "Matches: StarPilot 7's Developer View sidebar switch and Bar metrics with Choose.",
+      "match": true
+    },
+    {
+      "mock": "tunerbundles-lead",
+      "title": "Bundle Overrides › Lead Insights",
+      "note": "Matches: three items, Lead distance overridden. The footnote counts in figures (\"1 of 3\").",
+      "match": true
+    },
+    {
+      "mock": "barmetrics",
+      "title": "Bar metrics",
+      "note": "Matches: five picked, the rest dimmed.",
+      "match": true
+    },
+    {
+      "mock": "bundlesheet",
+      "title": "Display › What a bundle sets",
+      "note": "Matches: the options each bundle sets as tiles of name and param, with tabs for the two bundles. Built lists the bundles' real contents.",
+      "match": true
+    },
+    {
+      "mock": "valueeditor",
+      "title": "Number editor",
+      "note": "Matches: separate − and + squares, the value with its unit below, and the step note beside Reset. Start Acceleration has no quick picks, so none show.",
+      "match": true
+    },
+    {
+      "mock": "devicetab",
+      "title": "This Device",
+      "note": "Adds a More section: remote access, driver monitoring reset, language, regulatory, device ID and serial, and the modem IMEI (read once in the background). Page ground uses true black (#000000).",
+      "match": false
+    },
+    {
+      "mock": "canrecorder",
+      "title": "Device › Developer › CAN test recorder",
+      "note": "Matches: shared panels and Camera/OBD segmented control, an OBD frame count, large manual-action markers, Start/Stop and a pinned Abort button. Ready (Camera and OBD), Recording, Discarding and Discarded renders check selection locking, button states and counter reset; translated renders check German, Spanish, Japanese and longer pseudo text. Both panels scroll independently. OBD stops after two minutes and restores normal input before Saved. This is a passive recording, not a door control. Page ground uses true black (#000000).",
+      "match": true,
+      "built": [
+        "canrecorder",
+        "canrecorder_ready",
+        "canrecorder_obd_ready",
+        "canrecorder_aborting",
+        "canrecorder_discarded",
+        "canrecorder_saved"
+      ]
+    },
+    {
+      "mock": "pairing",
+      "title": "Pair the phone app",
+      "note": "Matches: the comma connect steps beside the QR code on a white tile. The code is upstream's, refreshed every 5 minutes. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "drivercamera",
+      "title": "Driver camera preview",
+      "note": "Matches: back, the status pill, the face box, the driver monitor tile and the hint. Built uses a flat stand-in where the camera image goes. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "remoteaccess",
+      "title": "Remote Access",
+      "note": "Matches: the Galaxy steps and Set up, with an empty tile until a password creates the link. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "remoteaccessqr",
+      "title": "Remote Access, set up",
+      "note": "Matches: the device's link as a QR code with the link under it, and Unpair, which asks first. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "keyboard",
+      "title": "Keyboard",
+      "note": "Matches: the destination search mock's keys under our header, with the password field and its eye. The blue key names the action. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "system",
+      "title": "General",
+      "note": "The approved release capture is the reference. The General panel preserves its five rows and the full Device rail in the preview. The older HTML includes the unused Automatic Backups row. The Language sheet shows the StarPilot 7 catalog.",
+      "match": false,
+      "built": [
+        "stage4-general",
+        "stage4-general-language"
+      ]
+    },
+    {
+      "mock": "systembackups",
+      "title": "Backups",
+      "note": "The approved release capture is the reference for the saved list and Back up now. The older HTML includes a schedule. The other native captures show the release confirmations and the empty list.",
+      "match": false,
+      "built": [
+        "stage4-backups",
+        "stage4-backups-restore",
+        "stage4-backups-delete",
+        "stage4-backups-empty"
+      ]
+    },
+    {
+      "mock": "systemstorage",
+      "title": "Storage & Data",
+      "note": "Reuses the release layout, existing rows and selection behavior. The native preview includes the scrolled rows and the drive and model confirmations.",
+      "match": false,
+      "built": [
+        "stage4-storage",
+        "stage4-storage-scrolled",
+        "stage4-storage-delete-drives",
+        "stage4-storage-remove-models"
+      ]
+    },
+    {
+      "mock": "devicepower",
+      "title": "Device › Power",
+      "note": "Matches, except the footnote: StarPilot 7 lets these change whenever settings are open, as its own System page does, so the code drops \"Changes only while parked.\" Rows are 58 px tall so all five fit without scrolling. Aggressive Cooling shows only on the comma 3 and 3X, where StarPilot offers it; Force Offroad asks first while driving services run.",
+      "match": true
+    },
+    {
+      "mock": "systemstorage-cellular",
+      "title": "Device › Storage & Data, Uploads on Cellular",
+      "note": "Matches on the new row: StarPilot's Always Allow Uploads, under Uploads. The Uploads choices keep the built screen's existing Parked label, as on stage4-storage.",
+      "match": true
+    },
+    {
+      "mock": "firehose",
+      "title": "Device › Firehose",
+      "note": "Matches: the Device rail places Firehose after Storage & Data, with StarPilot's status rule (connected, not metered), what it is, how to get the most from it, and StarPilot's questions. StarPilot's onboarding prompt opens this page. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "firehose-inactive",
+      "title": "Device › Firehose, inactive",
+      "note": "Matches, in two renders: at the device's size the page is taller than the mock, so the inactive card and the questions don't fit on one screen; scrolling to the questions moves the card up.",
+      "match": true,
+      "built": [
+        "firehose-inactive-top",
+        "firehose-inactive"
+      ]
+    },
+    {
+      "mock": "stage4-map-delete",
+      "title": "Delete all downloaded maps",
+      "note": "The native release dialog uses the approved wording and buttons. Native font metrics wrap the description earlier and give it slightly more space.",
+      "match": false,
+      "built": "stage4-storage-delete-maps"
+    },
+    {
+      "mock": "systemreport",
+      "title": "Report a Problem",
+      "note": "The running release form is the reference. The native owner confirms delivery before the button changes and includes the last three low-RAM snapshots when present.",
+      "match": true,
+      "built": "stage4-device-report"
+    },
+    {
+      "mock": "confirmdialog",
+      "title": "Confirm dialog",
+      "note": "Matches, with icon wells.",
+      "match": true
+    },
+    {
+      "mock": "connections",
+      "title": "Connections › Wi-Fi",
+      "note": "Matches: the Wi-Fi list in the Connections tab's first section. Wi-Fi scans only while this section is open. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "connectionscellular",
+      "title": "Connections › Cellular",
+      "note": "Superseded by the approved Cellular status variants. Original mock is unchanged; the built page adds live connection feedback.",
+      "match": false,
+      "built": "cellular-status-connected"
+    },
+    {
+      "mock": "connectionsremote",
+      "title": "Connections › Bluetooth Remote",
+      "note": "Matches: the remote's buttons and their actions, with press-to-find. Bluetooth and button testing run only while a Bluetooth section is open. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "connectionsaudio",
+      "title": "Connections › Car Audio & Devices",
+      "note": "Matches: car audio for alerts, and nearby devices to pair. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "connections-androidauto",
+      "title": "Connections › Android Auto",
+      "note": "Matches: StarPilot's StarPort switch (StarPortEnabled), greyed until the Android Auto app is added, then the three setup steps from StarPort's app status and saved car, and Set up on your phone. Galaxy lets StarPort turn on before the app is added; it can't connect without it, so the switch waits, as the mock shows.",
+      "match": true
+    },
+    {
+      "mock": "androidauto-qr",
+      "title": "Android Auto setup code",
+      "note": "Matches: a code for Galaxy's StarPort setup (#/starport) through Remote Access, or on this network when Remote Access isn't set up, with its address under it.",
+      "match": true
+    },
+    {
+      "mock": "connectionstest",
+      "title": "Connections › Network Test",
+      "note": "Matches: download, upload and ping from the last test, with the time and the data it used. Before the first test the rows are empty and the button reads Start. The Wi-Fi name comes from the sample network.",
+      "match": true
+    },
+    {
+      "mock": "connectionstestrunning",
+      "title": "Network Test, measuring",
+      "note": "Matches: the row being measured turns blue and the button reads Stop. On cellular or a metered connection a test uses up to 30 MB. The sidebar's Wi-Fi value stays, as the sample data keeps its Wi-Fi network.",
+      "match": true
+    },
+    {
+      "mock": "wheelbuttonlearn",
+      "title": "Assign a button",
+      "note": "Matches. The action grid lists what the remote offers, including each favorite by its saved name, so it differs from the mock's sample list.",
+      "match": true
+    },
+    {
+      "mock": "softwaretab",
+      "title": "Software",
+      "note": "Release's tab on StarPilot 7's software owner, shared with Home. Automatic Updates turns StarPilot's automatic downloads and installation on together, so it reads \"Download and install while parked\". Release Channel shows the branch and opens in Tuner Mode, which isn't ported yet; Reset Settings is inactive until the Essentials defaults port. Park to update is StarPilot 7's parked-only rule.",
+      "match": false,
+      "built": [
+        "softwaretab",
+        "softwaretab-available",
+        "softwaretab-downloading",
+        "softwaretab-ready",
+        "softwaretab-park"
+      ]
+    },
+    {
+      "mock": "onroad",
+      "title": "Onroad",
+      "note": "Release's layers over openpilot's camera and model on StarPilot 7 (fixture road). On the car's own cruise, MAX − / + are inactive; the wheel only disengages, with StarPilot's permission.",
+      "match": true,
+      "built": [
+        "stage4-onroad-engaged",
+        "stage4-onroad-factory-cruise",
+        "stage4-onroad-inactive"
+      ]
+    },
+    {
+      "mock": "onroadlarge",
+      "title": "Onroad › Larger text",
+      "match": true,
+      "note": "Text Size: Larger. About 30% larger text, icons and touch targets in the same places (onroad/size.py); two chips stacked. Page ground uses true black (#000000)."
+    },
+    {
+      "mock": "onroadlarge-limit",
+      "title": "Onroad › Larger text, new limit",
+      "match": true,
+      "note": "Release's card for StarPilot 7's pending decision: Match and Ignore answer that exact proposal, and the countdown is StarPilot's confirmation window.",
+      "built": "stage4-onroad-new-limit"
+    },
+    {
+      "mock": "onroadlarge-nav",
+      "title": "Onroad › Larger text, navigating",
+      "match": true,
+      "note": "When Arrive and Left fit side by side, they share a 6 s turn. The street name takes the next turn for at least 4 s, longer when it scrolls. The turn card's instruction scrolls when it doesn't fit. Page ground uses true black (#000000)."
+    },
+    {
+      "mock": "onroadlarge-nav-street",
+      "title": "Onroad › Larger text, navigating, the street's turn",
+      "match": false,
+      "note": "The street name uses the full space before End route. The render scene shows arrival's turn. Page ground uses true black (#000000)."
+    },
+    {
+      "mock": "onroadlarge-nav-tight",
+      "title": "Onroad › Larger text, separate navigation turns",
+      "note": "When Arrive and Left exceed the space between the compass and End route, each gets its own 6 s turn, followed by the street name. The sample street scrolls in the render because the built controls leave less text width than the mock.",
+      "match": false,
+      "built": [
+        "onroadlarge-nav-arrive",
+        "onroadlarge-nav-left",
+        "onroadlarge-nav-tight-street"
+      ]
+    },
+    {
+      "mock": "onroadlarge-alert",
+      "title": "Onroad › Larger text, warning",
+      "match": false,
+      "note": "Alert sizes grow with Text Size (onroad/alerts.py). Not rendered separately: the warning scene is Help steer at Standard. Page ground uses true black (#000000)."
+    },
+    {
+      "mock": "onroadlarge-ram",
+      "title": "Onroad › Larger text, low RAM",
+      "match": false,
+      "note": "The red chip at the larger size; chips grow with the rest. Not rendered separately. Page ground uses true black (#000000)."
+    },
+    {
+      "mock": "onroadlarge-dev",
+      "title": "Onroad › Larger text, developer view",
+      "match": false,
+      "note": "Everything over the road grows; the sidebar keeps its width with larger text (tiles 64 tall). Not rendered separately. Page ground uses true black (#000000)."
+    },
+    {
+      "mock": "onroadmenu",
+      "title": "Onroad › Menu",
+      "match": false,
+      "note": "The sidebar opened by a tap on the road while driving (no menu tile): Settings, the status card, Save a clip, with End route above it while navigating and Recording audio above that. The render has no microphone recording, so Recording audio isn't shown. Page ground uses true black (#000000).",
+      "built": "bartight-standard-open"
+    },
+    {
+      "mock": "onroadlarge-menu",
+      "title": "Onroad › Larger text, menu",
+      "match": false,
+      "note": "While driving at Larger the sidebar's text grows at the same width; its values are 19 px so comma connect · Online fits. Status rows that don't fit above the buttons are left out. The render has no microphone recording. Beside the parked home screen it stays Standard.",
+      "built": "bartight-larger-open"
+    },
+    {
+      "mock": "onroadbar-tight",
+      "title": "Onroad › The bar when space is tight",
+      "match": false,
+      "note": "The weather, then the compass, then MAX's − and + (menu open only) give way, then arrival and time left take turns with the street; End route moves into the menu while it's open. Two cases differ from the mock's estimated widths: at Standard, navigating with the menu open, the compass gives way and the street scrolls beside the estimates while MAX keeps − and +; at Larger with the menu open, County Road F31 needs MAX collapsed to fit. Renders: Standard then Larger; closed, open, closed navigating, open navigating.",
+      "built": [
+        "bartight-standard-closed",
+        "bartight-standard-open",
+        "bartight-standard-closed-nav",
+        "bartight-standard-open-nav",
+        "bartight-larger-closed",
+        "bartight-larger-open",
+        "bartight-larger-closed-nav",
+        "bartight-larger-open-nav"
+      ]
+    },
+    {
+      "mock": "gaptag",
+      "title": "Onroad › Lead gap tag",
+      "note": "Matches the approved shared developer tag: centered gap alone by default, distance near a stop, all three values in Developer View or Lead Insights, and -- while unsure. The anchor and connector appear before the full-size tag settles in over 250 ms. StarPilot's projected ground point and marker size estimate the roof; no vehicle outline detector is added. The stand-in road replaces the camera. Page ground uses true black (#000000).",
+      "match": true,
+      "built": [
+        "lead_following",
+        "lead_braking",
+        "gap_stopped",
+        "gap_uncertain",
+        "gap_developer",
+        "gap_acquire_40",
+        "gap_acquire_120",
+        "gap_acquire_250"
+      ]
+    },
+    {
+      "mock": "leadmarker",
+      "title": "Lead marker with Lead Car Tag off",
+      "note": "With the tag off, the car you follow gets the white ground bar with its thin dark outline, amber with Slowing for traffic, faded when unsure and settling in with the tag's own entrance. A second car ahead, and cars in the next lanes with Lead Insights or Developer View, keep faint bars. With the tag on (gaptag) the car stays unobstructed. Tandem draws these in place of StarPilot's lead line on the path. Page ground uses true black (#000000).",
+      "match": true,
+      "built": [
+        "leadmarker_following",
+        "leadmarker_braking",
+        "leadmarker_unsure",
+        "leadmarker_new"
+      ]
+    },
+    {
+      "mock": "stopline",
+      "title": "Stop line",
+      "note": "Where StarPilot plans to stop with no car to stop behind: a line across the lane drawn like the lead bar, white, amber while the car brakes (the Slowing for traffic chip's rule), faded by StarPilot as the car closes in and to half before engaging. StarPilot decides when it shows and where; Tandem draws it in place of StarPilot's own stop line. The renders draw it on the stand-in road at four distances.",
+      "match": true,
+      "built": [
+        "stopline_ahead",
+        "stopline_braking",
+        "stopline_closing",
+        "stopline_disengaged"
+      ]
+    },
+    {
+      "mock": "steeringheadroom",
+      "title": "Steering headroom",
+      "note": "This shows the at-limit stage: Help steer is the bottom Warning card in the bar's place, like StarPilot's alerts, with the arc moved above it. On the car the border also turns amber and the lane lines tint; this stand-in render keeps the green border. Page ground uses true black (#000000).",
+      "match": true,
+      "built": "onroad_helpsteer"
+    },
+    {
+      "mock": "confirmlimit",
+      "title": "Confirm new speed limit",
+      "note": "Shown here together with the at-limit stage and its Help steer banner. Page ground uses true black (#000000).",
+      "match": false,
+      "built": "onroad_limit"
+    },
+    {
+      "mock": "onroadnav",
+      "title": "Onroad, navigating",
+      "note": "Matches: the sign top left with the turn card below it, the driver monitor tile top right, the bar with the street name. Page ground uses true black (#000000).",
+      "match": true,
+      "built": "onroad_nav"
+    },
+    {
+      "mock": "alertstyles",
+      "title": "Onroad alert levels",
+      "note": "Release's levels for StarPilot 7's selected alert; a critical one takes the screen and closes the sidebar.",
+      "match": true,
+      "built": [
+        "stage4-onroad-warning",
+        "stage4-onroad-critical"
+      ]
+    },
+    {
+      "mock": "stage4-home",
+      "title": "StarPilot 7 Home",
+      "note": "Parked Home with the installed version. The Software card opens openpilot’s Software page. Where to? is back beside it, as in home.html, now that it runs on StarPilot 7's navigation. The existing Settings button label is centered.",
+      "match": false
+    },
+    {
+      "mock": "stage4-home-jetlink",
+      "title": "Home, Jetlink connected",
+      "note": "Matches on the sidebar: a Jetlink row after Vehicle, green once the link is up and gray while it's only plugged in, with no row without one, as StarPilot's Home icon shows it. The rest of Home is as on stage4-home.",
+      "match": true
+    },
+    {
+      "mock": "stage4-home-update-ready",
+      "title": "StarPilot 7 Home with update ready",
+      "note": "Only rendered for a qualified, installable update. Notes opens the staged revision. Where to? is back beside it, as in home.html, now that it runs on StarPilot 7's navigation. The existing Settings button label is centered.",
+      "match": false
+    },
+    {
+      "mock": "stage4-home-update-notes",
+      "title": "StarPilot 7 update notes",
+      "note": "The parked, revision-bound Restart and update action. Release notes use a plain-text list. The existing Settings button label is centered.",
+      "match": false
+    },
+    {
+      "mock": "stage4-home-update-scheduled",
+      "title": "StarPilot 7 update notes with a schedule",
+      "note": "The footer appears when StarPilot reports an automatic install schedule. Release notes use a plain-text list. The existing Settings button label is centered.",
+      "match": false
+    },
+    {
+      "mock": "stage4-home-alerts",
+      "title": "StarPilot 7 parked alerts",
+      "note": "Upstream determines severity, order and the active alert action. The existing Settings button label is centered.",
+      "match": false
+    },
+    {
+      "mock": "stage4-home-weather",
+      "title": "StarPilot 7 Home with weather",
+      "note": "The weather strip appears while Weather heads-up is enabled and there is a usable forecast. Where to? is back beside it, as in home.html, now that it runs on StarPilot 7's navigation. The existing Settings button label is centered.",
+      "match": false
+    },
+    {
+      "mock": "home",
+      "title": "Parked home",
+      "note": "The sidebar adds comma connect. Page ground uses true black (#000000).",
+      "match": false,
+      "built": "sidebar_home"
+    },
+    {
+      "mock": "homeweather",
+      "title": "Parked home: weather coming",
+      "note": "Matches: the next 12 hours under Ready, the coming snow named with when it starts and stops, its hours tinted as the chips are. The same forecast as Weather heads-up. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "homeweatherdry",
+      "title": "Parked home: dry weather",
+      "note": "Matches: Open-Meteo's sky in plain words (Sunny, Mostly sunny, Partly cloudy, Cloudy; Clear at night), from the most hours. Hidden without a forecast or with Weather heads-up off. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "homealerts",
+      "title": "Home: alerts",
+      "note": "Matches: alert cards by severity with short titles, and StarPilot's one action (here Snooze update). Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "homeupdate",
+      "title": "Home: update ready",
+      "note": "Matches: the new version, its release notes and Restart and update. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "onroaddev",
+      "title": "Onroad, Developer View",
+      "note": "Matches the developer panel, strip and tag typography. Developer labels follow the selected language; a measured gap separates each strip label from its value, including Arabic. English follows the mock. The approved gaptag.html supersedes this older mock's lead triangle: the same distance/gap/relative-speed tag now has an anchor, connector and acquisition transition. Page ground uses true black (#000000). With the menu open the panel collapses so the road isn't squeezed; the metrics strip stays (the four menu renders: Standard, then Larger; driving, then navigating).",
+      "match": false,
+      "built": [
+        "onroaddev",
+        "onroaddev-menu-standard",
+        "onroaddev-menu-standard-nav",
+        "onroaddev-menu-larger",
+        "onroaddev-menu-larger-nav"
+      ]
+    },
+    {
+      "mock": "onroadextras",
+      "title": "Onroad › StarPilot extras",
+      "note": "Partly built: pedal tiles and the model chip under the driver monitor, the compass tag, the weather now without a route, and the border halves. Not on StarPilot 7: the stopping line (no planned stop distance is published), the lane and blind-spot washes and radar dots (StarPilot 7 dropped their switches). Page ground uses true black (#000000).",
+      "match": false,
+      "built": "onroad_extras"
+    },
+    {
+      "mock": "onroadwhereto",
+      "title": "Where to? in the bar",
+      "note": "Matches: without a route, a tinted Where to? button beside MAX opens the same screen as the parked card; none while navigating, so the route's arrival, time left and End route keep their room. Page ground uses true black (#000000).",
+      "match": true,
+      "built": [
+        "onroad_hero",
+        "onroad_nav"
+      ]
+    },
+    {
+      "mock": "statuschips",
+      "title": "Onroad › Status chips",
+      "note": "Text, icons and order match. Top: the four steering pauses. Middle: the wheel-button modes with Lane change blocked, which replaces the blind spot banner. Each set is shown together here; on the road one pause and one Pulse & glide show at a time. Bottom: a real stack, the curve chip fading. Built chips use the dark fill from the onroad mock; this sheet tints each chip by tone, so the two mocks differ there. Page ground uses true black (#000000).",
+      "match": false,
+      "built": [
+        "onroad_pauses",
+        "onroad_modes",
+        "onroad_stack"
+      ]
+    },
+    {
+      "mock": "destinations",
+      "title": "Where to?",
+      "note": "Matches: Home, Work and Add favorite, then favorites and recents with stars. Offline maps shows only when opened from Settings. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "navsearch",
+      "title": "Destination search",
+      "note": "Matches: four suggestions in two rows, with the same keyboard height as settings search. Each card shows the name and street address before city/state/ZIP; long lines end with an ellipsis. Results update as you type; Search opens the full list. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "voicelistening",
+      "title": "Voice typing: listening",
+      "note": "Matches: the mic (tap to stop), the page's hint and a live level meter, with Type instead. Listening also stops after a 1.5 s pause. The empty field has no placeholder, as when typing. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "voicetranscribing",
+      "title": "Voice typing: writing it down",
+      "note": "Matches: a spinner while Whisper works. The words land in the field for editing. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "voicedownload",
+      "title": "Voice typing: first use",
+      "note": "Matches layout. Setup text also covers preparing the native voice engine; the mock only names the model download. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "routepreview",
+      "title": "Route preview",
+      "note": "Matches. The route comes from Mapbox before Start, drawn on the stylized map; the decorative highway band is left out so only the real route shows. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "setup",
+      "title": "First-run setup",
+      "note": "Matches: three tall cards with progress dots. Adds Back from step 2. Page ground uses true black (#000000).",
+      "match": true,
+      "built": "setup0"
+    },
+    {
+      "mock": "valhalla2-prefer-online",
+      "title": "Prefer online",
+      "note": "Native device capture with sample data. Use a valid online route when it succeeds. If it is unavailable or fails, try the downloaded offline route once. Default: this setting, with Offline maps only off. The built maps row keeps a general feature description; geographic readiness is shown after opening it. Mapbox retains its configured-key status, with optional wording in strict mode.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-prefer-offline",
+      "title": "Prefer offline",
+      "note": "Native device capture with sample data. Try a usable local route first. Missing coverage/data, a local failure, or no route triggers one online attempt if online routing is usable. The built maps row keeps a general feature description; geographic readiness is shown after opening it. Mapbox retains its configured-key status, with optional wording in strict mode.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-offline-only",
+      "title": "Offline maps only",
+      "note": "Native device capture with sample data. No online routing request and no online routing fallback. Preferred maps is disabled and remembers its prior selection for when the override is turned off. Search remains a separate online feature. The built maps row keeps a general feature description; geographic readiness is shown after opening it. Mapbox retains its configured-key status, with optional wording in strict mode.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-offline-only-missing",
+      "title": "Offline only, maps missing",
+      "note": "Native device capture with sample data. Keep the strict choice. The Offline Maps row leads to the existing region panes to obtain the missing maps. Do not silently use online routing. The built maps row keeps a general feature description; geographic readiness is shown after opening it. Mapbox retains its configured-key status, with optional wording in strict mode.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-regions-a",
+      "title": "A · One selection downloads all missing maps",
+      "note": "Native device capture with sample data. One region selection and one Download action. Add its 280 MiB routing data without redownloading the road data. Software setup happens as part of Prepare, with no separate user step. Region labels use real catalog availability in production; Iowa and Illinois routing is currently published. The mock has illustrative coverage elsewhere. The built screen retains the shared settings footer/page header.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-regions-groups",
+      "title": "Existing U.S. region groups",
+      "note": "Native device capture with sample data. Use the same catalog and summary for multi-state coverage. The available routing package must cover the selection as a connected graph; unsupported combinations are not labelled ready. Region labels use real catalog availability in production; Iowa and Illinois routing is currently published. The mock has illustrative coverage elsewhere. The built screen retains the shared settings footer/page header.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-regions-countries",
+      "title": "Existing country pane",
+      "note": "Native device capture with sample data. The same flow handles countries. Catalog availability shown here is illustrative; the small Liechtenstein graph was used for the standalone trial. Region labels use real catalog availability in production; Iowa and Illinois routing is currently published. The mock has illustrative coverage elsewhere. The built screen retains the shared settings footer/page header.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-regions-unavailable",
+      "title": "A region without routing coverage",
+      "note": "Native device capture with sample data. Show the limitation in the same pane. Road data may still download. Offline maps only never falls back online, so it cannot route there until coverage is provided. Region labels use real catalog availability in production; Iowa and Illinois routing is currently published. The mock has illustrative coverage elsewhere. The built screen retains the shared settings footer/page header.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-maps-home",
+      "title": "One Offline Maps page",
+      "note": "StarPilot 7: matches the regions card, with road data from StarPilot's map owner and Tandem's offline routes. Keep up to date is Tandem's own schedule, as StarPilot 7 has none: Off, Weekly or Monthly (after each month's routing build), queued while parked on Wi-Fi.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-download-prepare",
+      "title": "Prepare in the current layout",
+      "note": "Matches the approved progress layout in the native device capture. Keep the current percentage, bar, four steps, region tiles, footer and background-download message. Both map sets are included automatically. The built screen retains the shared settings footer/page header. Time remaining appears only after a measured download rate exists.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-download-progress",
+      "title": "Offline routes, current progress layout",
+      "note": "Matches the approved progress layout in the native device capture. Restore the existing large percentage, single bar and region grid. The small Offline routes label scopes this percentage to routing bytes, while a short line confirms road data is ready. The built screen retains the shared settings footer/page header. Time remaining appears only after a measured download rate exists.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-download-road",
+      "title": "Road data, same progress screen",
+      "note": "Matches the approved progress layout in the native device capture. Keep the existing file count and region tile. Offline routes follow automatically in the same screen. The phase label and percentage reset explicitly when switching datasets; do not average file counts and bytes. The built screen retains the shared settings footer/page header. Time remaining appears only after a measured download rate exists.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-download-group",
+      "title": "Multiple regions, familiar tiles",
+      "note": "Superseded by the approved valhalla4 shared-progress states: per-region transfer counters, measured installation and a completed Ready check. Matches the approved progress layout in the native device capture. Keep the current seven-column region grid, completed/current/waiting colors and per-region percentage. A green region means both required map sets are installed; the top percentage describes the labelled download phase. The built screen retains the shared settings footer/page header. Time remaining appears only after a measured download rate exists.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-download-install",
+      "title": "Install keeps the existing step",
+      "note": "Superseded by the approved valhalla4 shared-progress states: per-region transfer counters, measured installation and a completed Ready check. Matches the approved progress layout. Keep Install as step three. Download at 100% is not Ready: the region remains current until its maps are checked and installed. The second capture applies the same approved screen to a local selection rebuild with zero new download bytes. The built screen retains the shared settings footer/page header. Time remaining appears only after a measured download rate exists.",
+      "match": false,
+      "built": [
+        "valhalla2-download-install",
+        "valhalla3-local-rebuild"
+      ]
+    },
+    {
+      "mock": "valhalla2-download-failed",
+      "title": "Retry in the same layout",
+      "note": "Matches the approved progress layout in the native device capture. Retain the last reported routing percentage, show the affected region in amber and replace the header action with Retry download. Retry only missing data; keep existing maps. The built screen retains the shared settings footer/page header. Time remaining appears only after a measured download rate exists.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-download-ready",
+      "title": "Ready in the same layout",
+      "note": "Superseded by the approved valhalla4 shared-progress states: per-region transfer counters, measured installation and a completed Ready check. Matches the approved progress layout in the native device capture. Advance the existing steps to Ready and turn the region green. Done returns to Offline Maps. No new management screen is introduced. The built screen retains the shared settings footer/page header. Time remaining appears only after a measured download rate exists.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-remove-region",
+      "title": "Remove both map sets",
+      "note": "Native device capture with sample data. The existing global Remove maps action removes both datasets after confirmation. Saved places remain. The mock’s Remove region caption becomes Remove maps because mapd has no per-region tile ownership/deletion interface. The complete storage bar and shared settings footer are retained.",
+      "match": false
+    },
+    {
+      "mock": "valhalla2-chip-recalculate",
+      "title": "Recalculating route",
+      "note": "StarPilot 7: from StarPilot's published navigation status and Tandem's routing status (routing-status.json). Matches: Recalculating route once this drive has had a route to the destination; the trip estimates and street stay in the bar.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-chip-offline-fallback",
+      "title": "Online failed; offline route works",
+      "note": "StarPilot 7: from StarPilot's published navigation status and Tandem's routing status (routing-status.json). Matches: Using offline maps for 3 seconds after online routing failed and Valhalla answered.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-chip-online-fallback",
+      "title": "Offline failed; online route works",
+      "note": "StarPilot 7: from StarPilot's published navigation status and Tandem's routing status (routing-status.json). Matches: Using online maps for 3 seconds after Valhalla failed; never with Offline maps only.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-chip-strict-unavailable",
+      "title": "Offline only, route unavailable",
+      "note": "StarPilot 7: from StarPilot's published navigation status and Tandem's routing status (routing-status.json). Matches: Offline maps unavailable with Offline maps only; the bar keeps End route with dashes for the estimates.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-chip-gps",
+      "title": "Waiting for GPS",
+      "note": "StarPilot 7: from StarPilot's published navigation status and Tandem's routing status (routing-status.json). Matches the chip. The estimates stay while StarPilot keeps publishing guidance; StarPilot decides when its guidance is stale.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-chip-stack",
+      "title": "Routing and existing statuses together",
+      "note": "StarPilot 7: from StarPilot's published navigation status and Tandem's routing status (routing-status.json). Matches: the existing stack, newest chip nearest the bar; routing yields to driving reasons.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-chip-first-route",
+      "title": "First route, no previous estimate",
+      "note": "StarPilot 7: from StarPilot's published navigation status and Tandem's routing status (routing-status.json). Matches: Finding route before the first route, with dashes for the estimates and End route in the bar.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-places",
+      "title": "Same maps entry from saved places",
+      "note": "StarPilot 7: matches. Offline maps ready shows while Tandem's routing data is ready; the footer opens Offline Maps.",
+      "match": true
+    },
+    {
+      "mock": "valhalla2-preview-strict-missing",
+      "title": "Offline-only preview needs maps",
+      "note": "StarPilot 7: matches. With Offline maps only and no offline route, the map says why, Start stays disabled and Choose regions opens Offline Maps; no online route is asked for.",
+      "match": true
+    },
+    {
+      "mock": "stage4-ram",
+      "title": "StarPilot 7 Device RAM",
+      "note": "Release’s RAM panel in the current Device list, at rest and scrolled. Opening RAM clears the unread dot. The fixed footer leaves the last process row below the initial viewport.",
+      "match": true,
+      "built": [
+        "stage4-ram",
+        "stage4-ram-scrolled"
+      ]
+    },
+    {
+      "mock": "systemram",
+      "title": "Device › RAM",
+      "note": "What was using RAM at the peak of each of the last three drives that ran low, with the Low on RAM chip's 85% hold: the picker of drives, the top five processes by PSS with a plain description, a bar against the largest, their size and their growth since a baseline a minute into the drive (amber from 50 MB), then other processes and the system. A red dot on RAM in the sidebar until it's opened; the section is hidden until a drive first runs low. Page ground uses true black (#000000).",
+      "match": true
+    },
+    {
+      "mock": "memorychip",
+      "title": "Onroad › Low RAM chip",
+      "note": "Release's chip rules: Low on RAM gives way first and holds until RAM falls to 85%.",
+      "match": false,
+      "built": "stage4-onroad-low-ram"
+    },
+    {
+      "mock": "valhalla3-regions-update",
+      "title": "Shared US build · Apply the checked states",
+      "note": "StarPilot 7: matches the tabs, region cards and the selection's two map sets. The states list is alphabetical, so a sample selection can be below the first rows; other countries come from StarPilot's map catalog (road data only).",
+      "match": true
+    },
+    {
+      "mock": "valhalla3-regions-empty",
+      "title": "Shared US build · Clear the routing selection",
+      "note": "Approved empty selection. Update remains available while routes are installed and clears offline routing data. Existing road-map data remains. The built screen retains the existing shared settings footer; local clear returns to the selector rather than showing download progress.",
+      "match": false
+    },
+    {
+      "mock": "valhalla4-shared-queued",
+      "title": "Selected regions before progress",
+      "note": "Approved November 4; native device capture matches the layout and counters. Both selected states show 0% before bytes arrive. Shared bytes count once overall. The built screen retains the shared settings header and footer. Paired road/routing updates now use the approved valhalla5 single-bar states; this remains the routing-only reference.",
+      "match": true
+    },
+    {
+      "mock": "valhalla4-shared-download",
+      "title": "Per-region download progress",
+      "note": "StarPilot 7: matches the layout and counters for the shared routing download, after each state's road data.",
+      "match": true
+    },
+    {
+      "mock": "valhalla4-shared-install",
+      "title": "Measured shared installation",
+      "note": "StarPilot 7: matches; installation stays below 100% until the verified activation.",
+      "match": true
+    },
+    {
+      "mock": "valhalla4-shared-check",
+      "title": "Measured final verification",
+      "note": "Approved November 4; native device capture matches the layout and counters. The same installation counter advances through logical graph verification. It is capped below 100% until activation. The built screen retains the shared settings header and footer.",
+      "match": true
+    },
+    {
+      "mock": "valhalla4-shared-ready",
+      "title": "Both map sets ready",
+      "note": "StarPilot 7: matches; all four steps done and both map sets ready.",
+      "match": true
+    },
+    {
+      "mock": "valhalla5-paired-queued",
+      "title": "Paired downloads · Starting at 0%",
+      "note": "Approved November 4. All selected regions are visible at 0%; Iowa is current. One bar averages state completion, and a state completes Download only after both map sets finish. Native device capture inspected beside the approved Chromium mock; layout, counters and wording match. The shared settings header/footer are retained.",
+      "match": true
+    },
+    {
+      "mock": "valhalla5-paired-iowa",
+      "title": "Paired downloads · Iowa",
+      "note": "StarPilot 7: road data now comes first, one state at a time from StarPilot's map owner, then the shared routing download. This is the road step: the current state's percent is StarPilot's map groups.",
+      "match": true
+    },
+    {
+      "mock": "valhalla5-paired-illinois",
+      "title": "Paired downloads · Illinois",
+      "note": "Approved November 4. Both Iowa downloads have finished; Illinois is current at 18%. The single overall bar is 59%. Downloaded states await shared installation before receiving green checks. Native device capture inspected beside the approved Chromium mock; layout, counters and wording match. The shared settings header/footer are retained.",
+      "match": true
+    },
+    {
+      "mock": "valhalla5-paired-ready",
+      "title": "Paired downloads · All maps ready",
+      "note": "Approved November 4. All maps ready uses the approved plain wording. All four steps and every region receive green checks after verified activation. The existing shared Install and Checking states remain unchanged. Native device capture inspected beside the approved Chromium mock; layout, counters and wording match. The shared settings header/footer are retained.",
+      "match": true
+    },
+    {
+      "mock": "radio-wifi-on",
+      "title": "Connections › Wi-Fi, radio on",
+      "note": "The top-right switch controls Wi-Fi. The network list and join action are absent while Wi-Fi is off.",
+      "match": true
+    },
+    {
+      "mock": "radio-wifi-off",
+      "title": "Connections › Wi-Fi, radio off",
+      "note": "The top-right switch controls Wi-Fi. The network list and join action are absent while Wi-Fi is off.",
+      "match": true
+    },
+    {
+      "mock": "radio-cellular-on",
+      "title": "Connections › Cellular, radio on",
+      "note": "The status badge and radio switch share the header. The hotspot and saved cellular settings remain available.",
+      "match": true
+    },
+    {
+      "mock": "radio-cellular-off",
+      "title": "Connections › Cellular, radio off",
+      "note": "The status badge and radio switch share the header. The hotspot and saved cellular settings remain available.",
+      "match": true
+    },
+    {
+      "mock": "radio-remote-on",
+      "title": "Connections › Bluetooth Remote, radio on",
+      "note": "The right-hand Bluetooth switch is shared with Car Audio & Devices. Saved wheel mappings stay visible while Bluetooth is off.",
+      "match": true
+    },
+    {
+      "mock": "radio-remote-off",
+      "title": "Connections › Bluetooth Remote, radio off",
+      "note": "The right-hand Bluetooth switch is shared with Car Audio & Devices. Saved wheel mappings stay visible while Bluetooth is off.",
+      "match": true
+    },
+    {
+      "mock": "radio-audio-on",
+      "title": "Connections › Car Audio & Devices, radio on",
+      "note": "The header uses the same Bluetooth radio as Bluetooth Remote. Nearby discovery only runs while Bluetooth is on.",
+      "match": true
+    },
+    {
+      "mock": "radio-audio-off",
+      "title": "Connections › Car Audio & Devices, radio off",
+      "note": "The header uses the same Bluetooth radio as Bluetooth Remote. Nearby discovery only runs while Bluetooth is on.",
+      "match": true
+    },
+    {
+      "mock": "cellular-status-connected",
+      "title": "Cellular · Connected",
+      "note": "Approved live Cellular/APN feedback. Matches the status, existing controls, explanatory line and mobile address. Uses shared Essentials colors and native row/header metrics; no changes to the approved mock. Sample modem data only, not a hardware connectivity test.",
+      "match": true
+    },
+    {
+      "mock": "cellular-status-no-signal",
+      "title": "Cellular · No signal",
+      "note": "Approved live Cellular/APN feedback. Matches the status, existing controls, explanatory line and mobile address. Uses shared Essentials colors and native row/header metrics; no changes to the approved mock. Sample modem data only, not a hardware connectivity test.",
+      "match": true
+    },
+    {
+      "mock": "cellular-apn-connected",
+      "title": "Roaming, APN and IP address · Connected",
+      "note": "Approved live Cellular/APN feedback. Matches the status, existing controls, explanatory line and mobile address. Uses shared Essentials colors and native row/header metrics; no changes to the approved mock. Sample modem data only, not a hardware connectivity test.",
+      "match": true
+    },
+    {
+      "mock": "cellular-apn-connecting",
+      "title": "Roaming, APN and IP address · Connecting…",
+      "note": "Approved live Cellular/APN feedback. Matches the status, existing controls, explanatory line and mobile address. Uses shared Essentials colors and native row/header metrics; no changes to the approved mock. Sample modem data only, not a hardware connectivity test.",
+      "match": true
+    },
+    {
+      "mock": "cellular-apn-no-signal",
+      "title": "Roaming, APN and IP address · No signal",
+      "note": "Approved live Cellular/APN feedback. Matches the status, existing controls, explanatory line and mobile address. Uses shared Essentials colors and native row/header metrics; no changes to the approved mock. Sample modem data only, not a hardware connectivity test.",
+      "match": true
+    },
+    {
+      "mock": "cellular-apn-not-connected",
+      "title": "Roaming, APN and IP address · Not connected",
+      "note": "Approved live Cellular/APN feedback. Matches the status, existing controls, explanatory line and mobile address. Uses shared Essentials colors and native row/header metrics; no changes to the approved mock. Sample modem data only, not a hardware connectivity test.",
+      "match": true
+    },
+    {
+      "mock": "cellular-apn-no-sim",
+      "title": "Roaming, APN and IP address · No SIM",
+      "note": "Approved live Cellular/APN feedback. Matches the status, existing controls, explanatory line and mobile address. Uses shared Essentials colors and native row/header metrics; no changes to the approved mock. Sample modem data only, not a hardware connectivity test.",
+      "match": true
+    },
+    {
+      "mock": "cellular-apn-wifi",
+      "title": "Roaming, APN and IP address · Wi-Fi in use",
+      "note": "Approved live Cellular/APN feedback. Matches the status, existing controls, explanatory line and mobile address. Uses shared Essentials colors and native row/header metrics; no changes to the approved mock. Sample modem data only, not a hardware connectivity test.",
+      "match": true
+    },
+    {
+      "mock": "cellular-apn-checking",
+      "title": "Roaming, APN and IP address · Checking…",
+      "note": "Approved live Cellular/APN feedback. Matches the status, existing controls, explanatory line and mobile address. Uses shared Essentials colors and native row/header metrics; no changes to the approved mock. Sample modem data only, not a hardware connectivity test.",
+      "match": true
+    }
+  ]
+}
