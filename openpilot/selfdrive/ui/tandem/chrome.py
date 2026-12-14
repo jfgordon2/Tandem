@@ -55,11 +55,11 @@ class BottomNav(Component):
     return row(tabs, [FILL] * len(self._tabs), T.px(6))
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
-    self._pressed_tab = next((i for i, r in enumerate(self.tab_rects()) if rl.check_collision_point_rec(mouse_pos, r)), None)
+    self._pressed_tab = next((i for i, r in enumerate(self.tab_rects()) if rl.check_collision_point_rec(rl.Vector2(mouse_pos.x, mouse_pos.y), r)), None)
 
   def _handle_mouse_release(self, mouse_pos: MousePos) -> None:
     super()._handle_mouse_release(mouse_pos)
-    hit = next((i for i, r in enumerate(self.tab_rects()) if rl.check_collision_point_rec(mouse_pos, r)), None)
+    hit = next((i for i, r in enumerate(self.tab_rects()) if rl.check_collision_point_rec(rl.Vector2(mouse_pos.x, mouse_pos.y), r)), None)
     if hit is not None and hit == self._pressed_tab and hit != resolve(self._selected):
       self._on_select(hit)
     self._pressed_tab = None
@@ -125,9 +125,9 @@ class Sidebar(Component):
     return rects
 
   def _hit(self, pos: MousePos) -> int | None:
-    if self._list.height > 0 and not rl.check_collision_point_rec(pos, self._list):
+    if self._list.height > 0 and not rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), self._list):
       return None   # scrolled out of view, or under the footer
-    return next((i for i, r in self.item_rects() if rl.check_collision_point_rec(pos, r)), None)
+    return next((i for i, r in self.item_rects() if rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), r)), None)
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
     self._pressed_item = self._hit(mouse_pos)

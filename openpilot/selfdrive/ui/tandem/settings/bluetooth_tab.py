@@ -112,7 +112,7 @@ class ActionGrid(Component):
     return grid(self._rect, 3, rows, T.px(10))[:len(self._actions)]
 
   def _hit(self, pos: MousePos) -> int | None:
-    return next((i for i, r in enumerate(self._cells()) if rl.check_collision_point_rec(pos, r)), None)
+    return next((i for i, r in enumerate(self._cells()) if rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), r)), None)
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
     self._pressed = self._hit(mouse_pos)

@@ -140,7 +140,7 @@ class Sheet(Component):
       return
     pos = mouse_event.pos
     if mouse_event.left_pressed:
-      if any(rl.check_collision_point_rec(pos, r) for r in self._grab_rects):
+      if any(rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), r) for r in self._grab_rects):
         self._grab, self._grab_y = [(pos.y, mouse_event.t)], pos.y
         self._drag, self._dragged, self._snap = 0.0, False, None
     elif self._grab is not None and mouse_event.left_released:

@@ -478,7 +478,7 @@ class DownloadView(Component):
       elif now:
         rl.draw_circle_v(rl.Vector2(mark.x + T.px(7), mark.y + mark.height / 2), T.px(5), T.ACCENT)
       else:
-        rl.draw_circle_lines(int(mark.x + T.px(7)), int(mark.y + mark.height / 2), T.px(5), T.TEXT_MUTED)
+        rl.draw_circle_lines(int(mark.x + T.px(7)), int(mark.y + mark.height / 2), T.px(5), T.TEXT_MUTED)  # type: ignore[attr-defined]
       draw.text(inset(cell, left=T.px(26)), f"{i + 1} {translate(name)}", T.font_px(16), ink, T.FONT_SEMIBOLD if now or done else T.FONT)
     # Regions
     draw.fill(grid, T.SURFACE_2, T.RADIUS_PANEL)

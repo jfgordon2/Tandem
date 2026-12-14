@@ -20,7 +20,7 @@ class ScrollPanel(GuiScrollPanel2):
       self._snap_target = None
     if content_size <= bounds_size:
       self._touch_scrolled = False
-    if self.state == ScrollState.AUTO_SCROLL and event.left_pressed and not rl.check_collision_point_rec(event.pos, bounds):
+    if self.state == ScrollState.AUTO_SCROLL and event.left_pressed and not rl.check_collision_point_rec(rl.Vector2(event.pos.x, event.pos.y), bounds):
       event = event._replace(left_pressed=False)
     super()._handle_mouse_event(event, bounds, bounds_size, content_size)
     if self.state == ScrollState.MANUAL_SCROLL:

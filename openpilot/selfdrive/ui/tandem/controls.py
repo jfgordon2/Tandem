@@ -284,7 +284,7 @@ class ChoiceCards(Component):
     return grid(self._rect, self._columns, self._rows(), self._large.gap if self._large else T.px(12))[:len(self._options)]
 
   def _hit(self, pos: MousePos) -> int | None:
-    return next((i for i, r in enumerate(self.card_rects()) if rl.check_collision_point_rec(pos, r)), None)
+    return next((i for i, r in enumerate(self.card_rects()) if rl.check_collision_point_rec(rl.Vector2(pos.x, pos.y), r)), None)
 
   def _handle_mouse_press(self, mouse_pos: MousePos) -> None:
     self._pressed_card = self._hit(mouse_pos)
