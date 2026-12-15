@@ -50,6 +50,13 @@ def manager_init() -> None:
         cloudlog.warning("Testing driving defaults: %s", issue)
     except (OSError, ValueError, KeyError, UnknownKeyName):
       cloudlog.exception("Testing driving defaults interrupted; retrying at next startup")
+  if not PC:
+    from openpilot.starpilot.tandem.driving_defaults import apply_smart_slowdowns_default
+    try:
+      if issue := apply_smart_slowdowns_default(params):
+        cloudlog.warning("Tandem driving defaults: %s", issue)
+    except (OSError, ValueError, KeyError, UnknownKeyName):
+      cloudlog.exception("Tandem driving defaults interrupted; retrying at next startup")
   from openpilot.starpilot.settings_retirement import retire_settings
   try:
     for issue in retire_settings(params):
