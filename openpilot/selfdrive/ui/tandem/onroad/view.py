@@ -226,11 +226,13 @@ class EssentialsOnroad(AugmentedRoadView):
 
   def _planner_chips(self, snap: Snapshot, state: OnroadState, sp_car: Any, now_ns: int) -> None:
     """Stopping (and for a stop sign), slowing for traffic, and Matching limit, from StarPilot's own readings."""
-    from openpilot.starpilot.ui.onroad_conditional import reason, stop_active
+    from openpilot.selfdrive.ui.tandem.onroad.binding import stop_ahead
+    from openpilot.starpilot.ui.onroad_conditional import reason, stop_active, stop_observed
     dashboard = bool(sp_car is not None and sp_car.dashboardStopSign > 0)
     sign = stop_sign_seen(state.stop_sign_observed_ns, now_ns, dashboard)
-    snap.red_light, snap.stop_sign, snap.slowing_for_lead = stop_chips(stop_active(state), sign, reason(state),
-                                                                       bool(state.longitudinal_active))
+    longitudinal = bool(state.longitudinal_active)
+    stopping = stop_ahead(stop_active(state), stop_observed(state), longitudinal)
+    snap.red_light, snap.stop_sign, snap.slowing_for_lead = stop_chips(stopping, sign, reason(state), longitudinal)
     obs = state.speed_limit
     snap.limit_changed = matching_limit(self._limits, obs, snap.speed, bool(state.longitudinal_active), time.monotonic())
     limit = obs.accepted_speed_limit_mps

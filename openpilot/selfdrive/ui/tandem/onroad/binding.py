@@ -98,6 +98,22 @@ def stop_sign_seen(observed_ns: int, now_ns: int, dashboard: bool) -> bool:
   return dashboard or (observed_ns > 0 and 0 <= now_ns - observed_ns < STOP_MAX_AGE_NS)
 
 
+def stop_ahead(stopping: bool, observed: bool, longitudinal: bool) -> bool:
+  """Whether the Stopping ahead chip shows: conditional mode is stopping the car, or, while openpilot isn't controlling
+  the speed, the model sees a stop ahead.
+
+  StarPilot 6 showed the chip from the model's stop prediction (starpilotPlan.redLight) whoever controlled the speed;
+  StarPilot 7's own screen shows it only for an accepted stop, so with cruise off this reads its stop perception instead.
+
+  Args:
+    stopping: Conditional mode accepted a stop and is controlling the speed (onroad_conditional.stop_active).
+    observed: StarPilot's planner perceives a stop ahead (onroad_conditional.stop_observed). It only does in
+      Automatic or Chill conditional mode, on a car with openpilot speed control, while openpilot steers.
+    longitudinal: openpilot controls the speed.
+  """
+  return stopping or (observed and not longitudinal)
+
+
 def stop_chips(stopping: bool, sign: bool, reason: str | None, longitudinal: bool) -> tuple[bool, bool, bool]:
   """The stop and traffic chips, as StarPilot's own gauge reads its conditional mode.
 
