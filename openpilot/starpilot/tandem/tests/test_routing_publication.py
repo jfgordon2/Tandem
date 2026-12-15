@@ -1,5 +1,6 @@
 """A failed build/upload/promotion cannot replace working published routing data."""
 import copy
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -433,3 +434,137 @@ def test_publish_verifies_every_release_before_publication_and_promotes_only_aft
     count = len(payload["releases"])
     assert [operation for operation, _ in calls] == ["verify"] * count + ["publish"] * count + ["runtime", "public route", "promote"]
     assert json.loads((tmp_path / "published.json").read_text())["complete"]
+
+
+def test_download_job_archives_every_checked_source_and_builds_nothing(tmp_path, monkeypatch):
+  calls = []
+  monkeypatch.setattr(monthly.shutil, "disk_usage", lambda _: SimpleNamespace(free=100 * 1024**3))
+  monkeypatch.setattr(monthly.subprocess, "check_output", lambda *_, **__: "a" * 40)
+  class Stager:
+    def __init__(self, *_):
+      pass
+    def prepare(self):
+      calls.append("release permissions")
+    def archive(self, inputs):
+      calls.append(("archived", [path.name for path, _ in inputs]))
+  monkeypatch.setattr(monthly, "Stage", Stager)
+  monkeypatch.setattr(monthly.P, "GitHub", lambda *_: SimpleNamespace())
+  def fetched(output, snapshot):
+    calls.append("fetched " + snapshot)
+    return [(output / "sources/us-261224.osm.pbf", {})], {}
+  monkeypatch.setattr(monthly.us_build, "fetch_sources", fetched)
+  monkeypatch.setattr(monthly.auxiliary, "fetch", lambda output: [(output / "sources/us-country.osm", {})])
+  def forbidden(*_, **__):
+    pytest.fail("the download job started graph work")
+  monkeypatch.setattr(monthly.us_build, "build_us", forbidden)
+  monkeypatch.setattr(monthly.runtime, "prepare", forbidden)
+  monthly.download(tmp_path / "fresh", "261224", "us-driving-20261224-r1-a1", "test/maps")
+  assert calls == ["release permissions", "fetched 261224", ("archived", ["us-261224.osm.pbf", "us-country.osm"])]
+  assert json.loads((tmp_path / "fresh/download.json").read_text()) == {
+    "identity": "us-driving-20261224-r1-a1", "snapshot": "261224", "commit": "a" * 40}
+
+
+def test_build_job_restores_archived_sources_before_the_national_build(tmp_path, monkeypatch):
+  calls = []
+  monkeypatch.setattr(monthly.shutil, "disk_usage", lambda _: SimpleNamespace(free=100 * 1024**3))
+  monkeypatch.setattr(monthly.subprocess, "check_output", lambda *_, **__: "a" * 40)
+  monkeypatch.setattr(monthly.runtime, "prepare", lambda: None)
+  monkeypatch.setattr(monthly, "check_tools", lambda _: None)
+  monkeypatch.setattr(monthly.P, "GitHub", lambda *_: SimpleNamespace())
+  class Stager:
+    def __init__(self, *_):
+      pass
+    def prepare(self):
+      calls.append("release permissions")
+    def restore(self, receipts):
+      calls.append("restored " + receipts.name)
+    def sources(self, *_):
+      pass
+    def graphs(self, *_):
+      calls.append("graphs staged")
+  monkeypatch.setattr(monthly, "Stage", Stager)
+  monkeypatch.setattr(monthly.us_build, "build_us", lambda *_, **__: calls.append("build"))
+  monkeypatch.setattr(monthly.check_states, "check", lambda *_: None)
+  monkeypatch.setattr(monthly.export, "export", lambda *_, **__: None)
+  monthly.build(tmp_path / "fresh", "261224", "us-driving-20261224-r1-a1", "test/maps", sources=tmp_path / "receipts")
+  assert calls == ["release permissions", "restored receipts", "build", "graphs staged"]
+
+
+class Archive:
+  """A sources draft holding one large extract in parts and one small file whole."""
+  def __init__(self, tmp_path, identity, *, corrupt=False, missing_part=False):
+    self.identity = identity
+    self.files = {"us-261224.osm.pbf.part-000": b"first ", "us-261224.osm.pbf.part-001": b"second",
+                  "us-country.osm": b"parent boundary"}
+    if missing_part:
+      del self.files["us-261224.osm.pbf.part-001"]
+    self.corrupt = corrupt
+  def find(self, tag):
+    return {"tag_name": tag, "draft": True, "body": "<!-- tandem-routing:" + self.identity + " -->"}
+  def assets(self, release, fresh=False):
+    return {name: {"id": index, "name": name} for index, name in enumerate(self.files)}
+  def download(self, asset, target):
+    target.write_bytes(b"tampered" if self.corrupt and asset["name"].endswith("001") else self.files[asset["name"]])
+
+
+@pytest.mark.parametrize("fault", ["", "corrupt", "missing_part"])
+def test_restore_rebuilds_each_archived_source_and_checks_its_receipt(tmp_path, fault):
+  identity = "us-driving-20261224-r1-a1"
+  receipts = tmp_path / "receipts"
+  receipts.mkdir()
+  whole = b"first second"
+  for name, raw in (("us-261224.osm.pbf", whole), ("us-country.osm", b"parent boundary")):
+    (receipts / (name + ".source.json")).write_text(json.dumps(
+      {"url": "https://example.com/" + name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}))
+  (receipts / "iowa.poly").write_text("checked polygon")
+  api = Archive(tmp_path, identity, corrupt=fault == "corrupt", missing_part=fault == "missing_part")
+  stager = monthly.Stage(api, tmp_path / "out", identity, "261224", "a" * 40)
+  if fault:
+    with pytest.raises(C.RoutingError):
+      stager.restore(receipts)
+    assert not (tmp_path / "out/sources/us-261224.osm.pbf").exists()
+  else:
+    stager.restore(receipts)
+    sources = tmp_path / "out/sources"
+    assert (sources / "us-261224.osm.pbf").read_bytes() == whole
+    assert (sources / "us-country.osm").read_bytes() == b"parent boundary"
+    assert (sources / "iowa.poly").read_text() == "checked polygon"
+    assert sorted(path.name for path in sources.iterdir()) == ["iowa.poly", "us-261224.osm.pbf", "us-261224.osm.pbf.source.json",
+                                                              "us-country.osm", "us-country.osm.source.json"]
+
+
+def test_restore_refuses_another_builds_sources(tmp_path):
+  receipts = tmp_path / "receipts"
+  receipts.mkdir()
+  (receipts / "us-country.osm.source.json").write_text(json.dumps({"bytes": 1, "sha256": "a" * 64}))
+  stager = monthly.Stage(Archive(tmp_path, "us-driving-20261101-r9-a1"), tmp_path / "out", "us-driving-20261224-r1-a1",
+                         "261224", "a" * 40)
+  with pytest.raises(C.RoutingError, match="data_missing"):
+    stager.restore(receipts)
+
+
+@pytest.mark.parametrize("location", ["https://release-assets.githubusercontent.com/signed?x=1", "https://evil.example/asset"])
+def test_asset_download_sends_the_token_only_to_the_api_and_checks_github_digest(tmp_path, monkeypatch, location):
+  raw = b"archived source"
+  asset = {"id": 7, "size": len(raw), "digest": "sha256:" + hashlib.sha256(raw).hexdigest()}
+  seen = []
+  class Opener:
+    def open(self, request, timeout):
+      seen.append(("api", request.full_url, request.get_header("Authorization")))
+      raise urllib.error.HTTPError(request.full_url, 302, "Found", {"Location": location}, None)
+  monkeypatch.setattr(P.urllib.request, "build_opener", lambda *_: Opener())
+  def storage(request, timeout):
+    seen.append(("storage", request.full_url, request.get_header("Authorization")))
+    return io.BytesIO(raw)
+  monkeypatch.setattr(P.urllib.request, "urlopen", storage)
+  api = P.GitHub("test/maps", token="secret")
+  target = tmp_path / "asset"
+  if "evil" in location:
+    with pytest.raises(C.RoutingError):
+      api.download(asset, target)
+    assert all(row[0] == "api" for row in seen) and not target.exists()
+  else:
+    assert api.download(asset, target) == {"bytes": len(raw), "sha256": asset["digest"].removeprefix("sha256:")}
+    assert target.read_bytes() == raw
+    assert seen == [("api", "https://api.github.com/repos/test/maps/releases/assets/7", "Bearer secret"),
+                    ("storage", location, None)]

@@ -62,7 +62,8 @@ jobs:
           retention-days: 7
           overwrite: true
 
-  build:
+  # Two jobs so the slow source download and the national build each get GitHub's own 6-hour limit.
+  download:
     needs: review
     if: >-
       github.repository == 'jfgordon2/Tandem' && inputs.staged_tag == '' &&
@@ -74,6 +75,8 @@ jobs:
       contents: write
     outputs:
       commit: ${{ steps.commit.outputs.sha }}
+      identity: ${{ steps.archive.outputs.identity }}
+      snapshot: ${{ steps.archive.outputs.snapshot }}
     env:
       SNAPSHOT: ${{ inputs.snapshot }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -98,11 +101,78 @@ jobs:
           "$RUNNER_TEMP/tandem-maps/venv/bin/python" -m pytest -q -c /dev/null
           --confcutdir=openpilot/starpilot/tandem openpilot/starpilot/tandem/tests/test_routing_publication.py
           openpilot/starpilot/tandem/tests/test_routing_hosted.py
-      - name: Build, check all regions and stage immutable drafts
+      - name: Download, check and archive source inputs
+        id: archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/tandem-maps/venv/bin/python" -u \
+            -m openpilot.starpilot.tandem.routing.tools.monthly download \
+            "$RUNNER_TEMP/monthly-routing" --snapshot "$SNAPSHOT"
+          identity="$(jq -r .identity "$RUNNER_TEMP/monthly-routing/download.json")"
+          snapshot="$(jq -r .snapshot "$RUNNER_TEMP/monthly-routing/download.json")"
+          [[ "$identity" =~ ^us-driving-[0-9]{8}-r[0-9]+-a[0-9]+$ && "$snapshot" =~ ^[0-9]{6}$ ]]
+          echo "identity=$identity" >> "$GITHUB_OUTPUT"
+          echo "snapshot=$snapshot" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: routing-source-receipts
+          path: |
+            ${{ runner.temp }}/monthly-routing/sources/*.source.json
+            ${{ runner.temp }}/monthly-routing/sources/*.poly
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: routing-download-resources
+          path: |
+            ${{ runner.temp }}/monthly-routing/resources.jsonl
+            ${{ runner.temp }}/runner-resources.json
+          retention-days: 7
+          overwrite: true
+
+  build:
+    needs: [review, download]
+    if: github.repository == 'jfgordon2/Tandem' && inputs.staged_tag == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.commit.outputs.sha }}
+    env:
+      # Re-running only this job keeps the download job's identity and archived sources.
+      SNAPSHOT: ${{ needs.download.outputs.snapshot }}
+      IDENTITY: ${{ needs.download.outputs.identity }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node 24
+        with:
+          ref: ${{ needs.download.outputs.commit }}
+          persist-credentials: false
+      - name: Pin build source
+        id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Check reviewed workflow policy
+        run: python3 openpilot/selfdrive/ui/tandem/tools/workflow_policy.py
+      - name: Reclaim disposable hosted scratch space
+        run: >-
+          python3 -m openpilot.starpilot.tandem.routing.tools.hosted
+          --prepare --out "$RUNNER_TEMP/runner-resources.json"
+      - name: Install pinned off-device tools
+        run: bash openpilot/starpilot/tandem/routing/tools/monthly_bootstrap.sh "$RUNNER_TEMP/tandem-maps"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: routing-source-receipts
+          path: ${{ runner.temp }}/source-receipts
+      - name: Restore archived sources, build, check all regions and stage immutable drafts
         run: >-
           "$RUNNER_TEMP/tandem-maps/venv/bin/python" -u
           -m openpilot.starpilot.tandem.routing.tools.monthly build
-          "$RUNNER_TEMP/monthly-routing" --snapshot "$SNAPSHOT"
+          "$RUNNER_TEMP/monthly-routing" --snapshot "$SNAPSHOT" --id "$IDENTITY"
+          --sources "$RUNNER_TEMP/source-receipts"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
@@ -114,6 +184,7 @@ jobs:
             ${{ runner.temp }}/runner-resources.json
           retention-days: 7
           overwrite: true
+
 
   publish:
     needs: [review, build]

@@ -56,12 +56,10 @@ def territory_polygons(output):
   return result
 
 
-def build_us(output: Path, snapshot: str, identity: str, base_url: str, *, concurrency=4, start=None,
-             prepared=None, keep_sources=True, scratch_bytes=None):
-  if not re.fullmatch("[0-9]{6}", snapshot) or not bundles.ID.fullmatch(identity) or len(identity) > 48:
+def fetch_sources(output: Path, snapshot: str):
+  """Download and check every dated extract and boundary the national build reads. Checked files are reused."""
+  if not re.fullmatch("[0-9]{6}", snapshot):
     raise C.RoutingError("invalid_request")
-  if (output / "packages/catalog.json").exists():
-    raise C.RoutingError("bundle_exists")
   source = output / "sources" / f"us-{snapshot}.osm.pbf"
   origin = sources.fetch(geofabrik("north-america", "us", f"-{snapshot}.osm.pbf"), source)
   pacific_path = output / "sources" / f"american-oceania-{snapshot}.osm.pbf"
@@ -86,6 +84,17 @@ def build_us(output: Path, snapshot: str, identity: str, base_url: str, *, concu
       path.write_bytes(raw)
     states.polygon(path)  # validate before starting the national build
     regions["us_state." + code] = {"title": title, "polygon": path}
+  return inputs, regions
+
+
+def build_us(output: Path, snapshot: str, identity: str, base_url: str, *, concurrency=4, start=None,
+             prepared=None, keep_sources=True, scratch_bytes=None):
+  if not re.fullmatch("[0-9]{6}", snapshot) or not bundles.ID.fullmatch(identity) or len(identity) > 48:
+    raise C.RoutingError("invalid_request")
+  if (output / "packages/catalog.json").exists():
+    raise C.RoutingError("bundle_exists")
+  inputs, regions = fetch_sources(output, snapshot)
+  origin = inputs[0][1]
   marker = output / "graph-build.json"
   boundaries = {region: bundles.digest(spec["polygon"]) for region, spec in regions.items()}
   combined = output / "sources" / f"us-combined-{snapshot}.osm.pbf"

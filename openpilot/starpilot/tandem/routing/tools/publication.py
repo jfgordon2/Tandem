@@ -37,6 +37,11 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     raise RuntimeError("GitHub API redirected; refusing to forward its token")
 
 
+class HoldRedirect(urllib.request.HTTPRedirectHandler):
+  def redirect_request(self, req, fp, code, msg, headers, newurl):
+    return None  # surfaces as an HTTPError whose Location is fetched without the token
+
+
 class GitHub:
   def __init__(self, repository, token=None):
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
@@ -179,6 +184,46 @@ class GitHub:
       row = remote[name]
       if row.get("state") != "uploaded" or row.get("size") != spec["bytes"] or row.get("digest") != "sha256:" + spec["sha256"]:
         raise C.RoutingError("data_incompatible")
+
+  def download(self, asset, target):
+    """Fetch one release asset (drafts included) and check it against GitHub's own size and SHA-256.
+
+    The API answers with a redirect to signed storage, which is opened without the token.
+    """
+    url = "https://api.github.com/repos/" + self.repository + f"/releases/assets/{int(asset['id'])}"
+    headers = {"Authorization": "Bearer " + self.token, "Accept": "application/octet-stream",
+               "X-GitHub-Api-Version": "2026-03-10", "User-Agent": "Tandem-routing-data"}
+    partial = target.with_name(target.name + ".partial")
+    for attempt in range(6):
+      try:
+        try:
+          with urllib.request.build_opener(HoldRedirect()).open(urllib.request.Request(url, headers=headers), timeout=180):
+            raise C.RoutingError("data_incompatible")  # assets always come from signed storage
+        except urllib.error.HTTPError as error:
+          if error.code not in (301, 302, 303, 307, 308):
+            raise
+          location = error.headers.get("Location", "")
+        parsed = urllib.parse.urlsplit(location)
+        if parsed.scheme != "https" or not (parsed.hostname or "").endswith(".githubusercontent.com"):
+          raise C.RoutingError("data_incompatible")
+        digest, count = hashlib.sha256(), 0
+        request = urllib.request.Request(location, headers={"User-Agent": "Tandem-routing-data"})
+        with urllib.request.urlopen(request, timeout=180) as response, partial.open("wb") as out:
+          while block := response.read(1024**2):
+            digest.update(block)
+            count += len(block)
+            out.write(block)
+        if count != asset.get("size") or "sha256:" + digest.hexdigest() != asset.get("digest"):
+          raise C.RoutingError("data_incompatible")
+        partial.replace(target)
+        return {"bytes": count, "sha256": digest.hexdigest()}
+      except OSError as error:
+        if attempt == 5 or (isinstance(error, urllib.error.HTTPError) and error.code not in (403, 429, 500, 502, 503, 504)):
+          raise
+        time.sleep(min(60, 2 ** (attempt + 2)))
+      finally:
+        partial.unlink(missing_ok=True)
+    raise C.RoutingError("download_failed")
 
   def publish(self, release):
     if release["draft"]:

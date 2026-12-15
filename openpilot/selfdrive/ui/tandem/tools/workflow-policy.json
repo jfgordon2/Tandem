@@ -50,8 +50,8 @@
       "review": "Stale-PR closer. Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed. Both jobs stay gated to StarPilotHQ/StarPilot."
     },
     ".github/workflows/tandem_routing_maps.yaml": {
-      "sha256": "c94e7d4bfab8755e6894b984c20111a9fb761d935fc4b561cd3f5eeacc4dd66a",
-      "review": "Tandem's own monthly/manual routing-data build and publication (release's, with development's paths), pinned to the trigger commit. Read-only review job; contents:write only for the build and publish jobs, gated to jfgordon2/Tandem. valhalla pushes only review unless marked [routing-build-check]. Schedules run from the default branch, so this copy builds once this branch is release."
+      "sha256": "b9510d8f92b3633ec6a6c34078d931d0e41a4b5e59328d6b40182107c784c7fe",
+      "review": "Tandem's own monthly/manual routing-data build and publication (release's, with development's paths), pinned to the trigger commit. Read-only review job; contents:write only for the download, build and publish jobs, gated to jfgordon2/Tandem. The download job archives checked sources to a draft release and passes its identity and source receipts to the build job, so each gets its own 6-hour limit. valhalla pushes only review unless marked [routing-build-check]. Schedules run from the default branch, so this copy builds once this branch is release."
     },
     ".github/workflows/tests.yaml": {
       "sha256": "57cbb967ca89a9e0b96f50cfd5e954a0642f8da2843d63dfcc7ff7927ae6ce4b",

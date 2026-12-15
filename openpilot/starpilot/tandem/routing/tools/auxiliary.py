@@ -42,10 +42,16 @@ def checked_source(url, path, checksum=None):
   return result
 
 
+def fetch(output: Path):
+  """Download the complete US parent boundary and the time-zone shapes, each checked, before any graph work."""
+  country = output / "sources/us-country.osm"
+  archive = output / "sources/timezones-with-oceans-1970-2026d.zip"
+  return [(country, checked_source(COUNTRY_URL, country)), (archive, checked_source(TZ_URL, archive, TZ_SHA))]
+
+
 def prepare(output: Path, sources, required_states):
   """Regional extracts omit complete parent boundaries; supplement the US parent."""
-  country = output / "sources/us-country.osm"
-  country_source = checked_source(COUNTRY_URL, country)
+  (country, country_source), (archive, timezone_source) = fetch(output)
   found = False
   for _, element in ET.iterparse(country):
     if element.tag == "relation" and element.get("id") == "148838":
@@ -53,8 +59,6 @@ def prepare(output: Path, sources, required_states):
       found = tags.get("ISO3166-1") == "US" and tags.get("admin_level") == "2"
   if not found:
     raise C.RoutingError("data_incompatible")
-  archive = output / "sources/timezones-with-oceans-1970-2026d.zip"
-  timezone_source = checked_source(TZ_URL, archive, TZ_SHA)
   inputs = {"osm": [bundles.digest(path) for path, _ in sources],
             "country": country_source["sha256"], "timezones": timezone_source["sha256"], "runtime_version": C.VERSION}
   folder = output / "auxiliary"
