@@ -28,7 +28,7 @@ from openpilot.selfdrive.ui.tandem.onroad.layers import bar_height, bar_margin
 from openpilot.selfdrive.ui.tandem.onroad.limits import LimitFollower, MaxFollower
 from openpilot.selfdrive.ui.tandem.forecast import Announcer, ForecastService, heads_up, now_conditions, shared_service, wall_clock
 from openpilot.selfdrive.ui.tandem.prefs import LEAD_TAG, MAX_FOLLOWS_LIMIT, TURN_SIGNAL, WEATHER_CHIME, WEATHER_HEADS_UP
-from openpilot.selfdrive.ui.tandem.onroad.binding import (driving_alert, lane_change, matching_limit, proposal, steering_held,
+from openpilot.selfdrive.ui.tandem.onroad.binding import (driving_alert, lane_change, matching_limit, model_turn, proposal, steering_held,
                                                           stop_chips, stop_sign_seen)
 from openpilot.selfdrive.ui.tandem.onroad.layers import AT_LIMIT, ArcState, BarState, Headroom
 from openpilot.selfdrive.ui.tandem.onroad.overlay import OnroadOverlay, road_rect
@@ -183,6 +183,7 @@ class EssentialsOnroad(AugmentedRoadView):
     model = display_message(sm, "modelV2", now_ns, after_frame=after)
     if model is not None:
       snap.lane_change, snap.lane_change_direction = lane_change(model.meta)
+      snap.turning = model_turn(model.meta, bool(state.lateral_active))
     sp_car = display_message(sm, "starpilotCarState", now_ns, after_frame=after)
     if sp_car is not None:
       snap.lateral_paused, snap.speed_paused = bool(sp_car.pauseLateral), bool(sp_car.pauseLongitudinal)
