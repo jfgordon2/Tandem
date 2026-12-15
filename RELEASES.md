@@ -1,3 +1,95 @@
+Tandem 2026.12.15
+========================
+* Tandem now runs on StarPilot 7.1, with the latest StarPilot stable updates
+  * Tandem's screens, settings, navigation and offline maps carried over to StarPilot 7
+* The release branch no longer shows the "This branch is not tested" warning
+* Smart Slowdowns and the curve controller turn on once at startup where they were never set
+* The Turning left and Turning right chips are back on the driving screen
+* Stopping ahead shows with cruise off, as it did on StarPilot 6
+* Text Size applies to every screen, and pages scroll when they don't fit
+* New settings: speed limit sources in Speed & Steering, Sound Pack in Alerts, Device › Power and Firehose, and Android Auto in Connections
+* Tuner › Steering adds the Lane Centering switch and shows what Auto Learn is doing; Bundle Overrides is back in Tuner Mode
+* Street names hold steady past cross streets, and highway numbers read the way signs write them
+* Driving models are listed newest first, with their release dates
+* Dates and times follow the driver's language
+* Fixed a crash when tapping the mic to end voice typing
+
+Tandem 2026.11.16
+========================
+* New Network Test in Connections: measures download speed, upload speed and ping
+* Turn Wi-Fi, cellular and Bluetooth on or off from their sections in Connections
+* Uses less memory while parked and driving, mostly from smaller fonts
+* Street names get more room on the driving screen, and trip estimates take turns when Text Size needs the space
+* The driving compass keeps its last reliable heading
+
+Tandem 2026.11.11
+========================
+* Fixed a memory leak in navigation turn status during drives
+* New Whimsy turn signal: a unicorn riding a galloping triceratops (Display › Turn Signal)
+* Text Size: a larger driving screen that's easier to read from your seat, with Reduce Motion to keep long text still
+* Long street names and turn instructions scroll instead of ending in "…"
+
+Tandem 2026.11.06
+========================
+* Live cellular connection and signal status in Cellular and APN settings
+* APN changes show connection progress without leaving the page
+* Cellular settings distinguish no signal, no SIM and Wi-Fi use, and show the cellular IP address
+
+Tandem 2026.11.05
+========================
+* Offline navigation for saved places without a data connection
+* Choose Offline maps only, or prefer online or offline routing with automatic fallback
+* Region updates manage road and routing maps together, reusing current data and keeping shared tiles
+* Download and installation progress track selected regions, with Ready after verification
+* The routing service starts when needed and exits when idle to save memory
+
+Tandem 2026.11.04
+========================
+* Offline maps: choose any US states for offline routing
+* Update your selection to reuse current routing data and remove unchecked states
+* Uncheck every state and choose Update maps to clear offline routing data
+
+Tandem 2026.11.03
+========================
+* Steering controller: Vehicle default uses StarPilot's normal controller for your car
+  * New setups and tuning resets use Vehicle default; Auto is now named NNFF auto
+* Navigation search: four suggestions in two rows above a shorter keyboard
+* Translations: complete Developer View labels in all twelve languages, with better spacing and font coverage
+* Maintenance: cleaner separation from StarPilot for easier future updates
+* GitHub README: a one-minute tour of the Tandem interface
+
+Tandem 2026.11.02
+========================
+* Essentials: a new look for every screen, in Figtree
+* Settings: four tabs (Driving, Device, Connections, Software)
+  * Driving hub: Speed & Steering, Display, Alerts, Driving Model, Vehicle and Assistance
+  * Search settings from the hub
+  * Tuner Mode for fine tuning; Developer View and Lead Insights as one switch each
+* Driving screen: the speed, sign and a bar with Menu, MAX, the street and Engage
+  * The car ahead has a gap tag with an anchor and a short entrance transition; Developer View keeps the additional lead data
+  * MAX follows each new speed limit, so the car slows promptly when the limit drops
+  * Choose whether higher and lower speed limits apply on their own or ask first
+  * Status chips say why the car is slowing, stopping or paused
+  * Weather heads-up: a chip before rain, snow or storms start and until when they should stop
+* Parked screen: the next 12 hours of weather, with what's coming and when
+* Bluetooth: enables the radio while parked and keeps scanning while its Connections page is open
+* Hotspot: view and edit its name under Connections > Cellular
+* CAN test recorder: start a passive log and mark manual lock/unlock actions under Device > Developer
+  * Keeps full and focused logs locally, with tap timestamps on the CAN clock
+  * Abort deletes the current test and resets the recorder for a clean retry
+  * Bolt OBD input: two-minute tests with a separate frame count and automatic input restoration
+* Navigation settings show whether a Mapbox key is saved, with steps to add one
+  * The steering arc warns before steering runs out, with Help steer at the limit
+  * Alerts in three levels: info, warning and critical
+  * Turn Signal: chevrons by the speed, or a jumping frog, pouncing cat or bouncing ball
+* Where to?: destination search, favorites and a route preview with arrival time
+  * A Where to? button in the driving bar, to set a destination while driving
+* Voice typing, parked or driving: tap the mic and say a place, a setting or any text but a password
+* Voice typing: fixed a speech-decoder failure on the comma 3X
+* Faster voice typing, with an offline CPU speech engine
+* First-run setup: three questions, or Essentials defaults
+* Automatic crash and diagnostics reports are off; reports you send are kept
+
 # StarPilot 7.0 — Domathon development
 
 The openpilot rebase is in progress. Domathon is not yet a completed StarPilot release, and feature or vehicle presence alone does not establish full parity with Dom.
