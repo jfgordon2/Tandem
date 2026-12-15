@@ -50,6 +50,7 @@ class Snapshot:
   gliding: bool = False                    # ...in its glide phase
   lane_change: str = "off"                 # off, pre, starting, finishing
   lane_change_direction: str = "none"      # left, right, none
+  turning: str = "none"                    # left, right, none: the model's turn while openpilot steers (binding.model_turn)
   blindspot: bool = False                  # on the side of the requested lane change
   curve_control: bool = False
   red_light: bool = False
@@ -139,10 +140,11 @@ def chips_for(s: Snapshot) -> list[Chip]:
     out.append(Chip("curve", N_("Slowing for curve"), ChipTone.INFO, "curve"))
   if s.nav_turn:
     out.append(Chip("turn", N_("Slowing for turn"), ChipTone.INFO, turn_icon(s.nav_turn_maneuver, s.nav_turn_modifier)))
-  # Turn events stand on their own, including steering-only turns with the driver on the pedals.
-  if "turningLeft" in s.events:
+  # Turns stand on their own, including steering-only turns with the driver on the pedals. StarPilot 7 raises no turn
+  # events, so the model's own turn (Snapshot.turning) says it; the events still count if a merge brings them back.
+  if "turningLeft" in s.events or (s.turning == "left" and "turningRight" not in s.events):
     out.append(Chip("turning", N_("Turning left"), ChipTone.INFO, "turn_left"))
-  elif "turningRight" in s.events:
+  elif "turningRight" in s.events or s.turning == "right":
     out.append(Chip("turning", N_("Turning right"), ChipTone.INFO, "turn_right"))
   if s.slowing_for_lead and braking(s):
     out.append(Chip("traffic", N_("Slowing for traffic"), ChipTone.INFO, "car"))
