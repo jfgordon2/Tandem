@@ -1,4 +1,8 @@
-"""Build checked monthly US data into drafts, then publish the catalog last."""
+"""Build checked monthly US data into drafts, then publish the catalog last.
+
+On GitHub's hosted runners the work is two jobs, each with its own time limit: `download` fetches and archives every
+checked source into the sources draft, and `build --sources` restores those files from GitHub and builds from them.
+"""
 from __future__ import annotations
 
 import argparse
@@ -18,7 +22,7 @@ import time
 import urllib.request
 
 from openpilot.starpilot.tandem.routing import bundles, catalog, config as C, datasets, images
-from openpilot.starpilot.tandem.routing.tools import check_states, export, hosted, publication as P, runtime, us_build
+from openpilot.starpilot.tandem.routing.tools import auxiliary, check_states, export, hosted, publication as P, runtime, us_build
 
 LICENSE = "© OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright"
 
@@ -64,17 +68,9 @@ class Stage:
     # Exercise release permissions before spending time downloading/building.
     self.release(self.tags["source"], "Reproducible source inputs for " + self.identity)
 
-  def sources(self, inputs, build):
-    folder = self.output / "source-assets"
-    folder.mkdir(parents=True, exist_ok=True)
-    release = self.release(self.tags["source"], "Reproducible source inputs for " + self.identity)
+  def inputs(self, release, inputs, folder):
+    """Upload each checked input once; a file already on the draft with the same SHA-256 is kept as it is."""
     expected, records = {}, []
-    auxiliary = self.output / "auxiliary/receipt.json"
-    extra = json.loads(auxiliary.read_text())["sources"]
-    for source in (self.output / "sources").iterdir():
-      receipt = source.with_name(source.name + ".source.json")
-      if receipt.exists() and json.loads(receipt.read_text()) in extra:
-        inputs = [*inputs, (source, json.loads(receipt.read_text()))]
     for path, receipt in inputs:
       if path.stat().st_size >= 2 * 1024**3:
         parts = []
@@ -87,6 +83,76 @@ class Stage:
         spec = self.api.upload(release, path)
         expected[path.name] = spec
         records.append({"name": path.name, **receipt, **spec})
+    return expected, records
+
+  def archive(self, inputs):
+    """Download job: put every checked input on the sources draft so the build job never needs the source hosts."""
+    folder = self.output / "source-assets"
+    folder.mkdir(parents=True, exist_ok=True)
+    release = self.release(self.tags["source"], "Reproducible source inputs for " + self.identity)
+    expected, _ = self.inputs(release, inputs, folder)
+    self.api.verify(release, expected)
+
+  def restore(self, receipts):
+    """Build job: rebuild the download job's checked inputs from the sources draft.
+
+    `receipts` holds that job's source receipts and polygons. Each file is checked against GitHub's SHA-256 for every
+    part, then against its receipt; the build then checks the receipt again (MD5 too) before using it.
+    """
+    target = self.output / "sources"
+    target.mkdir(parents=True, exist_ok=True)
+    found = []
+    for path in sorted(receipts.iterdir()):
+      if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.(poly|source\.json)", path.name) or not path.is_file():
+        raise C.RoutingError("data_incompatible")
+      shutil.copyfile(path, target / path.name)
+      if path.name.endswith(".source.json"):
+        found.append(path.name.removesuffix(".source.json"))
+    if not found:
+      raise C.RoutingError("data_missing")
+    release = self.api.find(self.tags["source"])
+    if release is None or not release.get("draft") or "<!-- tandem-routing:" + self.identity + " -->" not in (release.get("body") or ""):
+      raise C.RoutingError("data_missing")
+    assets = self.api.assets(release, fresh=True)
+    for name in found:
+      receipt = json.loads((target / (name + ".source.json")).read_text())
+      parts = sorted(key for key in assets if re.fullmatch(re.escape(name) + r"\.part-[0-9]{3}", key))
+      if parts != [f"{name}.part-{index:03d}" for index in range(len(parts))] or (name in assets) == bool(parts):
+        raise C.RoutingError("data_missing")
+      parts = parts or [name]
+      joined = target / (name + ".restoring")
+      digest, count = hashlib.sha256(), 0
+      try:
+        with joined.open("wb") as out:
+          for part in parts:
+            piece = target / (part + ".download")
+            try:
+              self.api.download(assets[part], piece)
+              with piece.open("rb") as stream:
+                while block := stream.read(1024**2):
+                  digest.update(block)
+                  count += len(block)
+                  out.write(block)
+            finally:
+              piece.unlink(missing_ok=True)
+        if count != receipt["bytes"] or digest.hexdigest() != receipt["sha256"]:
+          raise C.RoutingError("data_incompatible")
+        joined.replace(target / name)
+      finally:
+        joined.unlink(missing_ok=True)
+      print(json.dumps({"restored_source": name, "bytes": count}), flush=True)
+
+  def sources(self, inputs, build):
+    folder = self.output / "source-assets"
+    folder.mkdir(parents=True, exist_ok=True)
+    release = self.release(self.tags["source"], "Reproducible source inputs for " + self.identity)
+    auxiliary = self.output / "auxiliary/receipt.json"
+    extra = json.loads(auxiliary.read_text())["sources"]
+    for source in (self.output / "sources").iterdir():
+      receipt = source.with_name(source.name + ".source.json")
+      if receipt.exists() and json.loads(receipt.read_text()) in extra:
+        inputs = [*inputs, (source, json.loads(receipt.read_text()))]
+    expected, records = self.inputs(release, inputs, folder)
     polygons = folder / "state-polygons.tar.gz"
     with polygons.open("wb") as target, gzip.GzipFile(fileobj=target, mode="wb", mtime=0) as compressed:
       with tarfile.open(fileobj=compressed, mode="w") as archive:
@@ -168,7 +234,24 @@ def monitor(output):
     thread.join(2)
 
 
-def build(output, snapshot, identity, repository, *, stage=True):
+def download(output, snapshot, identity, repository):
+  """First hosted job: fetch every checked source and archive it on the sources draft, then stop."""
+  if output.exists():
+    raise RuntimeError("Use a fresh output directory for each immutable monthly build")
+  output.mkdir(parents=True)
+  if shutil.disk_usage(output).free < 40 * 1024**3:
+    raise C.RoutingError("no_space")
+  names(identity)
+  commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+  stager = Stage(P.GitHub(repository), output, identity, snapshot, commit)
+  stager.prepare()
+  with monitor(output):
+    inputs, _ = us_build.fetch_sources(output, snapshot)
+    stager.archive([*inputs, *auxiliary.fetch(output)])
+  C.atomic_json(output / "download.json", {"identity": identity, "snapshot": snapshot, "commit": commit})
+
+
+def build(output, snapshot, identity, repository, *, stage=True, sources=None):
   if output.exists():
     raise RuntimeError("Use a fresh output directory for each immutable monthly build")
   output.mkdir(parents=True)
@@ -182,6 +265,10 @@ def build(output, snapshot, identity, repository, *, stage=True):
   check_tools(output)
   if stager:
     stager.prepare()
+  if sources is not None:
+    if not stager:
+      raise C.RoutingError("invalid_request")
+    stager.restore(sources)
   with monitor(output):
     us_build.build_us(output, snapshot, identity, base.format(bucket=0), concurrency=2,
                       prepared=stager.sources if stager else None, keep_sources=False, scratch_bytes=64 * 1024**3)
@@ -276,17 +363,26 @@ def main():
   builder.add_argument("--id", default="")
   builder.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", "jfgordon2/Tandem"))
   builder.add_argument("--no-stage", action="store_true", help="local build/verification only; no GitHub uploads")
+  builder.add_argument("--sources", type=Path, help="receipts from the download job; restore its archived inputs first")
+  downloader = sub.add_parser("download")
+  downloader.add_argument("output", type=Path)
+  downloader.add_argument("--snapshot", default="")
+  downloader.add_argument("--id", default="")
+  downloader.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", "jfgordon2/Tandem"))
   publisher = sub.add_parser("publish")
   publisher.add_argument("plan", type=Path)
   publisher.add_argument("--out", type=Path, required=True)
   args = parser.parse_args()
-  if args.action == "build":
+  if args.action in ("build", "download"):
     date = datetime.datetime.now(datetime.UTC).date() - datetime.timedelta(days=2)
     snapshot = args.snapshot or date.strftime("%y%m%d")
     if not re.fullmatch(r"[0-9]{6}", snapshot):
       parser.error("snapshot must be a dated YYMMDD extract")
     identity = args.id or f"us-driving-20{snapshot}-r{os.environ['GITHUB_RUN_ID']}-a{os.environ['GITHUB_RUN_ATTEMPT']}"
-    build(args.output, snapshot, identity, args.repository, stage=not args.no_stage)
+    if args.action == "download":
+      download(args.output, snapshot, identity, args.repository)
+    else:
+      build(args.output, snapshot, identity, args.repository, stage=not args.no_stage, sources=args.sources)
   else:
     args.out.mkdir(parents=True, exist_ok=True)
     publish(args.plan, args.out)
