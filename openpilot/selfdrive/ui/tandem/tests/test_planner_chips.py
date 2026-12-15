@@ -6,7 +6,7 @@ import ast
 from pathlib import Path
 from types import SimpleNamespace
 
-from openpilot.selfdrive.ui.tandem.onroad.binding import matching_limit, steering_held, stop_chips, stop_sign_seen
+from openpilot.selfdrive.ui.tandem.onroad.binding import matching_limit, model_turn, steering_held, stop_chips, stop_sign_seen
 from openpilot.selfdrive.ui.tandem.onroad.status import LimitWatch, Snapshot, chips_for
 from openpilot.starpilot.conditional_mode.policy import Reason
 from openpilot.starpilot.lateral.pause import LateralPause, PauseSettings
@@ -94,6 +94,26 @@ def _fields(path: str, name: str) -> set[str]:
   return {node.target.id for node in cls.body if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name)}
 
 
+def _meta(left: float, right: float) -> SimpleNamespace:
+  return SimpleNamespace(desireState=[0.0, left, right, 0.0, 0.0, 0.0, 0.0, 0.0])
+
+
+def _labels(snap: Snapshot) -> list[str]:
+  return [chip.label for chip in chips_for(snap)]
+
+
+def test_turning_chips_follow_the_models_turn_while_steering() -> None:
+  assert model_turn(_meta(0.8, 0.1), True) == "left"
+  assert model_turn(_meta(0.1, 0.7), True) == "right"
+  assert model_turn(_meta(0.3, 0.2), True) == "none"
+  assert model_turn(_meta(0.9, 0.0), False) == "none"   # not steering: the model's guess isn't a turn openpilot makes
+  assert model_turn(SimpleNamespace(desireState=[]), True) == "none"
+  assert "Turning left" in _labels(Snapshot(turning="left"))
+  assert "Turning right" in _labels(Snapshot(turning="right"))
+  assert not {"Turning left", "Turning right"} & set(_labels(Snapshot()))
+  assert "Turning right" in _labels(Snapshot(turning="left", events={"turningRight"}))   # an event still wins
+
+
 def test_the_starpilot_fields_view_py_reads_still_exist() -> None:
   """view.py reads these on the device, where the off-device stand-ins above can't notice a rename."""
   onroad = _fields("openpilot/starpilot/ui/onroad_state.py", "OnroadState")
@@ -103,3 +123,5 @@ def test_the_starpilot_fields_view_py_reads_still_exist() -> None:
   assert "dashboardStopSign @" in (ROOT / "openpilot/cereal/custom.capnp").read_text()
   conditional = (ROOT / "openpilot/starpilot/ui/onroad_conditional.py").read_text()
   assert "def stop_active(state" in conditional and "def reason(state" in conditional
+  log_schema = (ROOT / "openpilot/cereal/log.capnp").read_text()
+  assert "desireState @" in log_schema and "turnLeft @1;" in log_schema and "turnRight @2;" in log_schema

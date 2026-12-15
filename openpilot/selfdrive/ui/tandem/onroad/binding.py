@@ -1,5 +1,5 @@
 """The driving screen's choices from StarPilot 7's state, as plain functions: which alert shows, the new-limit card's
-offer, the model's lane change, and the chips for stops, traffic, held steering and a new speed limit. view.py reads
+offer, the model's lane change and turn, and the chips for stops, traffic, held steering and a new speed limit. view.py reads
 StarPilot and calls these; they import nothing device-only, so they're tested off the device.
 """
 from __future__ import annotations
@@ -84,6 +84,33 @@ def lane_change(meta: Any) -> tuple[str, str]:
   """The model's lane change as release's chips name it: (off/pre/starting/finishing, left/right/none)."""
   state = {1: "pre", 2: "starting", 3: "finishing"}.get(int(meta.laneChangeState.raw), "off")
   return state, {1: "left", 2: "right"}.get(int(meta.laneChangeDirection.raw), "none")
+
+
+TURN_LEFT, TURN_RIGHT = 1, 2   # cereal's log.Desire.turnLeft and turnRight: indexes into modelV2.meta.desireState
+TURN_DESIRE_MIN = 0.5          # the model's own turn probability that counts as turning
+
+
+def model_turn(meta: Any, steering: bool) -> str:
+  """The turn the driving model is making while openpilot steers: "left", "right" or "none".
+
+  StarPilot 6 published the turn it asked the model for (starpilotModelV2.turnDirection, its turningLeft and turningRight
+  events); StarPilot 7 still asks for turns (navigation/intent.py) but publishes neither, so this reads the model's own
+  answer, its turn probabilities in modelV2.meta.desireState.
+
+  Args:
+    meta: modelV2.meta.
+    steering: openpilot is steering now (carControl.latActive), engaged or with Always On Steering.
+  """
+  if not steering:
+    return "none"
+  try:
+    state = meta.desireState
+    left, right = float(state[TURN_LEFT]), float(state[TURN_RIGHT])
+  except (AttributeError, IndexError, TypeError, ValueError):
+    return "none"
+  if max(left, right) < TURN_DESIRE_MIN:
+    return "none"
+  return "left" if left >= right else "right"
 
 
 def stop_sign_seen(observed_ns: int, now_ns: int, dashboard: bool) -> bool:
