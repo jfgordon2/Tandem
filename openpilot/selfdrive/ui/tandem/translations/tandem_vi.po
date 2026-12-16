@@ -113,136 +113,150 @@ msgctxt "date: month, day, year"
 msgid "{} {}, {}"
 msgstr "{1} {0}, {2}"
 
-#: destinations.py:492
+#: destinations.py:518
 msgid "Road data still supplies speed limits"
 msgstr "Dữ liệu đường vẫn cung cấp giới hạn tốc độ"
 
-#: destinations.py:218
+#: destinations.py:220
 #: settings/search.py:301
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: destinations.py:358
+#: destinations.py:384
 #: home.py:133
 msgid "Where to?"
 msgstr "Đi đâu?"
 
-#: destinations.py:219
+#: destinations.py:221
 msgid "Say a place or an address. Tap the mic when you're done."
 msgstr "Nói tên địa điểm hoặc địa chỉ. Chạm vào micrô khi nói xong."
 
-#: destinations.py:231
+#: destinations.py:233
 msgid "Offline maps"
 msgstr "Bản đồ ngoại tuyến"
 
-#: destinations.py:253
+#: destinations.py:255
 #: settings/network_test.py:121
 msgid "Start"
 msgstr "Bắt đầu"
 
-#: destinations.py:365
+#: destinations.py:391
 msgid "Offline maps ready"
 msgstr "Bản đồ ngoại tuyến đã sẵn sàng"
 
-#: destinations.py:423
+#: destinations.py:449
 msgid "Search needs the public Mapbox key · see Settings › Driving › Speed & Steering › Navigation"
 msgstr "Tìm kiếm cần khóa Mapbox công khai · xem Cài đặt › Lái xe › Tốc độ và lái › Dẫn đường"
 
-#: destinations.py:480
+#: destinations.py:506
 msgid "Arrive"
 msgstr "Đến nơi"
 
-#: destinations.py:480
+#: destinations.py:506
 msgid "Time"
 msgstr "Thời gian"
 
-#: destinations.py:480
+#: destinations.py:506
 msgid "Distance"
 msgstr "Quãng đường"
 
-#: destinations.py:495
+#: destinations.py:521
 msgid "Slows ahead of turns on the route"
 msgstr "Giảm tốc trước các khúc rẽ trên tuyến"
 
-#: destinations.py:166
+#: destinations.py:167
 msgid "Search for a place or address"
 msgstr "Tìm địa điểm hoặc địa chỉ"
 
-#: destinations.py:233
+#: destinations.py:235
 msgid "Turns and speed follow the route automatically while navigating"
 msgstr "Khi dẫn đường, rẽ và tốc độ tự động theo tuyến"
 
-#: destinations.py:257
+#: destinations.py:259
 #: settings/maps.py:239
 msgid "Choose regions"
 msgstr "Chọn vùng"
 
-#: destinations.py:387
+#: destinations.py:413
 msgid "RECENT"
 msgstr "GẦN ĐÂY"
 
-#: destinations.py:229
+#: destinations.py:231
 msgid "Add favorite"
 msgstr "Thêm yêu thích"
 
-#: destinations.py:229
+#: destinations.py:231
 msgid "Search for a place"
 msgstr "Tìm một địa điểm"
 
-#: destinations.py:380
+#: destinations.py:363
+msgid "Home wasn't saved"
+msgstr ""
+
+#: destinations.py:363
+msgid "Work wasn't saved"
+msgstr ""
+
+#: destinations.py:364
+#: settings/software.py:108
+msgid "Try again"
+msgstr "Thử lại"
+
+#: destinations.py:406
 msgid "ON A ROUTE"
 msgstr "ĐANG DẪN ĐƯỜNG"
 
-#: destinations.py:381
+#: destinations.py:407
 #, python-brace-format
 msgid "To {}"
 msgstr "Đến {}"
 
-#: destinations.py:384
+#: destinations.py:410
 msgid "FAVORITES"
 msgstr "YÊU THÍCH"
 
-#: destinations.py:394
+#: destinations.py:420
 msgid "Places you navigate to show up here."
 msgstr "Những nơi bạn dẫn đường đến sẽ hiện ở đây."
 
-#: destinations.py:426
+#: destinations.py:452
 msgid "Type a place or address"
 msgstr "Nhập địa điểm hoặc địa chỉ"
 
-#: destinations.py:426
+#: destinations.py:452
 #, python-brace-format
 msgid "Results show as you type, from {} letters"
 msgstr "Kết quả hiện khi bạn gõ, từ {} ký tự"
 
-#: destinations.py:223
+#: destinations.py:225
 #: settings/navigation.py:57
 msgid "Home"
 msgstr "Nhà"
 
-#: destinations.py:223
+#: destinations.py:225
 msgid "Set Home"
 msgstr "Đặt Nhà"
 
-#: destinations.py:224
+#: destinations.py:226
 msgid "Search for your home address"
 msgstr "Tìm địa chỉ nhà của bạn"
 
-#: destinations.py:226
+#: destinations.py:228
 #: settings/navigation.py:58
 msgid "Work"
 msgstr "Nơi làm việc"
 
-#: destinations.py:226
+#: destinations.py:228
 msgid "Set Work"
 msgstr "Đặt Nơi làm việc"
 
-#: destinations.py:227
+#: destinations.py:229
 msgid "Search for your work address"
 msgstr "Tìm địa chỉ nơi làm việc của bạn"
 
-#: destinations.py:382
-#: onroad/layers.py:120
+#: destinations.py:408
+#: onroad/layers.py:135
+#: sidebar.py:82
 msgid "End route"
 msgstr "Kết thúc tuyến"
 
@@ -264,7 +278,7 @@ msgstr "Đang khởi động camera…"
 
 #: forecast.py:38
 #: forecast.py:38
-#: onroad/status.py:291
+#: onroad/status.py:299
 msgid "Fog"
 msgstr "Sương mù"
 
@@ -285,13 +299,13 @@ msgid "Freezing drizzle"
 msgstr "Mưa phùn đóng băng"
 
 #: forecast.py:41
-#: onroad/status.py:288
+#: onroad/status.py:296
 msgid "Rain"
 msgstr "Mưa"
 
 #: forecast.py:41
 #: forecast.py:44
-#: onroad/status.py:289
+#: onroad/status.py:297
 msgid "Heavy rain"
 msgstr "Mưa to"
 
@@ -305,7 +319,7 @@ msgid "Light snow"
 msgstr "Tuyết nhẹ"
 
 #: forecast.py:43
-#: onroad/status.py:290
+#: onroad/status.py:298
 msgid "Snow"
 msgstr "Tuyết"
 
@@ -688,7 +702,7 @@ msgid "idle"
 msgstr "nghỉ"
 
 #: onroad/developer.py:102
-#: onroad/developer.py:157
+#: onroad/developer.py:163
 msgid "none"
 msgstr "không có"
 
@@ -756,105 +770,105 @@ msgstr "tỉ số"
 msgid "Steer ratio"
 msgstr "Tỉ số lái"
 
-#: onroad/developer.py:152
+#: onroad/developer.py:158
 msgid "Lead"
 msgstr "Xe phía trước"
 
-#: onroad/developer.py:166
+#: onroad/developer.py:172
 #: settings/search.py:25
 #: settings/window.py:31
 msgid "Device"
 msgstr "Thiết bị"
 
-#: onroad/developer.py:170
+#: onroad/developer.py:176
 msgid "FPS"
 msgstr "FPS"
 
-#: onroad/developer.py:171
+#: onroad/developer.py:177
 msgid "Controls"
 msgstr "Điều khiển"
 
-#: onroad/developer.py:172
+#: onroad/developer.py:178
 msgid "curve spd"
 msgstr "tốc độ cua"
 
-#: onroad/developer.py:173
+#: onroad/developer.py:179
 msgid "limit src"
 msgstr "nguồn giới hạn"
 
-#: onroad/developer.py:266
-#: onroad/lead.py:150
-#: onroad/lead.py:160
+#: onroad/developer.py:272
+#: onroad/lead.py:158
+#: onroad/lead.py:168
 #, python-brace-format
 msgid "{} m"
 msgstr "{} m"
 
-#: onroad/developer.py:266
-#: onroad/lead.py:150
-#: onroad/lead.py:160
+#: onroad/developer.py:272
+#: onroad/lead.py:158
+#: onroad/lead.py:168
 #, python-brace-format
 msgid "{} ft"
 msgstr "{} ft"
 
-#: onroad/developer.py:268
-#: onroad/developer.py:311
-#: onroad/lead.py:161
+#: onroad/developer.py:274
+#: onroad/developer.py:317
+#: onroad/lead.py:169
 #, python-brace-format
 msgid "{} s"
 msgstr "{} s"
 
-#: onroad/developer.py:293
+#: onroad/developer.py:299
 #: settings/ram.py:32
 #: settings/storage.py:105
 #, python-brace-format
 msgid "{} GB"
 msgstr "{} GB"
 
-#: onroad/developer.py:298
+#: onroad/developer.py:304
 #, python-brace-format
 msgid "active · {} {}"
 msgstr "đang chạy · {} {}"
 
-#: onroad/developer.py:309
+#: onroad/developer.py:315
 #, python-brace-format
 msgid "{} m/s²"
 msgstr "{} m/s²"
 
-#: onroad/developer.py:155
+#: onroad/developer.py:161
 msgid "distance"
 msgstr "khoảng cách"
 
-#: onroad/developer.py:155
+#: onroad/developer.py:161
 msgid "gap"
 msgstr "giãn cách"
 
-#: onroad/developer.py:156
+#: onroad/developer.py:162
 msgid "rel speed"
 msgstr "tốc độ tương đối"
 
-#: onroad/developer.py:157
+#: onroad/developer.py:163
 msgid "source"
 msgstr "nguồn"
 
-#: onroad/developer.py:167
+#: onroad/developer.py:173
 msgid "CPU"
 msgstr "CPU"
 
-#: onroad/developer.py:168
+#: onroad/developer.py:174
 msgid "GPU"
 msgstr "GPU"
 
-#: onroad/developer.py:169
+#: onroad/developer.py:175
 #: settings/ram.py:121
 #: settings/ram.py:111
 msgid "RAM"
 msgstr "RAM"
 
-#: onroad/developer.py:269
+#: onroad/developer.py:275
 msgid "radar"
 msgstr "radar"
 
-#: onroad/developer.py:269
+#: onroad/developer.py:275
 msgid "vision"
 msgstr "camera"
 
@@ -874,55 +888,57 @@ msgstr "Mô hình lớn lỗi"
 msgid "Small model in use"
 msgstr "Đang dùng mô hình nhỏ"
 
-#: onroad/layers.py:500
+#: onroad/layers.py:559
 msgid "Help steer"
 msgstr "Hãy hỗ trợ lái"
 
-#: onroad/layers.py:500
+#: onroad/layers.py:559
 msgid "Steering is at its limit for this curve"
 msgstr "Lái đã ở giới hạn cho khúc cua này"
 
-#: onroad/layers.py:171
+#: onroad/layers.py:225
 msgid "MAX"
 msgstr "TỐI ĐA"
 
-#: onroad/layers.py:202
+#: onroad/layers.py:258
+#: onroad/layers.py:191
 msgid "ARRIVE"
 msgstr "ĐẾN NƠI"
 
-#: onroad/layers.py:203
+#: onroad/layers.py:259
+#: onroad/layers.py:191
 msgid "LEFT"
 msgstr "CÒN LẠI"
 
-#: onroad/layers.py:585
+#: onroad/layers.py:644
 #, python-brace-format
 msgid "New limit {}"
 msgstr "Giới hạn mới {}"
 
-#: onroad/layers.py:586
+#: onroad/layers.py:645
 msgid "Slow down"
 msgstr "Giảm tốc"
 
-#: onroad/layers.py:586
+#: onroad/layers.py:645
 msgid "Speed up"
 msgstr "Tăng tốc"
 
-#: onroad/layers.py:587
+#: onroad/layers.py:646
 #, python-brace-format
 msgid "{} to {} {}?"
 msgstr "{} đến {} {}?"
 
-#: onroad/layers.py:588
+#: onroad/layers.py:647
 #, python-brace-format
 msgid "From {} · ignored in {} s"
 msgstr "Từ {} · bỏ qua sau {} s"
 
-#: onroad/layers.py:558
+#: onroad/layers.py:617
 #: settings/speed_steering.py:29
 msgid "Match"
 msgstr "Theo"
 
-#: onroad/layers.py:560
+#: onroad/layers.py:619
 msgid "Ignore"
 msgstr "Bỏ qua"
 
@@ -941,145 +957,145 @@ msgstr "{} mi"
 msgid "{} min · {}"
 msgstr "{} phút · {}"
 
-#: onroad/status.py:126
-#: onroad/status.py:131
+#: onroad/status.py:133
+#: onroad/status.py:138
 msgid "Stopped"
 msgstr "Đã dừng"
 
-#: onroad/status.py:126
+#: onroad/status.py:133
 msgid "Stopping"
 msgstr "Đang dừng"
 
-#: onroad/status.py:208
-#: onroad/status.py:210
+#: onroad/status.py:216
+#: onroad/status.py:218
 msgid "Recalculating route"
 msgstr "Đang tính lại tuyến"
 
-#: onroad/status.py:208
+#: onroad/status.py:216
 msgid "Finding route"
 msgstr "Đang tìm tuyến"
 
-#: onroad/status.py:100
-#: onroad/status.py:112
+#: onroad/status.py:107
+#: onroad/status.py:119
 msgid "Steering paused"
 msgstr "Tạm dừng lái"
 
-#: onroad/status.py:114
+#: onroad/status.py:121
 msgid "Speed control paused"
 msgstr "Tạm dừng kiểm soát tốc độ"
 
-#: onroad/status.py:119
+#: onroad/status.py:126
 msgid "Lane change blocked"
 msgstr "Không thể chuyển làn"
 
-#: onroad/status.py:124
-#: onroad/status.py:154
+#: onroad/status.py:131
+#: onroad/status.py:162
 msgid "Light is green"
 msgstr "Đèn đã xanh"
 
-#: onroad/status.py:133
+#: onroad/status.py:140
 msgid "Slowing for curve"
 msgstr "Giảm tốc vào cua"
 
-#: onroad/status.py:135
+#: onroad/status.py:142
 msgid "Slowing for turn"
 msgstr "Giảm tốc để rẽ"
 
-#: onroad/status.py:138
+#: onroad/status.py:146
 msgid "Turning left"
 msgstr "Đang rẽ trái"
 
-#: onroad/status.py:142
+#: onroad/status.py:150
 msgid "Slowing for traffic"
 msgstr "Giảm tốc theo dòng xe"
 
-#: onroad/status.py:144
+#: onroad/status.py:152
 #, python-brace-format
 msgid "Matching limit {}"
 msgstr "Theo giới hạn {}"
 
-#: onroad/status.py:146
+#: onroad/status.py:154
 msgid "Coasting"
 msgstr "Đang trôi xe"
 
-#: onroad/status.py:152
+#: onroad/status.py:160
 #, python-brace-format
 msgid "{} · longer gap"
 msgstr "{} · giãn cách xa hơn"
 
-#: onroad/status.py:156
+#: onroad/status.py:164
 msgid "Car ahead moved"
 msgstr "Xe phía trước đã chạy"
 
-#: onroad/status.py:158
+#: onroad/status.py:166
 msgid "Ready · tap resume"
 msgstr "Sẵn sàng · nhấn resume"
 
-#: onroad/status.py:160
+#: onroad/status.py:168
 msgid "Steering only"
 msgstr "Chỉ lái"
 
-#: onroad/status.py:166
+#: onroad/status.py:174
 #, python-brace-format
 msgid "Low on RAM · {}% used"
 msgstr "Sắp hết RAM · đã dùng {}%"
 
-#: onroad/status.py:212
+#: onroad/status.py:220
 msgid "Waiting for GPS"
 msgstr "Đang chờ GPS"
 
-#: onroad/status.py:121
+#: onroad/status.py:128
 #, python-brace-format
 msgid "Changing lanes {}"
 msgstr "Đang chuyển làn {}"
 
-#: onroad/status.py:128
+#: onroad/status.py:135
 #, python-brace-format
 msgid "{} for stop sign"
 msgstr "{} cho biển dừng"
 
-#: onroad/status.py:140
+#: onroad/status.py:148
 msgid "Turning right"
 msgstr "Đang rẽ phải"
 
-#: onroad/status.py:148
+#: onroad/status.py:156
 msgid "Pulse & glide · gliding"
 msgstr "Tăng tốc & trôi · đang trôi"
 
-#: onroad/status.py:148
+#: onroad/status.py:156
 msgid "Pulse & glide"
 msgstr "Tăng tốc & trôi"
 
-#: onroad/status.py:106
+#: onroad/status.py:113
 msgid "Steering paused for signal"
 msgstr "Tạm dừng lái khi bật xi nhan"
 
-#: onroad/status.py:220
+#: onroad/status.py:228
 msgid "Using offline maps"
 msgstr "Đang dùng bản đồ ngoại tuyến"
 
-#: onroad/status.py:220
+#: onroad/status.py:228
 msgid "Using online maps"
 msgstr "Đang dùng bản đồ trực tuyến"
 
-#: onroad/status.py:108
+#: onroad/status.py:115
 msgid "Steering paused after turn"
 msgstr "Tạm dừng lái sau khi rẽ"
 
-#: onroad/status.py:131
+#: onroad/status.py:138
 msgid "Stopping ahead"
 msgstr "Sắp dừng phía trước"
 
-#: onroad/status.py:224
+#: onroad/status.py:232
 msgid "Offline maps unavailable"
 msgstr "Bản đồ ngoại tuyến không khả dụng"
 
-#: onroad/status.py:224
+#: onroad/status.py:232
 #: routing_status.py:37
 msgid "Route unavailable"
 msgstr "Không có tuyến đường"
 
-#: onroad/status.py:110
+#: onroad/status.py:117
 #, python-brace-format
 msgid "Steering paused · under {} {}"
 msgstr "Tạm dừng lái · dưới {} {}"
@@ -1212,23 +1228,23 @@ msgstr "Bóng nảy"
 msgid "Unicorn rider"
 msgstr "Cưỡi kỳ lân"
 
-#: places.py:153
+#: places.py:162
 msgid "Searching…"
 msgstr "Đang tìm…"
 
-#: places.py:153
+#: places.py:162
 msgid "Looking up places"
 msgstr "Đang tra cứu địa điểm"
 
-#: places.py:155
+#: places.py:164
 msgid "Search unavailable"
 msgstr "Không thể tìm kiếm"
 
-#: places.py:157
+#: places.py:166
 msgid "Nothing found"
 msgstr "Không tìm thấy gì"
 
-#: places.py:157
+#: places.py:166
 msgid "Try a different place or address"
 msgstr "Thử địa điểm hoặc địa chỉ khác"
 
@@ -2194,17 +2210,17 @@ msgstr "Khoảng cách của xe trên dấu"
 msgid "The pedals beside the speed"
 msgstr "Bàn đạp bên cạnh tốc độ"
 
-#: settings/bundle_overrides.py:185
-#: settings/bundle_overrides.py:256
+#: settings/bundle_overrides.py:188
+#: settings/bundle_overrides.py:259
 #: settings/search.py:159
 msgid "Bar metrics"
 msgstr "Chỉ số trên thanh"
 
-#: settings/bundle_overrides.py:234
+#: settings/bundle_overrides.py:237
 msgid "Turning Lead Insights off or on again sets all three."
 msgstr "Tắt rồi bật lại Lead Insights sẽ đặt lại cả ba."
 
-#: settings/bundle_overrides.py:232
+#: settings/bundle_overrides.py:235
 msgid "The panel's device and controls sections show whenever the sidebar is on; StarPilot 7 has no switch for each."
 msgstr "Phần thiết bị và điều khiển hiện khi bảng bên bật; StarPilot 7 không có công tắc riêng cho từng phần."
 
@@ -2213,30 +2229,30 @@ msgstr "Phần thiết bị và điều khiển hiện khi bảng bên bật; St
 msgid "None"
 msgstr "Không có"
 
-#: settings/bundle_overrides.py:186
+#: settings/bundle_overrides.py:189
 #, python-brace-format
 msgid "{} of {} picked. They spread evenly across the bar; pick none to hide it."
 msgstr "Đã chọn {} trên {}. Chúng trải đều trên thanh; không chọn gì để ẩn thanh."
 
-#: settings/bundle_overrides.py:217
+#: settings/bundle_overrides.py:220
 msgid "Bundle on"
 msgstr "Gói đang bật"
 
-#: settings/bundle_overrides.py:217
+#: settings/bundle_overrides.py:220
 msgid "Bundle off"
 msgstr "Gói đang tắt"
 
-#: settings/bundle_overrides.py:235
+#: settings/bundle_overrides.py:238
 #, python-brace-format
 msgid "{} of {} items differs from the bundle."
 msgid_plural "{} of {} items differ from the bundle."
 msgstr[0] "{} trên {} mục khác với gói."
 
-#: settings/bundle_overrides.py:254
+#: settings/bundle_overrides.py:257
 msgid "Choose"
 msgstr "Chọn"
 
-#: settings/bundle_overrides.py:256
+#: settings/bundle_overrides.py:259
 #: settings/search.py:159
 msgid "Up to five numbers in a strip above the bar"
 msgstr "Tối đa năm số trên một dải phía trên thanh"
@@ -2304,7 +2320,7 @@ msgid "Saved"
 msgstr "Đã lưu"
 
 #: settings/can_recorder.py:20
-#: sidebar.py:125
+#: sidebar.py:133
 msgid "Error"
 msgstr "Lỗi"
 
@@ -2605,7 +2621,7 @@ msgid "Calibrated"
 msgstr "Đã hiệu chỉnh"
 
 #: settings/device.py:47
-#: selfdrive/selfdrived/events.py:1074
+#: selfdrive/selfdrived/events.py:1117
 msgid "Calibrating"
 msgstr "Đang hiệu chỉnh"
 
@@ -3381,7 +3397,7 @@ msgstr "Tốc độ và khoảng cách ở mọi nơi"
 
 #: settings/general.py:39
 #: settings/search.py:177
-#: sidebar.py:271
+#: sidebar.py:280
 msgid "Temperature"
 msgstr "Nhiệt độ"
 
@@ -3494,7 +3510,7 @@ msgid "Road data ready"
 msgstr "Dữ liệu đường đã sẵn sàng"
 
 #: settings/map_source.py:157
-#: sidebar.py:159
+#: sidebar.py:167
 msgid "Not downloaded"
 msgstr "Chưa tải"
 
@@ -3843,7 +3859,7 @@ msgid "Recommended"
 msgstr "Đề xuất"
 
 #: settings/model.py:134
-#: sidebar.py:156
+#: sidebar.py:164
 msgid "Downloading"
 msgstr "Đang tải"
 
@@ -4070,13 +4086,13 @@ msgid "Try downloaded maps first; fall back to online."
 msgstr "Thử bản đồ đã tải trước; dự phòng bằng trực tuyến."
 
 #: settings/navigation.py:120
-#: sidebar.py:125
+#: sidebar.py:133
 msgid "Online"
 msgstr "Trực tuyến"
 
 #: settings/navigation.py:120
-#: sidebar.py:125
-#: sidebar.py:130
+#: sidebar.py:133
+#: sidebar.py:138
 msgid "Offline"
 msgstr "Ngoại tuyến"
 
@@ -5235,6 +5251,7 @@ msgstr "Cập nhật và ghi chú phát hành"
 
 #: settings/search.py:233
 #: settings/software.py:205
+#: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "Cập nhật tự động"
 
@@ -5354,10 +5371,6 @@ msgstr "Thao tác phần mềm có sẵn khi đỗ xe"
 msgid "Working…"
 msgstr "Đang xử lý…"
 
-#: settings/software.py:108
-msgid "Try again"
-msgstr "Thử lại"
-
 #: settings/software.py:109
 msgid "Check now"
 msgstr "Kiểm tra ngay"
@@ -5468,7 +5481,7 @@ msgstr "Đẩy nhẹ"
 
 #: settings/speed_steering.py:47
 #: settings/storage.py:25
-#: sidebar.py:159
+#: sidebar.py:167
 msgid "Maps"
 msgstr "Bản đồ"
 
@@ -6016,49 +6029,49 @@ msgstr "Bắt đầu lái"
 msgid ", then "
 msgstr ", rồi "
 
-#: sidebar.py:125
+#: sidebar.py:133
 msgid "comma connect"
 msgstr "comma connect"
 
-#: sidebar.py:131
-#: sidebar.py:130
+#: sidebar.py:139
+#: sidebar.py:138
 msgid "Network"
 msgstr "Mạng"
 
-#: sidebar.py:180
+#: sidebar.py:188
 msgid "Checking"
 msgstr "Đang kiểm tra"
 
-#: sidebar.py:209
-#: sidebar.py:211
+#: sidebar.py:217
+#: sidebar.py:219
 msgid "Jetlink"
 msgstr "Jetlink"
 
-#: sidebar.py:211
+#: sidebar.py:219
 msgid "Plugged in"
 msgstr "Đã cắm"
 
-#: sidebar.py:75
+#: sidebar.py:76
 msgid "Settings"
 msgstr "Cài đặt"
 
-#: sidebar.py:77
+#: sidebar.py:78
 msgid "Save a clip"
 msgstr "Lưu đoạn video"
 
-#: sidebar.py:79
+#: sidebar.py:80
 msgid "Recording audio"
 msgstr "Đang ghi âm"
 
-#: sidebar.py:265
+#: sidebar.py:274
 msgid "Good"
 msgstr "Tốt"
 
-#: sidebar.py:265
+#: sidebar.py:274
 msgid "Warm"
 msgstr "Ấm"
 
-#: sidebar.py:265
+#: sidebar.py:274
 msgid "Hot"
 msgstr "Nóng"
 
@@ -6114,170 +6127,135 @@ msgstr "Mất vài giây. Bạn có thể sửa chữ sau đó."
 msgid "Voice typing"
 msgstr "Nhập bằng giọng nói"
 
-#: selfdrive/ui/layouts/settings/software.py:23
-msgid "checking..."
-msgstr "đang kiểm tra..."
-
-#: selfdrive/ui/layouts/settings/software.py:24
-msgid "downloading..."
-msgstr "đang tải..."
-
-#: selfdrive/ui/layouts/settings/software.py:25
-msgid "finalizing update..."
-msgstr "đang hoàn tất cập nhật..."
-
-#: selfdrive/ui/layouts/settings/software.py:31
+#: selfdrive/ui/layouts/settings/software.py:20
 msgid "never"
 msgstr "chưa bao giờ"
 
-#: selfdrive/ui/layouts/settings/software.py:42
+#: selfdrive/ui/layouts/settings/software.py:31
 msgid "now"
 msgstr "bây giờ"
 
-#: selfdrive/ui/layouts/settings/software.py:108
+#: selfdrive/ui/layouts/settings/software.py:115
 msgid "Restore the previous installed version and restart? Automatic downloads will be disabled."
 msgstr "Khôi phục phiên bản đã cài trước đó và khởi động lại? Tự động tải sẽ bị tắt."
 
-#: selfdrive/ui/layouts/settings/software.py:109
+#: selfdrive/ui/layouts/settings/software.py:116
 msgid "Download and install the selected branch, then restart?"
 msgstr "Tải và cài nhánh đã chọn, rồi khởi động lại?"
 
-#: selfdrive/ui/layouts/settings/software.py:210
-#: selfdrive/ui/layouts/settings/software.py:71
-#: selfdrive/ui/layouts/settings/software.py:166
-msgid "CHECK"
-msgstr "KIỂM TRA"
+#: selfdrive/ui/layouts/settings/software.py:118
+msgid "Back up conflicting local files, install the update and restart?"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:228
+#: selfdrive/ui/layouts/settings/software.py:166
 msgid "Are you sure you want to uninstall?"
 msgstr "Bạn có chắc muốn gỡ cài đặt?"
 
-#: selfdrive/ui/layouts/settings/software.py:287
-msgid "Select a branch"
-msgstr "Chọn một nhánh"
-
-#: selfdrive/ui/layouts/settings/software.py:45
+#: selfdrive/ui/layouts/settings/software.py:34
 #, python-brace-format, drawn
 msgid "{} minute ago"
 msgid_plural "{} minutes ago"
 msgstr[0] "{} phút trước"
 
-#: selfdrive/ui/layouts/settings/software.py:48
+#: selfdrive/ui/layouts/settings/software.py:37
 #, python-brace-format, drawn
 msgid "{} hour ago"
 msgid_plural "{} hours ago"
 msgstr[0] "{} giờ trước"
 
-#: selfdrive/ui/layouts/settings/software.py:51
+#: selfdrive/ui/layouts/settings/software.py:40
 #, python-brace-format, drawn
 msgid "{} day ago"
 msgid_plural "{} days ago"
 msgstr[0] "{} ngày trước"
 
-#: selfdrive/ui/layouts/settings/software.py:59
+#: selfdrive/ui/layouts/settings/software.py:65
 msgid "Updates are only downloaded while the car is off."
 msgstr "Bản cập nhật chỉ được tải khi xe tắt."
 
-#: selfdrive/ui/layouts/settings/software.py:60
-msgid "Current Version"
-msgstr "Phiên bản hiện tại"
+#: selfdrive/ui/layouts/settings/software.py:68
+msgid "Download and install while parked. Restarts automatically."
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:62
-msgid "Automatically Download Updates"
-msgstr "Tự động tải bản cập nhật"
+#: selfdrive/ui/layouts/settings/software.py:75
+msgid "Back up conflicting files"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:63
-msgid "Automatically download updates while offroad. Manual checks and downloads remain available."
-msgstr "Tự động tải bản cập nhật khi không lái. Vẫn có thể kiểm tra và tải thủ công."
+#: selfdrive/ui/layouts/settings/software.py:75
+msgid "UPDATE ANYWAY"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:69
-msgid "Fast Update"
-msgstr "Cập nhật nhanh"
+#: selfdrive/ui/layouts/settings/software.py:77
+msgid "Restore previous version"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:69
-#: selfdrive/ui/layouts/settings/software.py:110
-msgid "UPDATE"
-msgstr "CẬP NHẬT"
-
-#: selfdrive/ui/layouts/settings/software.py:70
-msgid "Previous Version"
-msgstr "Phiên bản trước"
-
-#: selfdrive/ui/layouts/settings/software.py:70
-#: selfdrive/ui/layouts/settings/software.py:110
+#: selfdrive/ui/layouts/settings/software.py:77
+#: selfdrive/ui/layouts/settings/software.py:119
 msgid "RESTORE"
 msgstr "KHÔI PHỤC"
 
-#: selfdrive/ui/layouts/settings/software.py:74
-msgid "Install Update"
-msgstr "Cài bản cập nhật"
+#: selfdrive/ui/layouts/settings/software.py:78
+msgid "Current Version"
+msgstr "Phiên bản hiện tại"
 
-#: selfdrive/ui/layouts/settings/software.py:74
-#: selfdrive/ui/layouts/settings/software.py:197
-msgid "INSTALL"
-msgstr "CÀI ĐẶT"
+#: selfdrive/ui/layouts/settings/software.py:79
+msgid "Check for updates"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:82
+#: selfdrive/ui/layouts/settings/software.py:79
+#: selfdrive/ui/layouts/settings/software.py:119
+msgid "UPDATE"
+msgstr "CẬP NHẬT"
+
+#: selfdrive/ui/layouts/settings/software.py:84
+msgid "Update"
+msgstr ""
+
+#: selfdrive/ui/layouts/settings/software.py:85
+msgid "Restart device"
+msgstr ""
+
+#: selfdrive/ui/layouts/settings/software.py:85
+msgid "RESTART"
+msgstr ""
+
+#: selfdrive/ui/layouts/settings/software.py:87
 msgid "Target Branch"
 msgstr "Nhánh đích"
 
-#: selfdrive/ui/layouts/settings/software.py:82
+#: selfdrive/ui/layouts/settings/software.py:87
 msgid "SELECT"
 msgstr "CHỌN"
 
-#: selfdrive/ui/layouts/settings/software.py:86
+#: selfdrive/ui/layouts/settings/software.py:90
 msgid "UNINSTALL"
 msgstr "GỠ CÀI ĐẶT"
 
-#: selfdrive/ui/layouts/settings/software.py:120
-msgid "Use Download for full update"
-msgstr "Dùng Tải xuống để cập nhật đầy đủ"
-
-#: selfdrive/ui/layouts/settings/software.py:155
-msgid "Checking for new versions"
-msgstr "Đang kiểm tra phiên bản mới"
-
-#: selfdrive/ui/layouts/settings/software.py:246
-msgid "OK"
-msgstr "OK"
-
-#: selfdrive/ui/layouts/settings/software.py:165
-msgid "failed to check for update"
-msgstr "không thể kiểm tra cập nhật"
-
-#: selfdrive/ui/layouts/settings/software.py:245
-msgid "No error log found."
-msgstr "Không tìm thấy nhật ký lỗi."
-
-#: selfdrive/ui/layouts/settings/software.py:168
+#: selfdrive/ui/layouts/settings/software.py:148
 msgid "update available"
 msgstr "có bản cập nhật"
 
-#: selfdrive/ui/layouts/settings/software.py:169
-msgid "DOWNLOAD"
-msgstr "TẢI XUỐNG"
+#: selfdrive/ui/layouts/settings/software.py:184
+msgid "OK"
+msgstr "OK"
 
-#: selfdrive/ui/layouts/settings/software.py:99
-msgid "Error Log"
-msgstr "Nhật ký lỗi"
+#: selfdrive/ui/layouts/settings/software.py:183
+msgid "No error log found."
+msgstr "Không tìm thấy nhật ký lỗi."
 
-#: selfdrive/ui/layouts/settings/software.py:99
-#: selfdrive/ui/layouts/settings/device.py:73
-msgid "VIEW"
-msgstr "XEM"
-
-#: selfdrive/ui/layouts/settings/software.py:176
-msgid "up to date, last checked never"
-msgstr "đã cập nhật, chưa kiểm tra lần nào"
-
-#: selfdrive/ui/layouts/settings/software.py:159
-msgid "Background download"
-msgstr "Tải nền"
-
-#: selfdrive/ui/layouts/settings/software.py:174
+#: selfdrive/ui/layouts/settings/software.py:148
 #, python-brace-format, drawn
 msgid "up to date, last checked {}"
 msgstr "đã cập nhật, kiểm tra lần cuối {}"
+
+#: selfdrive/ui/layouts/settings/software.py:103
+msgid "Error Log"
+msgstr "Nhật ký lỗi"
+
+#: selfdrive/ui/layouts/settings/software.py:103
+#: selfdrive/ui/layouts/settings/device.py:73
+msgid "VIEW"
+msgstr "XEM"
 
 #: selfdrive/ui/layouts/settings/device.py:26
 msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
@@ -6299,32 +6277,32 @@ msgstr "openpilot yêu cầu thiết bị được lắp lệch trái hoặc ph�
 msgid "Review the rules, features, and limitations of openpilot"
 msgstr "Xem lại quy tắc, tính năng và giới hạn của openpilot"
 
-#: selfdrive/ui/layouts/settings/device.py:178
+#: selfdrive/ui/layouts/settings/device.py:180
 msgid "openpilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart openpilot if the car is powered on."
 msgstr "openpilot liên tục hiệu chỉnh, hiếm khi cần đặt lại. Đặt lại hiệu chỉnh sẽ khởi động lại openpilot nếu xe đang bật."
 
-#: selfdrive/ui/layouts/settings/device.py:101
+#: selfdrive/ui/layouts/settings/device.py:102
 msgid "Select a language"
 msgstr "Chọn ngôn ngữ"
 
-#: selfdrive/ui/layouts/settings/device.py:117
+#: selfdrive/ui/layouts/settings/device.py:119
 msgid "Are you sure you want to reset calibration?"
 msgstr "Bạn có chắc muốn đặt lại hiệu chỉnh?"
 
-#: selfdrive/ui/layouts/settings/device.py:161
+#: selfdrive/ui/layouts/settings/device.py:163
 msgid "<br><br>Steering lag calibration is complete."
 msgstr "<br><br>Hiệu chỉnh độ trễ lái đã hoàn tất."
 
-#: selfdrive/ui/layouts/settings/device.py:192
+#: selfdrive/ui/layouts/settings/device.py:194
 msgid "Are you sure you want to reboot?"
 msgstr "Bạn có chắc muốn khởi động lại?"
 
-#: selfdrive/ui/layouts/settings/device.py:192
+#: selfdrive/ui/layouts/settings/device.py:194
 #: selfdrive/ui/layouts/settings/device.py:59
 msgid "Reboot"
 msgstr "Khởi động lại"
 
-#: selfdrive/ui/layouts/settings/device.py:204
+#: selfdrive/ui/layouts/settings/device.py:206
 msgid "Are you sure you want to power off?"
 msgstr "Bạn có chắc muốn tắt nguồn?"
 
@@ -6345,7 +6323,7 @@ msgstr "Đặt lại hiệu chỉnh"
 msgid "RESET"
 msgstr "ĐẶT LẠI"
 
-#: selfdrive/ui/layouts/settings/device.py:132
+#: selfdrive/ui/layouts/settings/device.py:134
 msgid "Are you sure you want to reset driver monitoring calibration?"
 msgstr "Bạn có chắc muốn đặt lại hiệu chỉnh giám sát tài xế?"
 
@@ -6385,20 +6363,20 @@ msgstr "Đổi ngôn ngữ"
 msgid "CHANGE"
 msgstr "ĐỔI"
 
-#: selfdrive/ui/layouts/settings/device.py:107
+#: selfdrive/ui/layouts/settings/device.py:109
 msgid "Disengage to Reset Calibration"
 msgstr "Ngắt kích hoạt để đặt lại hiệu chỉnh"
 
-#: selfdrive/ui/layouts/settings/device.py:159
+#: selfdrive/ui/layouts/settings/device.py:161
 #, python-brace-format, drawn
 msgid "<br><br>Steering lag calibration is {}% complete."
 msgstr "<br><br>Hiệu chỉnh độ trễ lái đã hoàn tất {}%."
 
-#: selfdrive/ui/layouts/settings/device.py:185
+#: selfdrive/ui/layouts/settings/device.py:187
 msgid "Disengage to Reboot"
 msgstr "Ngắt kích hoạt để khởi động lại"
 
-#: selfdrive/ui/layouts/settings/device.py:197
+#: selfdrive/ui/layouts/settings/device.py:199
 msgid "Disengage to Power Off"
 msgstr "Ngắt kích hoạt để tắt nguồn"
 
@@ -6407,32 +6385,32 @@ msgstr "Ngắt kích hoạt để tắt nguồn"
 msgid "N/A"
 msgstr "Không có"
 
-#: selfdrive/ui/layouts/settings/device.py:173
+#: selfdrive/ui/layouts/settings/device.py:175
 msgid " Steering torque response calibration is complete."
 msgstr " Hiệu chỉnh phản hồi mô-men lái đã hoàn tất."
 
-#: selfdrive/ui/layouts/settings/device.py:146
+#: selfdrive/ui/layouts/settings/device.py:148
 #, python-brace-format, drawn
 msgid " Your device is pointed {}° {} and {}° {}."
 msgstr " Thiết bị của bạn hướng {}° {} và {}° {}."
 
-#: selfdrive/ui/layouts/settings/device.py:146
+#: selfdrive/ui/layouts/settings/device.py:148
 msgid "down"
 msgstr "xuống"
 
-#: selfdrive/ui/layouts/settings/device.py:146
+#: selfdrive/ui/layouts/settings/device.py:148
 msgid "up"
 msgstr "lên"
 
-#: selfdrive/ui/layouts/settings/device.py:147
+#: selfdrive/ui/layouts/settings/device.py:149
 msgid "left"
 msgstr "trái"
 
-#: selfdrive/ui/layouts/settings/device.py:147
+#: selfdrive/ui/layouts/settings/device.py:149
 msgid "right"
 msgstr "phải"
 
-#: selfdrive/ui/layouts/settings/device.py:171
+#: selfdrive/ui/layouts/settings/device.py:173
 #, python-brace-format, drawn
 msgid " Steering torque response calibration is {}% complete."
 msgstr " Hiệu chỉnh phản hồi mô-men lái đã hoàn tất {}%."
@@ -6446,8 +6424,8 @@ msgid "Warning: This grants SSH access to all public keys in your GitHub setting
 msgstr "Cảnh báo: Thao tác này cấp quyền truy cập SSH cho mọi khóa công khai trong cài đặt GitHub của bạn. Đừng bao giờ nhập tên người dùng GitHub không phải của bạn. Nhân viên comma sẽ KHÔNG BAO GIỜ yêu cầu bạn thêm tên người dùng GitHub của họ."
 
 #: selfdrive/ui/layouts/settings/developer.py:29
-msgid "<b>WARNING: openpilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. This saves a request for openpilot longitudinal control; an exact vehicle check and verified takeover are required at startup. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha. Changing this setting will restart openpilot if the car is powered on."
-msgstr "<b>CẢNH BÁO: kiểm soát dọc của openpilot đang ở giai đoạn alpha cho xe này và có thể tắt Phanh khẩn cấp tự động (AEB).</b><br><br>Trên xe này, openpilot mặc định dùng ACC tích hợp của xe thay vì kiểm soát dọc của openpilot. Thao tác này lưu yêu cầu dùng kiểm soát dọc của openpilot; cần kiểm tra chính xác xe và xác minh tiếp quản khi khởi động. Nên bật chế độ Thử nghiệm khi bật kiểm soát dọc alpha của openpilot. Thay đổi cài đặt này sẽ khởi động lại openpilot nếu xe đang bật."
+msgid "<b>WARNING: openpilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. This saves a request for openpilot longitudinal control; an exact vehicle check and verified takeover are required at startup. Enabling End to End is recommended when enabling openpilot longitudinal control alpha. Changing this setting will restart openpilot if the car is powered on."
+msgstr ""
 
 #: selfdrive/ui/layouts/settings/developer.py:36
 msgid "Hang up cellular data and don't redial. The modem stays registered and the SIM is untouched. Remote access over cellular data is unavailable while this is enabled."
@@ -6462,12 +6440,12 @@ msgid "Enable SSH"
 msgstr "Bật SSH"
 
 #: selfdrive/ui/layouts/settings/developer.py:76
-#: selfdrive/selfdrived/events.py:404
+#: selfdrive/selfdrived/events.py:435
 msgid "Longitudinal Maneuver Mode"
 msgstr "Chế độ thao tác dọc"
 
 #: selfdrive/ui/layouts/settings/developer.py:83
-#: selfdrive/selfdrived/events.py:419
+#: selfdrive/selfdrived/events.py:450
 msgid "Lateral Maneuver Mode"
 msgstr "Chế độ thao tác ngang"
 
@@ -6479,7 +6457,7 @@ msgstr "Kiểm soát dọc openpilot (Alpha)"
 msgid "Disable Cellular"
 msgstr "Tắt mạng di động"
 
-#: selfdrive/ui/layouts/settings/developer.py:246
+#: selfdrive/ui/layouts/settings/developer.py:248
 msgid "Enable"
 msgstr "Bật"
 
@@ -6487,27 +6465,27 @@ msgstr "Bật"
 msgid "OPEN"
 msgstr "MỞ"
 
-#: selfdrive/ui/onroad/alert_renderer.py:51
-#: selfdrive/selfdrived/events.py:152
+#: selfdrive/ui/onroad/alert_renderer.py:54
+#: selfdrive/selfdrived/events.py:169
 msgid "openpilot Unavailable"
 msgstr "openpilot không khả dụng"
 
-#: selfdrive/ui/onroad/alert_renderer.py:52
+#: selfdrive/ui/onroad/alert_renderer.py:55
 msgid "Waiting to start"
 msgstr "Đang chờ khởi động"
 
-#: selfdrive/ui/onroad/alert_renderer.py:58
-#: selfdrive/selfdrived/events.py:164
-#: selfdrive/selfdrived/events.py:179
+#: selfdrive/ui/onroad/alert_renderer.py:61
+#: selfdrive/selfdrived/events.py:181
+#: selfdrive/selfdrived/events.py:196
 msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "HÃY ĐIỀU KHIỂN NGAY"
 
-#: selfdrive/ui/onroad/alert_renderer.py:59
-#: selfdrive/ui/onroad/alert_renderer.py:65
+#: selfdrive/ui/onroad/alert_renderer.py:62
+#: selfdrive/ui/onroad/alert_renderer.py:68
 msgid "System Unresponsive"
 msgstr "Hệ thống không phản hồi"
 
-#: selfdrive/ui/onroad/alert_renderer.py:66
+#: selfdrive/ui/onroad/alert_renderer.py:69
 msgid "Reboot Device"
 msgstr "Khởi động lại thiết bị"
 
@@ -6527,8 +6505,8 @@ msgstr "Kết nối internet để kiểm tra cập nhật. openpilot sẽ khôn
 
 #: selfdrive/selfdrived/alerts_offroad.json:Offroad_UpdateFailed
 #, python-brace-format, drawn
-msgid "Unable to download updates\n{}"
-msgstr "Không thể tải bản cập nhật\n{}"
+msgid "Unable to download updates.\n{}"
+msgstr ""
 
 #: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutBranch
 msgid "Chestnut detected! Switch to the release-chestnut branch to use chestnut-class models."
@@ -6589,670 +6567,692 @@ msgstr "Phát hiện tác động {} quá mức trong chuyến đi gần nhất.
 msgid "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes."
 msgstr "Hoàn tất thiết lập. Ghép nối thiết bị với comma connect để xem chuyến đi gần đây và tuyến đã đánh dấu."
 
-#: selfdrive/selfdrived/events.py:174
+#: selfdrive/selfdrived/events.py:191
 msgid "openpilot will disengage"
 msgstr "openpilot sẽ ngắt kích hoạt"
 
-#: selfdrive/selfdrived/events.py:201
+#: selfdrive/selfdrived/events.py:218
 msgid "Always keep hands on wheel and eyes on road"
 msgstr "Luôn giữ tay trên vô lăng và mắt nhìn đường"
 
-#: selfdrive/selfdrived/events.py:244
+#: selfdrive/selfdrived/events.py:260
+#: selfdrive/selfdrived/events.py:808
+msgid "Steering Assist Temporarily Unavailable"
+msgstr "Hỗ trợ lái tạm thời không khả dụng"
+
+#: selfdrive/selfdrived/events.py:270
 msgid "WARNING: This branch is not tested"
 msgstr "CẢNH BÁO: Nhánh này chưa được kiểm thử"
 
-#: selfdrive/selfdrived/events.py:247
+#: selfdrive/selfdrived/events.py:273
 #, python-brace-format, drawn
 msgid "Drive above {} to engage"
 msgstr "Lái trên {} để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:252
+#: selfdrive/selfdrived/events.py:278
 #, python-brace-format, drawn
 msgid "Steer Assist Unavailable Below {}"
 msgstr "Hỗ trợ lái không khả dụng dưới {}"
 
-#: selfdrive/selfdrived/events.py:261
+#: selfdrive/selfdrived/events.py:287
 #, python-brace-format, drawn
 msgid "Calibrating: {}%"
 msgstr "Đang hiệu chỉnh: {}%"
 
-#: selfdrive/selfdrived/events.py:261
+#: selfdrive/selfdrived/events.py:287
 #, python-brace-format, drawn
 msgid "Recalibrating: {}%"
 msgstr "Đang hiệu chỉnh lại: {}%"
 
-#: selfdrive/selfdrived/events.py:262
+#: selfdrive/selfdrived/events.py:288
 #, python-brace-format, drawn
 msgid "Drive Above {}"
 msgstr "Lái trên {}"
 
-#: selfdrive/selfdrived/events.py:270
+#: selfdrive/selfdrived/events.py:296
+#: selfdrive/selfdrived/events.py:298
 msgid "Too Distracted"
 msgstr "Quá mất tập trung"
 
-#: selfdrive/selfdrived/events.py:270
+#: selfdrive/selfdrived/events.py:296
+msgid "Unavailable Until Restart"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:298
 #, python-brace-format, drawn
 msgid "{} minute Left"
 msgid_plural "{} minutes Left"
 msgstr[0] "Còn {} phút"
 
-#: selfdrive/selfdrived/events.py:271
+#: selfdrive/selfdrived/events.py:299
 msgid "Pay Attention to Engage"
 msgstr "Hãy chú ý để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:278
-#: selfdrive/selfdrived/events.py:776
+#: selfdrive/selfdrived/events.py:306
+#: selfdrive/selfdrived/events.py:819
 msgid "Out of Storage"
 msgstr "Hết bộ nhớ"
 
-#: selfdrive/selfdrived/events.py:278
+#: selfdrive/selfdrived/events.py:306
 #, python-brace-format, drawn
 msgid "{}% full"
 msgstr "Đầy {}%"
 
-#: selfdrive/selfdrived/events.py:285
+#: selfdrive/selfdrived/events.py:313
 #, python-brace-format, drawn
 msgid "Speed Error: {} m/s"
 msgstr "Lỗi tốc độ: {} m/s"
 
-#: selfdrive/selfdrived/events.py:285
-#: selfdrive/selfdrived/events.py:900
+#: selfdrive/selfdrived/events.py:313
+#: selfdrive/selfdrived/events.py:943
 msgid "Posenet Speed Invalid"
 msgstr "Tốc độ Posenet không hợp lệ"
 
-#: selfdrive/selfdrived/events.py:291
-#: selfdrive/selfdrived/events.py:872
+#: selfdrive/selfdrived/events.py:319
+#: selfdrive/selfdrived/events.py:915
 msgid "Process Not Running"
 msgstr "Tiến trình không chạy"
 
-#: selfdrive/selfdrived/events.py:297
-#: selfdrive/selfdrived/events.py:856
+#: selfdrive/selfdrived/events.py:325
+#: selfdrive/selfdrived/events.py:899
 msgid "Communication Issue Between Processes"
 msgstr "Lỗi giao tiếp giữa các tiến trình"
 
-#: selfdrive/selfdrived/events.py:303
-#: selfdrive/selfdrived/events.py:637
+#: selfdrive/selfdrived/events.py:331
+#: selfdrive/selfdrived/events.py:672
 msgid "Camera Malfunction"
 msgstr "Camera bị lỗi"
 
-#: selfdrive/selfdrived/events.py:311
+#: selfdrive/selfdrived/events.py:339
 msgid "Calibration Invalid"
 msgstr "Hiệu chỉnh không hợp lệ"
 
-#: selfdrive/selfdrived/events.py:311
+#: selfdrive/selfdrived/events.py:339
 #, python-brace-format, drawn
 msgid "Remount Device (Pitch: {}°, Yaw: {}°)"
 msgstr "Lắp lại thiết bị (Pitch: {}°, Yaw: {}°)"
 
-#: selfdrive/selfdrived/events.py:328
-#: selfdrive/selfdrived/events.py:670
+#: selfdrive/selfdrived/events.py:356
+#: selfdrive/selfdrived/events.py:705
 msgid "paramsd Temporary Error"
 msgstr "Lỗi tạm thời paramsd"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 msgid "Steer ratio mismatch"
 msgstr "Tỉ số lái không khớp"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 msgid "Abnormal tire stiffness"
 msgstr "Độ cứng lốp bất thường"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 msgid "Steering misalignment detected"
 msgstr "Phát hiện lái bị lệch"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 #, python-brace-format, drawn
 msgid "Angle offset too high (Offset: {}°)"
 msgstr "Độ lệch góc quá cao (Lệch: {}°)"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 #, python-brace-format, drawn
 msgid "Steering rack geometry may be off (Ratio: {})"
 msgstr "Hình học thước lái có thể bị lệch (Tỉ số: {})"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 #, python-brace-format, drawn
 msgid "Check tires, pressure, or alignment (Factor: {})"
 msgstr "Kiểm tra lốp, áp suất hoặc độ chụm (Hệ số: {})"
 
-#: selfdrive/selfdrived/events.py:336
-#: selfdrive/selfdrived/events.py:804
-#: selfdrive/selfdrived/events.py:805
+#: selfdrive/selfdrived/events.py:364
+#: selfdrive/selfdrived/events.py:847
+#: selfdrive/selfdrived/events.py:848
 msgid "System Overheated"
 msgstr "Hệ thống quá nhiệt"
 
-#: selfdrive/selfdrived/events.py:336
+#: selfdrive/selfdrived/events.py:364
 #, python-brace-format, drawn
 msgid "{} °C"
 msgstr "{} °C"
 
-#: selfdrive/selfdrived/events.py:340
+#: selfdrive/selfdrived/events.py:368
 msgid "Low Memory"
 msgstr "Thiếu bộ nhớ"
 
-#: selfdrive/selfdrived/events.py:340
+#: selfdrive/selfdrived/events.py:368
 #, python-brace-format, drawn
 msgid "{}% used"
 msgstr "Đã dùng {}%"
 
-#: selfdrive/selfdrived/events.py:344
-#: selfdrive/selfdrived/events.py:889
-#: selfdrive/selfdrived/events.py:890
+#: selfdrive/selfdrived/events.py:372
+#: selfdrive/selfdrived/events.py:932
+#: selfdrive/selfdrived/events.py:933
 msgid "Driving Model Lagging"
 msgstr "Mô hình lái bị trễ"
 
-#: selfdrive/selfdrived/events.py:344
+#: selfdrive/selfdrived/events.py:372
 #, python-brace-format, drawn
 msgid "{}% frames dropped"
 msgstr "Mất {}% khung hình"
 
-#: selfdrive/selfdrived/events.py:351
+#: selfdrive/selfdrived/events.py:379
 msgid "Enable Main Switch to Engage"
 msgstr "Bật công tắc chính để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:351
+#: selfdrive/selfdrived/events.py:379
 msgid "Enable Adaptive Cruise to Engage"
 msgstr "Bật cruise thích ứng để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:358
-#: selfdrive/selfdrived/events.py:399
+#: selfdrive/selfdrived/events.py:386
+#: selfdrive/selfdrived/events.py:430
 msgid "Joystick Mode"
 msgstr "Chế độ joystick"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:386
 #, python-brace-format, drawn
 msgid "Gas: {}%, Steer: {}%"
 msgstr "Ga: {}%, Lái: {}%"
 
-#: selfdrive/selfdrived/events.py:373
+#: selfdrive/selfdrived/events.py:402
+#: selfdrive/selfdrived/events.py:404
 #, python-brace-format, drawn
 msgid "Driving Personality: {}"
 msgstr "Phong cách lái: {}"
 
-#: selfdrive/selfdrived/events.py:384
-#: selfdrive/selfdrived/events.py:457
+#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:488
 msgid "Invalid LKAS setting"
 msgstr "Cài đặt LKAS không hợp lệ"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Enable your car's LKAS to engage"
 msgstr "Bật LKAS của xe để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Toggle stock LKAS on or off to engage"
 msgstr "Bật hoặc tắt LKAS gốc để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Disable your car's stock LKAS to engage"
 msgstr "Tắt LKAS gốc của xe để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Switch to Traffic-Aware Cruise Control to engage"
 msgstr "Chuyển sang Traffic-Aware Cruise Control để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:405
+#: selfdrive/selfdrived/events.py:436
 msgid "Ensure road ahead is clear"
 msgstr "Đảm bảo đường phía trước thông thoáng"
 
-#: selfdrive/selfdrived/events.py:409
+#: selfdrive/selfdrived/events.py:440
 msgid "Big Model Loading"
 msgstr "Đang tải mô hình lớn"
 
-#: selfdrive/selfdrived/events.py:413
+#: selfdrive/selfdrived/events.py:444
 msgid "Big Model Failed"
 msgstr "Mô hình lớn lỗi"
 
-#: selfdrive/selfdrived/events.py:414
+#: selfdrive/selfdrived/events.py:445
 msgid "Big Model Failed "
 msgstr "Mô hình lớn lỗi "
 
-#: selfdrive/selfdrived/events.py:414
+#: selfdrive/selfdrived/events.py:445
 msgid "Restart the car to retry,\nsmall model is still available"
 msgstr "Khởi động lại xe để thử lại,\nmô hình nhỏ vẫn khả dụng"
 
-#: selfdrive/selfdrived/events.py:423
-#: selfdrive/selfdrived/events.py:424
+#: selfdrive/selfdrived/events.py:454
+#: selfdrive/selfdrived/events.py:455
 msgid "System Initializing"
 msgstr "Hệ thống đang khởi tạo"
 
-#: selfdrive/selfdrived/events.py:428
+#: selfdrive/selfdrived/events.py:459
 msgid "Be ready to take over at any time"
 msgstr "Luôn sẵn sàng tiếp quản bất cứ lúc nào"
 
-#: selfdrive/selfdrived/events.py:436
-#: selfdrive/selfdrived/events.py:437
+#: selfdrive/selfdrived/events.py:467
+#: selfdrive/selfdrived/events.py:468
 msgid "Dashcam mode"
 msgstr "Chế độ camera hành trình"
 
-#: selfdrive/selfdrived/events.py:441
+#: selfdrive/selfdrived/events.py:472
 msgid "Dashcam mode for unsupported car"
 msgstr "Chế độ camera hành trình cho xe không được hỗ trợ"
 
-#: selfdrive/selfdrived/events.py:445
-#: selfdrive/selfdrived/events.py:451
-#: selfdrive/selfdrived/events.py:468
+#: selfdrive/selfdrived/events.py:476
+#: selfdrive/selfdrived/events.py:482
+#: selfdrive/selfdrived/events.py:499
 msgid "Dashcam Mode"
 msgstr "Chế độ camera hành trình"
 
-#: selfdrive/selfdrived/events.py:446
+#: selfdrive/selfdrived/events.py:477
 msgid "Security Key Not Available"
 msgstr "Không có khóa bảo mật"
 
-#: selfdrive/selfdrived/events.py:469
+#: selfdrive/selfdrived/events.py:500
 msgid "Car Unrecognized"
 msgstr "Không nhận ra xe"
 
-#: selfdrive/selfdrived/events.py:475
-#: selfdrive/selfdrived/events.py:484
-#: selfdrive/selfdrived/events.py:497
+#: selfdrive/selfdrived/events.py:506
+#: selfdrive/selfdrived/events.py:515
+#: selfdrive/selfdrived/events.py:528
 msgid "BRAKE!"
 msgstr "PHANH!"
 
-#: selfdrive/selfdrived/events.py:476
+#: selfdrive/selfdrived/events.py:507
 msgid "Emergency Braking: Risk of Collision"
 msgstr "Phanh khẩn cấp: Nguy cơ va chạm"
 
-#: selfdrive/selfdrived/events.py:479
+#: selfdrive/selfdrived/events.py:510
 msgid "AEB: Risk of Collision"
 msgstr "AEB: Nguy cơ va chạm"
 
-#: selfdrive/selfdrived/events.py:485
-#: selfdrive/selfdrived/events.py:488
+#: selfdrive/selfdrived/events.py:516
+#: selfdrive/selfdrived/events.py:519
 msgid "Stock AEB: Risk of Collision"
 msgstr "AEB gốc: Nguy cơ va chạm"
 
-#: selfdrive/selfdrived/events.py:492
+#: selfdrive/selfdrived/events.py:523
 msgid "Stock LKAS: Lane Departure Detected"
 msgstr "LKAS gốc: Phát hiện chệch làn"
 
-#: selfdrive/selfdrived/events.py:498
+#: selfdrive/selfdrived/events.py:529
 msgid "Risk of Collision"
 msgstr "Nguy cơ va chạm"
 
-#: selfdrive/selfdrived/events.py:505
+#: selfdrive/selfdrived/events.py:536
+msgid "PAY ATTENTION"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:537
+msgid "Sleep Detected"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:544
 msgid "Lane Departure Detected"
 msgstr "Phát hiện chệch làn"
 
-#: selfdrive/selfdrived/events.py:515
-#: selfdrive/selfdrived/events.py:765
-msgid "Steering Assist Temporarily Unavailable"
-msgstr "Hỗ trợ lái tạm thời không khả dụng"
-
-#: selfdrive/selfdrived/events.py:523
-#: selfdrive/selfdrived/events.py:531
-#: selfdrive/selfdrived/events.py:1024
+#: selfdrive/selfdrived/events.py:558
+#: selfdrive/selfdrived/events.py:566
+#: selfdrive/selfdrived/events.py:1067
 msgid "Pay Attention"
 msgstr "Hãy chú ý"
 
-#: selfdrive/selfdrived/events.py:532
-#: selfdrive/selfdrived/events.py:540
-#: selfdrive/selfdrived/events.py:1032
+#: selfdrive/selfdrived/events.py:567
+#: selfdrive/selfdrived/events.py:575
+#: selfdrive/selfdrived/events.py:1075
 msgid "Driver Distracted"
 msgstr "Tài xế mất tập trung"
 
-#: selfdrive/selfdrived/events.py:539
-#: selfdrive/selfdrived/events.py:563
+#: selfdrive/selfdrived/events.py:574
+#: selfdrive/selfdrived/events.py:598
 msgid "DISENGAGE IMMEDIATELY"
 msgstr "NGẮT KÍCH HOẠT NGAY"
 
-#: selfdrive/selfdrived/events.py:547
+#: selfdrive/selfdrived/events.py:582
 msgid "Touch Steering Wheel: No Face Detected"
 msgstr "Chạm vô lăng: Không phát hiện khuôn mặt"
 
-#: selfdrive/selfdrived/events.py:555
+#: selfdrive/selfdrived/events.py:590
 msgid "Touch Steering Wheel"
 msgstr "Chạm vô lăng"
 
-#: selfdrive/selfdrived/events.py:556
-#: selfdrive/selfdrived/events.py:564
+#: selfdrive/selfdrived/events.py:591
+#: selfdrive/selfdrived/events.py:599
 msgid "Driver Unresponsive"
 msgstr "Tài xế không phản hồi"
 
-#: selfdrive/selfdrived/events.py:571
+#: selfdrive/selfdrived/events.py:606
 msgid "TAKE CONTROL"
 msgstr "HÃY ĐIỀU KHIỂN"
 
-#: selfdrive/selfdrived/events.py:572
+#: selfdrive/selfdrived/events.py:607
 msgid "Resume Driving Manually"
 msgstr "Tiếp tục lái thủ công"
 
-#: selfdrive/selfdrived/events.py:579
+#: selfdrive/selfdrived/events.py:614
 msgid "Press Resume to Exit Standstill"
 msgstr "Nhấn Resume để thoát trạng thái dừng"
 
-#: selfdrive/selfdrived/events.py:591
+#: selfdrive/selfdrived/events.py:626
 msgid "Steer Left to Start Lane Change Once Safe"
 msgstr "Đánh lái sang trái để chuyển làn khi an toàn"
 
-#: selfdrive/selfdrived/events.py:599
+#: selfdrive/selfdrived/events.py:634
 msgid "Steer Right to Start Lane Change Once Safe"
 msgstr "Đánh lái sang phải để chuyển làn khi an toàn"
 
-#: selfdrive/selfdrived/events.py:607
+#: selfdrive/selfdrived/events.py:642
 msgid "Car Detected in Blindspot"
 msgstr "Phát hiện xe trong điểm mù"
 
-#: selfdrive/selfdrived/events.py:615
+#: selfdrive/selfdrived/events.py:650
 msgid "Changing Lanes"
 msgstr "Đang chuyển làn"
 
-#: selfdrive/selfdrived/events.py:623
+#: selfdrive/selfdrived/events.py:658
 msgid "Take Control"
 msgstr "Hãy điều khiển"
 
-#: selfdrive/selfdrived/events.py:624
+#: selfdrive/selfdrived/events.py:659
 msgid "Turn Exceeds Steering Limit"
 msgstr "Khúc cua vượt giới hạn lái"
 
-#: selfdrive/selfdrived/events.py:631
+#: selfdrive/selfdrived/events.py:666
 msgid "Fan Malfunction"
 msgstr "Quạt bị lỗi"
 
-#: selfdrive/selfdrived/events.py:631
-#: selfdrive/selfdrived/events.py:786
-#: selfdrive/selfdrived/events.py:978
+#: selfdrive/selfdrived/events.py:666
+#: selfdrive/selfdrived/events.py:829
+#: selfdrive/selfdrived/events.py:1021
 msgid "Contact comma.ai/support"
 msgstr "Liên hệ comma.ai/support"
 
-#: selfdrive/selfdrived/events.py:638
+#: selfdrive/selfdrived/events.py:673
 msgid "Camera Malfunction: Reboot Your Device"
 msgstr "Camera bị lỗi: Khởi động lại thiết bị"
 
-#: selfdrive/selfdrived/events.py:642
-#: selfdrive/selfdrived/events.py:643
+#: selfdrive/selfdrived/events.py:677
+#: selfdrive/selfdrived/events.py:678
 msgid "Camera Frame Rate Low"
 msgstr "Tốc độ khung hình camera thấp"
 
-#: selfdrive/selfdrived/events.py:642
+#: selfdrive/selfdrived/events.py:677
 msgid "Reboot your Device"
 msgstr "Khởi động lại thiết bị"
 
-#: selfdrive/selfdrived/events.py:644
+#: selfdrive/selfdrived/events.py:679
 msgid "Camera Frame Rate Low: Reboot Your Device"
 msgstr "Tốc độ khung hình camera thấp: Khởi động lại thiết bị"
 
-#: selfdrive/selfdrived/events.py:650
-#: selfdrive/selfdrived/events.py:651
+#: selfdrive/selfdrived/events.py:685
+#: selfdrive/selfdrived/events.py:686
 msgid "locationd Temporary Error"
 msgstr "Lỗi tạm thời locationd"
 
-#: selfdrive/selfdrived/events.py:655
-#: selfdrive/selfdrived/events.py:656
-#: selfdrive/selfdrived/events.py:657
+#: selfdrive/selfdrived/events.py:690
+#: selfdrive/selfdrived/events.py:691
+#: selfdrive/selfdrived/events.py:692
 msgid "locationd Permanent Error"
 msgstr "Lỗi vĩnh viễn locationd"
 
-#: selfdrive/selfdrived/events.py:674
-#: selfdrive/selfdrived/events.py:675
-#: selfdrive/selfdrived/events.py:676
+#: selfdrive/selfdrived/events.py:709
+#: selfdrive/selfdrived/events.py:710
+#: selfdrive/selfdrived/events.py:711
 msgid "paramsd Permanent Error"
 msgstr "Lỗi vĩnh viễn paramsd"
 
-#: selfdrive/selfdrived/events.py:695
+#: selfdrive/selfdrived/events.py:730
+msgid "Cruise Canceled"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:731
+msgid "Cruise was on at startup"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:738
 msgid "Cancel Pressed"
 msgstr "Đã nhấn Cancel"
 
-#: selfdrive/selfdrived/events.py:700
+#: selfdrive/selfdrived/events.py:743
 msgid "Press Resume to Exit Brake Hold"
 msgstr "Nhấn Resume để thoát giữ phanh"
 
-#: selfdrive/selfdrived/events.py:708
+#: selfdrive/selfdrived/events.py:751
 msgid "Parking Brake Engaged"
 msgstr "Phanh tay đang kéo"
 
-#: selfdrive/selfdrived/events.py:713
+#: selfdrive/selfdrived/events.py:756
 msgid "Pedal Pressed"
 msgstr "Đang nhấn bàn đạp"
 
-#: selfdrive/selfdrived/events.py:719
+#: selfdrive/selfdrived/events.py:762
 msgid "Steering Pressed"
 msgstr "Đang tác động vô lăng"
 
-#: selfdrive/selfdrived/events.py:724
+#: selfdrive/selfdrived/events.py:767
 msgid "Release Brake to Engage"
 msgstr "Nhả phanh để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:752
+#: selfdrive/selfdrived/events.py:795
 msgid "Press Set to Engage"
 msgstr "Nhấn Set để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:756
+#: selfdrive/selfdrived/events.py:799
 msgid "Car Not Ready"
 msgstr "Xe chưa sẵn sàng"
 
-#: selfdrive/selfdrived/events.py:761
+#: selfdrive/selfdrived/events.py:804
 msgid "Adaptive Cruise Disabled"
 msgstr "Cruise thích ứng đã tắt"
 
-#: selfdrive/selfdrived/events.py:766
+#: selfdrive/selfdrived/events.py:809
 msgid "Steering Temporarily Unavailable"
 msgstr "Lái tạm thời không khả dụng"
 
-#: selfdrive/selfdrived/events.py:770
-#: selfdrive/selfdrived/events.py:771
+#: selfdrive/selfdrived/events.py:813
+#: selfdrive/selfdrived/events.py:814
 msgid "Vehicle Steering Time Limit"
 msgstr "Giới hạn thời gian lái của xe"
 
-#: selfdrive/selfdrived/events.py:785
-#: selfdrive/selfdrived/events.py:789
-#: selfdrive/selfdrived/events.py:790
+#: selfdrive/selfdrived/events.py:828
+#: selfdrive/selfdrived/events.py:832
+#: selfdrive/selfdrived/events.py:833
 msgid "Sensor Data Invalid"
 msgstr "Dữ liệu cảm biến không hợp lệ"
 
-#: selfdrive/selfdrived/events.py:798
-#: selfdrive/selfdrived/events.py:799
+#: selfdrive/selfdrived/events.py:841
+#: selfdrive/selfdrived/events.py:842
 msgid "Excessive Actuation"
 msgstr "Tác động quá mức"
 
-#: selfdrive/selfdrived/events.py:809
-#: selfdrive/selfdrived/events.py:810
+#: selfdrive/selfdrived/events.py:852
+#: selfdrive/selfdrived/events.py:853
 msgid "Gear not D"
 msgstr "Không ở số D"
 
-#: selfdrive/selfdrived/events.py:820
-#: selfdrive/selfdrived/events.py:821
+#: selfdrive/selfdrived/events.py:863
+#: selfdrive/selfdrived/events.py:864
 msgid "Calibration Invalid: Remount Device & Recalibrate"
 msgstr "Hiệu chỉnh không hợp lệ: Lắp lại thiết bị và hiệu chỉnh lại"
 
-#: selfdrive/selfdrived/events.py:826
-#: selfdrive/selfdrived/events.py:1073
+#: selfdrive/selfdrived/events.py:869
+#: selfdrive/selfdrived/events.py:1116
 msgid "Calibration Incomplete"
 msgstr "Hiệu chỉnh chưa hoàn tất"
 
-#: selfdrive/selfdrived/events.py:827
+#: selfdrive/selfdrived/events.py:870
 msgid "Calibration in Progress"
 msgstr "Đang hiệu chỉnh"
 
-#: selfdrive/selfdrived/events.py:832
+#: selfdrive/selfdrived/events.py:875
 msgid "Device Remount Detected: Recalibrating"
 msgstr "Phát hiện lắp lại thiết bị: Đang hiệu chỉnh lại"
 
-#: selfdrive/selfdrived/events.py:833
+#: selfdrive/selfdrived/events.py:876
 msgid "Remount Detected: Recalibrating"
 msgstr "Phát hiện lắp lại: Đang hiệu chỉnh lại"
 
-#: selfdrive/selfdrived/events.py:837
-#: selfdrive/selfdrived/events.py:838
+#: selfdrive/selfdrived/events.py:880
+#: selfdrive/selfdrived/events.py:881
 msgid "Door Open"
 msgstr "Cửa đang mở"
 
-#: selfdrive/selfdrived/events.py:842
-#: selfdrive/selfdrived/events.py:843
+#: selfdrive/selfdrived/events.py:885
+#: selfdrive/selfdrived/events.py:886
 msgid "Seatbelt Unlatched"
 msgstr "Chưa thắt dây an toàn"
 
-#: selfdrive/selfdrived/events.py:847
-#: selfdrive/selfdrived/events.py:848
+#: selfdrive/selfdrived/events.py:890
+#: selfdrive/selfdrived/events.py:891
 msgid "Electronic Stability Control Disabled"
 msgstr "Cân bằng điện tử đã tắt"
 
-#: selfdrive/selfdrived/events.py:860
-#: selfdrive/selfdrived/events.py:861
+#: selfdrive/selfdrived/events.py:903
+#: selfdrive/selfdrived/events.py:904
 msgid "Low Communication Rate Between Processes"
 msgstr "Tốc độ giao tiếp giữa các tiến trình thấp"
 
-#: selfdrive/selfdrived/events.py:865
+#: selfdrive/selfdrived/events.py:908
 msgid "System Lagging"
 msgstr "Hệ thống bị trễ"
 
-#: selfdrive/selfdrived/events.py:866
+#: selfdrive/selfdrived/events.py:909
 msgid "Selfdrive Process Lagging: Reboot Your Device"
 msgstr "Tiến trình Selfdrive bị trễ: Khởi động lại thiết bị"
 
-#: selfdrive/selfdrived/events.py:876
-#: selfdrive/selfdrived/events.py:877
+#: selfdrive/selfdrived/events.py:919
+#: selfdrive/selfdrived/events.py:920
 msgid "Radar Error: Restart the Car"
 msgstr "Lỗi radar: Khởi động lại xe"
 
-#: selfdrive/selfdrived/events.py:881
-#: selfdrive/selfdrived/events.py:882
+#: selfdrive/selfdrived/events.py:924
+#: selfdrive/selfdrived/events.py:925
 msgid "Radar Temporarily Unavailable"
 msgstr "Radar tạm thời không khả dụng"
 
-#: selfdrive/selfdrived/events.py:905
-#: selfdrive/selfdrived/events.py:907
+#: selfdrive/selfdrived/events.py:948
+#: selfdrive/selfdrived/events.py:950
 msgid "Low Memory: Reboot Your Device"
 msgstr "Thiếu bộ nhớ: Khởi động lại thiết bị"
 
-#: selfdrive/selfdrived/events.py:911
-#: selfdrive/selfdrived/events.py:913
+#: selfdrive/selfdrived/events.py:954
+#: selfdrive/selfdrived/events.py:956
 msgid "Cruise Fault: Restart the Car"
 msgstr "Lỗi cruise: Khởi động lại xe"
 
-#: selfdrive/selfdrived/events.py:912
+#: selfdrive/selfdrived/events.py:955
 msgid "Cruise Fault: Restart the car to engage"
 msgstr "Lỗi cruise: Khởi động lại xe để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:917
-#: selfdrive/selfdrived/events.py:918
+#: selfdrive/selfdrived/events.py:960
+#: selfdrive/selfdrived/events.py:961
 msgid "Electronic Stability Control Active"
 msgstr "Cân bằng điện tử đang hoạt động"
 
-#: selfdrive/selfdrived/events.py:922
-#: selfdrive/selfdrived/events.py:923
+#: selfdrive/selfdrived/events.py:965
+#: selfdrive/selfdrived/events.py:966
 msgid "Controls Mismatch"
 msgstr "Điều khiển không khớp"
 
-#: selfdrive/selfdrived/events.py:931
-#: selfdrive/selfdrived/events.py:933
-#: selfdrive/selfdrived/events.py:937
+#: selfdrive/selfdrived/events.py:974
+#: selfdrive/selfdrived/events.py:976
+#: selfdrive/selfdrived/events.py:980
 msgid "Unknown Vehicle Variant"
 msgstr "Phiên bản xe không xác định"
 
-#: selfdrive/selfdrived/events.py:941
+#: selfdrive/selfdrived/events.py:984
 msgid "CAN Bus Disconnected"
 msgstr "Mất kết nối CAN Bus"
 
-#: selfdrive/selfdrived/events.py:943
+#: selfdrive/selfdrived/events.py:986
 msgid "CAN Bus Disconnected: Likely Faulty Cable"
 msgstr "Mất kết nối CAN Bus: Có thể do cáp lỗi"
 
-#: selfdrive/selfdrived/events.py:947
+#: selfdrive/selfdrived/events.py:990
 msgid "CAN Bus Disconnected: Check Connections"
 msgstr "Mất kết nối CAN Bus: Kiểm tra kết nối"
 
-#: selfdrive/selfdrived/events.py:951
-#: selfdrive/selfdrived/events.py:953
+#: selfdrive/selfdrived/events.py:994
+#: selfdrive/selfdrived/events.py:996
 msgid "LKAS Fault: Restart the Car"
 msgstr "Lỗi LKAS: Khởi động lại xe"
 
-#: selfdrive/selfdrived/events.py:952
+#: selfdrive/selfdrived/events.py:995
 msgid "LKAS Fault: Restart the car to engage"
 msgstr "Lỗi LKAS: Khởi động lại xe để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:958
+#: selfdrive/selfdrived/events.py:1001
 msgid "Reverse\nGear"
 msgstr "Số\nlùi"
 
-#: selfdrive/selfdrived/events.py:962
-#: selfdrive/selfdrived/events.py:963
+#: selfdrive/selfdrived/events.py:1005
+#: selfdrive/selfdrived/events.py:1006
 msgid "Reverse Gear"
 msgstr "Số lùi"
 
-#: selfdrive/selfdrived/events.py:969
+#: selfdrive/selfdrived/events.py:1012
 msgid "Cruise Is Off"
 msgstr "Cruise đang tắt"
 
-#: selfdrive/selfdrived/events.py:977
-#: selfdrive/selfdrived/events.py:978
-#: selfdrive/selfdrived/events.py:979
+#: selfdrive/selfdrived/events.py:1020
+#: selfdrive/selfdrived/events.py:1021
+#: selfdrive/selfdrived/events.py:1022
 msgid "Harness Relay Malfunction"
 msgstr "Rơ-le bộ dây bị lỗi"
 
-#: selfdrive/selfdrived/events.py:984
+#: selfdrive/selfdrived/events.py:1027
 msgid "openpilot Canceled"
 msgstr "openpilot đã hủy"
 
-#: selfdrive/selfdrived/events.py:985
+#: selfdrive/selfdrived/events.py:1028
 msgid "Speed too low"
 msgstr "Tốc độ quá thấp"
 
-#: selfdrive/selfdrived/events.py:993
+#: selfdrive/selfdrived/events.py:1036
 msgid "Speed Too High"
 msgstr "Tốc độ quá cao"
 
-#: selfdrive/selfdrived/events.py:994
+#: selfdrive/selfdrived/events.py:1037
 msgid "Model uncertain at this speed"
 msgstr "Mô hình không chắc chắn ở tốc độ này"
 
-#: selfdrive/selfdrived/events.py:997
+#: selfdrive/selfdrived/events.py:1040
 msgid "Slow down to engage"
 msgstr "Giảm tốc để kích hoạt"
 
-#: selfdrive/selfdrived/events.py:1001
+#: selfdrive/selfdrived/events.py:1044
 msgid "Vehicle Sensors Invalid"
 msgstr "Cảm biến xe không hợp lệ"
 
-#: selfdrive/selfdrived/events.py:1002
-#: selfdrive/selfdrived/events.py:1003
+#: selfdrive/selfdrived/events.py:1045
+#: selfdrive/selfdrived/events.py:1046
 msgid "Vehicle Sensors Calibrating"
 msgstr "Cảm biến xe đang hiệu chỉnh"
 
-#: selfdrive/selfdrived/events.py:1002
+#: selfdrive/selfdrived/events.py:1045
 msgid "Drive to Calibrate"
 msgstr "Lái xe để hiệu chỉnh"
 
-#: selfdrive/selfdrived/events.py:1011
-#: selfdrive/selfdrived/events.py:1015
+#: selfdrive/selfdrived/events.py:1054
+#: selfdrive/selfdrived/events.py:1058
 msgid "Bookmark Saved"
 msgstr "Đã lưu đánh dấu"
 
-#: selfdrive/selfdrived/events.py:1015
+#: selfdrive/selfdrived/events.py:1058
 msgid "pair to connect\nto view"
 msgstr "ghép nối connect\nđể xem"
 
-#: selfdrive/selfdrived/events.py:1038
+#: selfdrive/selfdrived/events.py:1081
 msgid "Press Resume"
 msgstr "Nhấn Resume"
 
-#: selfdrive/selfdrived/events.py:1045
+#: selfdrive/selfdrived/events.py:1088
 msgid "Steer Left"
 msgstr "Đánh lái trái"
 
-#: selfdrive/selfdrived/events.py:1046
-#: selfdrive/selfdrived/events.py:1053
+#: selfdrive/selfdrived/events.py:1089
+#: selfdrive/selfdrived/events.py:1096
 msgid "Confirm Lane Change"
 msgstr "Xác nhận chuyển làn"
 
-#: selfdrive/selfdrived/events.py:1052
+#: selfdrive/selfdrived/events.py:1095
 msgid "Steer Right"
 msgstr "Đánh lái phải"
 
-#: selfdrive/selfdrived/events.py:1059
+#: selfdrive/selfdrived/events.py:1102
 msgid "Car in Blindspot"
 msgstr "Xe trong điểm mù"
 
-#: selfdrive/selfdrived/events.py:1066
+#: selfdrive/selfdrived/events.py:1109
 msgid "take control"
 msgstr "hãy điều khiển"
 
-#: selfdrive/selfdrived/events.py:1067
+#: selfdrive/selfdrived/events.py:1110
 msgid "turn exceeds limit"
 msgstr "cua vượt giới hạn"
 
-#: selfdrive/selfdrived/events.py:1078
-#: selfdrive/selfdrived/events.py:1082
-#: selfdrive/selfdrived/events.py:1083
+#: selfdrive/selfdrived/events.py:1121
+#: selfdrive/selfdrived/events.py:1125
+#: selfdrive/selfdrived/events.py:1126
 msgid "Reverse"
 msgstr "Lùi"
