@@ -114,136 +114,150 @@ msgid "{} {}, {}"
 msgstr "{1} {0} {2}"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: destinations.py:492
+#: destinations.py:518
 msgid "Road data still supplies speed limits"
 msgstr "Hız sınırlarını yine yol verisi sağlar"
 
-#: destinations.py:218
+#: destinations.py:220
 #: settings/search.py:301
 msgid "Search"
 msgstr "Ara"
 
-#: destinations.py:358
+#: destinations.py:384
 #: home.py:133
 msgid "Where to?"
 msgstr "Nereye?"
 
-#: destinations.py:219
+#: destinations.py:221
 msgid "Say a place or an address. Tap the mic when you're done."
 msgstr "Bir yer veya adres söyleyin. Bitirdiğinizde mikrofona dokunun."
 
-#: destinations.py:231
+#: destinations.py:233
 msgid "Offline maps"
 msgstr "Çevrimdışı haritalar"
 
-#: destinations.py:253
+#: destinations.py:255
 #: settings/network_test.py:121
 msgid "Start"
 msgstr "Başlat"
 
-#: destinations.py:365
+#: destinations.py:391
 msgid "Offline maps ready"
 msgstr "Çevrimdışı haritalar hazır"
 
-#: destinations.py:423
+#: destinations.py:449
 msgid "Search needs the public Mapbox key · see Settings › Driving › Speed & Steering › Navigation"
 msgstr "Arama için Mapbox açık anahtarı gerekir · Ayarlar › Sürüş › Hız ve direksiyon › Navigasyon bölümüne bakın"
 
-#: destinations.py:480
+#: destinations.py:506
 msgid "Arrive"
 msgstr "Varış"
 
-#: destinations.py:480
+#: destinations.py:506
 msgid "Time"
 msgstr "Süre"
 
-#: destinations.py:480
+#: destinations.py:506
 msgid "Distance"
 msgstr "Mesafe"
 
-#: destinations.py:495
+#: destinations.py:521
 msgid "Slows ahead of turns on the route"
 msgstr "Güzergâhtaki virajlardan önce yavaşlar"
 
-#: destinations.py:166
+#: destinations.py:167
 msgid "Search for a place or address"
 msgstr "Yer veya adres ara"
 
-#: destinations.py:233
+#: destinations.py:235
 msgid "Turns and speed follow the route automatically while navigating"
 msgstr "Navigasyon sırasında direksiyonu ve hızı güzergâha göre otomatik ayarlar"
 
-#: destinations.py:257
+#: destinations.py:259
 #: settings/maps.py:239
 msgid "Choose regions"
 msgstr "Bölge seç"
 
-#: destinations.py:387
+#: destinations.py:413
 msgid "RECENT"
 msgstr "SON YERLER"
 
-#: destinations.py:229
+#: destinations.py:231
 msgid "Add favorite"
 msgstr "Sık kullanılanlara ekle"
 
-#: destinations.py:229
+#: destinations.py:231
 msgid "Search for a place"
 msgstr "Yer ara"
 
-#: destinations.py:380
+#: destinations.py:363
+msgid "Home wasn't saved"
+msgstr ""
+
+#: destinations.py:363
+msgid "Work wasn't saved"
+msgstr ""
+
+#: destinations.py:364
+#: settings/software.py:108
+msgid "Try again"
+msgstr "Tekrar dene"
+
+#: destinations.py:406
 msgid "ON A ROUTE"
 msgstr "GÜZERGÂHTA"
 
-#: destinations.py:381
+#: destinations.py:407
 #, python-brace-format
 msgid "To {}"
 msgstr "Hedef: {}"
 
-#: destinations.py:384
+#: destinations.py:410
 msgid "FAVORITES"
 msgstr "SIK KULLANILANLAR"
 
-#: destinations.py:394
+#: destinations.py:420
 msgid "Places you navigate to show up here."
 msgstr "Gittiğiniz yerler burada görünür."
 
-#: destinations.py:426
+#: destinations.py:452
 msgid "Type a place or address"
 msgstr "Yer veya adres yazın"
 
-#: destinations.py:426
+#: destinations.py:452
 #, python-brace-format
 msgid "Results show as you type, from {} letters"
 msgstr "{} harften sonra yazdıkça sonuçlar görünür"
 
-#: destinations.py:223
+#: destinations.py:225
 #: settings/navigation.py:57
 msgid "Home"
 msgstr "Ev"
 
-#: destinations.py:223
+#: destinations.py:225
 msgid "Set Home"
 msgstr "Ev adresini ayarla"
 
-#: destinations.py:224
+#: destinations.py:226
 msgid "Search for your home address"
 msgstr "Ev adresinizi arayın"
 
-#: destinations.py:226
+#: destinations.py:228
 #: settings/navigation.py:58
 msgid "Work"
 msgstr "İş"
 
-#: destinations.py:226
+#: destinations.py:228
 msgid "Set Work"
 msgstr "İş adresini ayarla"
 
-#: destinations.py:227
+#: destinations.py:229
 msgid "Search for your work address"
 msgstr "İş adresinizi arayın"
 
-#: destinations.py:382
-#: onroad/layers.py:120
+#: destinations.py:408
+#: onroad/layers.py:135
+#: sidebar.py:82
 msgid "End route"
 msgstr "Güzergâhı bitir"
 
@@ -265,7 +279,7 @@ msgstr "Kamera başlatılıyor…"
 
 #: forecast.py:38
 #: forecast.py:38
-#: onroad/status.py:291
+#: onroad/status.py:299
 msgid "Fog"
 msgstr "Sis"
 
@@ -286,13 +300,13 @@ msgid "Freezing drizzle"
 msgstr "Donan çiseleme"
 
 #: forecast.py:41
-#: onroad/status.py:288
+#: onroad/status.py:296
 msgid "Rain"
 msgstr "Yağmur"
 
 #: forecast.py:41
 #: forecast.py:44
-#: onroad/status.py:289
+#: onroad/status.py:297
 msgid "Heavy rain"
 msgstr "Şiddetli yağmur"
 
@@ -306,7 +320,7 @@ msgid "Light snow"
 msgstr "Hafif kar"
 
 #: forecast.py:43
-#: onroad/status.py:290
+#: onroad/status.py:298
 msgid "Snow"
 msgstr "Kar"
 
@@ -695,7 +709,7 @@ msgid "idle"
 msgstr "beklemede"
 
 #: onroad/developer.py:102
-#: onroad/developer.py:157
+#: onroad/developer.py:163
 msgid "none"
 msgstr "Yok"
 
@@ -771,117 +785,117 @@ msgstr "oran"
 msgid "Steer ratio"
 msgstr "Direksiyon oranı"
 
-#: onroad/developer.py:152
+#: onroad/developer.py:158
 msgid "Lead"
 msgstr "Öndeki araç"
 
-#: onroad/developer.py:166
+#: onroad/developer.py:172
 #: settings/search.py:25
 #: settings/window.py:31
 msgid "Device"
 msgstr "Cihaz"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:170
+#: onroad/developer.py:176
 msgid "FPS"
 msgstr "FPS"
 
-#: onroad/developer.py:171
+#: onroad/developer.py:177
 msgid "Controls"
 msgstr "Kontroller"
 
-#: onroad/developer.py:172
+#: onroad/developer.py:178
 msgid "curve spd"
 msgstr "viraj hızı"
 
-#: onroad/developer.py:173
+#: onroad/developer.py:179
 msgid "limit src"
 msgstr "sınır kaynağı"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:266
-#: onroad/lead.py:150
-#: onroad/lead.py:160
+#: onroad/developer.py:272
+#: onroad/lead.py:158
+#: onroad/lead.py:168
 #, python-brace-format
 msgid "{} m"
 msgstr "{} m"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:266
-#: onroad/lead.py:150
-#: onroad/lead.py:160
+#: onroad/developer.py:272
+#: onroad/lead.py:158
+#: onroad/lead.py:168
 #, python-brace-format
 msgid "{} ft"
 msgstr "{} ft"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:268
-#: onroad/developer.py:311
-#: onroad/lead.py:161
+#: onroad/developer.py:274
+#: onroad/developer.py:317
+#: onroad/lead.py:169
 #, python-brace-format
 msgid "{} s"
 msgstr "{} s"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:293
+#: onroad/developer.py:299
 #: settings/ram.py:32
 #: settings/storage.py:105
 #, python-brace-format
 msgid "{} GB"
 msgstr "{} GB"
 
-#: onroad/developer.py:298
+#: onroad/developer.py:304
 #, python-brace-format
 msgid "active · {} {}"
 msgstr "etkin · {} {}"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:309
+#: onroad/developer.py:315
 #, python-brace-format
 msgid "{} m/s²"
 msgstr "{} m/s²"
 
-#: onroad/developer.py:155
+#: onroad/developer.py:161
 msgid "distance"
 msgstr "Mesafe"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:155
+#: onroad/developer.py:161
 msgid "gap"
 msgstr "aralık"
 
-#: onroad/developer.py:156
+#: onroad/developer.py:162
 msgid "rel speed"
 msgstr "bağıl hız"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:157
+#: onroad/developer.py:163
 msgid "source"
 msgstr "kaynak"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:167
+#: onroad/developer.py:173
 msgid "CPU"
 msgstr "CPU"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:168
+#: onroad/developer.py:174
 msgid "GPU"
 msgstr "GPU"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:169
+#: onroad/developer.py:175
 #: settings/ram.py:121
 #: settings/ram.py:111
 msgid "RAM"
 msgstr "RAM"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:269
+#: onroad/developer.py:275
 msgid "radar"
 msgstr "radar"
 
-#: onroad/developer.py:269
+#: onroad/developer.py:275
 msgid "vision"
 msgstr "Kamera"
 
@@ -901,56 +915,58 @@ msgstr "Büyük model başarısız"
 msgid "Small model in use"
 msgstr "Küçük model kullanılıyor"
 
-#: onroad/layers.py:500
+#: onroad/layers.py:559
 msgid "Help steer"
 msgstr "Direksiyonu destekleyin"
 
-#: onroad/layers.py:500
+#: onroad/layers.py:559
 msgid "Steering is at its limit for this curve"
 msgstr "Bu virajda direksiyon sınırına ulaşıldı"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/layers.py:171
+#: onroad/layers.py:225
 msgid "MAX"
 msgstr "MAX"
 
-#: onroad/layers.py:202
+#: onroad/layers.py:258
+#: onroad/layers.py:191
 msgid "ARRIVE"
 msgstr "VARIŞ"
 
-#: onroad/layers.py:203
+#: onroad/layers.py:259
+#: onroad/layers.py:191
 msgid "LEFT"
 msgstr "KALAN"
 
-#: onroad/layers.py:585
+#: onroad/layers.py:644
 #, python-brace-format
 msgid "New limit {}"
 msgstr "Yeni sınır {}"
 
-#: onroad/layers.py:586
+#: onroad/layers.py:645
 msgid "Slow down"
 msgstr "Yavaşla"
 
-#: onroad/layers.py:586
+#: onroad/layers.py:645
 msgid "Speed up"
 msgstr "Hızlan"
 
-#: onroad/layers.py:587
+#: onroad/layers.py:646
 #, python-brace-format
 msgid "{} to {} {}?"
 msgstr "{} ile {} {} hızına geçilsin mi?"
 
-#: onroad/layers.py:588
+#: onroad/layers.py:647
 #, python-brace-format
 msgid "From {} · ignored in {} s"
 msgstr "Kaynak: {} · {} sn sonra yok sayılır"
 
-#: onroad/layers.py:558
+#: onroad/layers.py:617
 #: settings/speed_steering.py:29
 msgid "Match"
 msgstr "Sınıra uy"
 
-#: onroad/layers.py:560
+#: onroad/layers.py:619
 msgid "Ignore"
 msgstr "Yok say"
 
@@ -971,152 +987,152 @@ msgstr "{} mi"
 msgid "{} min · {}"
 msgstr "{} dk · {}"
 
-#: onroad/status.py:126
-#: onroad/status.py:131
+#: onroad/status.py:133
+#: onroad/status.py:138
 msgid "Stopped"
 msgstr "Durdu"
 
-#: onroad/status.py:126
+#: onroad/status.py:133
 msgid "Stopping"
 msgstr "Duruyor"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:208
-#: onroad/status.py:210
+#: onroad/status.py:216
+#: onroad/status.py:218
 msgid "Recalculating route"
 msgstr "Rota yeniden hesaplanıyor"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:208
+#: onroad/status.py:216
 msgid "Finding route"
 msgstr "Rota aranıyor"
 
-#: onroad/status.py:100
-#: onroad/status.py:112
+#: onroad/status.py:107
+#: onroad/status.py:119
 msgid "Steering paused"
 msgstr "Direksiyon duraklatıldı"
 
-#: onroad/status.py:114
+#: onroad/status.py:121
 msgid "Speed control paused"
 msgstr "Hız kontrolü duraklatıldı"
 
-#: onroad/status.py:119
+#: onroad/status.py:126
 msgid "Lane change blocked"
 msgstr "Şerit değiştirme engellendi"
 
-#: onroad/status.py:124
-#: onroad/status.py:154
+#: onroad/status.py:131
+#: onroad/status.py:162
 msgid "Light is green"
 msgstr "Yeşil ışık yandı"
 
-#: onroad/status.py:133
+#: onroad/status.py:140
 msgid "Slowing for curve"
 msgstr "Viraj için yavaşlıyor"
 
-#: onroad/status.py:135
+#: onroad/status.py:142
 msgid "Slowing for turn"
 msgstr "Dönüş için yavaşlıyor"
 
-#: onroad/status.py:138
+#: onroad/status.py:146
 msgid "Turning left"
 msgstr "Sola dönüyor"
 
-#: onroad/status.py:142
+#: onroad/status.py:150
 msgid "Slowing for traffic"
 msgstr "Trafik için yavaşlıyor"
 
-#: onroad/status.py:144
+#: onroad/status.py:152
 #, python-brace-format
 msgid "Matching limit {}"
 msgstr "{} sınırına uyarlanıyor"
 
-#: onroad/status.py:146
+#: onroad/status.py:154
 msgid "Coasting"
 msgstr "Süzülüyor"
 
-#: onroad/status.py:152
+#: onroad/status.py:160
 #, python-brace-format
 msgid "{} · longer gap"
 msgstr "{} · daha fazla takip mesafesi"
 
-#: onroad/status.py:156
+#: onroad/status.py:164
 msgid "Car ahead moved"
 msgstr "Öndeki araç hareket etti"
 
-#: onroad/status.py:158
+#: onroad/status.py:166
 msgid "Ready · tap resume"
 msgstr "Hazır · devam düğmesine basın"
 
-#: onroad/status.py:160
+#: onroad/status.py:168
 msgid "Steering only"
 msgstr "Yalnızca direksiyon"
 
-#: onroad/status.py:166
+#: onroad/status.py:174
 #, python-brace-format
 msgid "Low on RAM · {}% used"
 msgstr "RAM az · %{} kullanımda"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:212
+#: onroad/status.py:220
 msgid "Waiting for GPS"
 msgstr "GPS bekleniyor"
 
-#: onroad/status.py:121
+#: onroad/status.py:128
 #, python-brace-format
 msgid "Changing lanes {}"
 msgstr "{} şeride geçiyor"
 
-#: onroad/status.py:128
+#: onroad/status.py:135
 #, python-brace-format
 msgid "{} for stop sign"
 msgstr "Dur tabelası için {}"
 
-#: onroad/status.py:140
+#: onroad/status.py:148
 msgid "Turning right"
 msgstr "Sağa dönüyor"
 
-#: onroad/status.py:148
+#: onroad/status.py:156
 msgid "Pulse & glide · gliding"
 msgstr "Hızlan ve süzül · süzülüyor"
 
-#: onroad/status.py:148
+#: onroad/status.py:156
 msgid "Pulse & glide"
 msgstr "Hızlan ve süzül"
 
-#: onroad/status.py:106
+#: onroad/status.py:113
 msgid "Steering paused for signal"
 msgstr "Sinyal nedeniyle direksiyon duraklatıldı"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:220
+#: onroad/status.py:228
 msgid "Using offline maps"
 msgstr "Çevrimdışı haritalar kullanılıyor"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:220
+#: onroad/status.py:228
 msgid "Using online maps"
 msgstr "Çevrimiçi haritalar kullanılıyor"
 
-#: onroad/status.py:108
+#: onroad/status.py:115
 msgid "Steering paused after turn"
 msgstr "Dönüşten sonra direksiyon duraklatıldı"
 
-#: onroad/status.py:131
+#: onroad/status.py:138
 msgid "Stopping ahead"
 msgstr "İleride duruyor"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:224
+#: onroad/status.py:232
 msgid "Offline maps unavailable"
 msgstr "Çevrimdışı haritalar kullanılamıyor"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:224
+#: onroad/status.py:232
 #: routing_status.py:37
 msgid "Route unavailable"
 msgstr "Rota kullanılamıyor"
 
-#: onroad/status.py:110
+#: onroad/status.py:117
 #, python-brace-format
 msgid "Steering paused · under {} {}"
 msgstr "Direksiyon duraklatıldı · {} {} altında"
@@ -1277,23 +1293,23 @@ msgstr "Seken top"
 msgid "Unicorn rider"
 msgstr "Tek boynuz binicisi"
 
-#: places.py:153
+#: places.py:162
 msgid "Searching…"
 msgstr "Aranıyor…"
 
-#: places.py:153
+#: places.py:162
 msgid "Looking up places"
 msgstr "Yerler aranıyor"
 
-#: places.py:155
+#: places.py:164
 msgid "Search unavailable"
 msgstr "Arama kullanılamıyor"
 
-#: places.py:157
+#: places.py:166
 msgid "Nothing found"
 msgstr "Sonuç bulunamadı"
 
-#: places.py:157
+#: places.py:166
 msgid "Try a different place or address"
 msgstr "Başka bir yer veya adres deneyin"
 
@@ -2289,17 +2305,17 @@ msgstr "İşaretin üstündeki mesafesi"
 msgid "The pedals beside the speed"
 msgstr "Hızın yanındaki pedallar"
 
-#: settings/bundle_overrides.py:185
-#: settings/bundle_overrides.py:256
+#: settings/bundle_overrides.py:188
+#: settings/bundle_overrides.py:259
 #: settings/search.py:159
 msgid "Bar metrics"
 msgstr "Çubuk değerleri"
 
-#: settings/bundle_overrides.py:234
+#: settings/bundle_overrides.py:237
 msgid "Turning Lead Insights off or on again sets all three."
 msgstr "Lead Insights'ı kapatıp yeniden açmak üçünü de ayarlar."
 
-#: settings/bundle_overrides.py:232
+#: settings/bundle_overrides.py:235
 msgid "The panel's device and controls sections show whenever the sidebar is on; StarPilot 7 has no switch for each."
 msgstr "Cihaz ve kontrol bölümleri yan panel açıkken görünür; StarPilot 7'de her biri için ayrı anahtar yok."
 
@@ -2308,31 +2324,31 @@ msgstr "Cihaz ve kontrol bölümleri yan panel açıkken görünür; StarPilot 7
 msgid "None"
 msgstr "Yok"
 
-#: settings/bundle_overrides.py:186
+#: settings/bundle_overrides.py:189
 #, python-brace-format
 msgid "{} of {} picked. They spread evenly across the bar; pick none to hide it."
 msgstr "{} / {} seçili. Çubuğa eşit dağılırlar; gizlemek için hiçbirini seçme."
 
-#: settings/bundle_overrides.py:217
+#: settings/bundle_overrides.py:220
 msgid "Bundle on"
 msgstr "Paket açık"
 
-#: settings/bundle_overrides.py:217
+#: settings/bundle_overrides.py:220
 msgid "Bundle off"
 msgstr "Paket kapalı"
 
-#: settings/bundle_overrides.py:235
+#: settings/bundle_overrides.py:238
 #, python-brace-format
 msgid "{} of {} items differs from the bundle."
 msgid_plural "{} of {} items differ from the bundle."
 msgstr[0] "{} / {} öğe paketten farklı."
 msgstr[1] "{} / {} öğe paketten farklı."
 
-#: settings/bundle_overrides.py:254
+#: settings/bundle_overrides.py:257
 msgid "Choose"
 msgstr "Seç"
 
-#: settings/bundle_overrides.py:256
+#: settings/bundle_overrides.py:259
 #: settings/search.py:159
 msgid "Up to five numbers in a strip above the bar"
 msgstr "Çubuğun üstünde bir şeritte en fazla beş değer"
@@ -2400,7 +2416,7 @@ msgid "Saved"
 msgstr "Kaydedildi"
 
 #: settings/can_recorder.py:20
-#: sidebar.py:125
+#: sidebar.py:133
 msgid "Error"
 msgstr "Hata"
 
@@ -2705,7 +2721,7 @@ msgid "Calibrated"
 msgstr "Kalibre edildi"
 
 #: settings/device.py:47
-#: selfdrive/selfdrived/events.py:1074
+#: selfdrive/selfdrived/events.py:1117
 msgid "Calibrating"
 msgstr "Kalibre ediliyor"
 
@@ -3483,7 +3499,7 @@ msgstr "Her yerde hız ve mesafe birimleri"
 
 #: settings/general.py:39
 #: settings/search.py:177
-#: sidebar.py:271
+#: sidebar.py:280
 msgid "Temperature"
 msgstr "Sıcaklık"
 
@@ -3610,7 +3626,7 @@ msgid "Road data ready"
 msgstr "Yol verisi hazır"
 
 #: settings/map_source.py:157
-#: sidebar.py:159
+#: sidebar.py:167
 msgid "Not downloaded"
 msgstr "İndirilmedi"
 
@@ -3997,7 +4013,7 @@ msgid "Recommended"
 msgstr "Önerilen"
 
 #: settings/model.py:134
-#: sidebar.py:156
+#: sidebar.py:164
 msgid "Downloading"
 msgstr "İndiriliyor"
 
@@ -4231,13 +4247,13 @@ msgid "Try downloaded maps first; fall back to online."
 msgstr "Önce indirilen haritalar; olmazsa çevrimiçi."
 
 #: settings/navigation.py:120
-#: sidebar.py:125
+#: sidebar.py:133
 msgid "Online"
 msgstr "Çevrimiçi"
 
 #: settings/navigation.py:120
-#: sidebar.py:125
-#: sidebar.py:130
+#: sidebar.py:133
+#: sidebar.py:138
 msgid "Offline"
 msgstr "Çevrimdışı"
 
@@ -5423,6 +5439,7 @@ msgstr "Güncellemeler ve sürüm notları"
 
 #: settings/search.py:233
 #: settings/software.py:205
+#: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "Otomatik güncellemeler"
 
@@ -5542,10 +5559,6 @@ msgstr "Yazılım işlemleri park halindeyken kullanılabilir"
 msgid "Working…"
 msgstr "Çalışıyor…"
 
-#: settings/software.py:108
-msgid "Try again"
-msgstr "Tekrar dene"
-
 #: settings/software.py:109
 msgid "Check now"
 msgstr "Şimdi denetle"
@@ -5656,7 +5669,7 @@ msgstr "Hafif itme"
 
 #: settings/speed_steering.py:47
 #: settings/storage.py:25
-#: sidebar.py:159
+#: sidebar.py:167
 msgid "Maps"
 msgstr "Haritalar"
 
@@ -6208,49 +6221,49 @@ msgstr "Sürüşe başla"
 msgid ", then "
 msgstr ", sonra "
 
-#: sidebar.py:125
+#: sidebar.py:133
 msgid "comma connect"
 msgstr "comma connect"
 
-#: sidebar.py:131
-#: sidebar.py:130
+#: sidebar.py:139
+#: sidebar.py:138
 msgid "Network"
 msgstr "Ağ"
 
-#: sidebar.py:180
+#: sidebar.py:188
 msgid "Checking"
 msgstr "Denetleniyor"
 
-#: sidebar.py:209
-#: sidebar.py:211
+#: sidebar.py:217
+#: sidebar.py:219
 msgid "Jetlink"
 msgstr "Jetlink"
 
-#: sidebar.py:211
+#: sidebar.py:219
 msgid "Plugged in"
 msgstr "Takılı"
 
-#: sidebar.py:75
+#: sidebar.py:76
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: sidebar.py:77
+#: sidebar.py:78
 msgid "Save a clip"
 msgstr "Klip kaydet"
 
-#: sidebar.py:79
+#: sidebar.py:80
 msgid "Recording audio"
 msgstr "Ses kaydediliyor"
 
-#: sidebar.py:265
+#: sidebar.py:274
 msgid "Good"
 msgstr "İyi"
 
-#: sidebar.py:265
+#: sidebar.py:274
 msgid "Warm"
 msgstr "Ilık"
 
-#: sidebar.py:265
+#: sidebar.py:274
 msgid "Hot"
 msgstr "Sıcak"
 
@@ -6306,50 +6319,32 @@ msgstr "Birkaç saniye sürer. Sonrasında sözcükleri düzenleyebilirsiniz."
 msgid "Voice typing"
 msgstr "Sesle yazma"
 
-#: selfdrive/ui/layouts/settings/software.py:23
-msgid "checking..."
-msgstr "denetleniyor…"
-
-#: selfdrive/ui/layouts/settings/software.py:24
-msgid "downloading..."
-msgstr "indiriliyor…"
-
-#: selfdrive/ui/layouts/settings/software.py:25
-msgid "finalizing update..."
-msgstr "güncelleme tamamlanıyor…"
-
-#: selfdrive/ui/layouts/settings/software.py:31
+#: selfdrive/ui/layouts/settings/software.py:20
 msgid "never"
 msgstr "asla"
 
-#: selfdrive/ui/layouts/settings/software.py:42
+#: selfdrive/ui/layouts/settings/software.py:31
 msgid "now"
 msgstr "şimdi"
 
-#: selfdrive/ui/layouts/settings/software.py:108
+#: selfdrive/ui/layouts/settings/software.py:115
 msgid "Restore the previous installed version and restart? Automatic downloads will be disabled."
 msgstr "Önceki kurulu sürüm geri yüklenip yeniden başlatılsın mı? Otomatik indirmeler kapatılacak."
 
-#: selfdrive/ui/layouts/settings/software.py:109
+#: selfdrive/ui/layouts/settings/software.py:116
 msgid "Download and install the selected branch, then restart?"
 msgstr "Seçilen dal indirilip kurulsun ve ardından yeniden başlatılsın mı?"
 
-#: selfdrive/ui/layouts/settings/software.py:210
-#: selfdrive/ui/layouts/settings/software.py:71
-#: selfdrive/ui/layouts/settings/software.py:166
-msgid "CHECK"
-msgstr "DENETLE"
+#: selfdrive/ui/layouts/settings/software.py:118
+msgid "Back up conflicting local files, install the update and restart?"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:228
+#: selfdrive/ui/layouts/settings/software.py:166
 msgid "Are you sure you want to uninstall?"
 msgstr "Kaldırmak istediğinizden emin misiniz?"
 
-#: selfdrive/ui/layouts/settings/software.py:287
-msgid "Select a branch"
-msgstr "Dal seç"
-
 #. After numerals, Turkish uses the same noun form in both catalog plural slots.
-#: selfdrive/ui/layouts/settings/software.py:45
+#: selfdrive/ui/layouts/settings/software.py:34
 #, python-brace-format, drawn
 msgid "{} minute ago"
 msgid_plural "{} minutes ago"
@@ -6357,7 +6352,7 @@ msgstr[0] "{} dakika önce"
 msgstr[1] "{} dakika önce"
 
 #. After numerals, Turkish uses the same noun form in both catalog plural slots.
-#: selfdrive/ui/layouts/settings/software.py:48
+#: selfdrive/ui/layouts/settings/software.py:37
 #, python-brace-format, drawn
 msgid "{} hour ago"
 msgid_plural "{} hours ago"
@@ -6365,117 +6360,100 @@ msgstr[0] "{} saat önce"
 msgstr[1] "{} saat önce"
 
 #. After numerals, Turkish uses the same noun form in both catalog plural slots.
-#: selfdrive/ui/layouts/settings/software.py:51
+#: selfdrive/ui/layouts/settings/software.py:40
 #, python-brace-format, drawn
 msgid "{} day ago"
 msgid_plural "{} days ago"
 msgstr[0] "{} gün önce"
 msgstr[1] "{} gün önce"
 
-#: selfdrive/ui/layouts/settings/software.py:59
+#: selfdrive/ui/layouts/settings/software.py:65
 msgid "Updates are only downloaded while the car is off."
 msgstr "Güncellemeler yalnız araç kapalıyken indirilir."
 
-#: selfdrive/ui/layouts/settings/software.py:60
-msgid "Current Version"
-msgstr "Geçerli sürüm"
+#: selfdrive/ui/layouts/settings/software.py:68
+msgid "Download and install while parked. Restarts automatically."
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:62
-msgid "Automatically Download Updates"
-msgstr "Güncellemeleri otomatik indir"
+#: selfdrive/ui/layouts/settings/software.py:75
+msgid "Back up conflicting files"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:63
-msgid "Automatically download updates while offroad. Manual checks and downloads remain available."
-msgstr "Araç kapalıyken güncellemeleri otomatik indirir. Elle kontrol ve indirme kullanılabilir kalır."
+#: selfdrive/ui/layouts/settings/software.py:75
+msgid "UPDATE ANYWAY"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:69
-msgid "Fast Update"
-msgstr "Hızlı güncelleme"
+#: selfdrive/ui/layouts/settings/software.py:77
+msgid "Restore previous version"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:69
-#: selfdrive/ui/layouts/settings/software.py:110
-msgid "UPDATE"
-msgstr "GÜNCELLE"
-
-#: selfdrive/ui/layouts/settings/software.py:70
-msgid "Previous Version"
-msgstr "Önceki sürüm"
-
-#: selfdrive/ui/layouts/settings/software.py:70
-#: selfdrive/ui/layouts/settings/software.py:110
+#: selfdrive/ui/layouts/settings/software.py:77
+#: selfdrive/ui/layouts/settings/software.py:119
 msgid "RESTORE"
 msgstr "GERİ YÜKLE"
 
-#: selfdrive/ui/layouts/settings/software.py:74
-msgid "Install Update"
-msgstr "Güncellemeyi yükle"
+#: selfdrive/ui/layouts/settings/software.py:78
+msgid "Current Version"
+msgstr "Geçerli sürüm"
 
-#: selfdrive/ui/layouts/settings/software.py:74
-#: selfdrive/ui/layouts/settings/software.py:197
-msgid "INSTALL"
-msgstr "YÜKLE"
+#: selfdrive/ui/layouts/settings/software.py:79
+msgid "Check for updates"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:82
+#: selfdrive/ui/layouts/settings/software.py:79
+#: selfdrive/ui/layouts/settings/software.py:119
+msgid "UPDATE"
+msgstr "GÜNCELLE"
+
+#: selfdrive/ui/layouts/settings/software.py:84
+msgid "Update"
+msgstr ""
+
+#: selfdrive/ui/layouts/settings/software.py:85
+msgid "Restart device"
+msgstr ""
+
+#: selfdrive/ui/layouts/settings/software.py:85
+msgid "RESTART"
+msgstr ""
+
+#: selfdrive/ui/layouts/settings/software.py:87
 msgid "Target Branch"
 msgstr "Hedef dal"
 
-#: selfdrive/ui/layouts/settings/software.py:82
+#: selfdrive/ui/layouts/settings/software.py:87
 msgid "SELECT"
 msgstr "SEÇ"
 
-#: selfdrive/ui/layouts/settings/software.py:86
+#: selfdrive/ui/layouts/settings/software.py:90
 msgid "UNINSTALL"
 msgstr "KALDIR"
 
-#: selfdrive/ui/layouts/settings/software.py:120
-msgid "Use Download for full update"
-msgstr "Tam güncelleme için İndir'i kullanın"
-
-#: selfdrive/ui/layouts/settings/software.py:155
-msgid "Checking for new versions"
-msgstr "Yeni sürümler aranıyor"
-
-#: selfdrive/ui/layouts/settings/software.py:246
-msgid "OK"
-msgstr "Tamam"
-
-#: selfdrive/ui/layouts/settings/software.py:165
-msgid "failed to check for update"
-msgstr "güncelleme denetlenemedi"
-
-#: selfdrive/ui/layouts/settings/software.py:245
-msgid "No error log found."
-msgstr "Hata günlüğü bulunamadı."
-
-#: selfdrive/ui/layouts/settings/software.py:168
+#: selfdrive/ui/layouts/settings/software.py:148
 msgid "update available"
 msgstr "güncelleme var"
 
-#: selfdrive/ui/layouts/settings/software.py:169
-msgid "DOWNLOAD"
-msgstr "İNDİR"
+#: selfdrive/ui/layouts/settings/software.py:184
+msgid "OK"
+msgstr "Tamam"
 
-#: selfdrive/ui/layouts/settings/software.py:99
-msgid "Error Log"
-msgstr "Hata günlüğü"
+#: selfdrive/ui/layouts/settings/software.py:183
+msgid "No error log found."
+msgstr "Hata günlüğü bulunamadı."
 
-#: selfdrive/ui/layouts/settings/software.py:99
-#: selfdrive/ui/layouts/settings/device.py:73
-msgid "VIEW"
-msgstr "GÖRÜNTÜLE"
-
-#: selfdrive/ui/layouts/settings/software.py:176
-msgid "up to date, last checked never"
-msgstr "güncel, hiç denetlenmedi"
-
-#: selfdrive/ui/layouts/settings/software.py:159
-msgid "Background download"
-msgstr "Arka planda indirme"
-
-#: selfdrive/ui/layouts/settings/software.py:174
+#: selfdrive/ui/layouts/settings/software.py:148
 #, python-brace-format, drawn
 msgid "up to date, last checked {}"
 msgstr "güncel, son denetim: {}"
+
+#: selfdrive/ui/layouts/settings/software.py:103
+msgid "Error Log"
+msgstr "Hata günlüğü"
+
+#: selfdrive/ui/layouts/settings/software.py:103
+#: selfdrive/ui/layouts/settings/device.py:73
+msgid "VIEW"
+msgstr "GÖRÜNTÜLE"
 
 #: selfdrive/ui/layouts/settings/device.py:26
 msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
@@ -6497,32 +6475,32 @@ msgstr "openpilot için cihaz sağa veya sola en fazla 4°, yukarı 5° ya da a�
 msgid "Review the rules, features, and limitations of openpilot"
 msgstr "openpilot kurallarını, özelliklerini ve sınırlarını inceleyin"
 
-#: selfdrive/ui/layouts/settings/device.py:178
+#: selfdrive/ui/layouts/settings/device.py:180
 msgid "openpilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart openpilot if the car is powered on."
 msgstr "openpilot sürekli kalibre olur; sıfırlama nadiren gerekir. Araç çalışıyorsa kalibrasyonu sıfırlamak openpilot'u yeniden başlatır."
 
-#: selfdrive/ui/layouts/settings/device.py:101
+#: selfdrive/ui/layouts/settings/device.py:102
 msgid "Select a language"
 msgstr "Dil seçin"
 
-#: selfdrive/ui/layouts/settings/device.py:117
+#: selfdrive/ui/layouts/settings/device.py:119
 msgid "Are you sure you want to reset calibration?"
 msgstr "Kalibrasyonu sıfırlamak istediğinizden emin misiniz?"
 
-#: selfdrive/ui/layouts/settings/device.py:161
+#: selfdrive/ui/layouts/settings/device.py:163
 msgid "<br><br>Steering lag calibration is complete."
 msgstr "<br><br>Direksiyon gecikmesi kalibrasyonu tamamlandı."
 
-#: selfdrive/ui/layouts/settings/device.py:192
+#: selfdrive/ui/layouts/settings/device.py:194
 msgid "Are you sure you want to reboot?"
 msgstr "Yeniden başlatmak istediğinizden emin misiniz?"
 
-#: selfdrive/ui/layouts/settings/device.py:192
+#: selfdrive/ui/layouts/settings/device.py:194
 #: selfdrive/ui/layouts/settings/device.py:59
 msgid "Reboot"
 msgstr "Yeniden başlat"
 
-#: selfdrive/ui/layouts/settings/device.py:204
+#: selfdrive/ui/layouts/settings/device.py:206
 msgid "Are you sure you want to power off?"
 msgstr "Kapatmak istediğinizden emin misiniz?"
 
@@ -6543,7 +6521,7 @@ msgstr "Kalibrasyonu sıfırla"
 msgid "RESET"
 msgstr "SIFIRLA"
 
-#: selfdrive/ui/layouts/settings/device.py:132
+#: selfdrive/ui/layouts/settings/device.py:134
 msgid "Are you sure you want to reset driver monitoring calibration?"
 msgstr "Sürücü izleme kalibrasyonu sıfırlansın mı?"
 
@@ -6583,20 +6561,20 @@ msgstr "Dili değiştir"
 msgid "CHANGE"
 msgstr "DEĞİŞTİR"
 
-#: selfdrive/ui/layouts/settings/device.py:107
+#: selfdrive/ui/layouts/settings/device.py:109
 msgid "Disengage to Reset Calibration"
 msgstr "Kalibrasyonu sıfırlamak için devreden çıkarın"
 
-#: selfdrive/ui/layouts/settings/device.py:159
+#: selfdrive/ui/layouts/settings/device.py:161
 #, python-brace-format, drawn
 msgid "<br><br>Steering lag calibration is {}% complete."
 msgstr "<br><br>Direksiyon gecikmesi kalibrasyonu %{} tamamlandı."
 
-#: selfdrive/ui/layouts/settings/device.py:185
+#: selfdrive/ui/layouts/settings/device.py:187
 msgid "Disengage to Reboot"
 msgstr "Yeniden başlatmak için devreden çıkarın"
 
-#: selfdrive/ui/layouts/settings/device.py:197
+#: selfdrive/ui/layouts/settings/device.py:199
 msgid "Disengage to Power Off"
 msgstr "Kapatmak için devreden çıkarın"
 
@@ -6605,32 +6583,32 @@ msgstr "Kapatmak için devreden çıkarın"
 msgid "N/A"
 msgstr "Yok"
 
-#: selfdrive/ui/layouts/settings/device.py:173
+#: selfdrive/ui/layouts/settings/device.py:175
 msgid " Steering torque response calibration is complete."
 msgstr " Direksiyon tork tepkisi kalibrasyonu tamamlandı."
 
-#: selfdrive/ui/layouts/settings/device.py:146
+#: selfdrive/ui/layouts/settings/device.py:148
 #, python-brace-format, drawn
 msgid " Your device is pointed {}° {} and {}° {}."
 msgstr " Cihazınız {1} {0}° ve {3} {2}° yönünde."
 
-#: selfdrive/ui/layouts/settings/device.py:146
+#: selfdrive/ui/layouts/settings/device.py:148
 msgid "down"
 msgstr "aşağı"
 
-#: selfdrive/ui/layouts/settings/device.py:146
+#: selfdrive/ui/layouts/settings/device.py:148
 msgid "up"
 msgstr "yukarı"
 
-#: selfdrive/ui/layouts/settings/device.py:147
+#: selfdrive/ui/layouts/settings/device.py:149
 msgid "left"
 msgstr "sol"
 
-#: selfdrive/ui/layouts/settings/device.py:147
+#: selfdrive/ui/layouts/settings/device.py:149
 msgid "right"
 msgstr "sağ"
 
-#: selfdrive/ui/layouts/settings/device.py:171
+#: selfdrive/ui/layouts/settings/device.py:173
 #, python-brace-format, drawn
 msgid " Steering torque response calibration is {}% complete."
 msgstr " Direksiyon tork tepkisi kalibrasyonu %{} tamamlandı."
@@ -6644,8 +6622,8 @@ msgid "Warning: This grants SSH access to all public keys in your GitHub setting
 msgstr "Uyarı: GitHub ayarlarınızdaki tüm açık anahtarlara SSH erişimi verilir. Kendi adınız dışında bir GitHub kullanıcı adı asla girmeyin. Bir comma çalışanı sizden ASLA kendi GitHub kullanıcı adını eklemenizi istemez."
 
 #: selfdrive/ui/layouts/settings/developer.py:29
-msgid "<b>WARNING: openpilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. This saves a request for openpilot longitudinal control; an exact vehicle check and verified takeover are required at startup. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha. Changing this setting will restart openpilot if the car is powered on."
-msgstr "<b>UYARI: openpilot boylamsal kontrolü bu araç için alfa aşamasındadır ve Otomatik Acil Frenlemeyi (AEB) devre dışı bırakabilir.</b><br><br>Bu araçta openpilot varsayılan olarak openpilot boylamsal kontrolü yerine aracın kendi ACC'sini kullanır. Bu ayar openpilot boylamsal kontrolü için bir istek kaydeder; açılışta tam araç kontrolü ve doğrulanmış devralma gerekir. openpilot boylamsal kontrol alfasını açarken Deneysel modun açılması önerilir. Bu ayarı değiştirmek, araç açıksa openpilot'u yeniden başlatır."
+msgid "<b>WARNING: openpilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. This saves a request for openpilot longitudinal control; an exact vehicle check and verified takeover are required at startup. Enabling End to End is recommended when enabling openpilot longitudinal control alpha. Changing this setting will restart openpilot if the car is powered on."
+msgstr ""
 
 #: selfdrive/ui/layouts/settings/developer.py:36
 msgid "Hang up cellular data and don't redial. The modem stays registered and the SIM is untouched. Remote access over cellular data is unavailable while this is enabled."
@@ -6660,12 +6638,12 @@ msgid "Enable SSH"
 msgstr "SSH'yi etkinleştir"
 
 #: selfdrive/ui/layouts/settings/developer.py:76
-#: selfdrive/selfdrived/events.py:404
+#: selfdrive/selfdrived/events.py:435
 msgid "Longitudinal Maneuver Mode"
 msgstr "Boyuna manevra modu"
 
 #: selfdrive/ui/layouts/settings/developer.py:83
-#: selfdrive/selfdrived/events.py:419
+#: selfdrive/selfdrived/events.py:450
 msgid "Lateral Maneuver Mode"
 msgstr "Yanal manevra modu"
 
@@ -6677,7 +6655,7 @@ msgstr "openpilot boylamsal kontrolü (Alfa)"
 msgid "Disable Cellular"
 msgstr "Mobil veriyi kapat"
 
-#: selfdrive/ui/layouts/settings/developer.py:246
+#: selfdrive/ui/layouts/settings/developer.py:248
 msgid "Enable"
 msgstr "Etkinleştir"
 
@@ -6685,27 +6663,27 @@ msgstr "Etkinleştir"
 msgid "OPEN"
 msgstr "AÇ"
 
-#: selfdrive/ui/onroad/alert_renderer.py:51
-#: selfdrive/selfdrived/events.py:152
+#: selfdrive/ui/onroad/alert_renderer.py:54
+#: selfdrive/selfdrived/events.py:169
 msgid "openpilot Unavailable"
 msgstr "openpilot kullanılamıyor"
 
-#: selfdrive/ui/onroad/alert_renderer.py:52
+#: selfdrive/ui/onroad/alert_renderer.py:55
 msgid "Waiting to start"
 msgstr "Başlatılması bekleniyor"
 
-#: selfdrive/ui/onroad/alert_renderer.py:58
-#: selfdrive/selfdrived/events.py:164
-#: selfdrive/selfdrived/events.py:179
+#: selfdrive/ui/onroad/alert_renderer.py:61
+#: selfdrive/selfdrived/events.py:181
+#: selfdrive/selfdrived/events.py:196
 msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "HEMEN KONTROLÜ DEVRALIN"
 
-#: selfdrive/ui/onroad/alert_renderer.py:59
-#: selfdrive/ui/onroad/alert_renderer.py:65
+#: selfdrive/ui/onroad/alert_renderer.py:62
+#: selfdrive/ui/onroad/alert_renderer.py:68
 msgid "System Unresponsive"
 msgstr "Sistem yanıt vermiyor"
 
-#: selfdrive/ui/onroad/alert_renderer.py:66
+#: selfdrive/ui/onroad/alert_renderer.py:69
 msgid "Reboot Device"
 msgstr "Cihazı yeniden başlatın"
 
@@ -6725,8 +6703,8 @@ msgstr "Güncellemeleri denetlemek için internete bağlanın. openpilot, intern
 
 #: selfdrive/selfdrived/alerts_offroad.json:Offroad_UpdateFailed
 #, python-brace-format, drawn
-msgid "Unable to download updates\n{}"
-msgstr "Güncellemeler indirilemiyor\n{}"
+msgid "Unable to download updates.\n{}"
+msgstr ""
 
 #: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutBranch
 msgid "Chestnut detected! Switch to the release-chestnut branch to use chestnut-class models."
@@ -6787,672 +6765,694 @@ msgstr "Son sürüşte aşırı {} kontrolü algılandı. Sorun giderme için ht
 msgid "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes."
 msgstr "Kurulumu bitirin. Son sürüşleri ve işaretli rotaları görmek için cihazınızı comma connect ile eşleyin."
 
-#: selfdrive/selfdrived/events.py:174
+#: selfdrive/selfdrived/events.py:191
 msgid "openpilot will disengage"
 msgstr "openpilot devreden çıkacak"
 
-#: selfdrive/selfdrived/events.py:201
+#: selfdrive/selfdrived/events.py:218
 msgid "Always keep hands on wheel and eyes on road"
 msgstr "Elleriniz hep direksiyonda, gözleriniz yolda olsun"
 
-#: selfdrive/selfdrived/events.py:244
+#: selfdrive/selfdrived/events.py:260
+#: selfdrive/selfdrived/events.py:808
+msgid "Steering Assist Temporarily Unavailable"
+msgstr "Direksiyon desteği geçici olarak kullanılamıyor"
+
+#: selfdrive/selfdrived/events.py:270
 msgid "WARNING: This branch is not tested"
 msgstr "UYARI: Bu dal test edilmedi"
 
-#: selfdrive/selfdrived/events.py:247
+#: selfdrive/selfdrived/events.py:273
 #, python-brace-format, drawn
 msgid "Drive above {} to engage"
 msgstr "Etkinleştirmek için {} üzerinde sürün"
 
-#: selfdrive/selfdrived/events.py:252
+#: selfdrive/selfdrived/events.py:278
 #, python-brace-format, drawn
 msgid "Steer Assist Unavailable Below {}"
 msgstr "{} altında direksiyon yardımı yok"
 
-#: selfdrive/selfdrived/events.py:261
+#: selfdrive/selfdrived/events.py:287
 #, python-brace-format, drawn
 msgid "Calibrating: {}%"
 msgstr "Kalibre ediliyor: %{}"
 
-#: selfdrive/selfdrived/events.py:261
+#: selfdrive/selfdrived/events.py:287
 #, python-brace-format, drawn
 msgid "Recalibrating: {}%"
 msgstr "Yeniden kalibre ediliyor: %{}"
 
-#: selfdrive/selfdrived/events.py:262
+#: selfdrive/selfdrived/events.py:288
 #, python-brace-format, drawn
 msgid "Drive Above {}"
 msgstr "{} üzerinde sürün"
 
-#: selfdrive/selfdrived/events.py:270
+#: selfdrive/selfdrived/events.py:296
+#: selfdrive/selfdrived/events.py:298
 msgid "Too Distracted"
 msgstr "Çok fazla dikkat dağınıklığı"
 
-#: selfdrive/selfdrived/events.py:270
+#: selfdrive/selfdrived/events.py:296
+msgid "Unavailable Until Restart"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:298
 #, python-brace-format, drawn
 msgid "{} minute Left"
 msgid_plural "{} minutes Left"
 msgstr[0] "{} dakika kaldı"
 msgstr[1] "{} dakika kaldı"
 
-#: selfdrive/selfdrived/events.py:271
+#: selfdrive/selfdrived/events.py:299
 msgid "Pay Attention to Engage"
 msgstr "Etkinleştirmek için dikkatinizi verin"
 
-#: selfdrive/selfdrived/events.py:278
-#: selfdrive/selfdrived/events.py:776
+#: selfdrive/selfdrived/events.py:306
+#: selfdrive/selfdrived/events.py:819
 msgid "Out of Storage"
 msgstr "Depolama dolu"
 
-#: selfdrive/selfdrived/events.py:278
+#: selfdrive/selfdrived/events.py:306
 #, python-brace-format, drawn
 msgid "{}% full"
 msgstr "%{} dolu"
 
-#: selfdrive/selfdrived/events.py:285
+#: selfdrive/selfdrived/events.py:313
 #, python-brace-format, drawn
 msgid "Speed Error: {} m/s"
 msgstr "Hız hatası: {} m/s"
 
-#: selfdrive/selfdrived/events.py:285
-#: selfdrive/selfdrived/events.py:900
+#: selfdrive/selfdrived/events.py:313
+#: selfdrive/selfdrived/events.py:943
 msgid "Posenet Speed Invalid"
 msgstr "Posenet hızı geçersiz"
 
-#: selfdrive/selfdrived/events.py:291
-#: selfdrive/selfdrived/events.py:872
+#: selfdrive/selfdrived/events.py:319
+#: selfdrive/selfdrived/events.py:915
 msgid "Process Not Running"
 msgstr "İşlem çalışmıyor"
 
-#: selfdrive/selfdrived/events.py:297
-#: selfdrive/selfdrived/events.py:856
+#: selfdrive/selfdrived/events.py:325
+#: selfdrive/selfdrived/events.py:899
 msgid "Communication Issue Between Processes"
 msgstr "İşlemler arasında iletişim sorunu"
 
-#: selfdrive/selfdrived/events.py:303
-#: selfdrive/selfdrived/events.py:637
+#: selfdrive/selfdrived/events.py:331
+#: selfdrive/selfdrived/events.py:672
 msgid "Camera Malfunction"
 msgstr "Kamera arızası"
 
-#: selfdrive/selfdrived/events.py:311
+#: selfdrive/selfdrived/events.py:339
 msgid "Calibration Invalid"
 msgstr "Kalibrasyon geçersiz"
 
-#: selfdrive/selfdrived/events.py:311
+#: selfdrive/selfdrived/events.py:339
 #, python-brace-format, drawn
 msgid "Remount Device (Pitch: {}°, Yaw: {}°)"
 msgstr "Cihazı yeniden takın (Eğim: {}°, Yön: {}°)"
 
-#: selfdrive/selfdrived/events.py:328
-#: selfdrive/selfdrived/events.py:670
+#: selfdrive/selfdrived/events.py:356
+#: selfdrive/selfdrived/events.py:705
 msgid "paramsd Temporary Error"
 msgstr "paramsd geçici hatası"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 msgid "Steer ratio mismatch"
 msgstr "Direksiyon oranı uyuşmuyor"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 msgid "Abnormal tire stiffness"
 msgstr "Anormal lastik sertliği"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 msgid "Steering misalignment detected"
 msgstr "Direksiyon hizasızlığı algılandı"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 #, python-brace-format, drawn
 msgid "Angle offset too high (Offset: {}°)"
 msgstr "Açı sapması çok yüksek (Sapma: {}°)"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 #, python-brace-format, drawn
 msgid "Steering rack geometry may be off (Ratio: {})"
 msgstr "Direksiyon geometrisi hatalı olabilir (Oran: {})"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 #, python-brace-format, drawn
 msgid "Check tires, pressure, or alignment (Factor: {})"
 msgstr "Lastikleri, basıncı veya hizalamayı kontrol edin (Katsayı: {})"
 
-#: selfdrive/selfdrived/events.py:336
-#: selfdrive/selfdrived/events.py:804
-#: selfdrive/selfdrived/events.py:805
+#: selfdrive/selfdrived/events.py:364
+#: selfdrive/selfdrived/events.py:847
+#: selfdrive/selfdrived/events.py:848
 msgid "System Overheated"
 msgstr "Sistem aşırı ısındı"
 
 #. Preserve the standard unit and numeric value.
-#: selfdrive/selfdrived/events.py:336
+#: selfdrive/selfdrived/events.py:364
 #, python-brace-format, drawn
 msgid "{} °C"
 msgstr "{} °C"
 
-#: selfdrive/selfdrived/events.py:340
+#: selfdrive/selfdrived/events.py:368
 msgid "Low Memory"
 msgstr "Bellek az"
 
-#: selfdrive/selfdrived/events.py:340
+#: selfdrive/selfdrived/events.py:368
 #, python-brace-format, drawn
 msgid "{}% used"
 msgstr "%{} kullanılıyor"
 
-#: selfdrive/selfdrived/events.py:344
-#: selfdrive/selfdrived/events.py:889
-#: selfdrive/selfdrived/events.py:890
+#: selfdrive/selfdrived/events.py:372
+#: selfdrive/selfdrived/events.py:932
+#: selfdrive/selfdrived/events.py:933
 msgid "Driving Model Lagging"
 msgstr "Sürüş modeli gecikiyor"
 
-#: selfdrive/selfdrived/events.py:344
+#: selfdrive/selfdrived/events.py:372
 #, python-brace-format, drawn
 msgid "{}% frames dropped"
 msgstr "Karelerin %{} kadarı atlandı"
 
-#: selfdrive/selfdrived/events.py:351
+#: selfdrive/selfdrived/events.py:379
 msgid "Enable Main Switch to Engage"
 msgstr "Etkinleştirmek için ana düğmeyi açın"
 
-#: selfdrive/selfdrived/events.py:351
+#: selfdrive/selfdrived/events.py:379
 msgid "Enable Adaptive Cruise to Engage"
 msgstr "Etkinleştirmek için adaptif hız sabitlemeyi açın"
 
-#: selfdrive/selfdrived/events.py:358
-#: selfdrive/selfdrived/events.py:399
+#: selfdrive/selfdrived/events.py:386
+#: selfdrive/selfdrived/events.py:430
 msgid "Joystick Mode"
 msgstr "Oyun kolu modu"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:386
 #, python-brace-format, drawn
 msgid "Gas: {}%, Steer: {}%"
 msgstr "Gaz: %{}, Direksiyon: %{}"
 
-#: selfdrive/selfdrived/events.py:373
+#: selfdrive/selfdrived/events.py:402
+#: selfdrive/selfdrived/events.py:404
 #, python-brace-format, drawn
 msgid "Driving Personality: {}"
 msgstr "Sürüş tarzı: {}"
 
-#: selfdrive/selfdrived/events.py:384
-#: selfdrive/selfdrived/events.py:457
+#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:488
 msgid "Invalid LKAS setting"
 msgstr "Geçersiz LKAS ayarı"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Enable your car's LKAS to engage"
 msgstr "Etkinleştirmek için aracın LKAS sistemini açın"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Toggle stock LKAS on or off to engage"
 msgstr "Etkinleştirmek için fabrika LKAS ayarını değiştirin"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Disable your car's stock LKAS to engage"
 msgstr "Etkinleştirmek için aracın fabrika LKAS sistemini kapatın"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Switch to Traffic-Aware Cruise Control to engage"
 msgstr "Etkinleştirmek için trafiğe duyarlı hız sabitlemeye geçin"
 
-#: selfdrive/selfdrived/events.py:405
+#: selfdrive/selfdrived/events.py:436
 msgid "Ensure road ahead is clear"
 msgstr "Önünüzdeki yolun açık olduğundan emin olun"
 
-#: selfdrive/selfdrived/events.py:409
+#: selfdrive/selfdrived/events.py:440
 msgid "Big Model Loading"
 msgstr "Büyük model yükleniyor"
 
-#: selfdrive/selfdrived/events.py:413
+#: selfdrive/selfdrived/events.py:444
 msgid "Big Model Failed"
 msgstr "Büyük model başarısız oldu"
 
-#: selfdrive/selfdrived/events.py:414
+#: selfdrive/selfdrived/events.py:445
 msgid "Big Model Failed "
 msgstr "Büyük model başarısız "
 
-#: selfdrive/selfdrived/events.py:414
+#: selfdrive/selfdrived/events.py:445
 msgid "Restart the car to retry,\nsmall model is still available"
 msgstr "Yeniden denemek için aracı yeniden çalıştırın,\nküçük model hâlâ kullanılabilir"
 
-#: selfdrive/selfdrived/events.py:423
-#: selfdrive/selfdrived/events.py:424
+#: selfdrive/selfdrived/events.py:454
+#: selfdrive/selfdrived/events.py:455
 msgid "System Initializing"
 msgstr "Sistem başlatılıyor"
 
-#: selfdrive/selfdrived/events.py:428
+#: selfdrive/selfdrived/events.py:459
 msgid "Be ready to take over at any time"
 msgstr "Her an kontrolü devralmaya hazır olun"
 
-#: selfdrive/selfdrived/events.py:436
-#: selfdrive/selfdrived/events.py:437
+#: selfdrive/selfdrived/events.py:467
+#: selfdrive/selfdrived/events.py:468
 msgid "Dashcam mode"
 msgstr "Araç kamerası modu"
 
-#: selfdrive/selfdrived/events.py:441
+#: selfdrive/selfdrived/events.py:472
 msgid "Dashcam mode for unsupported car"
 msgstr "Desteklenmeyen araç için kamera modu"
 
-#: selfdrive/selfdrived/events.py:445
-#: selfdrive/selfdrived/events.py:451
-#: selfdrive/selfdrived/events.py:468
+#: selfdrive/selfdrived/events.py:476
+#: selfdrive/selfdrived/events.py:482
+#: selfdrive/selfdrived/events.py:499
 msgid "Dashcam Mode"
 msgstr "Araç kamerası modu"
 
-#: selfdrive/selfdrived/events.py:446
+#: selfdrive/selfdrived/events.py:477
 msgid "Security Key Not Available"
 msgstr "Güvenlik anahtarı kullanılamıyor"
 
-#: selfdrive/selfdrived/events.py:469
+#: selfdrive/selfdrived/events.py:500
 msgid "Car Unrecognized"
 msgstr "Araç tanınmadı"
 
-#: selfdrive/selfdrived/events.py:475
-#: selfdrive/selfdrived/events.py:484
-#: selfdrive/selfdrived/events.py:497
+#: selfdrive/selfdrived/events.py:506
+#: selfdrive/selfdrived/events.py:515
+#: selfdrive/selfdrived/events.py:528
 msgid "BRAKE!"
 msgstr "FREN YAPIN!"
 
-#: selfdrive/selfdrived/events.py:476
+#: selfdrive/selfdrived/events.py:507
 msgid "Emergency Braking: Risk of Collision"
 msgstr "Acil frenleme: Çarpışma riski"
 
-#: selfdrive/selfdrived/events.py:479
+#: selfdrive/selfdrived/events.py:510
 msgid "AEB: Risk of Collision"
 msgstr "AEB: Çarpışma riski"
 
-#: selfdrive/selfdrived/events.py:485
-#: selfdrive/selfdrived/events.py:488
+#: selfdrive/selfdrived/events.py:516
+#: selfdrive/selfdrived/events.py:519
 msgid "Stock AEB: Risk of Collision"
 msgstr "Fabrika AEB sistemi: Çarpışma riski"
 
-#: selfdrive/selfdrived/events.py:492
+#: selfdrive/selfdrived/events.py:523
 msgid "Stock LKAS: Lane Departure Detected"
 msgstr "Fabrika LKAS: şeritten çıkma algılandı"
 
-#: selfdrive/selfdrived/events.py:498
+#: selfdrive/selfdrived/events.py:529
 msgid "Risk of Collision"
 msgstr "Çarpışma riski"
 
-#: selfdrive/selfdrived/events.py:505
+#: selfdrive/selfdrived/events.py:536
+msgid "PAY ATTENTION"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:537
+msgid "Sleep Detected"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:544
 msgid "Lane Departure Detected"
 msgstr "Şeritten çıkma algılandı"
 
-#: selfdrive/selfdrived/events.py:515
-#: selfdrive/selfdrived/events.py:765
-msgid "Steering Assist Temporarily Unavailable"
-msgstr "Direksiyon desteği geçici olarak kullanılamıyor"
-
-#: selfdrive/selfdrived/events.py:523
-#: selfdrive/selfdrived/events.py:531
-#: selfdrive/selfdrived/events.py:1024
+#: selfdrive/selfdrived/events.py:558
+#: selfdrive/selfdrived/events.py:566
+#: selfdrive/selfdrived/events.py:1067
 msgid "Pay Attention"
 msgstr "Dikkatinizi verin"
 
-#: selfdrive/selfdrived/events.py:532
-#: selfdrive/selfdrived/events.py:540
-#: selfdrive/selfdrived/events.py:1032
+#: selfdrive/selfdrived/events.py:567
+#: selfdrive/selfdrived/events.py:575
+#: selfdrive/selfdrived/events.py:1075
 msgid "Driver Distracted"
 msgstr "Sürücünün dikkati dağınık"
 
-#: selfdrive/selfdrived/events.py:539
-#: selfdrive/selfdrived/events.py:563
+#: selfdrive/selfdrived/events.py:574
+#: selfdrive/selfdrived/events.py:598
 msgid "DISENGAGE IMMEDIATELY"
 msgstr "HEMEN DEVREDEN ÇIKARIN"
 
-#: selfdrive/selfdrived/events.py:547
+#: selfdrive/selfdrived/events.py:582
 msgid "Touch Steering Wheel: No Face Detected"
 msgstr "Direksiyona dokunun: Yüz algılanmadı"
 
-#: selfdrive/selfdrived/events.py:555
+#: selfdrive/selfdrived/events.py:590
 msgid "Touch Steering Wheel"
 msgstr "Direksiyona dokunun"
 
-#: selfdrive/selfdrived/events.py:556
-#: selfdrive/selfdrived/events.py:564
+#: selfdrive/selfdrived/events.py:591
+#: selfdrive/selfdrived/events.py:599
 msgid "Driver Unresponsive"
 msgstr "Sürücü yanıt vermiyor"
 
-#: selfdrive/selfdrived/events.py:571
+#: selfdrive/selfdrived/events.py:606
 msgid "TAKE CONTROL"
 msgstr "Kontrolü devralın"
 
-#: selfdrive/selfdrived/events.py:572
+#: selfdrive/selfdrived/events.py:607
 msgid "Resume Driving Manually"
 msgstr "Manuel sürüşe devam edin"
 
-#: selfdrive/selfdrived/events.py:579
+#: selfdrive/selfdrived/events.py:614
 msgid "Press Resume to Exit Standstill"
 msgstr "Durur halden çıkmak için Resume'a basın"
 
-#: selfdrive/selfdrived/events.py:591
+#: selfdrive/selfdrived/events.py:626
 msgid "Steer Left to Start Lane Change Once Safe"
 msgstr "Güvenli olduğunda şerit değişimi için sola yönlendirin"
 
-#: selfdrive/selfdrived/events.py:599
+#: selfdrive/selfdrived/events.py:634
 msgid "Steer Right to Start Lane Change Once Safe"
 msgstr "Güvenli olduğunda şerit değişimi için sağa yönlendirin"
 
-#: selfdrive/selfdrived/events.py:607
+#: selfdrive/selfdrived/events.py:642
 msgid "Car Detected in Blindspot"
 msgstr "Kör noktada araç algılandı"
 
-#: selfdrive/selfdrived/events.py:615
+#: selfdrive/selfdrived/events.py:650
 msgid "Changing Lanes"
 msgstr "Şerit değiştiriliyor"
 
-#: selfdrive/selfdrived/events.py:623
+#: selfdrive/selfdrived/events.py:658
 msgid "Take Control"
 msgstr "Kontrolü devralın"
 
-#: selfdrive/selfdrived/events.py:624
+#: selfdrive/selfdrived/events.py:659
 msgid "Turn Exceeds Steering Limit"
 msgstr "Viraj direksiyon sınırını aşıyor"
 
-#: selfdrive/selfdrived/events.py:631
+#: selfdrive/selfdrived/events.py:666
 msgid "Fan Malfunction"
 msgstr "Fan arızası"
 
-#: selfdrive/selfdrived/events.py:631
-#: selfdrive/selfdrived/events.py:786
-#: selfdrive/selfdrived/events.py:978
+#: selfdrive/selfdrived/events.py:666
+#: selfdrive/selfdrived/events.py:829
+#: selfdrive/selfdrived/events.py:1021
 msgid "Contact comma.ai/support"
 msgstr "comma.ai/support ile iletişime geçin"
 
-#: selfdrive/selfdrived/events.py:638
+#: selfdrive/selfdrived/events.py:673
 msgid "Camera Malfunction: Reboot Your Device"
 msgstr "Kamera arızası: Cihazı yeniden başlatın"
 
-#: selfdrive/selfdrived/events.py:642
-#: selfdrive/selfdrived/events.py:643
+#: selfdrive/selfdrived/events.py:677
+#: selfdrive/selfdrived/events.py:678
 msgid "Camera Frame Rate Low"
 msgstr "Kamera kare hızı düşük"
 
-#: selfdrive/selfdrived/events.py:642
+#: selfdrive/selfdrived/events.py:677
 msgid "Reboot your Device"
 msgstr "Cihazı yeniden başlatın"
 
-#: selfdrive/selfdrived/events.py:644
+#: selfdrive/selfdrived/events.py:679
 msgid "Camera Frame Rate Low: Reboot Your Device"
 msgstr "Kamera kare hızı düşük: Cihazı yeniden başlatın"
 
-#: selfdrive/selfdrived/events.py:650
-#: selfdrive/selfdrived/events.py:651
+#: selfdrive/selfdrived/events.py:685
+#: selfdrive/selfdrived/events.py:686
 msgid "locationd Temporary Error"
 msgstr "locationd geçici hatası"
 
-#: selfdrive/selfdrived/events.py:655
-#: selfdrive/selfdrived/events.py:656
-#: selfdrive/selfdrived/events.py:657
+#: selfdrive/selfdrived/events.py:690
+#: selfdrive/selfdrived/events.py:691
+#: selfdrive/selfdrived/events.py:692
 msgid "locationd Permanent Error"
 msgstr "locationd kalıcı hatası"
 
-#: selfdrive/selfdrived/events.py:674
-#: selfdrive/selfdrived/events.py:675
-#: selfdrive/selfdrived/events.py:676
+#: selfdrive/selfdrived/events.py:709
+#: selfdrive/selfdrived/events.py:710
+#: selfdrive/selfdrived/events.py:711
 msgid "paramsd Permanent Error"
 msgstr "paramsd kalıcı hatası"
 
-#: selfdrive/selfdrived/events.py:695
+#: selfdrive/selfdrived/events.py:730
+msgid "Cruise Canceled"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:731
+msgid "Cruise was on at startup"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:738
 msgid "Cancel Pressed"
 msgstr "İptal düğmesine basıldı"
 
-#: selfdrive/selfdrived/events.py:700
+#: selfdrive/selfdrived/events.py:743
 msgid "Press Resume to Exit Brake Hold"
 msgstr "Fren tutmayı bırakmak için Resume'a basın"
 
-#: selfdrive/selfdrived/events.py:708
+#: selfdrive/selfdrived/events.py:751
 msgid "Parking Brake Engaged"
 msgstr "Park freni çekili"
 
-#: selfdrive/selfdrived/events.py:713
+#: selfdrive/selfdrived/events.py:756
 msgid "Pedal Pressed"
 msgstr "Pedala basıldı"
 
-#: selfdrive/selfdrived/events.py:719
+#: selfdrive/selfdrived/events.py:762
 msgid "Steering Pressed"
 msgstr "Direksiyona müdahale edildi"
 
-#: selfdrive/selfdrived/events.py:724
+#: selfdrive/selfdrived/events.py:767
 msgid "Release Brake to Engage"
 msgstr "Etkinleştirmek için freni bırakın"
 
-#: selfdrive/selfdrived/events.py:752
+#: selfdrive/selfdrived/events.py:795
 msgid "Press Set to Engage"
 msgstr "Etkinleştirmek için Set'e basın"
 
-#: selfdrive/selfdrived/events.py:756
+#: selfdrive/selfdrived/events.py:799
 msgid "Car Not Ready"
 msgstr "Araç hazır değil"
 
-#: selfdrive/selfdrived/events.py:761
+#: selfdrive/selfdrived/events.py:804
 msgid "Adaptive Cruise Disabled"
 msgstr "Adaptif hız sabitleme kapalı"
 
-#: selfdrive/selfdrived/events.py:766
+#: selfdrive/selfdrived/events.py:809
 msgid "Steering Temporarily Unavailable"
 msgstr "Direksiyon geçici olarak kullanılamıyor"
 
-#: selfdrive/selfdrived/events.py:770
-#: selfdrive/selfdrived/events.py:771
+#: selfdrive/selfdrived/events.py:813
+#: selfdrive/selfdrived/events.py:814
 msgid "Vehicle Steering Time Limit"
 msgstr "Aracın direksiyon süre sınırı"
 
-#: selfdrive/selfdrived/events.py:785
-#: selfdrive/selfdrived/events.py:789
-#: selfdrive/selfdrived/events.py:790
+#: selfdrive/selfdrived/events.py:828
+#: selfdrive/selfdrived/events.py:832
+#: selfdrive/selfdrived/events.py:833
 msgid "Sensor Data Invalid"
 msgstr "Sensör verileri geçersiz"
 
-#: selfdrive/selfdrived/events.py:798
-#: selfdrive/selfdrived/events.py:799
+#: selfdrive/selfdrived/events.py:841
+#: selfdrive/selfdrived/events.py:842
 msgid "Excessive Actuation"
 msgstr "Aşırı kumanda"
 
-#: selfdrive/selfdrived/events.py:809
-#: selfdrive/selfdrived/events.py:810
+#: selfdrive/selfdrived/events.py:852
+#: selfdrive/selfdrived/events.py:853
 msgid "Gear not D"
 msgstr "Vites D konumunda değil"
 
-#: selfdrive/selfdrived/events.py:820
-#: selfdrive/selfdrived/events.py:821
+#: selfdrive/selfdrived/events.py:863
+#: selfdrive/selfdrived/events.py:864
 msgid "Calibration Invalid: Remount Device & Recalibrate"
 msgstr "Kalibrasyon geçersiz: Cihazı yeniden takıp kalibre edin"
 
-#: selfdrive/selfdrived/events.py:826
-#: selfdrive/selfdrived/events.py:1073
+#: selfdrive/selfdrived/events.py:869
+#: selfdrive/selfdrived/events.py:1116
 msgid "Calibration Incomplete"
 msgstr "Kalibrasyon tamamlanmadı"
 
-#: selfdrive/selfdrived/events.py:827
+#: selfdrive/selfdrived/events.py:870
 msgid "Calibration in Progress"
 msgstr "Kalibrasyon sürüyor"
 
-#: selfdrive/selfdrived/events.py:832
+#: selfdrive/selfdrived/events.py:875
 msgid "Device Remount Detected: Recalibrating"
 msgstr "Cihazın yeniden takıldığı algılandı: Yeniden kalibre ediliyor"
 
-#: selfdrive/selfdrived/events.py:833
+#: selfdrive/selfdrived/events.py:876
 msgid "Remount Detected: Recalibrating"
 msgstr "Yeniden takılma algılandı: Yeniden kalibre ediliyor"
 
-#: selfdrive/selfdrived/events.py:837
-#: selfdrive/selfdrived/events.py:838
+#: selfdrive/selfdrived/events.py:880
+#: selfdrive/selfdrived/events.py:881
 msgid "Door Open"
 msgstr "Kapı açık"
 
-#: selfdrive/selfdrived/events.py:842
-#: selfdrive/selfdrived/events.py:843
+#: selfdrive/selfdrived/events.py:885
+#: selfdrive/selfdrived/events.py:886
 msgid "Seatbelt Unlatched"
 msgstr "Emniyet kemeri takılı değil"
 
-#: selfdrive/selfdrived/events.py:847
-#: selfdrive/selfdrived/events.py:848
+#: selfdrive/selfdrived/events.py:890
+#: selfdrive/selfdrived/events.py:891
 msgid "Electronic Stability Control Disabled"
 msgstr "Elektronik denge kontrolü kapalı"
 
-#: selfdrive/selfdrived/events.py:860
-#: selfdrive/selfdrived/events.py:861
+#: selfdrive/selfdrived/events.py:903
+#: selfdrive/selfdrived/events.py:904
 msgid "Low Communication Rate Between Processes"
 msgstr "İşlemler arası iletişim hızı düşük"
 
-#: selfdrive/selfdrived/events.py:865
+#: selfdrive/selfdrived/events.py:908
 msgid "System Lagging"
 msgstr "Sistem gecikiyor"
 
-#: selfdrive/selfdrived/events.py:866
+#: selfdrive/selfdrived/events.py:909
 msgid "Selfdrive Process Lagging: Reboot Your Device"
 msgstr "Selfdrive işlemi gecikiyor: Cihazı yeniden başlatın"
 
-#: selfdrive/selfdrived/events.py:876
-#: selfdrive/selfdrived/events.py:877
+#: selfdrive/selfdrived/events.py:919
+#: selfdrive/selfdrived/events.py:920
 msgid "Radar Error: Restart the Car"
 msgstr "Radar hatası: Aracı yeniden çalıştırın"
 
-#: selfdrive/selfdrived/events.py:881
-#: selfdrive/selfdrived/events.py:882
+#: selfdrive/selfdrived/events.py:924
+#: selfdrive/selfdrived/events.py:925
 msgid "Radar Temporarily Unavailable"
 msgstr "Radar geçici olarak kullanılamıyor"
 
-#: selfdrive/selfdrived/events.py:905
-#: selfdrive/selfdrived/events.py:907
+#: selfdrive/selfdrived/events.py:948
+#: selfdrive/selfdrived/events.py:950
 msgid "Low Memory: Reboot Your Device"
 msgstr "Bellek az: Cihazı yeniden başlatın"
 
-#: selfdrive/selfdrived/events.py:911
-#: selfdrive/selfdrived/events.py:913
+#: selfdrive/selfdrived/events.py:954
+#: selfdrive/selfdrived/events.py:956
 msgid "Cruise Fault: Restart the Car"
 msgstr "Hız sabitleme arızası: Aracı yeniden çalıştırın"
 
-#: selfdrive/selfdrived/events.py:912
+#: selfdrive/selfdrived/events.py:955
 msgid "Cruise Fault: Restart the car to engage"
 msgstr "Hız sabitleme arızası: Etkinleştirmek için aracı yeniden çalıştırın"
 
-#: selfdrive/selfdrived/events.py:917
-#: selfdrive/selfdrived/events.py:918
+#: selfdrive/selfdrived/events.py:960
+#: selfdrive/selfdrived/events.py:961
 msgid "Electronic Stability Control Active"
 msgstr "Elektronik denge kontrolü etkin"
 
-#: selfdrive/selfdrived/events.py:922
-#: selfdrive/selfdrived/events.py:923
+#: selfdrive/selfdrived/events.py:965
+#: selfdrive/selfdrived/events.py:966
 msgid "Controls Mismatch"
 msgstr "Kontrol uyuşmazlığı"
 
-#: selfdrive/selfdrived/events.py:931
-#: selfdrive/selfdrived/events.py:933
-#: selfdrive/selfdrived/events.py:937
+#: selfdrive/selfdrived/events.py:974
+#: selfdrive/selfdrived/events.py:976
+#: selfdrive/selfdrived/events.py:980
 msgid "Unknown Vehicle Variant"
 msgstr "Bilinmeyen araç varyantı"
 
-#: selfdrive/selfdrived/events.py:941
+#: selfdrive/selfdrived/events.py:984
 msgid "CAN Bus Disconnected"
 msgstr "CAN bağlantısı kesildi"
 
-#: selfdrive/selfdrived/events.py:943
+#: selfdrive/selfdrived/events.py:986
 msgid "CAN Bus Disconnected: Likely Faulty Cable"
 msgstr "CAN bağlantısı kesildi: Kablo arızalı olabilir"
 
-#: selfdrive/selfdrived/events.py:947
+#: selfdrive/selfdrived/events.py:990
 msgid "CAN Bus Disconnected: Check Connections"
 msgstr "CAN bağlantısı kesildi: Bağlantıları kontrol edin"
 
-#: selfdrive/selfdrived/events.py:951
-#: selfdrive/selfdrived/events.py:953
+#: selfdrive/selfdrived/events.py:994
+#: selfdrive/selfdrived/events.py:996
 msgid "LKAS Fault: Restart the Car"
 msgstr "LKAS arızası: Aracı yeniden çalıştırın"
 
-#: selfdrive/selfdrived/events.py:952
+#: selfdrive/selfdrived/events.py:995
 msgid "LKAS Fault: Restart the car to engage"
 msgstr "LKAS arızası: Etkinleştirmek için aracı yeniden çalıştırın"
 
-#: selfdrive/selfdrived/events.py:958
+#: selfdrive/selfdrived/events.py:1001
 msgid "Reverse\nGear"
 msgstr "Geri\nvites"
 
-#: selfdrive/selfdrived/events.py:962
-#: selfdrive/selfdrived/events.py:963
+#: selfdrive/selfdrived/events.py:1005
+#: selfdrive/selfdrived/events.py:1006
 msgid "Reverse Gear"
 msgstr "Geri vites"
 
-#: selfdrive/selfdrived/events.py:969
+#: selfdrive/selfdrived/events.py:1012
 msgid "Cruise Is Off"
 msgstr "Hız sabitleme kapalı"
 
-#: selfdrive/selfdrived/events.py:977
-#: selfdrive/selfdrived/events.py:978
-#: selfdrive/selfdrived/events.py:979
+#: selfdrive/selfdrived/events.py:1020
+#: selfdrive/selfdrived/events.py:1021
+#: selfdrive/selfdrived/events.py:1022
 msgid "Harness Relay Malfunction"
 msgstr "Kablo demeti röle arızası"
 
-#: selfdrive/selfdrived/events.py:984
+#: selfdrive/selfdrived/events.py:1027
 msgid "openpilot Canceled"
 msgstr "openpilot iptal edildi"
 
-#: selfdrive/selfdrived/events.py:985
+#: selfdrive/selfdrived/events.py:1028
 msgid "Speed too low"
 msgstr "Hız çok düşük"
 
-#: selfdrive/selfdrived/events.py:993
+#: selfdrive/selfdrived/events.py:1036
 msgid "Speed Too High"
 msgstr "Hız çok yüksek"
 
-#: selfdrive/selfdrived/events.py:994
+#: selfdrive/selfdrived/events.py:1037
 msgid "Model uncertain at this speed"
 msgstr "Model bu hızda kararsız"
 
-#: selfdrive/selfdrived/events.py:997
+#: selfdrive/selfdrived/events.py:1040
 msgid "Slow down to engage"
 msgstr "Etkinleştirmek için yavaşlayın"
 
-#: selfdrive/selfdrived/events.py:1001
+#: selfdrive/selfdrived/events.py:1044
 msgid "Vehicle Sensors Invalid"
 msgstr "Araç sensörleri geçersiz"
 
-#: selfdrive/selfdrived/events.py:1002
-#: selfdrive/selfdrived/events.py:1003
+#: selfdrive/selfdrived/events.py:1045
+#: selfdrive/selfdrived/events.py:1046
 msgid "Vehicle Sensors Calibrating"
 msgstr "Araç sensörleri kalibre ediliyor"
 
-#: selfdrive/selfdrived/events.py:1002
+#: selfdrive/selfdrived/events.py:1045
 msgid "Drive to Calibrate"
 msgstr "Kalibre etmek için sürün"
 
-#: selfdrive/selfdrived/events.py:1011
-#: selfdrive/selfdrived/events.py:1015
+#: selfdrive/selfdrived/events.py:1054
+#: selfdrive/selfdrived/events.py:1058
 msgid "Bookmark Saved"
 msgstr "İşaret kaydedildi"
 
-#: selfdrive/selfdrived/events.py:1015
+#: selfdrive/selfdrived/events.py:1058
 msgid "pair to connect\nto view"
 msgstr "görmek için\neşleyin"
 
-#: selfdrive/selfdrived/events.py:1038
+#: selfdrive/selfdrived/events.py:1081
 msgid "Press Resume"
 msgstr "Resume'a basın"
 
-#: selfdrive/selfdrived/events.py:1045
+#: selfdrive/selfdrived/events.py:1088
 msgid "Steer Left"
 msgstr "Sola yönlendirin"
 
-#: selfdrive/selfdrived/events.py:1046
-#: selfdrive/selfdrived/events.py:1053
+#: selfdrive/selfdrived/events.py:1089
+#: selfdrive/selfdrived/events.py:1096
 msgid "Confirm Lane Change"
 msgstr "Şerit değişimini onaylayın"
 
-#: selfdrive/selfdrived/events.py:1052
+#: selfdrive/selfdrived/events.py:1095
 msgid "Steer Right"
 msgstr "Sağa yönlendirin"
 
-#: selfdrive/selfdrived/events.py:1059
+#: selfdrive/selfdrived/events.py:1102
 msgid "Car in Blindspot"
 msgstr "Kör noktada araç var"
 
-#: selfdrive/selfdrived/events.py:1066
+#: selfdrive/selfdrived/events.py:1109
 msgid "take control"
 msgstr "Kontrolü devralın"
 
-#: selfdrive/selfdrived/events.py:1067
+#: selfdrive/selfdrived/events.py:1110
 msgid "turn exceeds limit"
 msgstr "Viraj direksiyon sınırını aşıyor"
 
-#: selfdrive/selfdrived/events.py:1078
-#: selfdrive/selfdrived/events.py:1082
-#: selfdrive/selfdrived/events.py:1083
+#: selfdrive/selfdrived/events.py:1121
+#: selfdrive/selfdrived/events.py:1125
+#: selfdrive/selfdrived/events.py:1126
 msgid "Reverse"
 msgstr "Geri"

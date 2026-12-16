@@ -70,7 +70,8 @@ class Places(Protocol):
   def draft(self) -> dict | None: ...
   def clear_draft(self) -> None: ...
   def saved_as(self) -> tuple[bool, bool, bool]: ...   # the draft: favorite, home, work
-  def toggle(self, kind: str) -> None: ...             # "favorite", "home" or "work"
+  def toggle(self, kind: str) -> bool: ...             # "favorite", "home" or "work"; False when refused
+  def refusal(self) -> str: ...                      # StarPilot's reason the last change was refused, or ''
   def can_start(self) -> bool: ...                   # a route key and a picked place
   def can_search(self) -> bool: ...                  # a key for place search
   def start(self) -> bool: ...
@@ -214,6 +215,7 @@ class DestinationsScreen(Component):
     self._history: list[str] = []
     self._intent: str | None = None      # "home" or "work" when a tile is setting one
     self._awaiting = False               # a picked result is resolving
+    self._not_saved: tuple[str, str] | None = None   # Home or Work wasn't saved: the title and StarPilot's reason
     self._typed, self._typed_at, self._searched = "", 0.0, ""
     self._keys = KeyPad(self._search_now, N_("Search"), MIN_QUERY,
                         voice_hint=N_("Say a place or an address. Tap the mic when you're done."), voice_style="address")
@@ -247,7 +249,7 @@ class DestinationsScreen(Component):
     # Preview
     self._preview_back = self._child(Button(on_click=self._back, style=ButtonStyle.GHOST, width=T.px(60), height=T.px(60),
                                             radius=T.px(16), glyph=lambda r, c, s: back_glyph(r, T.TEXT, T.px(26))))
-    self._star = self._child(Button(on_click=lambda: places.toggle("favorite"), style=ButtonStyle.SECONDARY, width=T.px(64),
+    self._star = self._child(Button(on_click=self._toggle_favorite, style=ButtonStyle.SECONDARY, width=T.px(64),
                                     height=T.px(64), radius=T.px(16), glyph=lambda r, c, s: draw.icon(
                                       r, "star", T.ACCENT if places.saved_as()[0] else T.TEXT, T.px(24))))
     self._start_button = self._child(Button(N_("Start"), self._start, ButtonStyle.PRIMARY, height=T.px(64), font_size=T.font_px(20),
@@ -277,6 +279,7 @@ class DestinationsScreen(Component):
     self._view = self._history.pop()
     if self._view == LIST:
       self._intent = None
+      self._not_saved = None
 
   def _address(self, key: str) -> str:
     favorite = self._special(key)
@@ -304,14 +307,31 @@ class DestinationsScreen(Component):
       self._go(PREVIEW)
 
   def _pick_result(self, index: int) -> None:
+    self._not_saved = None
     self._places.pick_result(index)
     self._awaiting = True
+
+  def _toggle_favorite(self) -> None:
+    self._places.toggle("favorite")
+
+  def _save_special(self) -> bool:
+    """Makes the picked place Home or Work, as the tile asked; reads again and tries once more if StarPilot refused the
+    first try (another change landed first). False when it still isn't saved."""
+    index = 1 if self._intent == "home" else 2
+    for _ in range(2):
+      if self._places.saved_as()[index]:
+        return True
+      if self._places.toggle(self._intent or ""):
+        return self._places.saved_as()[index]
+      self._places.refresh()
+    return self._places.saved_as()[index]
 
   def _search_now(self) -> None:
     """The Search key: search what's typed and show every result without the keyboard."""
     text = self._keys.text.strip()
     if len(text) < MIN_QUERY:
       return
+    self._not_saved = None
     if text != self._searched:
       self._places.search(text)
       self._searched = text
@@ -338,8 +358,14 @@ class DestinationsScreen(Component):
         self._searched = text
     if self._awaiting and self._places.draft() is not None:
       self._awaiting = False
-      if self._intent and not self._places.saved_as()[1 if self._intent == "home" else 2]:
-        self._places.toggle(self._intent)       # the tile asked for this place to become Home or Work
+      if self._intent and not self._save_special():   # the tile asked for this place to become Home or Work
+        # Say so where the results are, rather than open a preview whose Start would only navigate there.
+        self._not_saved = (N_("Home wasn't saved") if self._intent == "home" else N_("Work wasn't saved"),
+                           self._places.refusal() or N_("Try again"))
+        self._places.clear_draft()
+        if self._view != RESULTS:
+          self._go(RESULTS)
+        return
       self._go(PREVIEW)
 
   # Drawing
@@ -440,7 +466,7 @@ class DestinationsScreen(Component):
     self._results().render(panel)
 
   def _results(self) -> ListPanel:
-    results, status = self._places.results(), self._places.status()
+    results, status = self._places.results(), self._not_saved or self._places.status()
     key = (tuple(results), status)
     if self._results_panel is None or key != self._results_key:
       items: list[Widget] = [Text(f"{status[0]} · {status[1]}")] if status else []

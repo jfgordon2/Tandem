@@ -49,6 +49,7 @@ class StarPilotPlaces:
     self._search: Future | None = None
     self._query = ""
     self._error = ""
+    self._refusal = ""        # why StarPilot refused the last change, '' when it went through
     self._routes = RouteFetcher(self._fetch_route)
 
   # ── Reading ──
@@ -120,14 +121,22 @@ class StarPilotPlaces:
   # ── Changing ──
 
   def _change(self, change: Callable[[Any, str], Any]) -> bool:
-    """One change at the revision last read; on a conflict or refusal, read again and report False."""
+    """One change at the revision last read; on a conflict or refusal, read again, keep StarPilot's reason and report False."""
     try:
       change(self.owner(), str(self._snapshot().get("revision", "")))
+      self._refusal = ""
       return True
-    except (ValueError, PermissionError, OSError):
+    except (ValueError, PermissionError, OSError) as error:
+      self._refusal = str(error) or type(error).__name__
+      from openpilot.common.swaglog import cloudlog
+      cloudlog.warning("Tandem places: navigation change refused: %s", self._refusal)
       return False
     finally:
       self.refresh()
+
+  def refusal(self) -> str:
+    """StarPilot's reason the last change didn't go through (e.g. "Navigation changed; refresh and try again"), or ''."""
+    return self._refusal
 
   def toggle_saved(self, place: dict) -> None:
     favorite = self._favorite(place)
@@ -176,20 +185,20 @@ class StarPilotPlaces:
       return False, False, False
     return True, favorite.get("label") == "home", favorite.get("label") == "work"
 
-  def toggle(self, kind: str) -> None:
-    """Saves or forgets the draft ("favorite"), or makes it Home or Work, or takes that label away."""
+  def toggle(self, kind: str) -> bool:
+    """Saves or forgets the draft ("favorite"), or makes it Home or Work, or takes that label away; False when StarPilot
+    refused the change (refusal() says why)."""
     draft = self._draft
     if draft is None:
-      return
+      return False
     favorite = self._favorite(draft)
     if kind == "favorite":
       self.toggle_saved(draft)
-      return
+      return not self._refusal
     label = "home" if kind == "home" else "work"
     if favorite is None:
-      self._change(lambda o, r: o.favorite(draft, r, self._allowed, label=label))
-    else:
-      self._change(lambda o, r: o.label_favorite(favorite["id"], None if favorite.get("label") == label else label, r, self._allowed))
+      return self._change(lambda o, r: o.favorite(draft, r, self._allowed, label=label))
+    return self._change(lambda o, r: o.label_favorite(favorite["id"], None if favorite.get("label") == label else label, r, self._allowed))
 
   def can_search(self) -> bool:
     return bool(self._snapshot().get("hasKey"))

@@ -114,6 +114,34 @@ def test_home_tile_opens_home_or_sets_it():
   assert places.saved_as()[1]                       # the picked place became Home
 
 
+def _set_home_from_tile(screen, places):
+  places.favs = [f for f in places.favs if not f.get("is_home")]
+  screen._tiles[0]._click_callback()
+  places.search("elm")
+  screen._pick_result(0)
+  screen._update_state()
+
+
+def test_home_tile_tries_again_once_when_starpilot_refuses_the_first_save():
+  screen, places, _ = _screen()
+  places.refusals = ["Navigation changed; refresh and try again"]
+  _set_home_from_tile(screen, places)
+  assert places.saved_as()[1] and screen._view == D.PREVIEW and places.refreshes == 1
+
+
+def test_home_tile_says_why_instead_of_previewing_when_home_isnt_saved():
+  screen, places, _ = _screen()
+  reason = "Navigation changes are disabled while the projection is read-only"
+  places.refusals = [reason, reason]
+  _set_home_from_tile(screen, places)
+  assert screen._view == D.RESULTS and places.draft() is None          # no preview whose Start would only navigate there
+  assert not any(f.get("is_home") for f in places.favs)
+  assert screen._not_saved == ("Home wasn't saved", reason)
+  screen._pick_result(1)                                               # picking again tries again and clears the note
+  screen._update_state()
+  assert screen._not_saved is None and places.saved_as()[1] and screen._view == D.PREVIEW
+
+
 def test_back_walks_out_and_closes():
   screen, places, closed = _screen()
   screen._pick(places.recents()[0])
