@@ -10,10 +10,12 @@ FRAME_NS = 50_000_000
 START_NS = 10_000_000_000
 
 
-def _model(reach_m: float, should_stop: bool = False) -> SimpleNamespace:
-  """A model plan that runs straight ahead and ends reach_m away."""
+def _model(reach_m: float, should_stop: bool = False, lead_m: float | None = None) -> SimpleNamespace:
+  """A model plan that runs straight ahead and ends reach_m away, with its own lead (a stopped car lead_m away)."""
   xs = [reach_m * i / 32 for i in range(33)]
-  return SimpleNamespace(position=SimpleNamespace(x=xs, y=[0.0] * 33), action=SimpleNamespace(shouldStop=should_stop))
+  lead = SimpleNamespace(prob=0.9 if lead_m is not None else 0.1, x=[lead_m or 0.0], v=[0.0])
+  return SimpleNamespace(position=SimpleNamespace(x=xs, y=[0.0] * 33), action=SimpleNamespace(shouldStop=should_stop),
+                         leadsV3=[lead, lead], velocity=SimpleNamespace(x=[13.4]))
 
 
 def _car(speed: float, *, standstill: bool = False, gas: bool = False) -> SimpleNamespace:
@@ -27,7 +29,7 @@ def _radar(distance: float | None = None, lead_speed: float = 0.0) -> SimpleName
   return SimpleNamespace(leadOne=SimpleNamespace(present=True, dRel=distance, vLead=lead_speed, radar=True, modelProb=1.0))
 
 
-def _drive(watch: StopWatch, frames: int, model: SimpleNamespace, car: SimpleNamespace, radar: SimpleNamespace,
+def _drive(watch: StopWatch, frames: int, model: SimpleNamespace, car: SimpleNamespace, radar: SimpleNamespace | None,
            start: int = 0) -> bool:
   seen = False
   for i in range(start, start + frames):
@@ -62,3 +64,15 @@ def test_missing_messages_read_as_no_stop() -> None:
   assert _drive(watch, 40, _model(30.0), _car(13.4), _radar())
   assert not watch.update(None, _car(13.4), _radar(), None, "TOYOTA_RAV4", model_ns=1, car_ns=1, radar_ns=1, now_ns=2,
                           dashboard_sign=False)
+
+
+def test_without_radar_the_model_lead_stands_in() -> None:
+  # Some cars' radarState is never valid, and the screen drops it: the model's own lead reading takes its place.
+  assert _drive(StopWatch(), 40, _model(30.0), _car(13.4), None)
+  assert not _drive(StopWatch(), 40, _model(30.0, lead_m=25.0), _car(13.4), None)   # a stopped car ahead is traffic
+
+
+def test_without_radar_or_a_model_lead_nothing_shows() -> None:
+  model = _model(30.0)
+  model.leadsV3 = []
+  assert not _drive(StopWatch(), 40, model, _car(13.4), None)
