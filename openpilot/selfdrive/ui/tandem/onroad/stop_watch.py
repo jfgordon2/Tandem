@@ -12,13 +12,15 @@ import math
 from typing import Any
 
 from openpilot.starpilot.conditional_mode.preferences import CEMOptions
-from openpilot.starpilot.conditional_mode.projection import FROZEN_CURVE_ACCEL_MPS2, _horizon
+from openpilot.selfdrive.modeld.constants import ModelConstants
+from openpilot.starpilot.conditional_mode.projection import FROZEN_CURVE_ACCEL_MPS2, _bend_excess, _horizon
 from openpilot.starpilot.conditional_mode.stop import StopFrame, StopLead, StopLightDetector
 from openpilot.starpilot.lead_tracking import _should_track
 
 MODEL_STOP_S = CEMOptions().model_stop_s   # StarPilot's default "stop within" time, as Automatic uses it
 RADAR_TO_CAMERA_M = 1.52                   # radard's offset from the model's frame to the radar's
 VISION_LEAD_PROB = 0.5                     # radard's bar for a vision lead
+MAX_REACH_M = 500.0                        # the detector's own bound on a plan's length
 
 
 def _number(value: Any) -> float | None:
@@ -26,6 +28,29 @@ def _number(value: Any) -> float | None:
     return None
   number = float(value)
   return number if math.isfinite(number) else None
+
+
+def _reach(model: Any) -> float | None:
+  """How far ahead the model's plan reaches: its furthest point, plus the extra length of any bend, the way StarPilot 6
+  read the plan's end (position.x[-1]). StarPilot 7's reading (projection._horizon) gives up on a plan whose points
+  ever step back, and once the model plans a stop inside its 10 seconds, the flat end of the plan wobbles by a
+  centimetre or so; until the stop was already caught, that drops every frame of it. The furthest point never reads
+  shorter than where the plan stops, so a wobble can't make a stop look nearer than the model put it."""
+  try:
+    xs = tuple(model.position.x)
+  except (AttributeError, TypeError, ValueError):
+    return None
+  if len(xs) != ModelConstants.IDX_N:
+    return None
+  values = tuple(_number(value) for value in xs)
+  if any(value is None or not -MAX_REACH_M <= value <= MAX_REACH_M for value in values):
+    return None
+  forward, furthest = [], 0.0
+  for value in values:
+    assert value is not None
+    furthest = max(furthest, value)
+    forward.append(furthest)
+  return min(furthest + _bend_excess(model, tuple(forward)), MAX_REACH_M)
 
 
 def _lead(radar: Any, horizon: float | None, speed: float) -> StopLead:
@@ -100,6 +125,8 @@ class StopWatch:
     self.last_model_ns = model_ns
     speed = max(float(car.vEgo), 0.0)
     horizon = _horizon(model)
+    if horizon is None:
+      horizon = _reach(model)
     curvature = _number(getattr(controls, "curvature", None)) if controls is not None else None
     in_curve = curvature is not None and abs(speed * speed * curvature) >= FROZEN_CURVE_ACCEL_MPS2
     lead = _lead(radar, horizon, speed) if radar is not None else _vision_lead(model, horizon, speed)
