@@ -17,6 +17,8 @@ from openpilot.starpilot.conditional_mode.stop import StopFrame, StopLead, StopL
 from openpilot.starpilot.lead_tracking import _should_track
 
 MODEL_STOP_S = CEMOptions().model_stop_s   # StarPilot's default "stop within" time, as Automatic uses it
+RADAR_TO_CAMERA_M = 1.52                   # radard's offset from the model's frame to the radar's
+VISION_LEAD_PROB = 0.5                     # radard's bar for a vision lead
 
 
 def _number(value: Any) -> float | None:
@@ -37,6 +39,33 @@ def _lead(radar: Any, horizon: float | None, speed: float) -> StopLead:
   return StopLead(True, distance, lead_speed, bool(lead.radar), float(lead.modelProb), tracked)
 
 
+def _vision_lead(model: Any, horizon: float | None, speed: float) -> StopLead | None:
+  """The model's own lead (modelV2.leadsV3[0]) as radard turns it into a vision lead, for when radarState isn't valid.
+  StarPilot 6 read radarState's lead whatever its valid flag; StarPilot 7's UI drops a message marked invalid, which
+  some cars' radarState always is. None when the model gives no lead reading."""
+  try:
+    leads = model.leadsV3
+    if len(leads) < 1:
+      return None
+    lead = leads[0]
+    prob = _number(lead.prob)
+    if prob is None:
+      return None
+    if prob <= VISION_LEAD_PROB:
+      return StopLead(False)
+    distance, lead_speed = _number(lead.x[0]), _number(lead.v[0])
+    velocity = model.velocity.x
+    model_speed = _number(velocity[0]) if len(velocity) else speed
+  except (AttributeError, IndexError, TypeError):
+    return None
+  if distance is None or lead_speed is None or model_speed is None:
+    return None
+  distance = max(distance - RADAR_TO_CAMERA_M, 0.0)
+  lead_speed = speed + lead_speed - model_speed
+  tracked = horizon is not None and _should_track(True, distance, horizon, speed, lead_speed, False)
+  return StopLead(True, distance, lead_speed, False, prob, tracked)
+
+
 class StopWatch:
   """StarPilot 7's stop light detector, stepped once per model frame. Between model frames it keeps its last answer."""
 
@@ -55,14 +84,15 @@ class StopWatch:
     """Whether the model sees a stop ahead (or the car has stopped for one).
 
     Args:
-      model, car, radar: the current modelV2, carState and radarState; any of them None means not known now.
+      model, car: the current modelV2 and carState; either None means not known now.
+      radar: the current radarState, or None when it isn't valid: the model's own lead then stands in (_vision_lead).
       controls: the current controlsState, for how hard the road bends; None reads as a straight road.
       fingerprint: carParams.carFingerprint.
       model_ns, car_ns, radar_ns: each message's logMonoTime.
       now_ns: the UI's monotonic clock.
       dashboard_sign: the car's own dashboard shows a stop sign.
     """
-    if model is None or car is None or radar is None or not car.canValid or car.canTimeout:
+    if model is None or car is None or not car.canValid or car.canTimeout:
       self.reset()
       return False
     if model_ns == self.last_model_ns:
@@ -72,9 +102,13 @@ class StopWatch:
     horizon = _horizon(model)
     curvature = _number(getattr(controls, "curvature", None)) if controls is not None else None
     in_curve = curvature is not None and abs(speed * speed * curvature) >= FROZEN_CURVE_ACCEL_MPS2
+    lead = _lead(radar, horizon, speed) if radar is not None else _vision_lead(model, horizon, speed)
+    if lead is None:
+      self.reset()
+      return False
     should_stop = getattr(getattr(model, "action", None), "shouldStop", None)
     frame = StopFrame(
-      observed_mono_s=min(model_ns, car_ns, radar_ns) / 1e9,
+      observed_mono_s=min(model_ns, car_ns, radar_ns if radar is not None else model_ns) / 1e9,
       now_mono_s=now_ns / 1e9,
       speed_mps=speed,
       model_horizon_m=horizon,
@@ -82,7 +116,7 @@ class StopWatch:
       traffic_mode=False,
       stop_sign_confirmed=False,
       forcing_stop=False,
-      lead=_lead(radar, horizon, speed),
+      lead=lead,
       standstill=bool(car.standstill),
       left_blinker=bool(car.leftBlinker),
       right_blinker=bool(car.rightBlinker),
