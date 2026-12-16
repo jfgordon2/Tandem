@@ -12,8 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[5]
 UPSTREAM = ROOT / "openpilot/starpilot/ui/runtime_app.py"
 TANDEM = ROOT / "openpilot/selfdrive/ui/tandem/star_input.py"
-# StarShellSession's mixin (class StarShellSession(TeslaSpeedActions)): its methods are inherited, and followed the same way.
-MIXINS = ((ROOT / "openpilot/starpilot/ui/tesla_speed_actions.py", "TeslaSpeedActions"),)
+# StarShellSession's mixins (class StarShellSession(TeslaSpeedActions, ModelSettingsRuntime)): their methods are inherited,
+# and followed the same way.
+MIXINS = ((ROOT / "openpilot/starpilot/ui/tesla_speed_actions.py", "TeslaSpeedActions"),
+          (ROOT / "openpilot/starpilot/ui/runtime_models.py", "ModelSettingsRuntime"))
 # The methods Tandem calls: ui.py's frame loop and TandemInput.poll, and the controller runtime's callbacks.
 ROOTS = ("_poll_wheel", "_poll_projection_bookmark", "_poll_projection_slc", "_favorite_actions", "native_favorite_actions",
          "_favorite_authority", "_bookmark_authority", "feature_request")

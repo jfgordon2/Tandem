@@ -38,6 +38,7 @@ def test_unloading_assets_forgets_deferred_faces(monkeypatch: pytest.MonkeyPatch
   monkeypatch.setattr(app.rl, "unload_font", Mock())
   owner = object.__new__(type(app.gui_app))
   owner._textures, owner._fonts, owner._fallback_fonts = {}, {app.FontWeight.NORMAL: object()}, {}
+  owner._language_name_fonts = {}
   owner._deferred_faces = {app.FontWeight.MEDIUM: [65]}
   owner.unload_assets()
   assert owner._deferred_faces == {}
