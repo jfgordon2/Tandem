@@ -104,6 +104,7 @@ class EssentialsOnroad(AugmentedRoadView):
     self._road_sm: messaging.SubMaster | None = None
     self._ram = RamWatch()
     self._limits = LimitWatch()
+    self._stop_seen = False   # the model's stop prediction, read here for the chip (stop_watch.py)
     self._chip_stack = ChipStack()
     self._headroom = Headroom()
     self._safe = True
@@ -232,12 +233,33 @@ class EssentialsOnroad(AugmentedRoadView):
     dashboard = bool(sp_car is not None and sp_car.dashboardStopSign > 0)
     sign = stop_sign_seen(state.stop_sign_observed_ns, now_ns, dashboard)
     longitudinal = bool(state.longitudinal_active)
-    stopping = stop_ahead(stop_active(state), stop_observed(state), longitudinal)
+    self._stop_seen = False
+    self._safely("stop watch", lambda: self._watch_stop(dashboard, now_ns))
+    stopping = stop_ahead(stop_active(state), stop_observed(state) or self._stop_seen, longitudinal)
     snap.red_light, snap.stop_sign, snap.slowing_for_lead = stop_chips(stopping, sign, reason(state), longitudinal)
     obs = state.speed_limit
     snap.limit_changed = matching_limit(self._limits, obs, snap.speed, bool(state.longitudinal_active), time.monotonic())
     limit = obs.accepted_speed_limit_mps
     snap.speed_limit = limit * (CV.MS_TO_KPH if state.metric else CV.MS_TO_MPH) if limit else 0.0
+
+  @cached_property
+  def _stop_watch(self) -> Any:
+    from openpilot.selfdrive.ui.tandem.onroad.stop_watch import StopWatch
+    return StopWatch()
+
+  def _watch_stop(self, dashboard: bool, now_ns: int) -> None:
+    """The model's stop prediction run here for the chip, as StarPilot 6 ran it on every car and in every mode
+    (stop_watch.py): StarPilot 7 reads it only for cars openpilot can control the speed of, in Automatic or Chill."""
+    sm, after, cp = ui_state.sm, ui_state.started_frame, ui_state.CP
+    if cp is None or ui_state.replay_clock is not None:
+      self._stop_watch.reset()
+      return
+    model, car, radar, controls = (display_message(sm, name, now_ns, after_frame=after)
+                                   for name in ("modelV2", "carState", "radarState", "controlsState"))
+    stamps = sm.logMonoTime
+    self._stop_seen = bool(self._stop_watch.update(model, car, radar, controls, str(cp.carFingerprint),
+                                                   model_ns=int(stamps["modelV2"]), car_ns=int(stamps["carState"]),
+                                                   radar_ns=int(stamps["radarState"]), now_ns=now_ns, dashboard_sign=dashboard))
 
   def _read_navigation(self, now_ns: int) -> None:
     """StarPilot's published navigation status, and whether this drive already had a route to its destination."""
