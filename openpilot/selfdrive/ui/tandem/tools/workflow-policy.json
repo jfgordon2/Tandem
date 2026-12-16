@@ -2,7 +2,7 @@
   "reviewed": "2026-12-10",
   "files": {
     ".github/workflows/auto_pr_review.yaml": {
-      "sha256": "ddabda51dc739237359a11590f104a68a10239bbac8f8d071fde9b1ae31e49de",
+      "sha256": "f2c5974a0c20219c7f3e9a2750cb174c956b93a445a843a3cb7046fbf53c0318",
       "review": "PR target-branch check, and a step that closes PRs aimed at testing. Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed. The check is gated to commaai/openpilot and the closing step to StarPilotHQ/StarPilot."
     },
     ".github/workflows/diff_report.yaml": {
@@ -54,7 +54,7 @@
       "review": "Tandem's own monthly/manual routing-data build and publication (release's, with development's paths), pinned to the trigger commit. Read-only review job; contents:write only for the download, build and publish jobs, gated to jfgordon2/Tandem. The download job archives checked sources to a draft release and passes its identity and source receipts to the build job, so each gets its own 6-hour limit. valhalla pushes only review unless marked [routing-build-check]. Schedules run from the default branch, so this copy builds once this branch is release."
     },
     ".github/workflows/tests.yaml": {
-      "sha256": "57cbb967ca89a9e0b96f50cfd5e954a0642f8da2843d63dfcc7ff7927ae6ce4b",
+      "sha256": "ff38f9b7a73ea78cc36558e91d29f3f4d1f2ec707802a20818452e6053a3c7b4",
       "review": "CI (contents:read), calling the phone-bridge check. Manual only in Tandem (as on release): its push, PR, schedule and comment triggers are removed. Its artifact pushes stay gated to commaai/openpilot master. Its custom pytest shards install a hash-pinned comma-deps-raylib wheel into the runner's temp folder."
     },
     ".github/workflows/ui_preview.yaml": {
