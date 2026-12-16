@@ -1,0 +1,64 @@
+"""Stopping ahead from the model's stop prediction on any car and in any mode (stop_watch.py), the way StarPilot 6 read it.
+StarPilot 7 only runs this detector for cars openpilot can control the speed of, in Automatic or Chill."""
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+from openpilot.selfdrive.ui.tandem.onroad.stop_watch import StopWatch
+
+FRAME_NS = 50_000_000
+START_NS = 10_000_000_000
+
+
+def _model(reach_m: float, should_stop: bool = False) -> SimpleNamespace:
+  """A model plan that runs straight ahead and ends reach_m away."""
+  xs = [reach_m * i / 32 for i in range(33)]
+  return SimpleNamespace(position=SimpleNamespace(x=xs, y=[0.0] * 33), action=SimpleNamespace(shouldStop=should_stop))
+
+
+def _car(speed: float, *, standstill: bool = False, gas: bool = False) -> SimpleNamespace:
+  return SimpleNamespace(canValid=True, canTimeout=False, vEgo=speed, standstill=standstill, leftBlinker=False,
+                         rightBlinker=False, steeringAngleDeg=0.0, gasPressed=gas)
+
+
+def _radar(distance: float | None = None, lead_speed: float = 0.0) -> SimpleNamespace:
+  if distance is None:
+    return SimpleNamespace(leadOne=SimpleNamespace(present=False))
+  return SimpleNamespace(leadOne=SimpleNamespace(present=True, dRel=distance, vLead=lead_speed, radar=True, modelProb=1.0))
+
+
+def _drive(watch: StopWatch, frames: int, model: SimpleNamespace, car: SimpleNamespace, radar: SimpleNamespace,
+           start: int = 0) -> bool:
+  seen = False
+  for i in range(start, start + frames):
+    now = START_NS + i * FRAME_NS
+    seen = watch.update(model, car, radar, SimpleNamespace(curvature=0.0), "TOYOTA_RAV4", model_ns=now - 10_000_000,
+                        car_ns=now - 10_000_000, radar_ns=now - 10_000_000, now_ns=now, dashboard_sign=False)
+  return seen
+
+
+def test_a_stop_ahead_shows_with_no_car_in_front() -> None:
+  watch = StopWatch()
+  assert _drive(watch, 40, _model(30.0), _car(13.4), _radar())   # 30 mph, the plan ends 30 m out
+
+
+def test_an_open_road_shows_nothing() -> None:
+  assert not _drive(StopWatch(), 40, _model(200.0), _car(13.4), _radar())
+
+
+def test_a_car_stopped_ahead_is_traffic_not_a_stop() -> None:
+  assert not _drive(StopWatch(), 40, _model(30.0), _car(13.4), _radar(25.0))
+
+
+def test_it_keeps_showing_once_stopped_and_clears_on_the_gas() -> None:
+  watch = StopWatch()
+  assert _drive(watch, 40, _model(30.0), _car(13.4), _radar())
+  assert _drive(watch, 20, _model(1.0, should_stop=True), _car(0.0, standstill=True), _radar(), start=40)   # "Stopped"
+  assert not _drive(watch, 2, _model(60.0), _car(1.0, gas=True), _radar(), start=60)
+
+
+def test_missing_messages_read_as_no_stop() -> None:
+  watch = StopWatch()
+  assert _drive(watch, 40, _model(30.0), _car(13.4), _radar())
+  assert not watch.update(None, _car(13.4), _radar(), None, "TOYOTA_RAV4", model_ns=1, car_ns=1, radar_ns=1, now_ns=2,
+                          dashboard_sign=False)

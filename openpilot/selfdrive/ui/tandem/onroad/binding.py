@@ -134,8 +134,9 @@ def stop_ahead(stopping: bool, observed: bool, longitudinal: bool) -> bool:
 
   Args:
     stopping: Conditional mode accepted a stop and is controlling the speed (onroad_conditional.stop_active).
-    observed: StarPilot's planner perceives a stop ahead (onroad_conditional.stop_observed). It only does in
-      Automatic or Chill conditional mode, on a car with openpilot speed control, while openpilot steers.
+    observed: The model sees a stop ahead: StarPilot's planner perception (onroad_conditional.stop_observed), which it
+      only reports in Automatic or Chill on a car with openpilot speed control, or Tandem's own reading of the same
+      detector (stop_watch.py), which runs on every car and in every mode.
     longitudinal: openpilot controls the speed.
   """
   return stopping or (observed and not longitudinal)
