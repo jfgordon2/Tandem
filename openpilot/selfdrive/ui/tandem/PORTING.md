@@ -712,6 +712,12 @@ Help steer tests of `test_tandem.py`, the catalog-mechanics tests of `test_trans
   cleanly. Without a container that runs ARM64, the program was rebuilt with StarPilot's packager (Go 1.25.1) cross-compiling
   on Ubuntu 24.04 with `gcc-aarch64-linux-gnu` and `zlib1g-dev:arm64`, in place of `build.sh`'s container; mapd's Go
   tests pass on the host. Not yet run on the device.
+- 2026-12-15 merge of `stable` at StarPilot 7.1.2 (`38d83cf8`, 353 commits after `3a144892`, the 2026-12-14 sync): no new
+  AGNOS, and `mapd_repo/` and the map provider are unchanged. `font_fallback` now takes the text and keeps a font whose
+  atlas already draws it (and StarPilot's language-name fonts); `KEEP_FONT` still skips it, and `TEXT_SHAPERS` still runs
+  after it in the draw wrapper and in `measure_text_cached`. `ui.py` polls Home's ignition for StarPilot's own small UI
+  and `navigation/runtime.py` adopts a route sent from the phone when the comma can't route; Tandem's lines in both merged
+  cleanly. The five workflows that conflicted took upstream's files with their triggers cut again.
 
 ## Following `testing` (until 2026-11-23)
 
