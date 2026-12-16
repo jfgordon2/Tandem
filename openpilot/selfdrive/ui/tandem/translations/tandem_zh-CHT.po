@@ -114,136 +114,150 @@ msgid "{} {}, {}"
 msgstr "{2}年{0}{1}日"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: destinations.py:492
+#: destinations.py:518
 msgid "Road data still supplies speed limits"
 msgstr "速限仍來自道路資料"
 
-#: destinations.py:218
+#: destinations.py:220
 #: settings/search.py:301
 msgid "Search"
 msgstr "搜尋"
 
-#: destinations.py:358
+#: destinations.py:384
 #: home.py:133
 msgid "Where to?"
 msgstr "要去哪裡？"
 
-#: destinations.py:219
+#: destinations.py:221
 msgid "Say a place or an address. Tap the mic when you're done."
 msgstr "請說出地點或地址，說完後點選麥克風。"
 
-#: destinations.py:231
+#: destinations.py:233
 msgid "Offline maps"
 msgstr "離線地圖"
 
-#: destinations.py:253
+#: destinations.py:255
 #: settings/network_test.py:121
 msgid "Start"
 msgstr "開始"
 
-#: destinations.py:365
+#: destinations.py:391
 msgid "Offline maps ready"
 msgstr "離線地圖已就緒"
 
-#: destinations.py:423
+#: destinations.py:449
 msgid "Search needs the public Mapbox key · see Settings › Driving › Speed & Steering › Navigation"
 msgstr "搜尋需要 Mapbox 公開金鑰 · 請前往設定 › 駕駛 › 速度與轉向 › 導航"
 
-#: destinations.py:480
+#: destinations.py:506
 msgid "Arrive"
 msgstr "抵達"
 
-#: destinations.py:480
+#: destinations.py:506
 msgid "Time"
 msgstr "時間"
 
-#: destinations.py:480
+#: destinations.py:506
 msgid "Distance"
 msgstr "距離"
 
-#: destinations.py:495
+#: destinations.py:521
 msgid "Slows ahead of turns on the route"
 msgstr "在路線彎道前減速"
 
-#: destinations.py:166
+#: destinations.py:167
 msgid "Search for a place or address"
 msgstr "搜尋地點或地址"
 
-#: destinations.py:233
+#: destinations.py:235
 msgid "Turns and speed follow the route automatically while navigating"
 msgstr "導航時自動依路線調整轉向與速度"
 
-#: destinations.py:257
+#: destinations.py:259
 #: settings/maps.py:239
 msgid "Choose regions"
 msgstr "選擇地區"
 
-#: destinations.py:387
+#: destinations.py:413
 msgid "RECENT"
 msgstr "最近"
 
-#: destinations.py:229
+#: destinations.py:231
 msgid "Add favorite"
 msgstr "新增收藏"
 
-#: destinations.py:229
+#: destinations.py:231
 msgid "Search for a place"
 msgstr "搜尋地點"
 
-#: destinations.py:380
+#: destinations.py:363
+msgid "Home wasn't saved"
+msgstr ""
+
+#: destinations.py:363
+msgid "Work wasn't saved"
+msgstr ""
+
+#: destinations.py:364
+#: settings/software.py:108
+msgid "Try again"
+msgstr "重試"
+
+#: destinations.py:406
 msgid "ON A ROUTE"
 msgstr "正在導航"
 
-#: destinations.py:381
+#: destinations.py:407
 #, python-brace-format
 msgid "To {}"
 msgstr "前往{}"
 
-#: destinations.py:384
+#: destinations.py:410
 msgid "FAVORITES"
 msgstr "收藏"
 
-#: destinations.py:394
+#: destinations.py:420
 msgid "Places you navigate to show up here."
 msgstr "導航過的地點會顯示在這裡。"
 
-#: destinations.py:426
+#: destinations.py:452
 msgid "Type a place or address"
 msgstr "輸入地點或地址"
 
-#: destinations.py:426
+#: destinations.py:452
 #, python-brace-format
 msgid "Results show as you type, from {} letters"
 msgstr "輸入至少{}個字元後即時顯示結果"
 
-#: destinations.py:223
+#: destinations.py:225
 #: settings/navigation.py:57
 msgid "Home"
 msgstr "住家"
 
-#: destinations.py:223
+#: destinations.py:225
 msgid "Set Home"
 msgstr "設定住家地址"
 
-#: destinations.py:224
+#: destinations.py:226
 msgid "Search for your home address"
 msgstr "搜尋住家地址"
 
-#: destinations.py:226
+#: destinations.py:228
 #: settings/navigation.py:58
 msgid "Work"
 msgstr "公司"
 
-#: destinations.py:226
+#: destinations.py:228
 msgid "Set Work"
 msgstr "設定公司地址"
 
-#: destinations.py:227
+#: destinations.py:229
 msgid "Search for your work address"
 msgstr "搜尋公司地址"
 
-#: destinations.py:382
-#: onroad/layers.py:120
+#: destinations.py:408
+#: onroad/layers.py:135
+#: sidebar.py:82
 msgid "End route"
 msgstr "結束路線"
 
@@ -265,7 +279,7 @@ msgstr "正在啟動攝影機…"
 
 #: forecast.py:38
 #: forecast.py:38
-#: onroad/status.py:291
+#: onroad/status.py:299
 msgid "Fog"
 msgstr "霧"
 
@@ -286,13 +300,13 @@ msgid "Freezing drizzle"
 msgstr "凍毛毛雨"
 
 #: forecast.py:41
-#: onroad/status.py:288
+#: onroad/status.py:296
 msgid "Rain"
 msgstr "雨"
 
 #: forecast.py:41
 #: forecast.py:44
-#: onroad/status.py:289
+#: onroad/status.py:297
 msgid "Heavy rain"
 msgstr "大雨"
 
@@ -306,7 +320,7 @@ msgid "Light snow"
 msgstr "小雪"
 
 #: forecast.py:43
-#: onroad/status.py:290
+#: onroad/status.py:298
 msgid "Snow"
 msgstr "雪"
 
@@ -691,7 +705,7 @@ msgid "idle"
 msgstr "待命"
 
 #: onroad/developer.py:102
-#: onroad/developer.py:157
+#: onroad/developer.py:163
 msgid "none"
 msgstr "無"
 
@@ -767,117 +781,117 @@ msgstr "傳動比"
 msgid "Steer ratio"
 msgstr "轉向比"
 
-#: onroad/developer.py:152
+#: onroad/developer.py:158
 msgid "Lead"
 msgstr "前車"
 
-#: onroad/developer.py:166
+#: onroad/developer.py:172
 #: settings/search.py:25
 #: settings/window.py:31
 msgid "Device"
 msgstr "裝置"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:170
+#: onroad/developer.py:176
 msgid "FPS"
 msgstr "FPS"
 
-#: onroad/developer.py:171
+#: onroad/developer.py:177
 msgid "Controls"
 msgstr "控制"
 
-#: onroad/developer.py:172
+#: onroad/developer.py:178
 msgid "curve spd"
 msgstr "彎道速度"
 
-#: onroad/developer.py:173
+#: onroad/developer.py:179
 msgid "limit src"
 msgstr "速限來源"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:266
-#: onroad/lead.py:150
-#: onroad/lead.py:160
+#: onroad/developer.py:272
+#: onroad/lead.py:158
+#: onroad/lead.py:168
 #, python-brace-format
 msgid "{} m"
 msgstr "{} m"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:266
-#: onroad/lead.py:150
-#: onroad/lead.py:160
+#: onroad/developer.py:272
+#: onroad/lead.py:158
+#: onroad/lead.py:168
 #, python-brace-format
 msgid "{} ft"
 msgstr "{} ft"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:268
-#: onroad/developer.py:311
-#: onroad/lead.py:161
+#: onroad/developer.py:274
+#: onroad/developer.py:317
+#: onroad/lead.py:169
 #, python-brace-format
 msgid "{} s"
 msgstr "{} s"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:293
+#: onroad/developer.py:299
 #: settings/ram.py:32
 #: settings/storage.py:105
 #, python-brace-format
 msgid "{} GB"
 msgstr "{} GB"
 
-#: onroad/developer.py:298
+#: onroad/developer.py:304
 #, python-brace-format
 msgid "active · {} {}"
 msgstr "運作中 · {} {}"
 
 #. Unit notation; keep as written.
-#: onroad/developer.py:309
+#: onroad/developer.py:315
 #, python-brace-format
 msgid "{} m/s²"
 msgstr "{} m/s²"
 
-#: onroad/developer.py:155
+#: onroad/developer.py:161
 msgid "distance"
 msgstr "距離"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:155
+#: onroad/developer.py:161
 msgid "gap"
 msgstr "時距"
 
-#: onroad/developer.py:156
+#: onroad/developer.py:162
 msgid "rel speed"
 msgstr "相對速度"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:157
+#: onroad/developer.py:163
 msgid "source"
 msgstr "來源"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:167
+#: onroad/developer.py:173
 msgid "CPU"
 msgstr "CPU"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:168
+#: onroad/developer.py:174
 msgid "GPU"
 msgstr "GPU"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/developer.py:169
+#: onroad/developer.py:175
 #: settings/ram.py:121
 #: settings/ram.py:111
 msgid "RAM"
 msgstr "RAM"
 
 #. Short automotive label in Developer View; machine draft, needs native review.
-#: onroad/developer.py:269
+#: onroad/developer.py:275
 msgid "radar"
 msgstr "雷達"
 
-#: onroad/developer.py:269
+#: onroad/developer.py:275
 msgid "vision"
 msgstr "視覺辨識"
 
@@ -897,56 +911,58 @@ msgstr "大型模型失敗"
 msgid "Small model in use"
 msgstr "正在使用小型模型"
 
-#: onroad/layers.py:500
+#: onroad/layers.py:559
 msgid "Help steer"
 msgstr "請協助轉向"
 
-#: onroad/layers.py:500
+#: onroad/layers.py:559
 msgid "Steering is at its limit for this curve"
 msgstr "轉向已達此彎道的極限"
 
 #. Name, identifier, keyboard keys or command; keep as written.
-#: onroad/layers.py:171
+#: onroad/layers.py:225
 msgid "MAX"
 msgstr "MAX"
 
-#: onroad/layers.py:202
+#: onroad/layers.py:258
+#: onroad/layers.py:191
 msgid "ARRIVE"
 msgstr "抵達"
 
-#: onroad/layers.py:203
+#: onroad/layers.py:259
+#: onroad/layers.py:191
 msgid "LEFT"
 msgstr "剩餘"
 
-#: onroad/layers.py:585
+#: onroad/layers.py:644
 #, python-brace-format
 msgid "New limit {}"
 msgstr "新速限{}"
 
-#: onroad/layers.py:586
+#: onroad/layers.py:645
 msgid "Slow down"
 msgstr "減速"
 
-#: onroad/layers.py:586
+#: onroad/layers.py:645
 msgid "Speed up"
 msgstr "加速"
 
-#: onroad/layers.py:587
+#: onroad/layers.py:646
 #, python-brace-format
 msgid "{} to {} {}?"
 msgstr "{}至{} {}？"
 
-#: onroad/layers.py:588
+#: onroad/layers.py:647
 #, python-brace-format
 msgid "From {} · ignored in {} s"
 msgstr "來源：{} · {}秒後忽略"
 
-#: onroad/layers.py:558
+#: onroad/layers.py:617
 #: settings/speed_steering.py:29
 msgid "Match"
 msgstr "依速限調整"
 
-#: onroad/layers.py:560
+#: onroad/layers.py:619
 msgid "Ignore"
 msgstr "忽略"
 
@@ -967,152 +983,152 @@ msgstr "{} mi"
 msgid "{} min · {}"
 msgstr "{}分鐘 · {}"
 
-#: onroad/status.py:126
-#: onroad/status.py:131
+#: onroad/status.py:133
+#: onroad/status.py:138
 msgid "Stopped"
 msgstr "已停車"
 
-#: onroad/status.py:126
+#: onroad/status.py:133
 msgid "Stopping"
 msgstr "正在停車"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:208
-#: onroad/status.py:210
+#: onroad/status.py:216
+#: onroad/status.py:218
 msgid "Recalculating route"
 msgstr "正在重新計算路線"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:208
+#: onroad/status.py:216
 msgid "Finding route"
 msgstr "正在尋找路線"
 
-#: onroad/status.py:100
-#: onroad/status.py:112
+#: onroad/status.py:107
+#: onroad/status.py:119
 msgid "Steering paused"
 msgstr "轉向已暫停"
 
-#: onroad/status.py:114
+#: onroad/status.py:121
 msgid "Speed control paused"
 msgstr "速度控制已暫停"
 
-#: onroad/status.py:119
+#: onroad/status.py:126
 msgid "Lane change blocked"
 msgstr "無法變換車道"
 
-#: onroad/status.py:124
-#: onroad/status.py:154
+#: onroad/status.py:131
+#: onroad/status.py:162
 msgid "Light is green"
 msgstr "綠燈已亮"
 
-#: onroad/status.py:133
+#: onroad/status.py:140
 msgid "Slowing for curve"
 msgstr "正為彎道減速"
 
-#: onroad/status.py:135
+#: onroad/status.py:142
 msgid "Slowing for turn"
 msgstr "正為轉彎減速"
 
-#: onroad/status.py:138
+#: onroad/status.py:146
 msgid "Turning left"
 msgstr "正在左轉"
 
-#: onroad/status.py:142
+#: onroad/status.py:150
 msgid "Slowing for traffic"
 msgstr "正因車流減速"
 
-#: onroad/status.py:144
+#: onroad/status.py:152
 #, python-brace-format
 msgid "Matching limit {}"
 msgstr "正依速限{}調整"
 
-#: onroad/status.py:146
+#: onroad/status.py:154
 msgid "Coasting"
 msgstr "正在滑行"
 
-#: onroad/status.py:152
+#: onroad/status.py:160
 #, python-brace-format
 msgid "{} · longer gap"
 msgstr "{} · 增加車距"
 
-#: onroad/status.py:156
+#: onroad/status.py:164
 msgid "Car ahead moved"
 msgstr "前車已起步"
 
-#: onroad/status.py:158
+#: onroad/status.py:166
 msgid "Ready · tap resume"
 msgstr "就緒 · 按恢復按鈕"
 
-#: onroad/status.py:160
+#: onroad/status.py:168
 msgid "Steering only"
 msgstr "僅控制轉向"
 
-#: onroad/status.py:166
+#: onroad/status.py:174
 #, python-brace-format
 msgid "Low on RAM · {}% used"
 msgstr "記憶體不足 · 已用 {}%"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:212
+#: onroad/status.py:220
 msgid "Waiting for GPS"
 msgstr "正在等待 GPS"
 
-#: onroad/status.py:121
+#: onroad/status.py:128
 #, python-brace-format
 msgid "Changing lanes {}"
 msgstr "正在向{}變換車道"
 
-#: onroad/status.py:128
+#: onroad/status.py:135
 #, python-brace-format
 msgid "{} for stop sign"
 msgstr "{}，前方為停車標誌"
 
-#: onroad/status.py:140
+#: onroad/status.py:148
 msgid "Turning right"
 msgstr "正在右轉"
 
-#: onroad/status.py:148
+#: onroad/status.py:156
 msgid "Pulse & glide · gliding"
 msgstr "加速與滑行 · 正在滑行"
 
-#: onroad/status.py:148
+#: onroad/status.py:156
 msgid "Pulse & glide"
 msgstr "加速與滑行"
 
-#: onroad/status.py:106
+#: onroad/status.py:113
 msgid "Steering paused for signal"
 msgstr "轉向因方向燈暫停"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:220
+#: onroad/status.py:228
 msgid "Using offline maps"
 msgstr "正在使用離線地圖"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:220
+#: onroad/status.py:228
 msgid "Using online maps"
 msgstr "正在使用線上地圖"
 
-#: onroad/status.py:108
+#: onroad/status.py:115
 msgid "Steering paused after turn"
 msgstr "轉彎後轉向暫停"
 
-#: onroad/status.py:131
+#: onroad/status.py:138
 msgid "Stopping ahead"
 msgstr "前方即將停車"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:224
+#: onroad/status.py:232
 msgid "Offline maps unavailable"
 msgstr "離線地圖無法使用"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:224
+#: onroad/status.py:232
 #: routing_status.py:37
 msgid "Route unavailable"
 msgstr "路線無法使用"
 
-#: onroad/status.py:110
+#: onroad/status.py:117
 #, python-brace-format
 msgid "Steering paused · under {} {}"
 msgstr "轉向暫停 · 低於{} {}"
@@ -1273,23 +1289,23 @@ msgstr "彈跳小球"
 msgid "Unicorn rider"
 msgstr "獨角獸騎士"
 
-#: places.py:153
+#: places.py:162
 msgid "Searching…"
 msgstr "正在搜尋…"
 
-#: places.py:153
+#: places.py:162
 msgid "Looking up places"
 msgstr "正在尋找地點"
 
-#: places.py:155
+#: places.py:164
 msgid "Search unavailable"
 msgstr "無法搜尋"
 
-#: places.py:157
+#: places.py:166
 msgid "Nothing found"
 msgstr "找不到結果"
 
-#: places.py:157
+#: places.py:166
 msgid "Try a different place or address"
 msgstr "請嘗試其他地點或地址"
 
@@ -2282,17 +2298,17 @@ msgstr "標記上方的車距"
 msgid "The pedals beside the speed"
 msgstr "速度旁邊的踏板"
 
-#: settings/bundle_overrides.py:185
-#: settings/bundle_overrides.py:256
+#: settings/bundle_overrides.py:188
+#: settings/bundle_overrides.py:259
 #: settings/search.py:159
 msgid "Bar metrics"
 msgstr "底列指標"
 
-#: settings/bundle_overrides.py:234
+#: settings/bundle_overrides.py:237
 msgid "Turning Lead Insights off or on again sets all three."
 msgstr "關閉再開啟 Lead Insights 會重新設定這三項。"
 
-#: settings/bundle_overrides.py:232
+#: settings/bundle_overrides.py:235
 msgid "The panel's device and controls sections show whenever the sidebar is on; StarPilot 7 has no switch for each."
 msgstr "側邊面板開啟時，裝置和控制區段一律顯示；StarPilot 7 沒有個別的開關。"
 
@@ -2301,30 +2317,30 @@ msgstr "側邊面板開啟時，裝置和控制區段一律顯示；StarPilot 7 
 msgid "None"
 msgstr "無"
 
-#: settings/bundle_overrides.py:186
+#: settings/bundle_overrides.py:189
 #, python-brace-format
 msgid "{} of {} picked. They spread evenly across the bar; pick none to hide it."
 msgstr "已選 {}/{} 個。它們在底列上平均排列；不選則隱藏。"
 
-#: settings/bundle_overrides.py:217
+#: settings/bundle_overrides.py:220
 msgid "Bundle on"
 msgstr "套件已開"
 
-#: settings/bundle_overrides.py:217
+#: settings/bundle_overrides.py:220
 msgid "Bundle off"
 msgstr "套件已關"
 
-#: settings/bundle_overrides.py:235
+#: settings/bundle_overrides.py:238
 #, python-brace-format
 msgid "{} of {} items differs from the bundle."
 msgid_plural "{} of {} items differ from the bundle."
 msgstr[0] "{}/{} 項與套件不同。"
 
-#: settings/bundle_overrides.py:254
+#: settings/bundle_overrides.py:257
 msgid "Choose"
 msgstr "選擇"
 
-#: settings/bundle_overrides.py:256
+#: settings/bundle_overrides.py:259
 #: settings/search.py:159
 msgid "Up to five numbers in a strip above the bar"
 msgstr "底列上方一條中最多五個數字"
@@ -2392,7 +2408,7 @@ msgid "Saved"
 msgstr "已儲存"
 
 #: settings/can_recorder.py:20
-#: sidebar.py:125
+#: sidebar.py:133
 msgid "Error"
 msgstr "錯誤"
 
@@ -2695,7 +2711,7 @@ msgid "Calibrated"
 msgstr "已校正"
 
 #: settings/device.py:47
-#: selfdrive/selfdrived/events.py:1074
+#: selfdrive/selfdrived/events.py:1117
 msgid "Calibrating"
 msgstr "正在校正"
 
@@ -3473,7 +3489,7 @@ msgstr "所有位置的速度與距離單位"
 
 #: settings/general.py:39
 #: settings/search.py:177
-#: sidebar.py:271
+#: sidebar.py:280
 msgid "Temperature"
 msgstr "溫度"
 
@@ -3599,7 +3615,7 @@ msgid "Road data ready"
 msgstr "道路資料已就緒"
 
 #: settings/map_source.py:157
-#: sidebar.py:159
+#: sidebar.py:167
 msgid "Not downloaded"
 msgstr "未下載"
 
@@ -3986,7 +4002,7 @@ msgid "Recommended"
 msgstr "建議"
 
 #: settings/model.py:134
-#: sidebar.py:156
+#: sidebar.py:164
 msgid "Downloading"
 msgstr "正在下載"
 
@@ -4219,13 +4235,13 @@ msgid "Try downloaded maps first; fall back to online."
 msgstr "先用已下載地圖；不行再線上。"
 
 #: settings/navigation.py:120
-#: sidebar.py:125
+#: sidebar.py:133
 msgid "Online"
 msgstr "線上"
 
 #: settings/navigation.py:120
-#: sidebar.py:125
-#: sidebar.py:130
+#: sidebar.py:133
+#: sidebar.py:138
 msgid "Offline"
 msgstr "離線"
 
@@ -5411,6 +5427,7 @@ msgstr "更新與版本說明"
 
 #: settings/search.py:233
 #: settings/software.py:205
+#: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "自動更新"
 
@@ -5530,10 +5547,6 @@ msgstr "停車時可進行軟體操作"
 msgid "Working…"
 msgstr "正在處理…"
 
-#: settings/software.py:108
-msgid "Try again"
-msgstr "重試"
-
 #: settings/software.py:109
 msgid "Check now"
 msgstr "立即檢查"
@@ -5644,7 +5657,7 @@ msgstr "輕推"
 
 #: settings/speed_steering.py:47
 #: settings/storage.py:25
-#: sidebar.py:159
+#: sidebar.py:167
 msgid "Maps"
 msgstr "地圖"
 
@@ -6192,49 +6205,49 @@ msgstr "開始駕駛"
 msgid ", then "
 msgstr "，接著"
 
-#: sidebar.py:125
+#: sidebar.py:133
 msgid "comma connect"
 msgstr "comma connect"
 
-#: sidebar.py:131
-#: sidebar.py:130
+#: sidebar.py:139
+#: sidebar.py:138
 msgid "Network"
 msgstr "網路"
 
-#: sidebar.py:180
+#: sidebar.py:188
 msgid "Checking"
 msgstr "正在檢查"
 
-#: sidebar.py:209
-#: sidebar.py:211
+#: sidebar.py:217
+#: sidebar.py:219
 msgid "Jetlink"
 msgstr "Jetlink"
 
-#: sidebar.py:211
+#: sidebar.py:219
 msgid "Plugged in"
 msgstr "已插入"
 
-#: sidebar.py:75
+#: sidebar.py:76
 msgid "Settings"
 msgstr "設定"
 
-#: sidebar.py:77
+#: sidebar.py:78
 msgid "Save a clip"
 msgstr "儲存片段"
 
-#: sidebar.py:79
+#: sidebar.py:80
 msgid "Recording audio"
 msgstr "正在錄音"
 
-#: sidebar.py:265
+#: sidebar.py:274
 msgid "Good"
 msgstr "良好"
 
-#: sidebar.py:265
+#: sidebar.py:274
 msgid "Warm"
 msgstr "偏暖"
 
-#: sidebar.py:265
+#: sidebar.py:274
 msgid "Hot"
 msgstr "高溫"
 
@@ -6290,170 +6303,135 @@ msgstr "需要幾秒鐘，之後可編輯文字。"
 msgid "Voice typing"
 msgstr "語音輸入"
 
-#: selfdrive/ui/layouts/settings/software.py:23
-msgid "checking..."
-msgstr "正在檢查…"
-
-#: selfdrive/ui/layouts/settings/software.py:24
-msgid "downloading..."
-msgstr "正在下載…"
-
-#: selfdrive/ui/layouts/settings/software.py:25
-msgid "finalizing update..."
-msgstr "正在完成更新…"
-
-#: selfdrive/ui/layouts/settings/software.py:31
+#: selfdrive/ui/layouts/settings/software.py:20
 msgid "never"
 msgstr "從未"
 
-#: selfdrive/ui/layouts/settings/software.py:42
+#: selfdrive/ui/layouts/settings/software.py:31
 msgid "now"
 msgstr "現在"
 
-#: selfdrive/ui/layouts/settings/software.py:108
+#: selfdrive/ui/layouts/settings/software.py:115
 msgid "Restore the previous installed version and restart? Automatic downloads will be disabled."
 msgstr "還原先前安裝的版本並重新啟動嗎？自動下載將會關閉。"
 
-#: selfdrive/ui/layouts/settings/software.py:109
+#: selfdrive/ui/layouts/settings/software.py:116
 msgid "Download and install the selected branch, then restart?"
 msgstr "下載並安裝所選分支，然後重新啟動嗎？"
 
-#: selfdrive/ui/layouts/settings/software.py:210
-#: selfdrive/ui/layouts/settings/software.py:71
-#: selfdrive/ui/layouts/settings/software.py:166
-msgid "CHECK"
-msgstr "檢查"
+#: selfdrive/ui/layouts/settings/software.py:118
+msgid "Back up conflicting local files, install the update and restart?"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:228
+#: selfdrive/ui/layouts/settings/software.py:166
 msgid "Are you sure you want to uninstall?"
 msgstr "確定要解除安裝嗎？"
 
-#: selfdrive/ui/layouts/settings/software.py:287
-msgid "Select a branch"
-msgstr "選擇分支"
-
-#: selfdrive/ui/layouts/settings/software.py:45
+#: selfdrive/ui/layouts/settings/software.py:34
 #, python-brace-format, drawn
 msgid "{} minute ago"
 msgid_plural "{} minutes ago"
 msgstr[0] "{}分鐘前"
 
-#: selfdrive/ui/layouts/settings/software.py:48
+#: selfdrive/ui/layouts/settings/software.py:37
 #, python-brace-format, drawn
 msgid "{} hour ago"
 msgid_plural "{} hours ago"
 msgstr[0] "{}小時前"
 
-#: selfdrive/ui/layouts/settings/software.py:51
+#: selfdrive/ui/layouts/settings/software.py:40
 #, python-brace-format, drawn
 msgid "{} day ago"
 msgid_plural "{} days ago"
 msgstr[0] "{}天前"
 
-#: selfdrive/ui/layouts/settings/software.py:59
+#: selfdrive/ui/layouts/settings/software.py:65
 msgid "Updates are only downloaded while the car is off."
 msgstr "僅在車輛關閉時下載更新。"
 
-#: selfdrive/ui/layouts/settings/software.py:60
-msgid "Current Version"
-msgstr "目前版本"
+#: selfdrive/ui/layouts/settings/software.py:68
+msgid "Download and install while parked. Restarts automatically."
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:62
-msgid "Automatically Download Updates"
-msgstr "自動下載更新"
+#: selfdrive/ui/layouts/settings/software.py:75
+msgid "Back up conflicting files"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:63
-msgid "Automatically download updates while offroad. Manual checks and downloads remain available."
-msgstr "熄火時自動下載更新。仍可手動檢查與下載。"
+#: selfdrive/ui/layouts/settings/software.py:75
+msgid "UPDATE ANYWAY"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:69
-msgid "Fast Update"
-msgstr "快速更新"
+#: selfdrive/ui/layouts/settings/software.py:77
+msgid "Restore previous version"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:69
-#: selfdrive/ui/layouts/settings/software.py:110
-msgid "UPDATE"
-msgstr "更新"
-
-#: selfdrive/ui/layouts/settings/software.py:70
-msgid "Previous Version"
-msgstr "先前版本"
-
-#: selfdrive/ui/layouts/settings/software.py:70
-#: selfdrive/ui/layouts/settings/software.py:110
+#: selfdrive/ui/layouts/settings/software.py:77
+#: selfdrive/ui/layouts/settings/software.py:119
 msgid "RESTORE"
 msgstr "還原"
 
-#: selfdrive/ui/layouts/settings/software.py:74
-msgid "Install Update"
-msgstr "安裝更新"
+#: selfdrive/ui/layouts/settings/software.py:78
+msgid "Current Version"
+msgstr "目前版本"
 
-#: selfdrive/ui/layouts/settings/software.py:74
-#: selfdrive/ui/layouts/settings/software.py:197
-msgid "INSTALL"
-msgstr "安裝"
+#: selfdrive/ui/layouts/settings/software.py:79
+msgid "Check for updates"
+msgstr ""
 
-#: selfdrive/ui/layouts/settings/software.py:82
+#: selfdrive/ui/layouts/settings/software.py:79
+#: selfdrive/ui/layouts/settings/software.py:119
+msgid "UPDATE"
+msgstr "更新"
+
+#: selfdrive/ui/layouts/settings/software.py:84
+msgid "Update"
+msgstr ""
+
+#: selfdrive/ui/layouts/settings/software.py:85
+msgid "Restart device"
+msgstr ""
+
+#: selfdrive/ui/layouts/settings/software.py:85
+msgid "RESTART"
+msgstr ""
+
+#: selfdrive/ui/layouts/settings/software.py:87
 msgid "Target Branch"
 msgstr "目標分支"
 
-#: selfdrive/ui/layouts/settings/software.py:82
+#: selfdrive/ui/layouts/settings/software.py:87
 msgid "SELECT"
 msgstr "選擇"
 
-#: selfdrive/ui/layouts/settings/software.py:86
+#: selfdrive/ui/layouts/settings/software.py:90
 msgid "UNINSTALL"
 msgstr "解除安裝"
 
-#: selfdrive/ui/layouts/settings/software.py:120
-msgid "Use Download for full update"
-msgstr "完整更新請使用「下載」"
-
-#: selfdrive/ui/layouts/settings/software.py:155
-msgid "Checking for new versions"
-msgstr "正在檢查新版本"
-
-#: selfdrive/ui/layouts/settings/software.py:246
-msgid "OK"
-msgstr "確定"
-
-#: selfdrive/ui/layouts/settings/software.py:165
-msgid "failed to check for update"
-msgstr "檢查更新失敗"
-
-#: selfdrive/ui/layouts/settings/software.py:245
-msgid "No error log found."
-msgstr "找不到錯誤記錄。"
-
-#: selfdrive/ui/layouts/settings/software.py:168
+#: selfdrive/ui/layouts/settings/software.py:148
 msgid "update available"
 msgstr "有可用更新"
 
-#: selfdrive/ui/layouts/settings/software.py:169
-msgid "DOWNLOAD"
-msgstr "下載"
+#: selfdrive/ui/layouts/settings/software.py:184
+msgid "OK"
+msgstr "確定"
 
-#: selfdrive/ui/layouts/settings/software.py:99
-msgid "Error Log"
-msgstr "錯誤記錄"
+#: selfdrive/ui/layouts/settings/software.py:183
+msgid "No error log found."
+msgstr "找不到錯誤記錄。"
 
-#: selfdrive/ui/layouts/settings/software.py:99
-#: selfdrive/ui/layouts/settings/device.py:73
-msgid "VIEW"
-msgstr "檢視"
-
-#: selfdrive/ui/layouts/settings/software.py:176
-msgid "up to date, last checked never"
-msgstr "已是最新，從未檢查"
-
-#: selfdrive/ui/layouts/settings/software.py:159
-msgid "Background download"
-msgstr "背景下載"
-
-#: selfdrive/ui/layouts/settings/software.py:174
+#: selfdrive/ui/layouts/settings/software.py:148
 #, python-brace-format, drawn
 msgid "up to date, last checked {}"
 msgstr "已是最新，上次檢查{}"
+
+#: selfdrive/ui/layouts/settings/software.py:103
+msgid "Error Log"
+msgstr "錯誤記錄"
+
+#: selfdrive/ui/layouts/settings/software.py:103
+#: selfdrive/ui/layouts/settings/device.py:73
+msgid "VIEW"
+msgstr "檢視"
 
 #: selfdrive/ui/layouts/settings/device.py:26
 msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
@@ -6475,32 +6453,32 @@ msgstr "openpilot 要求裝置左右偏角不超過 4°，向上不超過 5°，
 msgid "Review the rules, features, and limitations of openpilot"
 msgstr "檢視 openpilot 的規則、功能與限制"
 
-#: selfdrive/ui/layouts/settings/device.py:178
+#: selfdrive/ui/layouts/settings/device.py:180
 msgid "openpilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart openpilot if the car is powered on."
 msgstr "openpilot 會持續校正，通常無須重設。車輛開啟時重設校正會重新啟動 openpilot。"
 
-#: selfdrive/ui/layouts/settings/device.py:101
+#: selfdrive/ui/layouts/settings/device.py:102
 msgid "Select a language"
 msgstr "選擇語言"
 
-#: selfdrive/ui/layouts/settings/device.py:117
+#: selfdrive/ui/layouts/settings/device.py:119
 msgid "Are you sure you want to reset calibration?"
 msgstr "確定要重設校正嗎？"
 
-#: selfdrive/ui/layouts/settings/device.py:161
+#: selfdrive/ui/layouts/settings/device.py:163
 msgid "<br><br>Steering lag calibration is complete."
 msgstr "<br><br>轉向延遲校正已完成。"
 
-#: selfdrive/ui/layouts/settings/device.py:192
+#: selfdrive/ui/layouts/settings/device.py:194
 msgid "Are you sure you want to reboot?"
 msgstr "確定要重新啟動嗎？"
 
-#: selfdrive/ui/layouts/settings/device.py:192
+#: selfdrive/ui/layouts/settings/device.py:194
 #: selfdrive/ui/layouts/settings/device.py:59
 msgid "Reboot"
 msgstr "重新啟動"
 
-#: selfdrive/ui/layouts/settings/device.py:204
+#: selfdrive/ui/layouts/settings/device.py:206
 msgid "Are you sure you want to power off?"
 msgstr "確定要關機嗎？"
 
@@ -6521,7 +6499,7 @@ msgstr "重設校正"
 msgid "RESET"
 msgstr "重設"
 
-#: selfdrive/ui/layouts/settings/device.py:132
+#: selfdrive/ui/layouts/settings/device.py:134
 msgid "Are you sure you want to reset driver monitoring calibration?"
 msgstr "確定要重設駕駛監控校正嗎？"
 
@@ -6561,20 +6539,20 @@ msgstr "變更語言"
 msgid "CHANGE"
 msgstr "變更"
 
-#: selfdrive/ui/layouts/settings/device.py:107
+#: selfdrive/ui/layouts/settings/device.py:109
 msgid "Disengage to Reset Calibration"
 msgstr "退出駕駛輔助後才能重設校正"
 
-#: selfdrive/ui/layouts/settings/device.py:159
+#: selfdrive/ui/layouts/settings/device.py:161
 #, python-brace-format, drawn
 msgid "<br><br>Steering lag calibration is {}% complete."
 msgstr "<br><br>轉向延遲校正已完成{}%。"
 
-#: selfdrive/ui/layouts/settings/device.py:185
+#: selfdrive/ui/layouts/settings/device.py:187
 msgid "Disengage to Reboot"
 msgstr "解除後重新開機"
 
-#: selfdrive/ui/layouts/settings/device.py:197
+#: selfdrive/ui/layouts/settings/device.py:199
 msgid "Disengage to Power Off"
 msgstr "退出駕駛輔助後才能關機"
 
@@ -6583,32 +6561,32 @@ msgstr "退出駕駛輔助後才能關機"
 msgid "N/A"
 msgstr "不適用"
 
-#: selfdrive/ui/layouts/settings/device.py:173
+#: selfdrive/ui/layouts/settings/device.py:175
 msgid " Steering torque response calibration is complete."
 msgstr " 轉向扭力反應校正已完成。"
 
-#: selfdrive/ui/layouts/settings/device.py:146
+#: selfdrive/ui/layouts/settings/device.py:148
 #, python-brace-format, drawn
 msgid " Your device is pointed {}° {} and {}° {}."
 msgstr " 裝置朝{1}偏轉{0}°，朝{3}偏轉{2}°。"
 
-#: selfdrive/ui/layouts/settings/device.py:146
+#: selfdrive/ui/layouts/settings/device.py:148
 msgid "down"
 msgstr "下方"
 
-#: selfdrive/ui/layouts/settings/device.py:146
+#: selfdrive/ui/layouts/settings/device.py:148
 msgid "up"
 msgstr "上方"
 
-#: selfdrive/ui/layouts/settings/device.py:147
+#: selfdrive/ui/layouts/settings/device.py:149
 msgid "left"
 msgstr "左側"
 
-#: selfdrive/ui/layouts/settings/device.py:147
+#: selfdrive/ui/layouts/settings/device.py:149
 msgid "right"
 msgstr "右側"
 
-#: selfdrive/ui/layouts/settings/device.py:171
+#: selfdrive/ui/layouts/settings/device.py:173
 #, python-brace-format, drawn
 msgid " Steering torque response calibration is {}% complete."
 msgstr " 轉向扭力反應校正已完成{}%。"
@@ -6622,8 +6600,8 @@ msgid "Warning: This grants SSH access to all public keys in your GitHub setting
 msgstr "警告：此操作會向 GitHub 設定中的所有公開金鑰授予 SSH 存取權限。切勿輸入您本人以外的 GitHub 使用者名稱。comma 員工絕不會要求您新增他們的 GitHub 使用者名稱。"
 
 #: selfdrive/ui/layouts/settings/developer.py:29
-msgid "<b>WARNING: openpilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. This saves a request for openpilot longitudinal control; an exact vehicle check and verified takeover are required at startup. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha. Changing this setting will restart openpilot if the car is powered on."
-msgstr "<b>警告：這輛車上的 openpilot 縱向控制仍是 alpha 版，可能會關閉自動緊急煞車（AEB）。</b><br><br>在這輛車上，openpilot 預設使用車輛內建的 ACC，而不是 openpilot 的縱向控制。此設定會儲存一次 openpilot 縱向控制請求；啟動時需要精確的車輛檢查與經過驗證的接管。啟用 openpilot 縱向控制 alpha 時，建議同時啟用實驗模式。車輛通電時變更此設定會重新啟動 openpilot。"
+msgid "<b>WARNING: openpilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. This saves a request for openpilot longitudinal control; an exact vehicle check and verified takeover are required at startup. Enabling End to End is recommended when enabling openpilot longitudinal control alpha. Changing this setting will restart openpilot if the car is powered on."
+msgstr ""
 
 #: selfdrive/ui/layouts/settings/developer.py:36
 msgid "Hang up cellular data and don't redial. The modem stays registered and the SIM is untouched. Remote access over cellular data is unavailable while this is enabled."
@@ -6638,12 +6616,12 @@ msgid "Enable SSH"
 msgstr "啟用 SSH"
 
 #: selfdrive/ui/layouts/settings/developer.py:76
-#: selfdrive/selfdrived/events.py:404
+#: selfdrive/selfdrived/events.py:435
 msgid "Longitudinal Maneuver Mode"
 msgstr "縱向操控模式"
 
 #: selfdrive/ui/layouts/settings/developer.py:83
-#: selfdrive/selfdrived/events.py:419
+#: selfdrive/selfdrived/events.py:450
 msgid "Lateral Maneuver Mode"
 msgstr "橫向操控模式"
 
@@ -6655,7 +6633,7 @@ msgstr "openpilot 縱向控制（Alpha）"
 msgid "Disable Cellular"
 msgstr "關閉行動數據"
 
-#: selfdrive/ui/layouts/settings/developer.py:246
+#: selfdrive/ui/layouts/settings/developer.py:248
 msgid "Enable"
 msgstr "啟用"
 
@@ -6663,27 +6641,27 @@ msgstr "啟用"
 msgid "OPEN"
 msgstr "開啟"
 
-#: selfdrive/ui/onroad/alert_renderer.py:51
-#: selfdrive/selfdrived/events.py:152
+#: selfdrive/ui/onroad/alert_renderer.py:54
+#: selfdrive/selfdrived/events.py:169
 msgid "openpilot Unavailable"
 msgstr "openpilot 無法使用"
 
-#: selfdrive/ui/onroad/alert_renderer.py:52
+#: selfdrive/ui/onroad/alert_renderer.py:55
 msgid "Waiting to start"
 msgstr "等待啟動"
 
-#: selfdrive/ui/onroad/alert_renderer.py:58
-#: selfdrive/selfdrived/events.py:164
-#: selfdrive/selfdrived/events.py:179
+#: selfdrive/ui/onroad/alert_renderer.py:61
+#: selfdrive/selfdrived/events.py:181
+#: selfdrive/selfdrived/events.py:196
 msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "請立即接管"
 
-#: selfdrive/ui/onroad/alert_renderer.py:59
-#: selfdrive/ui/onroad/alert_renderer.py:65
+#: selfdrive/ui/onroad/alert_renderer.py:62
+#: selfdrive/ui/onroad/alert_renderer.py:68
 msgid "System Unresponsive"
 msgstr "系統沒有回應"
 
-#: selfdrive/ui/onroad/alert_renderer.py:66
+#: selfdrive/ui/onroad/alert_renderer.py:69
 msgid "Reboot Device"
 msgstr "請重新啟動裝置"
 
@@ -6703,8 +6681,8 @@ msgstr "請連網檢查更新。連接網際網路並檢查更新前，openpilot
 
 #: selfdrive/selfdrived/alerts_offroad.json:Offroad_UpdateFailed
 #, python-brace-format, drawn
-msgid "Unable to download updates\n{}"
-msgstr "無法下載更新\n{}"
+msgid "Unable to download updates.\n{}"
+msgstr ""
 
 #: selfdrive/selfdrived/alerts_offroad.json:Offroad_ChestnutBranch
 msgid "Chestnut detected! Switch to the release-chestnut branch to use chestnut-class models."
@@ -6765,671 +6743,693 @@ msgstr "上次行程偵測到過度的{}控制。請透過 https://comma.ai/supp
 msgid "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes."
 msgstr "完成設定。將裝置與 comma connect 配對，即可查看近期行程與加入書籤的路線。"
 
-#: selfdrive/selfdrived/events.py:174
+#: selfdrive/selfdrived/events.py:191
 msgid "openpilot will disengage"
 msgstr "openpilot 即將解除"
 
-#: selfdrive/selfdrived/events.py:201
+#: selfdrive/selfdrived/events.py:218
 msgid "Always keep hands on wheel and eyes on road"
 msgstr "隨時雙手握住方向盤，眼睛注視道路"
 
-#: selfdrive/selfdrived/events.py:244
+#: selfdrive/selfdrived/events.py:260
+#: selfdrive/selfdrived/events.py:808
+msgid "Steering Assist Temporarily Unavailable"
+msgstr "轉向輔助暫時無法使用"
+
+#: selfdrive/selfdrived/events.py:270
 msgid "WARNING: This branch is not tested"
 msgstr "警告：此分支尚未測試"
 
-#: selfdrive/selfdrived/events.py:247
+#: selfdrive/selfdrived/events.py:273
 #, python-brace-format, drawn
 msgid "Drive above {} to engage"
 msgstr "車速超過 {} 後才能啟用"
 
-#: selfdrive/selfdrived/events.py:252
+#: selfdrive/selfdrived/events.py:278
 #, python-brace-format, drawn
 msgid "Steer Assist Unavailable Below {}"
 msgstr "低於{}時轉向輔助無法使用"
 
-#: selfdrive/selfdrived/events.py:261
+#: selfdrive/selfdrived/events.py:287
 #, python-brace-format, drawn
 msgid "Calibrating: {}%"
 msgstr "正在校正：{}%"
 
-#: selfdrive/selfdrived/events.py:261
+#: selfdrive/selfdrived/events.py:287
 #, python-brace-format, drawn
 msgid "Recalibrating: {}%"
 msgstr "正在重新校正：{}%"
 
-#: selfdrive/selfdrived/events.py:262
+#: selfdrive/selfdrived/events.py:288
 #, python-brace-format, drawn
 msgid "Drive Above {}"
 msgstr "請以超過 {} 的速度行駛"
 
-#: selfdrive/selfdrived/events.py:270
+#: selfdrive/selfdrived/events.py:296
+#: selfdrive/selfdrived/events.py:298
 msgid "Too Distracted"
 msgstr "注意力過於分散"
 
-#: selfdrive/selfdrived/events.py:270
+#: selfdrive/selfdrived/events.py:296
+msgid "Unavailable Until Restart"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:298
 #, python-brace-format, drawn
 msgid "{} minute Left"
 msgid_plural "{} minutes Left"
 msgstr[0] "剩餘 {} 分鐘"
 
-#: selfdrive/selfdrived/events.py:271
+#: selfdrive/selfdrived/events.py:299
 msgid "Pay Attention to Engage"
 msgstr "請專心注意路況以啟用"
 
-#: selfdrive/selfdrived/events.py:278
-#: selfdrive/selfdrived/events.py:776
+#: selfdrive/selfdrived/events.py:306
+#: selfdrive/selfdrived/events.py:819
 msgid "Out of Storage"
 msgstr "儲存空間已滿"
 
-#: selfdrive/selfdrived/events.py:278
+#: selfdrive/selfdrived/events.py:306
 #, python-brace-format, drawn
 msgid "{}% full"
 msgstr "已占用 {}%"
 
-#: selfdrive/selfdrived/events.py:285
+#: selfdrive/selfdrived/events.py:313
 #, python-brace-format, drawn
 msgid "Speed Error: {} m/s"
 msgstr "速度誤差：{} m/s"
 
-#: selfdrive/selfdrived/events.py:285
-#: selfdrive/selfdrived/events.py:900
+#: selfdrive/selfdrived/events.py:313
+#: selfdrive/selfdrived/events.py:943
 msgid "Posenet Speed Invalid"
 msgstr "Posenet 速度無效"
 
-#: selfdrive/selfdrived/events.py:291
-#: selfdrive/selfdrived/events.py:872
+#: selfdrive/selfdrived/events.py:319
+#: selfdrive/selfdrived/events.py:915
 msgid "Process Not Running"
 msgstr "程序未執行"
 
-#: selfdrive/selfdrived/events.py:297
-#: selfdrive/selfdrived/events.py:856
+#: selfdrive/selfdrived/events.py:325
+#: selfdrive/selfdrived/events.py:899
 msgid "Communication Issue Between Processes"
 msgstr "程序間通訊異常"
 
-#: selfdrive/selfdrived/events.py:303
-#: selfdrive/selfdrived/events.py:637
+#: selfdrive/selfdrived/events.py:331
+#: selfdrive/selfdrived/events.py:672
 msgid "Camera Malfunction"
 msgstr "攝影機故障"
 
-#: selfdrive/selfdrived/events.py:311
+#: selfdrive/selfdrived/events.py:339
 msgid "Calibration Invalid"
 msgstr "校正無效"
 
-#: selfdrive/selfdrived/events.py:311
+#: selfdrive/selfdrived/events.py:339
 #, python-brace-format, drawn
 msgid "Remount Device (Pitch: {}°, Yaw: {}°)"
 msgstr "請重新安裝裝置（俯仰：{}°，偏航：{}°）"
 
-#: selfdrive/selfdrived/events.py:328
-#: selfdrive/selfdrived/events.py:670
+#: selfdrive/selfdrived/events.py:356
+#: selfdrive/selfdrived/events.py:705
 msgid "paramsd Temporary Error"
 msgstr "paramsd 暫時性錯誤"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 msgid "Steer ratio mismatch"
 msgstr "轉向傳動比不符"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 msgid "Abnormal tire stiffness"
 msgstr "輪胎剛性異常"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 msgid "Steering misalignment detected"
 msgstr "偵測到轉向偏移"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 #, python-brace-format, drawn
 msgid "Angle offset too high (Offset: {}°)"
 msgstr "轉角偏移過大（偏移：{}°）"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 #, python-brace-format, drawn
 msgid "Steering rack geometry may be off (Ratio: {})"
 msgstr "轉向齒條幾何參數可能有誤（傳動比：{}）"
 
-#: selfdrive/selfdrived/events.py:330
+#: selfdrive/selfdrived/events.py:358
 #, python-brace-format, drawn
 msgid "Check tires, pressure, or alignment (Factor: {})"
 msgstr "請檢查輪胎、胎壓或定位（係數：{}）"
 
-#: selfdrive/selfdrived/events.py:336
-#: selfdrive/selfdrived/events.py:804
-#: selfdrive/selfdrived/events.py:805
+#: selfdrive/selfdrived/events.py:364
+#: selfdrive/selfdrived/events.py:847
+#: selfdrive/selfdrived/events.py:848
 msgid "System Overheated"
 msgstr "系統過熱"
 
 #. Preserve the standard unit and numeric value.
-#: selfdrive/selfdrived/events.py:336
+#: selfdrive/selfdrived/events.py:364
 #, python-brace-format, drawn
 msgid "{} °C"
 msgstr "{} °C"
 
-#: selfdrive/selfdrived/events.py:340
+#: selfdrive/selfdrived/events.py:368
 msgid "Low Memory"
 msgstr "記憶體不足"
 
-#: selfdrive/selfdrived/events.py:340
+#: selfdrive/selfdrived/events.py:368
 #, python-brace-format, drawn
 msgid "{}% used"
 msgstr "已使用 {}%"
 
-#: selfdrive/selfdrived/events.py:344
-#: selfdrive/selfdrived/events.py:889
-#: selfdrive/selfdrived/events.py:890
+#: selfdrive/selfdrived/events.py:372
+#: selfdrive/selfdrived/events.py:932
+#: selfdrive/selfdrived/events.py:933
 msgid "Driving Model Lagging"
 msgstr "駕駛模型延遲"
 
-#: selfdrive/selfdrived/events.py:344
+#: selfdrive/selfdrived/events.py:372
 #, python-brace-format, drawn
 msgid "{}% frames dropped"
 msgstr "已捨棄 {}% 的影格"
 
-#: selfdrive/selfdrived/events.py:351
+#: selfdrive/selfdrived/events.py:379
 msgid "Enable Main Switch to Engage"
 msgstr "請開啟主開關以啟用"
 
-#: selfdrive/selfdrived/events.py:351
+#: selfdrive/selfdrived/events.py:379
 msgid "Enable Adaptive Cruise to Engage"
 msgstr "請開啟主動式巡航以啟用"
 
-#: selfdrive/selfdrived/events.py:358
-#: selfdrive/selfdrived/events.py:399
+#: selfdrive/selfdrived/events.py:386
+#: selfdrive/selfdrived/events.py:430
 msgid "Joystick Mode"
 msgstr "搖桿模式"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:386
 #, python-brace-format, drawn
 msgid "Gas: {}%, Steer: {}%"
 msgstr "油門：{}%，轉向：{}%"
 
-#: selfdrive/selfdrived/events.py:373
+#: selfdrive/selfdrived/events.py:402
+#: selfdrive/selfdrived/events.py:404
 #, python-brace-format, drawn
 msgid "Driving Personality: {}"
 msgstr "駕駛風格：{}"
 
-#: selfdrive/selfdrived/events.py:384
-#: selfdrive/selfdrived/events.py:457
+#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:488
 msgid "Invalid LKAS setting"
 msgstr "LKAS 設定無效"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Enable your car's LKAS to engage"
 msgstr "請開啟車輛的 LKAS 以啟用"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Toggle stock LKAS on or off to engage"
 msgstr "請切換原廠 LKAS 的開關狀態以啟用"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Disable your car's stock LKAS to engage"
 msgstr "請關閉車輛的原廠 LKAS 以啟用"
 
-#: selfdrive/selfdrived/events.py:384
+#: selfdrive/selfdrived/events.py:415
 msgid "Switch to Traffic-Aware Cruise Control to engage"
 msgstr "請切換至交通感知巡航控制以啟用"
 
-#: selfdrive/selfdrived/events.py:405
+#: selfdrive/selfdrived/events.py:436
 msgid "Ensure road ahead is clear"
 msgstr "請確認前方道路暢通"
 
-#: selfdrive/selfdrived/events.py:409
+#: selfdrive/selfdrived/events.py:440
 msgid "Big Model Loading"
 msgstr "正在載入大型模型"
 
-#: selfdrive/selfdrived/events.py:413
+#: selfdrive/selfdrived/events.py:444
 msgid "Big Model Failed"
 msgstr "大型模型故障"
 
-#: selfdrive/selfdrived/events.py:414
+#: selfdrive/selfdrived/events.py:445
 msgid "Big Model Failed "
 msgstr "大模型失敗 "
 
-#: selfdrive/selfdrived/events.py:414
+#: selfdrive/selfdrived/events.py:445
 msgid "Restart the car to retry,\nsmall model is still available"
 msgstr "重新啟動車輛後重試，\n小型模型仍可使用"
 
-#: selfdrive/selfdrived/events.py:423
-#: selfdrive/selfdrived/events.py:424
+#: selfdrive/selfdrived/events.py:454
+#: selfdrive/selfdrived/events.py:455
 msgid "System Initializing"
 msgstr "系統正在初始化"
 
-#: selfdrive/selfdrived/events.py:428
+#: selfdrive/selfdrived/events.py:459
 msgid "Be ready to take over at any time"
 msgstr "隨時準備接管車輛"
 
-#: selfdrive/selfdrived/events.py:436
-#: selfdrive/selfdrived/events.py:437
+#: selfdrive/selfdrived/events.py:467
+#: selfdrive/selfdrived/events.py:468
 msgid "Dashcam mode"
 msgstr "行車記錄器模式"
 
-#: selfdrive/selfdrived/events.py:441
+#: selfdrive/selfdrived/events.py:472
 msgid "Dashcam mode for unsupported car"
 msgstr "不支援車型的行車記錄器模式"
 
-#: selfdrive/selfdrived/events.py:445
-#: selfdrive/selfdrived/events.py:451
-#: selfdrive/selfdrived/events.py:468
+#: selfdrive/selfdrived/events.py:476
+#: selfdrive/selfdrived/events.py:482
+#: selfdrive/selfdrived/events.py:499
 msgid "Dashcam Mode"
 msgstr "行車記錄器模式"
 
-#: selfdrive/selfdrived/events.py:446
+#: selfdrive/selfdrived/events.py:477
 msgid "Security Key Not Available"
 msgstr "安全金鑰無法使用"
 
-#: selfdrive/selfdrived/events.py:469
+#: selfdrive/selfdrived/events.py:500
 msgid "Car Unrecognized"
 msgstr "無法辨識車輛"
 
-#: selfdrive/selfdrived/events.py:475
-#: selfdrive/selfdrived/events.py:484
-#: selfdrive/selfdrived/events.py:497
+#: selfdrive/selfdrived/events.py:506
+#: selfdrive/selfdrived/events.py:515
+#: selfdrive/selfdrived/events.py:528
 msgid "BRAKE!"
 msgstr "煞車！"
 
-#: selfdrive/selfdrived/events.py:476
+#: selfdrive/selfdrived/events.py:507
 msgid "Emergency Braking: Risk of Collision"
 msgstr "緊急煞車：碰撞風險"
 
-#: selfdrive/selfdrived/events.py:479
+#: selfdrive/selfdrived/events.py:510
 msgid "AEB: Risk of Collision"
 msgstr "AEB：碰撞風險"
 
-#: selfdrive/selfdrived/events.py:485
-#: selfdrive/selfdrived/events.py:488
+#: selfdrive/selfdrived/events.py:516
+#: selfdrive/selfdrived/events.py:519
 msgid "Stock AEB: Risk of Collision"
 msgstr "原廠 AEB：碰撞風險"
 
-#: selfdrive/selfdrived/events.py:492
+#: selfdrive/selfdrived/events.py:523
 msgid "Stock LKAS: Lane Departure Detected"
 msgstr "原廠 LKAS：偵測到偏離車道"
 
-#: selfdrive/selfdrived/events.py:498
+#: selfdrive/selfdrived/events.py:529
 msgid "Risk of Collision"
 msgstr "碰撞風險"
 
-#: selfdrive/selfdrived/events.py:505
+#: selfdrive/selfdrived/events.py:536
+msgid "PAY ATTENTION"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:537
+msgid "Sleep Detected"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:544
 msgid "Lane Departure Detected"
 msgstr "偵測到車道偏離"
 
-#: selfdrive/selfdrived/events.py:515
-#: selfdrive/selfdrived/events.py:765
-msgid "Steering Assist Temporarily Unavailable"
-msgstr "轉向輔助暫時無法使用"
-
-#: selfdrive/selfdrived/events.py:523
-#: selfdrive/selfdrived/events.py:531
-#: selfdrive/selfdrived/events.py:1024
+#: selfdrive/selfdrived/events.py:558
+#: selfdrive/selfdrived/events.py:566
+#: selfdrive/selfdrived/events.py:1067
 msgid "Pay Attention"
 msgstr "請注意路況"
 
-#: selfdrive/selfdrived/events.py:532
-#: selfdrive/selfdrived/events.py:540
-#: selfdrive/selfdrived/events.py:1032
+#: selfdrive/selfdrived/events.py:567
+#: selfdrive/selfdrived/events.py:575
+#: selfdrive/selfdrived/events.py:1075
 msgid "Driver Distracted"
 msgstr "駕駛注意力分散"
 
-#: selfdrive/selfdrived/events.py:539
-#: selfdrive/selfdrived/events.py:563
+#: selfdrive/selfdrived/events.py:574
+#: selfdrive/selfdrived/events.py:598
 msgid "DISENGAGE IMMEDIATELY"
 msgstr "請立即停用系統"
 
-#: selfdrive/selfdrived/events.py:547
+#: selfdrive/selfdrived/events.py:582
 msgid "Touch Steering Wheel: No Face Detected"
 msgstr "請觸碰方向盤：未偵測到臉部"
 
-#: selfdrive/selfdrived/events.py:555
+#: selfdrive/selfdrived/events.py:590
 msgid "Touch Steering Wheel"
 msgstr "請觸碰方向盤"
 
-#: selfdrive/selfdrived/events.py:556
-#: selfdrive/selfdrived/events.py:564
+#: selfdrive/selfdrived/events.py:591
+#: selfdrive/selfdrived/events.py:599
 msgid "Driver Unresponsive"
 msgstr "駕駛沒有回應"
 
-#: selfdrive/selfdrived/events.py:571
+#: selfdrive/selfdrived/events.py:606
 msgid "TAKE CONTROL"
 msgstr "請接管"
 
-#: selfdrive/selfdrived/events.py:572
+#: selfdrive/selfdrived/events.py:607
 msgid "Resume Driving Manually"
 msgstr "請恢復手動駕駛"
 
-#: selfdrive/selfdrived/events.py:579
+#: selfdrive/selfdrived/events.py:614
 msgid "Press Resume to Exit Standstill"
 msgstr "按 Resume 從靜止狀態起步"
 
-#: selfdrive/selfdrived/events.py:591
+#: selfdrive/selfdrived/events.py:626
 msgid "Steer Left to Start Lane Change Once Safe"
 msgstr "確認安全後向左轉動方向盤以開始變換車道"
 
-#: selfdrive/selfdrived/events.py:599
+#: selfdrive/selfdrived/events.py:634
 msgid "Steer Right to Start Lane Change Once Safe"
 msgstr "確認安全後向右轉動方向盤以開始變換車道"
 
-#: selfdrive/selfdrived/events.py:607
+#: selfdrive/selfdrived/events.py:642
 msgid "Car Detected in Blindspot"
 msgstr "偵測到盲點有車輛"
 
-#: selfdrive/selfdrived/events.py:615
+#: selfdrive/selfdrived/events.py:650
 msgid "Changing Lanes"
 msgstr "正在變換車道"
 
-#: selfdrive/selfdrived/events.py:623
+#: selfdrive/selfdrived/events.py:658
 msgid "Take Control"
 msgstr "請接管"
 
-#: selfdrive/selfdrived/events.py:624
+#: selfdrive/selfdrived/events.py:659
 msgid "Turn Exceeds Steering Limit"
 msgstr "彎道超出轉向能力"
 
-#: selfdrive/selfdrived/events.py:631
+#: selfdrive/selfdrived/events.py:666
 msgid "Fan Malfunction"
 msgstr "風扇故障"
 
-#: selfdrive/selfdrived/events.py:631
-#: selfdrive/selfdrived/events.py:786
-#: selfdrive/selfdrived/events.py:978
+#: selfdrive/selfdrived/events.py:666
+#: selfdrive/selfdrived/events.py:829
+#: selfdrive/selfdrived/events.py:1021
 msgid "Contact comma.ai/support"
 msgstr "請聯絡 comma.ai/support"
 
-#: selfdrive/selfdrived/events.py:638
+#: selfdrive/selfdrived/events.py:673
 msgid "Camera Malfunction: Reboot Your Device"
 msgstr "攝影機故障：請重新啟動裝置"
 
-#: selfdrive/selfdrived/events.py:642
-#: selfdrive/selfdrived/events.py:643
+#: selfdrive/selfdrived/events.py:677
+#: selfdrive/selfdrived/events.py:678
 msgid "Camera Frame Rate Low"
 msgstr "攝影機影格率過低"
 
-#: selfdrive/selfdrived/events.py:642
+#: selfdrive/selfdrived/events.py:677
 msgid "Reboot your Device"
 msgstr "請重新啟動裝置"
 
-#: selfdrive/selfdrived/events.py:644
+#: selfdrive/selfdrived/events.py:679
 msgid "Camera Frame Rate Low: Reboot Your Device"
 msgstr "攝影機影格率過低：請重新啟動裝置"
 
-#: selfdrive/selfdrived/events.py:650
-#: selfdrive/selfdrived/events.py:651
+#: selfdrive/selfdrived/events.py:685
+#: selfdrive/selfdrived/events.py:686
 msgid "locationd Temporary Error"
 msgstr "locationd 暫時性錯誤"
 
-#: selfdrive/selfdrived/events.py:655
-#: selfdrive/selfdrived/events.py:656
-#: selfdrive/selfdrived/events.py:657
+#: selfdrive/selfdrived/events.py:690
+#: selfdrive/selfdrived/events.py:691
+#: selfdrive/selfdrived/events.py:692
 msgid "locationd Permanent Error"
 msgstr "locationd 永久性錯誤"
 
-#: selfdrive/selfdrived/events.py:674
-#: selfdrive/selfdrived/events.py:675
-#: selfdrive/selfdrived/events.py:676
+#: selfdrive/selfdrived/events.py:709
+#: selfdrive/selfdrived/events.py:710
+#: selfdrive/selfdrived/events.py:711
 msgid "paramsd Permanent Error"
 msgstr "paramsd 永久性錯誤"
 
-#: selfdrive/selfdrived/events.py:695
+#: selfdrive/selfdrived/events.py:730
+msgid "Cruise Canceled"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:731
+msgid "Cruise was on at startup"
+msgstr ""
+
+#: selfdrive/selfdrived/events.py:738
 msgid "Cancel Pressed"
 msgstr "已按下取消按鈕"
 
-#: selfdrive/selfdrived/events.py:700
+#: selfdrive/selfdrived/events.py:743
 msgid "Press Resume to Exit Brake Hold"
 msgstr "按 Resume 解除煞車保持"
 
-#: selfdrive/selfdrived/events.py:708
+#: selfdrive/selfdrived/events.py:751
 msgid "Parking Brake Engaged"
 msgstr "駐車煞車已啟用"
 
-#: selfdrive/selfdrived/events.py:713
+#: selfdrive/selfdrived/events.py:756
 msgid "Pedal Pressed"
 msgstr "已踩下踏板"
 
-#: selfdrive/selfdrived/events.py:719
+#: selfdrive/selfdrived/events.py:762
 msgid "Steering Pressed"
 msgstr "駕駛已操作方向盤"
 
-#: selfdrive/selfdrived/events.py:724
+#: selfdrive/selfdrived/events.py:767
 msgid "Release Brake to Engage"
 msgstr "放開煞車以啟用"
 
-#: selfdrive/selfdrived/events.py:752
+#: selfdrive/selfdrived/events.py:795
 msgid "Press Set to Engage"
 msgstr "按 Set 以啟用"
 
-#: selfdrive/selfdrived/events.py:756
+#: selfdrive/selfdrived/events.py:799
 msgid "Car Not Ready"
 msgstr "車輛未就緒"
 
-#: selfdrive/selfdrived/events.py:761
+#: selfdrive/selfdrived/events.py:804
 msgid "Adaptive Cruise Disabled"
 msgstr "主動式巡航已停用"
 
-#: selfdrive/selfdrived/events.py:766
+#: selfdrive/selfdrived/events.py:809
 msgid "Steering Temporarily Unavailable"
 msgstr "轉向暫時無法使用"
 
-#: selfdrive/selfdrived/events.py:770
-#: selfdrive/selfdrived/events.py:771
+#: selfdrive/selfdrived/events.py:813
+#: selfdrive/selfdrived/events.py:814
 msgid "Vehicle Steering Time Limit"
 msgstr "達到車輛轉向時間限制"
 
-#: selfdrive/selfdrived/events.py:785
-#: selfdrive/selfdrived/events.py:789
-#: selfdrive/selfdrived/events.py:790
+#: selfdrive/selfdrived/events.py:828
+#: selfdrive/selfdrived/events.py:832
+#: selfdrive/selfdrived/events.py:833
 msgid "Sensor Data Invalid"
 msgstr "感測器資料無效"
 
-#: selfdrive/selfdrived/events.py:798
-#: selfdrive/selfdrived/events.py:799
+#: selfdrive/selfdrived/events.py:841
+#: selfdrive/selfdrived/events.py:842
 msgid "Excessive Actuation"
 msgstr "控制輸出過大"
 
-#: selfdrive/selfdrived/events.py:809
-#: selfdrive/selfdrived/events.py:810
+#: selfdrive/selfdrived/events.py:852
+#: selfdrive/selfdrived/events.py:853
 msgid "Gear not D"
 msgstr "檔位不在 D 檔"
 
-#: selfdrive/selfdrived/events.py:820
-#: selfdrive/selfdrived/events.py:821
+#: selfdrive/selfdrived/events.py:863
+#: selfdrive/selfdrived/events.py:864
 msgid "Calibration Invalid: Remount Device & Recalibrate"
 msgstr "校正無效：請重新安裝裝置並校正"
 
-#: selfdrive/selfdrived/events.py:826
-#: selfdrive/selfdrived/events.py:1073
+#: selfdrive/selfdrived/events.py:869
+#: selfdrive/selfdrived/events.py:1116
 msgid "Calibration Incomplete"
 msgstr "校正尚未完成"
 
-#: selfdrive/selfdrived/events.py:827
+#: selfdrive/selfdrived/events.py:870
 msgid "Calibration in Progress"
 msgstr "正在進行校正"
 
-#: selfdrive/selfdrived/events.py:832
+#: selfdrive/selfdrived/events.py:875
 msgid "Device Remount Detected: Recalibrating"
 msgstr "偵測到裝置重新安裝：正在重新校正"
 
-#: selfdrive/selfdrived/events.py:833
+#: selfdrive/selfdrived/events.py:876
 msgid "Remount Detected: Recalibrating"
 msgstr "偵測到重新安裝：正在重新校正"
 
-#: selfdrive/selfdrived/events.py:837
-#: selfdrive/selfdrived/events.py:838
+#: selfdrive/selfdrived/events.py:880
+#: selfdrive/selfdrived/events.py:881
 msgid "Door Open"
 msgstr "車門未關"
 
-#: selfdrive/selfdrived/events.py:842
-#: selfdrive/selfdrived/events.py:843
+#: selfdrive/selfdrived/events.py:885
+#: selfdrive/selfdrived/events.py:886
 msgid "Seatbelt Unlatched"
 msgstr "安全帶未繫妥"
 
-#: selfdrive/selfdrived/events.py:847
-#: selfdrive/selfdrived/events.py:848
+#: selfdrive/selfdrived/events.py:890
+#: selfdrive/selfdrived/events.py:891
 msgid "Electronic Stability Control Disabled"
 msgstr "電子穩定控制已關閉"
 
-#: selfdrive/selfdrived/events.py:860
-#: selfdrive/selfdrived/events.py:861
+#: selfdrive/selfdrived/events.py:903
+#: selfdrive/selfdrived/events.py:904
 msgid "Low Communication Rate Between Processes"
 msgstr "程序間通訊頻率過低"
 
-#: selfdrive/selfdrived/events.py:865
+#: selfdrive/selfdrived/events.py:908
 msgid "System Lagging"
 msgstr "系統延遲"
 
-#: selfdrive/selfdrived/events.py:866
+#: selfdrive/selfdrived/events.py:909
 msgid "Selfdrive Process Lagging: Reboot Your Device"
 msgstr "Selfdrive 程序延遲：請重新啟動裝置"
 
-#: selfdrive/selfdrived/events.py:876
-#: selfdrive/selfdrived/events.py:877
+#: selfdrive/selfdrived/events.py:919
+#: selfdrive/selfdrived/events.py:920
 msgid "Radar Error: Restart the Car"
 msgstr "雷達錯誤：請重新啟動車輛"
 
-#: selfdrive/selfdrived/events.py:881
-#: selfdrive/selfdrived/events.py:882
+#: selfdrive/selfdrived/events.py:924
+#: selfdrive/selfdrived/events.py:925
 msgid "Radar Temporarily Unavailable"
 msgstr "雷達暫時無法使用"
 
-#: selfdrive/selfdrived/events.py:905
-#: selfdrive/selfdrived/events.py:907
+#: selfdrive/selfdrived/events.py:948
+#: selfdrive/selfdrived/events.py:950
 msgid "Low Memory: Reboot Your Device"
 msgstr "記憶體不足：請重新啟動裝置"
 
-#: selfdrive/selfdrived/events.py:911
-#: selfdrive/selfdrived/events.py:913
+#: selfdrive/selfdrived/events.py:954
+#: selfdrive/selfdrived/events.py:956
 msgid "Cruise Fault: Restart the Car"
 msgstr "巡航故障：請重新啟動車輛"
 
-#: selfdrive/selfdrived/events.py:912
+#: selfdrive/selfdrived/events.py:955
 msgid "Cruise Fault: Restart the car to engage"
 msgstr "巡航故障：重新啟動車輛後才能啟用"
 
-#: selfdrive/selfdrived/events.py:917
-#: selfdrive/selfdrived/events.py:918
+#: selfdrive/selfdrived/events.py:960
+#: selfdrive/selfdrived/events.py:961
 msgid "Electronic Stability Control Active"
 msgstr "電子穩定控制正在介入"
 
-#: selfdrive/selfdrived/events.py:922
-#: selfdrive/selfdrived/events.py:923
+#: selfdrive/selfdrived/events.py:965
+#: selfdrive/selfdrived/events.py:966
 msgid "Controls Mismatch"
 msgstr "控制訊號不符"
 
-#: selfdrive/selfdrived/events.py:931
-#: selfdrive/selfdrived/events.py:933
-#: selfdrive/selfdrived/events.py:937
+#: selfdrive/selfdrived/events.py:974
+#: selfdrive/selfdrived/events.py:976
+#: selfdrive/selfdrived/events.py:980
 msgid "Unknown Vehicle Variant"
 msgstr "未知車輛版本"
 
-#: selfdrive/selfdrived/events.py:941
+#: selfdrive/selfdrived/events.py:984
 msgid "CAN Bus Disconnected"
 msgstr "CAN 匯流排中斷"
 
-#: selfdrive/selfdrived/events.py:943
+#: selfdrive/selfdrived/events.py:986
 msgid "CAN Bus Disconnected: Likely Faulty Cable"
 msgstr "CAN 匯流排中斷：可能是線材故障"
 
-#: selfdrive/selfdrived/events.py:947
+#: selfdrive/selfdrived/events.py:990
 msgid "CAN Bus Disconnected: Check Connections"
 msgstr "CAN 匯流排中斷：請檢查連線"
 
-#: selfdrive/selfdrived/events.py:951
-#: selfdrive/selfdrived/events.py:953
+#: selfdrive/selfdrived/events.py:994
+#: selfdrive/selfdrived/events.py:996
 msgid "LKAS Fault: Restart the Car"
 msgstr "LKAS 故障：請重新啟動車輛"
 
-#: selfdrive/selfdrived/events.py:952
+#: selfdrive/selfdrived/events.py:995
 msgid "LKAS Fault: Restart the car to engage"
 msgstr "LKAS 故障：重新啟動車輛後才能啟用"
 
-#: selfdrive/selfdrived/events.py:958
+#: selfdrive/selfdrived/events.py:1001
 msgid "Reverse\nGear"
 msgstr "倒車\n檔位"
 
-#: selfdrive/selfdrived/events.py:962
-#: selfdrive/selfdrived/events.py:963
+#: selfdrive/selfdrived/events.py:1005
+#: selfdrive/selfdrived/events.py:1006
 msgid "Reverse Gear"
 msgstr "倒車檔位"
 
-#: selfdrive/selfdrived/events.py:969
+#: selfdrive/selfdrived/events.py:1012
 msgid "Cruise Is Off"
 msgstr "巡航已關閉"
 
-#: selfdrive/selfdrived/events.py:977
-#: selfdrive/selfdrived/events.py:978
-#: selfdrive/selfdrived/events.py:979
+#: selfdrive/selfdrived/events.py:1020
+#: selfdrive/selfdrived/events.py:1021
+#: selfdrive/selfdrived/events.py:1022
 msgid "Harness Relay Malfunction"
 msgstr "線束繼電器故障"
 
-#: selfdrive/selfdrived/events.py:984
+#: selfdrive/selfdrived/events.py:1027
 msgid "openpilot Canceled"
 msgstr "openpilot 已取消"
 
-#: selfdrive/selfdrived/events.py:985
+#: selfdrive/selfdrived/events.py:1028
 msgid "Speed too low"
 msgstr "速度過低"
 
-#: selfdrive/selfdrived/events.py:993
+#: selfdrive/selfdrived/events.py:1036
 msgid "Speed Too High"
 msgstr "速度過高"
 
-#: selfdrive/selfdrived/events.py:994
+#: selfdrive/selfdrived/events.py:1037
 msgid "Model uncertain at this speed"
 msgstr "模型在此速度下不確定"
 
-#: selfdrive/selfdrived/events.py:997
+#: selfdrive/selfdrived/events.py:1040
 msgid "Slow down to engage"
 msgstr "請減速後啟用"
 
-#: selfdrive/selfdrived/events.py:1001
+#: selfdrive/selfdrived/events.py:1044
 msgid "Vehicle Sensors Invalid"
 msgstr "車輛感測器無效"
 
-#: selfdrive/selfdrived/events.py:1002
-#: selfdrive/selfdrived/events.py:1003
+#: selfdrive/selfdrived/events.py:1045
+#: selfdrive/selfdrived/events.py:1046
 msgid "Vehicle Sensors Calibrating"
 msgstr "車輛感測器正在校正"
 
-#: selfdrive/selfdrived/events.py:1002
+#: selfdrive/selfdrived/events.py:1045
 msgid "Drive to Calibrate"
 msgstr "請行駛以校正"
 
-#: selfdrive/selfdrived/events.py:1011
-#: selfdrive/selfdrived/events.py:1015
+#: selfdrive/selfdrived/events.py:1054
+#: selfdrive/selfdrived/events.py:1058
 msgid "Bookmark Saved"
 msgstr "標記已儲存"
 
-#: selfdrive/selfdrived/events.py:1015
+#: selfdrive/selfdrived/events.py:1058
 msgid "pair to connect\nto view"
 msgstr "配對後\n查看"
 
-#: selfdrive/selfdrived/events.py:1038
+#: selfdrive/selfdrived/events.py:1081
 msgid "Press Resume"
 msgstr "請按 Resume"
 
-#: selfdrive/selfdrived/events.py:1045
+#: selfdrive/selfdrived/events.py:1088
 msgid "Steer Left"
 msgstr "請向左轉向"
 
-#: selfdrive/selfdrived/events.py:1046
-#: selfdrive/selfdrived/events.py:1053
+#: selfdrive/selfdrived/events.py:1089
+#: selfdrive/selfdrived/events.py:1096
 msgid "Confirm Lane Change"
 msgstr "請確認變換車道"
 
-#: selfdrive/selfdrived/events.py:1052
+#: selfdrive/selfdrived/events.py:1095
 msgid "Steer Right"
 msgstr "請向右轉向"
 
-#: selfdrive/selfdrived/events.py:1059
+#: selfdrive/selfdrived/events.py:1102
 msgid "Car in Blindspot"
 msgstr "盲點有車輛"
 
-#: selfdrive/selfdrived/events.py:1066
+#: selfdrive/selfdrived/events.py:1109
 msgid "take control"
 msgstr "請接管"
 
-#: selfdrive/selfdrived/events.py:1067
+#: selfdrive/selfdrived/events.py:1110
 msgid "turn exceeds limit"
 msgstr "彎道超出轉向能力"
 
-#: selfdrive/selfdrived/events.py:1078
-#: selfdrive/selfdrived/events.py:1082
-#: selfdrive/selfdrived/events.py:1083
+#: selfdrive/selfdrived/events.py:1121
+#: selfdrive/selfdrived/events.py:1125
+#: selfdrive/selfdrived/events.py:1126
 msgid "Reverse"
 msgstr "倒車"

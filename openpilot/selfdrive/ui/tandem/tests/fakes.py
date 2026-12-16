@@ -322,12 +322,15 @@ class FakePlaces:
     self.navigating: dict | None = None
     self.routing, self.maps = routing, maps
     self.missing = missing   # Offline maps only, and no offline route for the picked place
+    self.refusals: list[str] = []   # StarPilot's reasons to refuse the next changes, one per change
+    self.reason = ""
+    self.refreshes = 0
 
   def tick(self):
     pass
 
   def refresh(self):
-    pass
+    self.refreshes += 1
 
   def active(self):
     return self.navigating
@@ -380,18 +383,25 @@ class FakePlaces:
     return (fav is not None, bool(fav and fav.get("is_home")), bool(fav and fav.get("is_work")))
 
   def toggle(self, kind):
+    self.reason = self.refusals.pop(0) if self.refusals else ""
+    if self.reason:
+      return False
     fav = self._fav(self.chosen)
     if kind == "favorite":
       if fav:
         self.favs.remove(fav)
       else:
         self.favs.append(dict(self.chosen))
-      return
+      return True
     if fav is None:
       fav = dict(self.chosen)
       self.favs.append(fav)
     key = "is_home" if kind == "home" else "is_work"
     fav[key] = not fav.get(key)
+    return True
+
+  def refusal(self):
+    return self.reason
 
   def can_start(self):
     return self.routing and not self.route_missing()

@@ -84,6 +84,21 @@ def test_home_and_work_are_labels_on_favorites(owner: NavigationOwner) -> None:
   assert source.saved_as() == (False, False, False) and source.favorites() == []
 
 
+def test_a_refused_label_says_why_and_the_next_try_goes_through(owner: NavigationOwner) -> None:
+  source = StarPilotPlaces(lambda: owner, allowed=lambda: True, clock=lambda: 0.0, executor=Now)   # reads stay cached
+  source.pick(OFFICE)
+  source.saved_as()
+  owner.configure({"avoidTolls": True}, owner.snapshot()["revision"], True)   # another change lands first
+  assert source.toggle("home") is False and source.refusal() and source.saved_as() == (False, False, False)
+  assert source.toggle("home") is True and source.refusal() == "" and source.saved_as() == (True, True, False)
+
+
+def test_a_refused_label_when_not_allowed_says_why(owner: NavigationOwner) -> None:
+  source = places(owner, allowed=False)
+  source.pick(OFFICE)
+  assert source.toggle("home") is False and source.refusal() and source.favorites() == []
+
+
 def test_a_recents_star_saves_and_forgets_it(owner: NavigationOwner) -> None:
   source = places(owner)
   source.toggle_saved(PARK)
