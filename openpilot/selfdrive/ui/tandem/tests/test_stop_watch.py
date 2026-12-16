@@ -76,3 +76,30 @@ def test_without_radar_or_a_model_lead_nothing_shows() -> None:
   model = _model(30.0)
   model.leadsV3 = []
   assert not _drive(StopWatch(), 40, model, _car(13.4), None)
+
+
+def _stop_plan(stop_m: float, wobble_m: float) -> SimpleNamespace:
+  """A plan that reaches a stop stop_m ahead halfway through its points, then sits there with its end wobbling back and
+  forth by wobble_m, as the model's plan does once it stops inside its 10 seconds."""
+  model = _model(stop_m)
+  model.position.x = [stop_m * min(i, 16) / 16 + (wobble_m * (-1) ** i if i > 16 else 0.0) for i in range(33)]
+  return model
+
+
+def test_a_wobbling_plan_end_still_reads_as_a_stop() -> None:
+  # StarPilot 7's plan reading drops a plan whose points step back at all; the chip reads its furthest point instead.
+  assert _drive(StopWatch(), 40, _stop_plan(30.0, 0.01), _car(13.4), _radar())
+  assert not _drive(StopWatch(), 40, _stop_plan(150.0, 0.01), _car(13.4), _radar())   # a far stop is no stop yet
+
+
+def test_a_wobble_never_makes_a_stop_look_nearer() -> None:
+  # The furthest point, not the last: a plan that steps back from 200 m reads as reaching 200 m.
+  model = _model(200.0)
+  model.position.x[-1] = 20.0
+  assert not _drive(StopWatch(), 40, model, _car(13.4), _radar())
+
+
+def test_a_plan_that_isnt_whole_reads_as_unknown() -> None:
+  model = _stop_plan(30.0, 0.01)
+  model.position.x = model.position.x[:20]
+  assert not _drive(StopWatch(), 40, model, _car(13.4), _radar())
