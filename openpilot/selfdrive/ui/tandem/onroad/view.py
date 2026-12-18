@@ -26,7 +26,8 @@ from openpilot.selfdrive.ui.tandem.onroad.lead import (LEAD_BRAKING_INK, LEAD_FA
                                                        lead_bar_rect, lead_chevrons, read_lead_sample, stop_markers)
 from openpilot.selfdrive.ui.tandem.onroad.layers import bar_height, bar_margin
 from openpilot.selfdrive.ui.tandem.onroad.limits import LimitFollower, MaxFollower
-from openpilot.selfdrive.ui.tandem.forecast import Announcer, ForecastService, heads_up, now_conditions, shared_service, wall_clock
+from openpilot.selfdrive.ui.tandem.forecast import (Announcer, ForecastService, heads_up, now_conditions, shared_service, wall_clock,
+                                                    weather_id_now)
 from openpilot.selfdrive.ui.tandem.prefs import LEAD_TAG, MAX_FOLLOWS_LIMIT, TURN_SIGNAL, WEATHER_CHIME, WEATHER_HEADS_UP
 from openpilot.selfdrive.ui.tandem.onroad.binding import (driving_alert, lane_change, matching_limit, model_turn, proposal, steering_held,
                                                           stop_chips, stop_sign_seen)
@@ -35,7 +36,7 @@ from openpilot.selfdrive.ui.tandem.onroad.overlay import OnroadOverlay, road_rec
 from openpilot.selfdrive.ui.tandem.onroad.state import awareness, route_progress, turn, DriveDisplay, DrivingAlert, LimitDecision, Proposal, displayed_speed
 from openpilot.selfdrive.ui.tandem.onroad.route_link import ROUTE
 from openpilot.selfdrive.ui.tandem.onroad.status import (ChipStack, LimitWatch, RamWatch, Snapshot, braking, chips_for, routing_chip,
-                                                         routing_state)
+                                                         routing_state, weather_group)
 from openpilot.selfdrive.ui.tandem.onroad.streets import StreetName, road_name
 from openpilot.selfdrive.ui.tandem.onroad.turn_signals import GAP as SIGNAL_GAP, STANDARD, TurnSignalRenderer
 from openpilot.selfdrive.ui.tandem.places import StarPilotPlaces
@@ -194,6 +195,10 @@ class EssentialsOnroad(AugmentedRoadView):
     snap.events = {str(event.name) for event in events} if events is not None else set()
     if state.alert.size != AlertSize.NONE and state.alert.alert_type:   # held alerts outlast their one-frame events
       snap.events.add(state.alert.alert_type.split("/", 1)[0])
+    # Light is green and Car ahead moved whether or not their chimes are on (stop_watch.py): StarPilot 7 only works
+    # them out with Alerts › Green Light or Lead Departure on.
+    if departure := self._stop_watch.departure_event:
+      snap.events.add(departure)
     cruise_kph = state.cruise_kph
     if ui_state.CP is not None and cruise_kph and ui_state.replay_clock is None:
       self._safely("turn chip", lambda: self._turn_chip(snap, now_ns, float(cruise_kph) * CV.KPH_TO_MS))
@@ -237,6 +242,9 @@ class EssentialsOnroad(AugmentedRoadView):
     self._safely("stop watch", lambda: self._watch_stop(dashboard, now_ns))
     stopping = stop_ahead(stop_active(state), stop_observed(state) or self._stop_seen, longitudinal)
     snap.red_light, snap.stop_sign, snap.slowing_for_lead = stop_chips(stopping, sign, reason(state), longitudinal)
+    # With openpilot not controlling the speed, StarPilot 6's planner still followed the car ahead and the chip showed
+    # while braking behind it (status.braking); StarPilot 7 reads that only for its own speed control.
+    snap.slowing_for_lead |= not longitudinal and not stopping and self._stop_watch.tracking
     obs = state.speed_limit
     snap.limit_changed = matching_limit(self._limits, obs, snap.speed, bool(state.longitudinal_active), time.monotonic())
     limit = obs.accepted_speed_limit_mps
@@ -259,7 +267,8 @@ class EssentialsOnroad(AugmentedRoadView):
     stamps = sm.logMonoTime
     self._stop_seen = bool(self._stop_watch.update(model, car, radar, controls, str(cp.carFingerprint),
                                                    model_ns=int(stamps["modelV2"]), car_ns=int(stamps["carState"]),
-                                                   radar_ns=int(stamps["radarState"]), now_ns=now_ns, dashboard_sign=dashboard))
+                                                   radar_ns=int(stamps["radarState"]), now_ns=now_ns, dashboard_sign=dashboard,
+                                                   drive=int(after)))
 
   def _read_navigation(self, now_ns: int) -> None:
     """StarPilot's published navigation status, and whether this drive already had a route to its destination."""
@@ -302,6 +311,7 @@ class EssentialsOnroad(AugmentedRoadView):
       return
     self._forecast.tick()
     wall = wall_clock()
+    snap.weather = weather_group(weather_id_now(self._forecast.forecast, wall))[0]   # StarPilot 6's weather chip
     hint = heads_up(self._forecast.forecast, wall)
     show, chime = self._announcer.update(hint, wall)
     if chime and ui_state.started and WEATHER_CHIME.get():   # Alerts › Chimes › Weather heads-up
