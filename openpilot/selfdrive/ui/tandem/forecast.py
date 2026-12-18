@@ -47,6 +47,15 @@ HAZARDS: dict[int, tuple[str, str]] = {
 }
 
 
+# WMO weather codes -> the OpenWeather condition ids StarPilot 6's weather checker turned them into (WMO_TO_OWM), so its
+# groups (onroad/status.WEATHER_GROUPS) read the same here.
+WMO_TO_OWM: dict[int, int] = {
+  0: 800, 1: 801, 2: 802, 3: 803, 45: 741, 48: 741, 51: 300, 53: 301, 55: 302, 56: 311, 57: 312, 61: 500, 63: 501,
+  65: 502, 66: 511, 67: 511, 71: 600, 73: 601, 75: 602, 77: 600, 80: 520, 81: 521, 82: 522, 85: 620, 86: 621,
+  95: 200, 96: 201, 99: 202,
+}
+
+
 # The sky when nothing's falling (WMO 0-3), by day and by night: the parked screen's outlook line.
 SKY: dict[int, tuple[str, str]] = {0: (N_("Sunny"), N_("Clear")), 1: (N_("Mostly sunny"), N_("Mostly clear")), 2: (N_("Partly cloudy"), N_("Partly cloudy")),
                                    3: (N_("Cloudy"), N_("Cloudy"))}
@@ -373,6 +382,15 @@ def now_conditions(forecast: Forecast | None, now: float, metric: bool) -> tuple
     return None
   code, temp, day = hour
   return hour_icon(code, day), f"{round(temp if metric else temp * 9 / 5 + 32)}°"
+
+
+def weather_id_now(forecast: Forecast | None, now: float) -> int:
+  """The condition at the car now, as StarPilot 6's weather checker read it: the forecast hour nearest now, as an
+  OpenWeather condition id (WMO_TO_OWM). 0 with no forecast hour within the hour."""
+  if forecast is None or not forecast.hours:
+    return 0
+  start, code, _, _ = min(forecast.hours, key=lambda hour: abs(hour[0] - now))
+  return WMO_TO_OWM.get(code, 800) if abs(start - now) < 3600 else 0
 
 
 _shared: list[ForecastService] = []

@@ -18,9 +18,9 @@ def _model(reach_m: float, should_stop: bool = False, lead_m: float | None = Non
                          leadsV3=[lead, lead], velocity=SimpleNamespace(x=[13.4]))
 
 
-def _car(speed: float, *, standstill: bool = False, gas: bool = False) -> SimpleNamespace:
+def _car(speed: float, *, standstill: bool = False, gas: bool = False, gear: str = "drive") -> SimpleNamespace:
   return SimpleNamespace(canValid=True, canTimeout=False, vEgo=speed, standstill=standstill, leftBlinker=False,
-                         rightBlinker=False, steeringAngleDeg=0.0, gasPressed=gas)
+                         rightBlinker=False, steeringAngleDeg=0.0, gasPressed=gas, gearShifter=gear)
 
 
 def _radar(distance: float | None = None, lead_speed: float = 0.0) -> SimpleNamespace:
@@ -35,7 +35,7 @@ def _drive(watch: StopWatch, frames: int, model: SimpleNamespace, car: SimpleNam
   for i in range(start, start + frames):
     now = START_NS + i * FRAME_NS
     seen = watch.update(model, car, radar, SimpleNamespace(curvature=0.0), "TOYOTA_RAV4", model_ns=now - 10_000_000,
-                        car_ns=now - 10_000_000, radar_ns=now - 10_000_000, now_ns=now, dashboard_sign=False)
+                        car_ns=now - 10_000_000, radar_ns=now - 10_000_000, now_ns=now, dashboard_sign=False, drive=1)
   return seen
 
 
@@ -103,3 +103,75 @@ def test_a_plan_that_isnt_whole_reads_as_unknown() -> None:
   model = _stop_plan(30.0, 0.01)
   model.position.x = model.position.x[:20]
   assert not _drive(StopWatch(), 40, model, _car(13.4), _radar())
+
+
+def test_a_car_followed_ahead_counts_as_tracked_and_stays_so_through_a_stop() -> None:
+  # Slowing for traffic: StarPilot 6 followed the car ahead whoever controlled the speed, and held it through a stop.
+  watch = StopWatch()
+  _drive(watch, 10, _model(80.0), _car(13.4), _radar(20.0, 12.0))
+  assert not watch.tracking                                                     # not yet: the filter wants about a second
+  _drive(watch, 30, _model(80.0), _car(13.4), _radar(20.0, 12.0), start=10)
+  assert watch.tracking
+  _drive(watch, 20, _model(3.0, should_stop=True), _car(0.0, standstill=True), _radar(6.0), start=40)
+  assert watch.tracking
+
+
+def test_a_far_or_missing_car_isnt_tracked() -> None:
+  watch = StopWatch()
+  _drive(watch, 40, _model(80.0), _car(13.4), _radar(150.0, 20.0))
+  assert not watch.tracking
+  _drive(watch, 40, _model(80.0), _car(13.4), _radar(), start=40)
+  assert not watch.tracking
+
+
+def _stopped_at_a_light(watch: StopWatch) -> int:
+  _drive(watch, 40, _model(30.0), _car(13.4), _radar())
+  _drive(watch, 20, _model(1.0, should_stop=True), _car(0.0, standstill=True), _radar(), start=40)
+  return 60
+
+
+def test_the_light_turning_green_shows_once_while_still_stopped() -> None:
+  watch = StopWatch()
+  frame = _stopped_at_a_light(watch)
+  assert watch.departure_event == ""
+  _drive(watch, 2, _model(60.0), _car(0.0, standstill=True), _radar(), start=frame)   # the plan reaches past the light
+  assert watch.departure_event == "greenLight"
+  _drive(watch, 70, _model(60.0), _car(0.0, standstill=True), _radar(), start=frame + 2)
+  assert watch.departure_event == ""                                            # three seconds, then gone
+  _drive(watch, 2, _model(60.0), _car(0.0, standstill=True), _radar(), start=frame + 72)
+  assert watch.departure_event == ""                                            # once per stop
+
+
+def test_pulling_away_ends_the_green_light_notice() -> None:
+  watch = StopWatch()
+  frame = _stopped_at_a_light(watch)
+  _drive(watch, 2, _model(60.0), _car(0.0, standstill=True), _radar(), start=frame)
+  assert watch.departure_event == "greenLight"
+  _drive(watch, 1, _model(60.0), _car(1.0, gas=True), _radar(), start=frame + 2)
+  assert watch.departure_event == ""
+
+
+def test_the_car_ahead_moving_off_shows_while_still_stopped() -> None:
+  watch = StopWatch()
+  _drive(watch, 40, _model(80.0), _car(13.4), _radar(20.0, 12.0))
+  _drive(watch, 20, _model(3.0, should_stop=True), _car(0.0, standstill=True), _radar(6.0), start=40)
+  assert watch.departure_event == ""
+  _drive(watch, 2, _model(3.0, should_stop=True), _car(0.0, standstill=True), _radar(7.5, 2.0), start=60)
+  assert watch.departure_event == "leadDeparting"
+
+
+def test_behind_a_car_the_light_isnt_announced() -> None:
+  # First in line only: with a car ahead, the plan clearing is that car moving, not the light.
+  watch = StopWatch()
+  _drive(watch, 40, _model(80.0), _car(13.4), _radar(20.0, 12.0))
+  _drive(watch, 20, _model(3.0, should_stop=True), _car(0.0, standstill=True), _radar(6.0), start=40)
+  _drive(watch, 2, _model(60.0), _car(0.0, standstill=True), _radar(6.0), start=60)
+  assert watch.departure_event == ""
+
+
+def test_the_light_is_announced_in_l_too_but_not_in_park() -> None:
+  for gear, shown in (("low", "greenLight"), ("park", "")):
+    watch = StopWatch()
+    frame = _stopped_at_a_light(watch)
+    _drive(watch, 2, _model(60.0), _car(0.0, standstill=True, gear=gear), _radar(), start=frame)
+    assert watch.departure_event == shown, gear
