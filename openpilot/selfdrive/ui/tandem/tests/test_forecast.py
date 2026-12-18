@@ -105,6 +105,27 @@ def test_status_chip_stands_in_for_the_longer_gap_chip_while_falling():
   assert [c.label for c in chips_for(s)] == ["Snow in 12 min", "Rain · longer gap"]
 
 
+def test_weather_now_reads_the_nearest_hour_as_starpilot_6_did():
+  from openpilot.selfdrive.ui.tandem.onroad.status import weather_name
+  hours = [(T0, CLEAR, 5.0, True), (T0 + 3600, LIGHT_RAIN, 5.0, True), (T0 + 7200, SNOW, -1.0, True),
+           (T0 + 10800, 45, -1.0, True), (T0 + 14400, STORM, 9.0, True)]
+  fc = _forecast([CLEAR], hours=hours)
+  assert weather_name(F.weather_id_now(fc, T0 + 600)) == ""              # clear
+  assert weather_name(F.weather_id_now(fc, T0 + 2400)) == "Rain"         # nearer the rain hour
+  assert weather_name(F.weather_id_now(fc, T0 + 7200)) == "Snow"
+  assert weather_name(F.weather_id_now(fc, T0 + 10800)) == "Fog"
+  assert weather_name(F.weather_id_now(fc, T0 + 14400)) == "Heavy rain"  # storms read as heavy rain
+  assert F.weather_id_now(fc, T0 + 14400 + 3600) == 0                    # past the forecast's hours
+  assert F.weather_id_now(None, T0) == 0
+
+
+def test_weather_chip_names_the_weather_now_that_no_preset_lengthens_the_gap():
+  from openpilot.selfdrive.ui.tandem.onroad.status import Snapshot, chips_for
+  assert [(c.key, c.label, c.icon) for c in chips_for(Snapshot(weather="Snow"))] == [("weather", "Snow", "snow")]
+  s = Snapshot(weather="Rain", forecast=("Light rain until 8:15 PM", "rain"), forecast_active=True)
+  assert [c.label for c in chips_for(s)] == ["Light rain until 8:15 PM"]   # the heads-up already says it
+
+
 def test_service_fetches_when_due_stores_it_and_backs_off(tmp_path, monkeypatch):
   monkeypatch.setattr(F.threading, "Thread", lambda target, args, daemon: type("T", (), {"start": lambda self: target(*args)})())
   now = [float(T0)]

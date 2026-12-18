@@ -61,8 +61,8 @@ class Snapshot:
   nav_turn_modifier: str = ""
   limit_changed: bool = False
   speed_limit: float = 0.0                 # display units
-  weather: str = ""                        # "Rain", "Heavy rain", "Snow", "Fog": the condition Weather presets see
-  weather_gap: bool = False                # ...and its preset adds following distance
+  weather: str = ""                        # "Rain", "Heavy rain", "Snow", "Fog": the condition at the car (forecast.weather_id_now)
+  weather_gap: bool = False                # ...and a Weather preset adds following distance (StarPilot 6 only)
   forecast: tuple[str, str] | None = None  # Weather heads-up (forecast.py): ("Snow in 12 min" or "Snow until 8:15 PM", icon)
   forecast_active: bool = False            # ...and it's falling now, so it stands in for the longer-gap chip
   memory_percent: int = 0                  # RAM in use, from deviceState
@@ -156,8 +156,11 @@ def chips_for(s: Snapshot) -> list[Chip]:
     out.append(Chip("pulse_glide", N_("Pulse & glide · gliding") if s.gliding else N_("Pulse & glide"), ChipTone.INFO, "pulse_glide"))
   if s.forecast:
     out.append(Chip("forecast", s.forecast[0], ChipTone.INFO, s.forecast[1]))
-  if s.weather and s.weather_gap and not (s.forecast and s.forecast_active):
-    out.append(Chip("weather", t_("{} · longer gap", s.weather), ChipTone.INFO, {"Snow": "snow", "Fog": "fog"}.get(s.weather, "rain")))
+  # StarPilot 6's weather chip. StarPilot 7 has no Weather presets, so nothing lengthens the gap and the chip names the
+  # weather alone; the heads-up chip stands in for it while the same weather is falling.
+  if s.weather and not (s.forecast and s.forecast_active):
+    label = t_("{} · longer gap", s.weather) if s.weather_gap else s.weather
+    out.append(Chip("weather", label, ChipTone.INFO, {"Snow": "snow", "Fog": "fog"}.get(s.weather, "rain")))
   if green and not s.standstill:
     out.append(Chip("green_light", N_("Light is green"), ChipTone.WAITING, "light_green"))
   if "leadDeparting" in s.events:
