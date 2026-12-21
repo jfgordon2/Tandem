@@ -191,3 +191,14 @@ def test_the_planner_reads_the_published_limit_twice_a_second(monkeypatch: pytes
   assert acc.observation_is_valid(seen[sel.Source.ONLINE], session_id="drive") and seen[sel.Source.ONLINE].candidate.speed_mps == 20.0
   without_maps = Drive("Vision", "Off").runtime
   assert without_maps._observations(messages, None, 10**12, None)[sel.Source.ONLINE].kind is UNKNOWN
+
+
+def test_a_held_maps_preview_still_outranks_mapbox() -> None:
+  """StarPilot's upcoming-limit preview compares a held Maps limit under the offered policy; Mapbox mustn't retire it."""
+  observations = dict.fromkeys(sel.Source, acc.Observation(UNKNOWN))
+  for source, mph in ((sel.Source.MAP, 35), (sel.Source.ONLINE, 45)):
+    identity = acc.ObservationIdentity(acc.IdentityKind.PRODUCER_EPISODE, value=source.value)
+    observations[source] = acc.Observation(acc.ObservationKind.VALID, acc.Candidate(source.value, identity, mph * MPH))
+  assert sel.select_limit(observations, limit_sources.ONLINE_ONLY).selected_source is sel.Source.MAP
+  observations[sel.Source.MAP] = acc.Observation(UNKNOWN)
+  assert sel.select_limit(observations, limit_sources.ONLINE_ONLY).selected_source is sel.Source.ONLINE
