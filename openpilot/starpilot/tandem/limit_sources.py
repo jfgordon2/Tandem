@@ -31,7 +31,8 @@ LIVE = (sel.Source.MAP, sel.Source.DASHBOARD)   # sources that report the curren
 # A lower source waits this far to step in. It's a distance so that stopping at a light doesn't use the wait up.
 GAP_M = 300.0
 ONLINE_EVERY_NS = 500_000_000   # how often the planner reads the published Mapbox limit, which changes about once a second
-ONLINE_ONLY = sel.SelectionPolicy(sel.SelectionMode.ORDERED, (None, None), True)   # StarPilot's own way to offer it
+# StarPilot's own way to offer it. Maps stays first, so the planner's upcoming-limit preview still sees Maps' rank.
+ONLINE_ONLY = sel.SelectionPolicy(sel.SelectionMode.ORDERED, (sel.Source.MAP, None), True)
 MAX_STEP_S = 0.5   # the longest time one frame's speed stands for, so a stall in the planner adds little distance
 
 

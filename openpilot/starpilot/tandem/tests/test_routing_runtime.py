@@ -151,10 +151,12 @@ def test_the_mapbox_limit_lookup_follows_navigations_fixes_and_never_stops_it(mo
   monkeypatch.setattr(online_limits.OnlineLimits, "update", broken)
   assert step(4) == status
   runtime.limits._cache.put((41.5, -90.5), 0, 72)
+  assert runtime.limits._cache.spend()
   runtime.limits._cache.save()
   online_limits.set_switch(False)
   step(5)
-  assert runtime.limits is None and not online_limits.cache_path().exists()
+  saved = json.loads(online_limits.cache_path().read_text())
+  assert runtime.limits is None and saved["cells"] == {} and saved["requests"] == 1   # switching off and on doesn't renew the count
 
 
 class Now:

@@ -149,6 +149,7 @@ def runtime_class(base: type) -> type:
       super().__init__(*args, **kwargs)
       self.local = LocalRouteEngine()
       self.limits: online_limits.OnlineLimits | None = None   # made when its switch is first on
+      self.limits_cleared = False   # the saved places are gone since the switch was last seen off
 
     def update(self, now_ns: int, position: Any, drive_id: int) -> dict:
       result = super().update(now_ns, position, drive_id)
@@ -162,11 +163,11 @@ def runtime_class(base: type) -> type:
     def _update_limits(self, now_ns: int, position: Any, drive_id: int) -> None:
       """Mapbox's limits where Maps has none (online_limits.py), from the same fixes navigation follows."""
       if not online_limits.switch_on():
-        if self.limits is not None or online_limits.cache_path().exists():
+        if not self.limits_cleared:   # stop() deletes the places and keeps the month's request count
           (self.limits or online_limits.OnlineLimits(lambda: True)).stop()
-          self.limits = None
-          online_limits.cache_path().unlink(missing_ok=True)
+          self.limits, self.limits_cleared = None, True
         return
+      self.limits_cleared = False
       if self.limits is None:
         self.limits = online_limits.OnlineLimits(online_limits.MapLimit())
       fix = None
