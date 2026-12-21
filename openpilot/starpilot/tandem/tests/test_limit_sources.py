@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -20,6 +21,13 @@ def tandem_screens(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv(name, raising=False)
 
 
+class Messages(dict):
+  """The planner's SubMaster, as far as the distance uses it."""
+
+  valid: dict[str, bool]
+  alive: dict[str, bool]
+
+
 class Drive:
   """A runtime with sources in a given order, fed one frame of readings (mph, or an ObservationKind) at a time."""
 
@@ -29,8 +37,8 @@ class Drive:
     kind = rt.Runtime if base else limit_sources.runtime_class(rt.Runtime)
     self.runtime: Any = kind(settings, session_id="drive")
 
-  def at(self, seconds: float, **readings: float | acc.ObservationKind) -> tuple[str, int] | None:
-    """The source and limit offered at a time in the drive, or None when there's no reading to offer."""
+  def at(self, meters: float, **readings: float | acc.ObservationKind) -> tuple[str, int] | None:
+    """The source and limit offered at a distance into the drive, or None when there's no reading to offer."""
     observations = dict.fromkeys(sel.Source, acc.Observation(UNKNOWN))
     for name, reading in readings.items():
       if isinstance(reading, acc.ObservationKind):
@@ -38,7 +46,7 @@ class Drive:
       else:
         identity = acc.ObservationIdentity(acc.IdentityKind.PRODUCER_EPISODE, value=name)
         observations[sel.Source(name)] = acc.Observation(acc.ObservationKind.VALID, acc.Candidate(name, identity, reading * MPH))
-    self.runtime._now_ns = int(seconds * 1e9) + 1
+    self.runtime._traveled_m = float(meters)
     candidate = sel.select_limit(observations, self.runtime._offer_policy(observations)).observation.candidate
     return None if candidate is None else (candidate.source, round(candidate.speed_mps / MPH))
 
@@ -50,31 +58,31 @@ def test_a_misread_sign_never_replaces_the_map_limit() -> None:
     assert drive.at(0, map=45, vision=65) == ("map", 45)
   assert starpilot.at(1, map=45, vision=70) == ("vision", 70)
   assert tandem.at(1, map=45, vision=70) == ("map", 45)
-  assert tandem.at(97, map=35, vision=70) == ("map", 35)
+  assert tandem.at(1500, map=35, vision=70) == ("map", 35)
 
 
 def test_a_short_map_gap_does_not_bring_in_the_camera() -> None:
   drive = Drive("Maps", "Vision")
   assert drive.at(0, map=45, vision=70) == ("map", 45)
-  for seconds in (1, 5, 9.9):
-    assert drive.at(seconds, map=UNKNOWN, vision=25) is None   # the last accepted limit stays
-  assert drive.at(10, map=45, vision=25) == ("map", 45)
+  for meters in (0, 55, 286, 300):   # 0: stopped at a light, however long
+    assert drive.at(meters, map=UNKNOWN, vision=25) is None   # the last accepted limit stays
+  assert drive.at(310, map=45, vision=25) == ("map", 45)
 
 
 def test_the_camera_fills_in_where_maps_has_no_limit() -> None:
   drive = Drive("Maps", "Vision")
   assert drive.at(0, map=45, vision=70) == ("map", 45)
-  assert drive.at(20, map=UNKNOWN, vision=70) is None   # read back where the map had a limit
-  assert drive.at(21, map=UNKNOWN, vision=55) == ("vision", 55)
-  assert drive.at(22, map=45, vision=55) == ("map", 45)   # the same number as before still takes over again
+  assert drive.at(400, map=UNKNOWN, vision=70) is None   # read back where the map had a limit
+  assert drive.at(410, map=UNKNOWN, vision=55) == ("vision", 55)
+  assert drive.at(420, map=45, vision=55) == ("map", 45)   # the same number as before still takes over again
   assert Drive("Maps", "Vision").at(0, vision=35) == ("vision", 35)
 
 
 def test_a_sign_read_during_a_gap_steps_in_once_the_gap_is_long() -> None:
   drive = Drive("Maps", "Vision")
   assert drive.at(0, map=45) == ("map", 45)
-  assert drive.at(4, map=UNKNOWN, vision=55) is None
-  assert drive.at(11, map=UNKNOWN, vision=55) == ("vision", 55)
+  assert drive.at(100, map=UNKNOWN, vision=55) is None
+  assert drive.at(301, map=UNKNOWN, vision=55) == ("vision", 55)
 
 
 def test_the_cars_no_sign_is_not_a_gap() -> None:
@@ -124,8 +132,20 @@ def test_the_planner_builds_the_wrapped_runtime() -> None:
   assert "SlcRuntime = runtime_class(SlcRuntime)" in source
 
 
-def test_the_frame_clock_reaches_the_gap_timer(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_distance_comes_from_the_cars_speed(monkeypatch: pytest.MonkeyPatch) -> None:
   monkeypatch.setattr(rt.Runtime, "_observations", lambda *args: {})
   runtime = Drive("Maps", "Vision").runtime
-  runtime._observations(None, None, 123, None)
-  assert runtime._now_ns == 123
+
+  def frame(seconds: float, speed: float, current: bool = True) -> float:
+    messages = Messages(carState=SimpleNamespace(vEgo=speed))
+    messages.valid = messages.alive = {"carState": current}
+    runtime._observations(messages, None, int(seconds * 1e9), None)
+    return round(runtime._traveled_m, 3)
+
+  assert frame(100.0, 20) == 0   # no frame before it to measure from
+  assert frame(100.05, 20) == 1
+  assert frame(100.10, 0) == 1   # stopped at a light
+  assert frame(100.15, -0.2) == 1
+  assert frame(100.20, float("nan")) == 1
+  assert frame(100.25, 20, current=False) == 1
+  assert frame(110.0, 20) == 1 + 20 * limit_sources.MAX_STEP_S   # a stall counts for half a second at most

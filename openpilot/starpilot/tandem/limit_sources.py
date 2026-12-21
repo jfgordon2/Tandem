@@ -18,8 +18,10 @@ from openpilot.starpilot.speed_limits import acceptance as acc, selection as sel
 
 SCREENS = ("TANDEM_HOME", "TANDEM_SETTINGS", "TANDEM_ONROAD", "TANDEM_SIDEBAR")
 LIVE = (sel.Source.MAP, sel.Source.DASHBOARD)   # sources that report the current road, not a remembered sign
-# Maps loses its road match for a few seconds at most crossings and ramps. A lower source waits this long to step in.
-GAP_NS = 10_000_000_000
+# Maps loses its road match at many crossings and ramps: 76 of the 80 gaps measured on December 20, 2026 were under 290 m.
+# A lower source waits this far to step in. It's a distance so that stopping at a light doesn't use the wait up.
+GAP_M = 300.0
+MAX_STEP_S = 0.5   # the longest time one frame's speed stands for, so a stall in the planner adds little distance
 
 
 def enabled() -> bool:
@@ -44,25 +46,35 @@ def runtime_class(base: type) -> type:
 
     def _start_session(self, session_id: str, previous_limit: acc.AcceptedLimit | None) -> None:
       super()._start_session(session_id, previous_limit)
-      self._now_ns = 0
-      self._last_limit_ns: dict[sel.Source, int] = {}
+      self._last_frame_ns = 0
+      self._traveled_m = 0.0
+      self._last_limit_m: dict[sel.Source, float] = {}   # how far into the drive each live source last had a limit
 
     def _observations(self, sm: Any, CP: Any, now_ns: int, now_boot_ns: int | None = None) -> dict[sel.Source, acc.Observation]:
-      self._now_ns = now_ns
+      self._travel(sm, now_ns)
       return super()._observations(sm, CP, now_ns, now_boot_ns)
 
+    def _travel(self, sm: Any, now_ns: int) -> None:
+      """Adds the distance driven since the last frame; none while the car's speed isn't current."""
+      seconds = min(max(now_ns - self._last_frame_ns, 0) / 1e9, MAX_STEP_S) if self._last_frame_ns else 0.0
+      self._last_frame_ns = now_ns
+      if sm.valid.get("carState", False) and sm.alive.get("carState", False):
+        speed = float(sm["carState"].vEgo)
+        if acc.number(speed):   # finite and not rolling back
+          self._traveled_m += speed * seconds
+
     def _holder(self, observations: dict[sel.Source, acc.Observation], order: list[sel.Source]) -> sel.Source | None:
-      """The highest-ranked live source with a limit now, or one that lost it within GAP_NS."""
+      """The highest-ranked live source with a limit now, or one that lost it within GAP_M."""
       for source in order:
         if source not in LIVE:
           continue
         observation = observations[source]
         if has_limit(observation):
-          self._last_limit_ns[source] = self._now_ns
+          self._last_limit_m[source] = self._traveled_m
           return source
         if observation.kind is acc.ObservationKind.ABSENT:
-          self._last_limit_ns.pop(source, None)   # the car says there's no sign, so this isn't a gap
-        elif source in self._last_limit_ns and self._now_ns - self._last_limit_ns[source] <= GAP_NS:
+          self._last_limit_m.pop(source, None)   # the car says there's no sign, so this isn't a gap
+        elif source in self._last_limit_m and self._traveled_m - self._last_limit_m[source] <= GAP_M:
           return source
       return None
 
@@ -82,7 +94,7 @@ def runtime_class(base: type) -> type:
       offer = super()._offer_policy({source: hidden if source in lower else seen for source, seen in observations.items()})
       if current:
         # A number read while a higher source had the limit is spent: it doesn't step in later from another road. One
-        # read during a gap isn't, so it can still step in once the gap has lasted GAP_NS.
+        # read during a gap isn't, so it can still step in once the gap is longer than GAP_M.
         for source in lower:
           candidate = observations[source].candidate
           if candidate is not None:
