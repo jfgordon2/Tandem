@@ -37,10 +37,9 @@ class TandemStarSession(StarShellSession):
   Args:
     bookmark: Saves a bookmark (MainLayout's).
     personality: Sets the driving personality (0 Aggressive, 1 Standard, 2 Relaxed); True when it was allowed.
-    experimental: Toggles Experimental mode; True when it was allowed.
   """
 
-  def __init__(self, bookmark: Callable[[], None], personality: Callable[[int], bool], experimental: Callable[[], bool]):
+  def __init__(self, bookmark: Callable[[], None], personality: Callable[[int], bool]):
     # No super().__init__(): that builds StarPilot's screens. What follows is StarShellSession.__init__'s non-drawing part.
     profile = Profile.LARGE
     self.profile = profile
@@ -56,7 +55,8 @@ class TandemStarSession(StarShellSession):
                                                vehicle_params=lambda: ui_state.CP,
                                                vision_development=lambda: diagnostic_choice_enabled(os.environ, ui_state.CP))
     self.sounds_owner = SoundsOwner(ui_state.params, self._settings_preference_authority)
-    self.appearance_owner = AppearanceOwner(ui_state.params, lambda: self._settings_preference_authority() or self._favorite_authority())
+    self.appearance_owner = AppearanceOwner(ui_state.params, lambda: self._settings_preference_authority() or self._favorite_authority(),
+                                            vehicle_params=lambda: ui_state.CP)
     self.pip_owner = PiPOwner(ui_state.params, self._settings_preference_authority, lambda: False)   # no PiP renderer here
     self.appearance_page = "appearance"
     self.display_owner = DisplayOwner(ui_state.params, self._settings_preference_authority)
@@ -105,7 +105,7 @@ class TandemStarSession(StarShellSession):
     def bookmarked() -> bool:
       bookmark()
       return True
-    self._native_favorite_actions = lambda: self.native_favorite_actions(bookmarked, personality, experimental)
+    self._native_favorite_actions = lambda: self.native_favorite_actions(bookmarked, personality)
     # Native publisher for taps on the projected car screen.
     self._publish_bookmark = bookmark
     self._wheel_sock = messaging.sub_sock("slcCruiseEvent", conflate=False)
@@ -204,7 +204,6 @@ def star_input(layout: Any) -> tuple[TandemStarSession, TandemInput]:
   from openpilot.starpilot.controllers.runtime import ControllerRuntime
   from openpilot.starpilot.galaxy.settings import LiveContextSource
   toggles: list[Any] = []
-  button: list[Any] = []
 
   def personality(index: int) -> bool:
     if not toggles:
@@ -212,13 +211,7 @@ def star_input(layout: Any) -> tuple[TandemStarSession, TandemInput]:
       toggles.append(TogglesLayout())
     return bool(toggles[0].request_personality(index))
 
-  def experimental() -> bool:
-    if not button:
-      from openpilot.selfdrive.ui.onroad.exp_button import ExpButton
-      button.append(ExpButton(0, 0))
-    return bool(button[0].request_toggle())
-
-  session = TandemStarSession(layout._on_bookmark_clicked, personality, experimental)
+  session = TandemStarSession(layout._on_bookmark_clicked, personality)
   runtime = None
   if ui_state.replay_clock is None:
     # As StarPilot's own app: the runtime reads the UI collector, without advancing or closing its sockets.
