@@ -42,6 +42,7 @@ from openpilot.selfdrive.car.startup_panda import (ioniq6_panda_diagnostic_ready
                                                   update_startup_state_context)
 from openpilot.selfdrive.car.cruise import LOW_SPEED_CRUISE_ON_SET, SlcWheelContext, VCruiseHelper, slc_target_kph, V_CRUISE_MIN, V_CRUISE_MAX
 from openpilot.starpilot.speed_limits import physical_actions as slc_physical, tesla_set_speed_card
+from openpilot.starpilot.tandem.limit_sources import engagement_target  # Tandem: a limit waiting to apply starts SET
 from openpilot.starpilot.aol.intent import AolProcessFaultContext, claim_remapped_lkas, independent_axis_requested, read_settings
 from openpilot.starpilot.aol.transport_pause import TransportPauseFeedback, cp_identity
 from opendbc.car.honda.stock_aol import qualified as qualified_honda_stock_aol, native_observation as honda_native_observation
@@ -982,7 +983,7 @@ class Car(VehicleKeepalive):
           long_requested = axis is not None and axis.nativeAcknowledged and axis.desiredLongitudinal
         if long_requested:
           evidence = getattr(self.CI.CS, 'dashboard_limit', None)
-          target, initial = slc_physical.engagement_target(
+          target, initial = engagement_target(
             self.sm, evidence.observation if evidence is not None else None, self.slc_producer_session,
             now_ns, after_ns=getattr(self, 'slc_source_floor_ns', 0), current_only=rule)
       adopted = self.v_cruise_helper.initialize_v_cruise(
