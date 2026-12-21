@@ -268,7 +268,7 @@ class EssentialsOnroad(AugmentedRoadView):
     self._stop_seen = bool(self._stop_watch.update(model, car, radar, controls, str(cp.carFingerprint),
                                                    model_ns=int(stamps["modelV2"]), car_ns=int(stamps["carState"]),
                                                    radar_ns=int(stamps["radarState"]), now_ns=now_ns, dashboard_sign=dashboard,
-                                                   drive=int(after)))
+                                                   drive=int(after), radar_unavailable=bool(cp.radarUnavailable)))
 
   def _read_navigation(self, now_ns: int) -> None:
     """StarPilot's published navigation status, and whether this drive already had a route to its destination."""

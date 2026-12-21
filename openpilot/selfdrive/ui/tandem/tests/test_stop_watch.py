@@ -30,13 +30,20 @@ def _radar(distance: float | None = None, lead_speed: float = 0.0) -> SimpleName
 
 
 def _drive(watch: StopWatch, frames: int, model: SimpleNamespace, car: SimpleNamespace, radar: SimpleNamespace | None,
-           start: int = 0) -> bool:
+           start: int = 0, radarless: bool = False) -> bool:
   seen = False
   for i in range(start, start + frames):
     now = START_NS + i * FRAME_NS
     seen = watch.update(model, car, radar, SimpleNamespace(curvature=0.0), "TOYOTA_RAV4", model_ns=now - 10_000_000,
-                        car_ns=now - 10_000_000, radar_ns=now - 10_000_000, now_ns=now, dashboard_sign=False, drive=1)
+                        car_ns=now - 10_000_000, radar_ns=now - 10_000_000, now_ns=now, dashboard_sign=False, drive=1,
+                        radar_unavailable=radarless)
   return seen
+
+
+def _camera_lead(distance: float, lead_speed: float = 0.0) -> SimpleNamespace:
+  """radarState's lead on a car without radar: the camera's, as radard passes it on."""
+  return SimpleNamespace(leadOne=SimpleNamespace(present=True, dRel=distance, vLead=lead_speed, radar=False, modelProb=0.95,
+                                                 yRel=0.0, aLeadK=0.0, radarTrackId=-1))
 
 
 def test_a_stop_ahead_shows_with_no_car_in_front() -> None:
@@ -175,3 +182,15 @@ def test_the_light_is_announced_in_l_too_but_not_in_park() -> None:
     frame = _stopped_at_a_light(watch)
     _drive(watch, 2, _model(60.0), _car(0.0, standstill=True, gear=gear), _radar(), start=frame)
     assert watch.departure_event == shown, gear
+
+
+def test_without_radar_a_car_that_pulls_in_ahead_at_a_light_moving_off_isnt_the_light() -> None:
+  # StarPilot's Dec 17 fix: on a car without radar, a camera-seen car stopped close ahead counts while stopped, even if
+  # it wasn't followed on the way in. Before it, that car moving off read as the light turning green.
+  for radarless, shown in ((True, "leadDeparting"), (False, "greenLight")):
+    watch = StopWatch()
+    frame = _stopped_at_a_light(watch)
+    stopped = _car(0.0, standstill=True)
+    _drive(watch, 10, _model(1.0, should_stop=True), stopped, _camera_lead(8.0), start=frame, radarless=radarless)
+    _drive(watch, 2, _model(60.0), stopped, _camera_lead(9.5, 2.0), start=frame + 10, radarless=radarless)
+    assert watch.departure_event == shown, radarless

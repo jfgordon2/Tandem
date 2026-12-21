@@ -34,6 +34,7 @@ LEAD_GAP_S = 0.5                           # model frames further apart than thi
 GREEN_LIGHT, LEAD_MOVED = 1, 2             # DepartureEpisode's notices
 DEPARTURE_EVENTS = {GREEN_LIGHT: "greenLight", LEAD_MOVED: "leadDeparting"}   # ...as the events their chips read
 NON_DRIVING_GEARS = frozenset({"neutral", "park", "reverse", "unknown"})
+STOPPED_VISION_PROB, STOPPED_VISION_M, STOPPED_VISION_SIDE_M = 0.85, 25.0, 1.6   # departure_alert's camera-only lead
 
 
 def _number(value: Any) -> float | None:
@@ -208,7 +209,7 @@ class StopWatch:
     return DEPARTURE_EVENTS.get(self.departure, "")
 
   def update(self, model: Any, car: Any, radar: Any, controls: Any, fingerprint: str, *, model_ns: int, car_ns: int,
-             radar_ns: int, now_ns: int, dashboard_sign: bool, drive: int = 0) -> bool:
+             radar_ns: int, now_ns: int, dashboard_sign: bool, drive: int = 0, radar_unavailable: bool = False) -> bool:
     """Whether the model sees a stop ahead (or the car has stopped for one).
 
     Args:
@@ -220,6 +221,7 @@ class StopWatch:
       now_ns: the UI's monotonic clock.
       dashboard_sign: the car's own dashboard shows a stop sign.
       drive: which drive this is (the UI's started frame), so a notice never carries into the next one.
+      radar_unavailable: carParams.radarUnavailable: the car's leads come from the camera alone.
     """
     if model is None or car is None or not car.canValid or car.canTimeout:
       self.reset()
@@ -270,11 +272,17 @@ class StopWatch:
     self.stopping = light is True
     lead_id = (bool(lead.radar), int(getattr(radar.leadOne, "radarTrackId", -1)) if radar is not None else -1)
     measured = lead.distance_m is not None and lead.speed_mps is not None
+    # As departure_alert.DepartureNotifications reads a stopped car ahead on a car without radar: the camera's lead
+    # counts while stopped even if it wasn't followed on the way in, so the car ahead moving off isn't read as the light.
+    vision_lead = bool(stationary and radar_unavailable and lead.present and not lead.radar and
+                       (lead.model_probability or 0.0) >= STOPPED_VISION_PROB and lead.distance_m is not None and
+                       0.0 < lead.distance_m < STOPPED_VISION_M and abs(side) <= STOPPED_VISION_SIDE_M)
     self._scene = {
-      "valid": (horizon is not None or self.tracking) and (measured or not self.tracking),
+      "valid": (horizon is not None or self.tracking or vision_lead) and (measured or not (self.tracking or vision_lead)),
       "light": light is True,
       "model_stopped": bool(horizon is not None and horizon < FROZEN_RAW_STOP_DISTANCE_M or should_stop is True),
-      "tracked": self.tracking, "distance": lead.distance_m, "lead_speed": lead.speed_mps, "lead_id": lead_id,
+      "tracked": self.tracking or vision_lead, "distance": lead.distance_m, "lead_speed": lead.speed_mps,
+      "lead_id": lead_id, "vision_lead": vision_lead,
       "enabled": (True, True), "sign": dashboard_sign,   # both notices, whether or not their chimes are on
     }
     self.departure = self.episode.step(drive=drive, model_ns=model_ns, now_ns=now_ns, stationary=stationary, **self._scene)[0]
