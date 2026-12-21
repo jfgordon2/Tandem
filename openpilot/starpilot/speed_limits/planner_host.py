@@ -14,7 +14,9 @@ from openpilot.starpilot.saved_source import read_saved
 from openpilot.starpilot.speed_limits import history
 from openpilot.starpilot.speed_limits.runtime import Action, CruiseEvent, Runtime as SlcRuntime
 from openpilot.starpilot.speed_limits.runtime_settings import read_params as read_slc_settings
+from openpilot.starpilot.tandem.limit_sources import runtime_class
 
+SlcRuntime = runtime_class(SlcRuntime)  # Tandem: speed limit sources in the driver's order
 ACTION_MAX_AGE_NS = int(2e9 / SERVICE_LIST['modelV2'].frequency)
 SLC_ACTIONS = ('accept', 'reject', 'adopt')
 # commandApplied/commandRejected: card's answers to the Tesla set-speed rule's commands; no other car sends them.
