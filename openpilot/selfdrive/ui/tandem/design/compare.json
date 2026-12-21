@@ -37,6 +37,12 @@
       "match": true
     },
     {
+      "mock": "speedlimitsources-mapbox",
+      "title": "Speed limit sources, with a Mapbox key",
+      "note": "Matches: a last row, only once navigation has a Mapbox key, lets Mapbox fill in where Maps has no limit. Off by default; shown on.",
+      "match": true
+    },
+    {
       "mock": "drivingvehicle",
       "title": "Speed & Steering › Vehicle Profile",
       "note": "Matches: tiles fill the panel, no line under the title. Page ground uses true black (#000000).",

@@ -279,7 +279,7 @@ msgstr "카메라 시작 중…"
 
 #: forecast.py:38
 #: forecast.py:38
-#: onroad/status.py:299
+#: onroad/status.py:302
 msgid "Fog"
 msgstr "안개"
 
@@ -300,13 +300,13 @@ msgid "Freezing drizzle"
 msgstr "어는 이슬비"
 
 #: forecast.py:41
-#: onroad/status.py:296
+#: onroad/status.py:299
 msgid "Rain"
 msgstr "비"
 
 #: forecast.py:41
 #: forecast.py:44
-#: onroad/status.py:297
+#: onroad/status.py:300
 msgid "Heavy rain"
 msgstr "많은 비"
 
@@ -320,7 +320,7 @@ msgid "Light snow"
 msgstr "약한 눈"
 
 #: forecast.py:43
-#: onroad/status.py:298
+#: onroad/status.py:301
 msgid "Snow"
 msgstr "눈"
 
@@ -350,53 +350,53 @@ msgstr "뇌우"
 msgid "Storm with hail"
 msgstr "우박을 동반한 폭풍"
 
-#: forecast.py:51
+#: forecast.py:60
 msgid "Sunny"
 msgstr "맑음"
 
-#: forecast.py:51
+#: forecast.py:60
 msgid "Clear"
 msgstr "구름 없음"
 
-#: forecast.py:51
+#: forecast.py:60
 msgid "Mostly sunny"
 msgstr "대체로 맑음"
 
-#: forecast.py:51
+#: forecast.py:60
 msgid "Mostly clear"
 msgstr "대체로 구름 없음"
 
-#: forecast.py:51
-#: forecast.py:51
+#: forecast.py:60
+#: forecast.py:60
 msgid "Partly cloudy"
 msgstr "구름 조금"
 
-#: forecast.py:52
-#: forecast.py:52
+#: forecast.py:61
+#: forecast.py:61
 msgid "Cloudy"
 msgstr "흐림"
 
-#: forecast.py:177
+#: forecast.py:186
 #, python-brace-format
 msgid "{} in {} min"
 msgstr "{1}분 후 {0}"
 
-#: forecast.py:178
-#: forecast.py:354
+#: forecast.py:187
+#: forecast.py:363
 #, python-brace-format
 msgid "{} until {}"
 msgstr "{1}까지 {0}"
 
-#: forecast.py:360
+#: forecast.py:369
 msgid "No rain or snow ahead"
 msgstr "당분간 비나 눈 예보 없음"
 
-#: forecast.py:356
+#: forecast.py:365
 #, python-brace-format
 msgid "{} from {}"
 msgstr "{1}부터 {0}"
 
-#: forecast.py:356
+#: forecast.py:365
 #, python-brace-format
 msgid " to {}"
 msgstr " ~ {}"
@@ -537,7 +537,7 @@ msgid "openpilot may not start until these are sorted out"
 msgstr "이 문제를 해결해야 openpilot이 시작될 수 있습니다"
 
 #: home_layout.py:22
-#: settings/speed_steering.py:28
+#: settings/speed_steering.py:29
 #: settings/tuner.py:63
 msgid "Sport"
 msgstr "스포츠"
@@ -549,7 +549,7 @@ msgid "Standard"
 msgstr "표준"
 
 #: home_layout.py:22
-#: settings/speed_steering.py:28
+#: settings/speed_steering.py:29
 #: settings/tuner.py:62
 msgid "Relaxed"
 msgstr "편안하게"
@@ -560,7 +560,7 @@ msgid "{} style"
 msgstr "{} 스타일"
 
 #: home_layout.py:30
-#: settings/speed_steering.py:223
+#: settings/speed_steering.py:224
 msgid "Matching speed limits"
 msgstr "제한 속도에 맞추는 중"
 
@@ -570,22 +570,22 @@ msgid "{} style · {} · {}"
 msgstr "{} 스타일 · {} · {}"
 
 #: home_layout.py:31
-#: settings/speed_steering.py:223
+#: settings/speed_steering.py:224
 msgid "Showing speed limits"
 msgstr "제한 속도 표시 중"
 
 #: home_layout.py:31
-#: settings/speed_steering.py:223
+#: settings/speed_steering.py:224
 msgid "Speed limits off"
 msgstr "제한 속도 꺼짐"
 
 #: home_layout.py:35
-#: settings/speed_steering.py:219
+#: settings/speed_steering.py:220
 msgid "Auto lane change"
 msgstr "자동 차로 변경"
 
 #: home_layout.py:35
-#: settings/speed_steering.py:219
+#: settings/speed_steering.py:220
 msgid "Nudge to change lanes"
 msgstr "핸들을 살짝 밀어 차로 변경"
 
@@ -958,7 +958,7 @@ msgid "From {} · ignored in {} s"
 msgstr "출처: {} · {}초 후 무시"
 
 #: onroad/layers.py:617
-#: settings/speed_steering.py:29
+#: settings/speed_steering.py:30
 msgid "Match"
 msgstr "제한에 맞춤"
 
@@ -992,14 +992,19 @@ msgstr "정지됨"
 msgid "Stopping"
 msgstr "정지 중"
 
+#: onroad/status.py:162
+#, python-brace-format
+msgid "{} · longer gap"
+msgstr "{} · 차간거리 증가"
+
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:216
-#: onroad/status.py:218
+#: onroad/status.py:219
+#: onroad/status.py:221
 msgid "Recalculating route"
 msgstr "경로 재계산 중"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:216
+#: onroad/status.py:219
 msgid "Finding route"
 msgstr "경로 찾는 중"
 
@@ -1017,7 +1022,7 @@ msgid "Lane change blocked"
 msgstr "차로 변경 차단됨"
 
 #: onroad/status.py:131
-#: onroad/status.py:162
+#: onroad/status.py:165
 msgid "Light is green"
 msgstr "초록불입니다"
 
@@ -1046,30 +1051,25 @@ msgstr "제한 {}에 맞추는 중"
 msgid "Coasting"
 msgstr "타력 주행 중"
 
-#: onroad/status.py:160
-#, python-brace-format
-msgid "{} · longer gap"
-msgstr "{} · 차간거리 증가"
-
-#: onroad/status.py:164
+#: onroad/status.py:167
 msgid "Car ahead moved"
 msgstr "앞차가 출발했습니다"
 
-#: onroad/status.py:166
+#: onroad/status.py:169
 msgid "Ready · tap resume"
 msgstr "준비됨 · 재개 버튼을 누르세요"
 
-#: onroad/status.py:168
+#: onroad/status.py:171
 msgid "Steering only"
 msgstr "조향만 사용"
 
-#: onroad/status.py:174
+#: onroad/status.py:177
 #, python-brace-format
 msgid "Low on RAM · {}% used"
 msgstr "RAM 부족 · {}% 사용 중"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:220
+#: onroad/status.py:223
 msgid "Waiting for GPS"
 msgstr "GPS 대기 중"
 
@@ -1100,12 +1100,12 @@ msgid "Steering paused for signal"
 msgstr "방향지시등으로 조향 일시 정지"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:228
+#: onroad/status.py:231
 msgid "Using offline maps"
 msgstr "오프라인 지도 사용 중"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:228
+#: onroad/status.py:231
 msgid "Using online maps"
 msgstr "온라인 지도 사용 중"
 
@@ -1118,12 +1118,12 @@ msgid "Stopping ahead"
 msgstr "전방에서 정지 예정"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:232
+#: onroad/status.py:235
 msgid "Offline maps unavailable"
 msgstr "오프라인 지도를 사용할 수 없음"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:232
+#: onroad/status.py:235
 #: routing_status.py:37
 msgid "Route unavailable"
 msgstr "경로를 사용할 수 없음"
@@ -2313,7 +2313,7 @@ msgid "The panel's device and controls sections show whenever the sidebar is on;
 msgstr "사이드 패널이 켜져 있는 동안 장치와 제어 섹션이 표시됩니다. StarPilot 7에는 각각의 스위치가 없습니다."
 
 #: settings/bundle_overrides.py:91
-#: settings/speed_steering.py:132
+#: settings/speed_steering.py:133
 msgid "None"
 msgstr "없음"
 
@@ -2491,7 +2491,7 @@ msgid "Park the car to start a test."
 msgstr "테스트를 시작하려면 주차하세요."
 
 #: settings/can_recorder.py:45
-#: settings/speed_steering.py:48
+#: settings/speed_steering.py:49
 msgid "Camera"
 msgstr "카메라"
 
@@ -2711,7 +2711,7 @@ msgid "Calibrated"
 msgstr "보정됨"
 
 #: settings/device.py:47
-#: selfdrive/selfdrived/events.py:1117
+#: selfdrive/selfdrived/events.py:1120
 msgid "Calibrating"
 msgstr "보정 중"
 
@@ -2833,7 +2833,7 @@ msgstr "얼굴이 보이는지 확인하세요. 차량 시동이 꺼져 있어�
 
 #: settings/device.py:41
 #: settings/search.py:144
-#: settings/speed_steering.py:422
+#: settings/speed_steering.py:432
 msgid "Driver Monitoring"
 msgstr "운전자 모니터링"
 
@@ -3316,7 +3316,7 @@ msgstr "운전 보조"
 
 #: settings/driving_tab.py:161
 #: settings/search.py:28
-#: settings/speed_steering.py:293
+#: settings/speed_steering.py:303
 msgid "Everyday"
 msgstr "일상 주행"
 
@@ -4918,82 +4918,82 @@ msgid "Bundle Overrides"
 msgstr "번들 개별 설정"
 
 #: settings/search.py:81
-#: settings/speed_steering.py:293
+#: settings/speed_steering.py:303
 msgid "Driving style, speed limits, lane changes and steering"
 msgstr "주행 스타일, 제한 속도, 차로 변경 및 조향"
 
 #: settings/search.py:82
-#: settings/speed_steering.py:254
+#: settings/speed_steering.py:264
 msgid "Driving Style"
 msgstr "주행 스타일"
 
 #: settings/search.py:82
-#: settings/speed_steering.py:255
+#: settings/speed_steering.py:265
 msgid "Sets following gap, acceleration and braking together"
 msgstr "차간거리, 가속 및 제동을 함께 설정합니다"
 
 #: settings/search.py:83
-#: settings/speed_steering.py:278
+#: settings/speed_steering.py:288
 msgid "Speed Limits"
 msgstr "제한 속도"
 
 #: settings/search.py:83
-#: settings/speed_steering.py:278
+#: settings/speed_steering.py:288
 msgid "Match sets cruise to the posted limit"
 msgstr "제한에 맞춤은 크루즈 속도를 표지판의 제한 속도로 설정합니다"
 
 #: settings/search.py:84
-#: settings/speed_steering.py:272
+#: settings/speed_steering.py:282
 msgid "Limit sources"
 msgstr "제한속도 출처"
 
 #: settings/search.py:84
-#: settings/speed_steering.py:272
+#: settings/speed_steering.py:282
 msgid "Where limits come from, in order"
 msgstr "제한속도를 가져오는 곳, 순서대로"
 
 #: settings/search.py:85
-#: settings/speed_steering.py:257
+#: settings/speed_steering.py:267
 msgid "Offset"
 msgstr "보정값"
 
 #: settings/search.py:85
-#: settings/speed_steering.py:257
+#: settings/speed_steering.py:267
 msgid "Added to every matched limit"
 msgstr "맞춰지는 모든 제한 속도에 더합니다"
 
 #: settings/search.py:86
-#: settings/speed_steering.py:260
+#: settings/speed_steering.py:270
 msgid "Higher limits"
 msgstr "높아진 제한 속도"
 
 #: settings/search.py:86
-#: settings/speed_steering.py:260
+#: settings/speed_steering.py:270
 msgid "When a posted limit goes up"
 msgstr "표지판의 제한 속도가 높아질 때"
 
 #: settings/search.py:87
-#: settings/speed_steering.py:263
+#: settings/speed_steering.py:273
 msgid "Lower limits"
 msgstr "낮아진 제한 속도"
 
 #: settings/search.py:87
-#: settings/speed_steering.py:263
+#: settings/speed_steering.py:273
 msgid "When a posted limit goes down"
 msgstr "표지판의 제한 속도가 낮아질 때"
 
 #: settings/search.py:88
-#: settings/speed_steering.py:266
+#: settings/speed_steering.py:276
 msgid "MAX follows limits"
 msgstr "MAX가 제한 속도를 따름"
 
 #: settings/search.py:88
-#: settings/speed_steering.py:266
+#: settings/speed_steering.py:276
 msgid "Each new limit sets MAX, so it slows promptly for lower ones"
 msgstr "새 제한 속도마다 MAX를 설정하여 낮아진 제한에 바로 감속합니다"
 
 #: settings/search.py:90
-#: settings/speed_steering.py:285
+#: settings/speed_steering.py:295
 msgid "Lane Changes"
 msgstr "차로 변경"
 
@@ -5002,17 +5002,17 @@ msgid "Nudge or Auto"
 msgstr "살짝 밀기 또는 자동"
 
 #: settings/search.py:91
-#: settings/speed_steering.py:287
+#: settings/speed_steering.py:297
 msgid "Smart Slowdowns"
 msgstr "스마트 감속"
 
 #: settings/search.py:91
-#: settings/speed_steering.py:287
+#: settings/speed_steering.py:297
 msgid "Slows for curves, stop lights and stopped traffic on its own"
 msgstr "커브, 신호등 및 정체 차량을 보고 스스로 감속합니다"
 
 #: settings/search.py:92
-#: settings/speed_steering.py:289
+#: settings/speed_steering.py:299
 msgid "Always-On Steering"
 msgstr "상시 조향"
 
@@ -5021,12 +5021,12 @@ msgid "Keeps steering with cruise off"
 msgstr "크루즈가 꺼져 있어도 조향을 유지합니다"
 
 #: settings/search.py:93
-#: settings/speed_steering.py:316
+#: settings/speed_steering.py:326
 msgid "Rain, snow and storms ahead, from local weather"
 msgstr "현지 날씨 기준 앞으로의 비, 눈, 폭풍"
 
 #: settings/search.py:94
-#: settings/speed_steering.py:314
+#: settings/speed_steering.py:324
 msgid "Warns before rain, snow or storms start, and says when they should stop"
 msgstr "비, 눈 또는 폭풍이 시작되기 전에 알리고 끝날 예상 시간을 안내합니다"
 
@@ -5127,17 +5127,17 @@ msgid "Adaptive cruise and lane keeping"
 msgstr "어댑티브 크루즈 및 차로 유지"
 
 #: settings/search.py:139
-#: settings/speed_steering.py:403
+#: settings/speed_steering.py:413
 msgid "Disengage on Gas Pedal"
 msgstr "가속 페달을 밟으면 해제"
 
 #: settings/search.py:139
-#: settings/speed_steering.py:403
+#: settings/speed_steering.py:413
 msgid "Pressing the accelerator turns openpilot off"
 msgstr "가속 페달을 밟으면 openpilot을 끕니다"
 
 #: settings/search.py:140
-#: settings/speed_steering.py:404
+#: settings/speed_steering.py:414
 msgid "Lane Departure Warnings"
 msgstr "차로 이탈 경고"
 
@@ -5146,7 +5146,7 @@ msgid "Alerts when you drift over a lane line without signaling"
 msgstr "방향지시등 없이 차선을 넘으면 알립니다"
 
 #: settings/search.py:141
-#: settings/speed_steering.py:405
+#: settings/speed_steering.py:415
 msgid "Safe Mode"
 msgstr "안전 모드"
 
@@ -5155,12 +5155,12 @@ msgid "Stock tuning, the default model and Relaxed"
 msgstr "순정 튜닝, 기본 모델 및 편안하게 사용"
 
 #: settings/search.py:142
-#: settings/speed_steering.py:413
+#: settings/speed_steering.py:423
 msgid "Always-On Driver Monitoring"
 msgstr "상시 운전자 모니터링"
 
 #: settings/search.py:142
-#: settings/speed_steering.py:413
+#: settings/speed_steering.py:423
 msgid "Watches for distraction even when openpilot is off"
 msgstr "openpilot이 꺼져 있어도 주의가 산만한지 확인합니다"
 
@@ -5169,22 +5169,22 @@ msgid "Check that it can see your face"
 msgstr "얼굴이 보이는지 확인하세요"
 
 #: settings/search.py:145
-#: settings/speed_steering.py:417
+#: settings/speed_steering.py:427
 msgid "Sentry Mode"
 msgstr "감시 모드"
 
 #: settings/search.py:145
-#: settings/speed_steering.py:417
+#: settings/speed_steering.py:427
 msgid "Pictures in Galaxy if the parked car is bumped"
 msgstr "주차된 차량에 충격이 가해지면 Galaxy에서 사진 확인"
 
 #: settings/search.py:146
-#: settings/speed_steering.py:419
+#: settings/speed_steering.py:429
 msgid "Sensitivity"
 msgstr "민감도"
 
 #: settings/search.py:146
-#: settings/speed_steering.py:419
+#: settings/speed_steering.py:429
 msgid "High notices smaller bumps"
 msgstr "높음은 더 작은 충격도 감지합니다"
 
@@ -5638,191 +5638,199 @@ msgstr "버전 {}"
 msgid "What's new"
 msgstr "새로운 기능"
 
-#: settings/speed_steering.py:29
+#: settings/speed_steering.py:30
 #: setup.py:48
 msgid "Show"
 msgstr "표시"
 
-#: settings/speed_steering.py:30
+#: settings/speed_steering.py:31
 msgid "Update automatically"
 msgstr "자동 업데이트"
 
-#: settings/speed_steering.py:30
+#: settings/speed_steering.py:31
 msgid "Tap to confirm"
 msgstr "눌러 확인"
 
-#: settings/speed_steering.py:31
+#: settings/speed_steering.py:32
 msgid "Nudge"
 msgstr "살짝 밀기"
 
-#: settings/speed_steering.py:47
+#: settings/speed_steering.py:48
 #: settings/storage.py:25
 #: sidebar.py:167
 msgid "Maps"
 msgstr "지도"
 
-#: settings/speed_steering.py:47
+#: settings/speed_steering.py:48
 msgctxt "a speed limit source, after the first in a list"
 msgid "maps"
 msgstr "지도"
 
-#: settings/speed_steering.py:48
+#: settings/speed_steering.py:49
 msgctxt "a speed limit source, after the first in a list"
 msgid "camera"
 msgstr "카메라"
 
-#: settings/speed_steering.py:49
+#: settings/speed_steering.py:50
 msgid "Car"
 msgstr "차량"
 
-#: settings/speed_steering.py:49
+#: settings/speed_steering.py:50
 msgctxt "a speed limit source, after the first in a list"
 msgid "car"
 msgstr "차량"
 
-#: settings/speed_steering.py:51
+#: settings/speed_steering.py:52
 msgid "First"
 msgstr "첫 번째"
 
-#: settings/speed_steering.py:51
+#: settings/speed_steering.py:52
 msgid "Used whenever it has a limit"
 msgstr "제한속도가 있으면 항상 사용"
 
-#: settings/speed_steering.py:51
+#: settings/speed_steering.py:52
 msgid "Second"
 msgstr "두 번째"
 
-#: settings/speed_steering.py:51
+#: settings/speed_steering.py:52
 msgid "When the first has none"
 msgstr "첫 번째에 없을 때"
 
-#: settings/speed_steering.py:52
+#: settings/speed_steering.py:53
 msgid "Third"
 msgstr "세 번째"
 
-#: settings/speed_steering.py:52
+#: settings/speed_steering.py:53
 msgid "When neither has one"
 msgstr "둘 다 없을 때"
 
-#: settings/speed_steering.py:138
+#: settings/speed_steering.py:139
 #, python-brace-format
 msgctxt "speed limit sources in order"
 msgid "{}, {}, then {}"
 msgstr "{}, {}, 그다음 {}"
 
-#: settings/speed_steering.py:248
+#: settings/speed_steering.py:258
 msgid "Speed limit sources"
 msgstr "제한속도 출처"
 
-#: settings/speed_steering.py:323
+#: settings/speed_steering.py:333
 msgid "Low"
 msgstr "낮음"
 
-#: settings/speed_steering.py:323
+#: settings/speed_steering.py:333
 msgid "High"
 msgstr "높음"
 
-#: settings/speed_steering.py:137
+#: settings/speed_steering.py:138
 #, python-brace-format
 msgctxt "speed limit sources in order"
 msgid "{}, then {}"
 msgstr "{}, 그다음 {}"
 
-#: settings/speed_steering.py:199
+#: settings/speed_steering.py:200
 msgid "Starts one lane change per signal on its own."
 msgstr "방향 지시등 한 번에 한 번씩 스스로 차로를 바꿉니다."
 
-#: settings/speed_steering.py:199
+#: settings/speed_steering.py:200
 msgid "Changes lanes only when you nudge the wheel."
 msgstr "핸들을 살짝 밀 때만 차로를 바꿉니다."
 
-#: settings/speed_steering.py:200
+#: settings/speed_steering.py:201
 msgid "Change lane changes?"
 msgstr "차로 변경 방식을 바꿀까요?"
 
-#: settings/speed_steering.py:246
+#: settings/speed_steering.py:251
+msgid "Fill gaps with Mapbox"
+msgstr ""
+
+#: settings/speed_steering.py:251
+msgid "When Maps has none. Sends your location to Mapbox."
+msgstr ""
+
+#: settings/speed_steering.py:255
 msgid "Maps reads your offline maps. Camera reads signs as you pass them. Car uses its own sign reading."
 msgstr "지도는 오프라인 지도를 읽습니다. 카메라는 지나가는 표지판을 읽습니다. 차량은 차량 자체의 표지판 인식을 사용합니다."
 
-#: settings/speed_steering.py:248
+#: settings/speed_steering.py:258
 msgid "When more than one has a limit, the first one wins"
 msgstr "여러 곳에 제한속도가 있으면 첫 번째가 우선합니다"
 
-#: settings/speed_steering.py:289
+#: settings/speed_steering.py:299
 msgid "Keeps steering with cruise off."
 msgstr "크루즈가 꺼져 있어도 조향을 유지합니다."
 
-#: settings/speed_steering.py:292
+#: settings/speed_steering.py:302
 #, python-brace-format
 msgid "{} settings"
 msgstr "설정 {}개"
 
-#: settings/speed_steering.py:309
+#: settings/speed_steering.py:319
 msgid "Heads-up on"
 msgstr "사전 알림 켜짐"
 
-#: settings/speed_steering.py:317
+#: settings/speed_steering.py:327
 msgid "Needs an internet connection. Chips show it ahead and while it lasts."
 msgstr "인터넷 연결이 필요합니다. 해당 날씨 전과 진행 중에 상태 표시가 나타납니다."
 
-#: settings/speed_steering.py:362
+#: settings/speed_steering.py:372
 msgid "Gas pedal disengages"
 msgstr "가속 페달을 밟으면 해제"
 
-#: settings/speed_steering.py:362
+#: settings/speed_steering.py:372
 msgid "Gas pedal doesn't disengage"
 msgstr "가속 페달을 밟아도 해제 안 됨"
 
-#: settings/speed_steering.py:388
+#: settings/speed_steering.py:398
 msgid "Driver monitoring always on"
 msgstr "운전자 모니터링 항상 켜짐"
 
-#: settings/speed_steering.py:388
+#: settings/speed_steering.py:398
 msgid "Driver monitoring while engaged"
 msgstr "작동 중 운전자 모니터링"
 
-#: settings/speed_steering.py:407
+#: settings/speed_steering.py:417
 msgid "openpilot's core switches"
 msgstr "openpilot 주요 스위치"
 
-#: settings/speed_steering.py:422
+#: settings/speed_steering.py:432
 msgid "Watches that you're paying attention"
 msgstr "운전에 집중하는지 확인합니다"
 
-#: settings/speed_steering.py:254
+#: settings/speed_steering.py:264
 msgid "Relaxed while Safe Mode is on"
 msgstr "안전 모드가 켜져 있으면 편안하게 사용"
 
-#: settings/speed_steering.py:267
+#: settings/speed_steering.py:277
 msgid "Your car's cruise sets MAX on this car; the limit still caps the speed"
 msgstr "이 차에서는 차량 크루즈가 MAX를 정합니다. 제한 속도는 계속 상한이 됩니다"
 
-#: settings/speed_steering.py:285
+#: settings/speed_steering.py:295
 #, python-brace-format
 msgid "Auto starts one change per signal, above {} {}"
 msgstr "자동은 {} {} 이상에서 방향지시등을 켤 때마다 한 번 차로를 변경합니다"
 
-#: settings/speed_steering.py:401
+#: settings/speed_steering.py:411
 msgid "Adaptive cruise and lane keeping. Your attention is required at all times."
 msgstr "어댑티브 크루즈와 차로 유지 기능입니다. 항상 주의를 기울여야 합니다."
 
-#: settings/speed_steering.py:404
+#: settings/speed_steering.py:414
 msgid "Alerts when you drift over a lane line without signaling, above 31 mph (50 km/h)"
 msgstr "31 mph(50 km/h) 이상에서 방향지시등 없이 차선을 넘으면 알립니다"
 
-#: settings/speed_steering.py:405
+#: settings/speed_steering.py:415
 msgid "Uses stock tuning, the default model and Relaxed until turned off."
 msgstr "끌 때까지 순정 튜닝, 기본 모델과 편안하게를 사용합니다."
 
-#: settings/speed_steering.py:416
+#: settings/speed_steering.py:426
 msgid "WHILE PARKED"
 msgstr "주차 중"
 
-#: settings/speed_steering.py:394
+#: settings/speed_steering.py:404
 msgid " Restarts openpilot if the car is on."
 msgstr " 시동이 켜져 있으면 openpilot이 다시 시작됩니다."
 
-#: settings/speed_steering.py:418
+#: settings/speed_steering.py:428
 msgid "Turn off the car to change Sentry Mode"
 msgstr "감시 모드를 바꾸려면 차를 끄세요"
 
@@ -6616,12 +6624,12 @@ msgid "Enable SSH"
 msgstr "SSH 켜기"
 
 #: selfdrive/ui/layouts/settings/developer.py:76
-#: selfdrive/selfdrived/events.py:435
+#: selfdrive/selfdrived/events.py:438
 msgid "Longitudinal Maneuver Mode"
 msgstr "종방향 기동 모드"
 
 #: selfdrive/ui/layouts/settings/developer.py:83
-#: selfdrive/selfdrived/events.py:450
+#: selfdrive/selfdrived/events.py:453
 msgid "Lateral Maneuver Mode"
 msgstr "횡방향 기동 모드"
 
@@ -6642,7 +6650,7 @@ msgid "OPEN"
 msgstr "열기"
 
 #: selfdrive/ui/onroad/alert_renderer.py:54
-#: selfdrive/selfdrived/events.py:169
+#: selfdrive/selfdrived/events.py:172
 msgid "openpilot Unavailable"
 msgstr "openpilot을 사용할 수 없습니다"
 
@@ -6651,8 +6659,8 @@ msgid "Waiting to start"
 msgstr "시작 대기 중"
 
 #: selfdrive/ui/onroad/alert_renderer.py:61
-#: selfdrive/selfdrived/events.py:181
-#: selfdrive/selfdrived/events.py:196
+#: selfdrive/selfdrived/events.py:184
+#: selfdrive/selfdrived/events.py:199
 msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "즉시 운전을 인계받으세요"
 
@@ -6743,693 +6751,693 @@ msgstr "지난 주행에서 과도한 {} 제어가 감지되었습니다. https:
 msgid "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes."
 msgstr "설정을 마치세요. 기기를 comma connect와 페어링하면 최근 주행과 북마크한 경로를 볼 수 있습니다."
 
-#: selfdrive/selfdrived/events.py:191
+#: selfdrive/selfdrived/events.py:194
 msgid "openpilot will disengage"
 msgstr "openpilot이 해제됩니다"
 
-#: selfdrive/selfdrived/events.py:218
+#: selfdrive/selfdrived/events.py:221
 msgid "Always keep hands on wheel and eyes on road"
 msgstr "항상 핸들을 잡고 도로를 주시하세요"
 
-#: selfdrive/selfdrived/events.py:260
-#: selfdrive/selfdrived/events.py:808
+#: selfdrive/selfdrived/events.py:263
+#: selfdrive/selfdrived/events.py:811
 msgid "Steering Assist Temporarily Unavailable"
 msgstr "조향 보조를 일시적으로 사용할 수 없습니다"
 
-#: selfdrive/selfdrived/events.py:270
+#: selfdrive/selfdrived/events.py:273
 msgid "WARNING: This branch is not tested"
 msgstr "경고: 이 브랜치는 검증되지 않았습니다"
 
-#: selfdrive/selfdrived/events.py:273
+#: selfdrive/selfdrived/events.py:276
 #, python-brace-format, drawn
 msgid "Drive above {} to engage"
 msgstr "활성화하려면 {}보다 빠르게 주행하세요"
 
-#: selfdrive/selfdrived/events.py:278
+#: selfdrive/selfdrived/events.py:281
 #, python-brace-format, drawn
 msgid "Steer Assist Unavailable Below {}"
 msgstr "{} 미만에서는 조향 보조를 사용할 수 없음"
 
-#: selfdrive/selfdrived/events.py:287
+#: selfdrive/selfdrived/events.py:290
 #, python-brace-format, drawn
 msgid "Calibrating: {}%"
 msgstr "보정 중: {}%"
 
-#: selfdrive/selfdrived/events.py:287
+#: selfdrive/selfdrived/events.py:290
 #, python-brace-format, drawn
 msgid "Recalibrating: {}%"
 msgstr "다시 보정 중: {}%"
 
-#: selfdrive/selfdrived/events.py:288
+#: selfdrive/selfdrived/events.py:291
 #, python-brace-format, drawn
 msgid "Drive Above {}"
 msgstr "{}보다 빠르게 주행하세요"
 
-#: selfdrive/selfdrived/events.py:296
-#: selfdrive/selfdrived/events.py:298
+#: selfdrive/selfdrived/events.py:299
+#: selfdrive/selfdrived/events.py:301
 msgid "Too Distracted"
 msgstr "주의 분산이 너무 잦습니다"
 
-#: selfdrive/selfdrived/events.py:296
+#: selfdrive/selfdrived/events.py:299
 msgid "Unavailable Until Restart"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:298
+#: selfdrive/selfdrived/events.py:301
 #, python-brace-format, drawn
 msgid "{} minute Left"
 msgid_plural "{} minutes Left"
 msgstr[0] "{}분 남음"
 
-#: selfdrive/selfdrived/events.py:299
+#: selfdrive/selfdrived/events.py:302
 msgid "Pay Attention to Engage"
 msgstr "활성화하려면 전방에 주의하세요"
 
-#: selfdrive/selfdrived/events.py:306
-#: selfdrive/selfdrived/events.py:819
+#: selfdrive/selfdrived/events.py:309
+#: selfdrive/selfdrived/events.py:822
 msgid "Out of Storage"
 msgstr "저장 공간이 가득 찼습니다"
 
-#: selfdrive/selfdrived/events.py:306
+#: selfdrive/selfdrived/events.py:309
 #, python-brace-format, drawn
 msgid "{}% full"
 msgstr "{}% 찼음"
 
-#: selfdrive/selfdrived/events.py:313
+#: selfdrive/selfdrived/events.py:316
 #, python-brace-format, drawn
 msgid "Speed Error: {} m/s"
 msgstr "속도 오차: {} m/s"
 
-#: selfdrive/selfdrived/events.py:313
-#: selfdrive/selfdrived/events.py:943
+#: selfdrive/selfdrived/events.py:316
+#: selfdrive/selfdrived/events.py:946
 msgid "Posenet Speed Invalid"
 msgstr "Posenet 속도가 유효하지 않습니다"
 
-#: selfdrive/selfdrived/events.py:319
-#: selfdrive/selfdrived/events.py:915
+#: selfdrive/selfdrived/events.py:322
+#: selfdrive/selfdrived/events.py:918
 msgid "Process Not Running"
 msgstr "프로세스가 실행되지 않습니다"
 
-#: selfdrive/selfdrived/events.py:325
-#: selfdrive/selfdrived/events.py:899
+#: selfdrive/selfdrived/events.py:328
+#: selfdrive/selfdrived/events.py:902
 msgid "Communication Issue Between Processes"
 msgstr "프로세스 간 통신 문제"
 
-#: selfdrive/selfdrived/events.py:331
-#: selfdrive/selfdrived/events.py:672
+#: selfdrive/selfdrived/events.py:334
+#: selfdrive/selfdrived/events.py:675
 msgid "Camera Malfunction"
 msgstr "카메라 고장"
 
-#: selfdrive/selfdrived/events.py:339
+#: selfdrive/selfdrived/events.py:342
 msgid "Calibration Invalid"
 msgstr "보정이 유효하지 않습니다"
 
-#: selfdrive/selfdrived/events.py:339
+#: selfdrive/selfdrived/events.py:342
 #, python-brace-format, drawn
 msgid "Remount Device (Pitch: {}°, Yaw: {}°)"
 msgstr "기기를 다시 장착하세요 (피치: {}°, 요: {}°)"
 
-#: selfdrive/selfdrived/events.py:356
-#: selfdrive/selfdrived/events.py:705
+#: selfdrive/selfdrived/events.py:359
+#: selfdrive/selfdrived/events.py:708
 msgid "paramsd Temporary Error"
 msgstr "paramsd 일시적 오류"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 msgid "Steer ratio mismatch"
 msgstr "조향비가 일치하지 않습니다"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 msgid "Abnormal tire stiffness"
 msgstr "타이어 강성이 비정상입니다"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 msgid "Steering misalignment detected"
 msgstr "조향 정렬 불량 감지"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 #, python-brace-format, drawn
 msgid "Angle offset too high (Offset: {}°)"
 msgstr "각도 오프셋이 너무 큽니다 (오프셋: {}°)"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 #, python-brace-format, drawn
 msgid "Steering rack geometry may be off (Ratio: {})"
 msgstr "조향 랙 구조에 문제가 있을 수 있습니다 (비율: {})"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 #, python-brace-format, drawn
 msgid "Check tires, pressure, or alignment (Factor: {})"
 msgstr "타이어, 공기압 또는 정렬을 확인하세요 (계수: {})"
 
-#: selfdrive/selfdrived/events.py:364
-#: selfdrive/selfdrived/events.py:847
-#: selfdrive/selfdrived/events.py:848
+#: selfdrive/selfdrived/events.py:367
+#: selfdrive/selfdrived/events.py:850
+#: selfdrive/selfdrived/events.py:851
 msgid "System Overheated"
 msgstr "시스템이 과열되었습니다"
 
 #. Preserve the standard unit and numeric value.
-#: selfdrive/selfdrived/events.py:364
+#: selfdrive/selfdrived/events.py:367
 #, python-brace-format, drawn
 msgid "{} °C"
 msgstr "{} °C"
 
-#: selfdrive/selfdrived/events.py:368
+#: selfdrive/selfdrived/events.py:371
 msgid "Low Memory"
 msgstr "메모리 부족"
 
-#: selfdrive/selfdrived/events.py:368
+#: selfdrive/selfdrived/events.py:371
 #, python-brace-format, drawn
 msgid "{}% used"
 msgstr "{}% 사용 중"
 
-#: selfdrive/selfdrived/events.py:372
-#: selfdrive/selfdrived/events.py:932
-#: selfdrive/selfdrived/events.py:933
+#: selfdrive/selfdrived/events.py:375
+#: selfdrive/selfdrived/events.py:935
+#: selfdrive/selfdrived/events.py:936
 msgid "Driving Model Lagging"
 msgstr "주행 모델 지연"
 
-#: selfdrive/selfdrived/events.py:372
+#: selfdrive/selfdrived/events.py:375
 #, python-brace-format, drawn
 msgid "{}% frames dropped"
 msgstr "프레임 {}% 누락"
 
-#: selfdrive/selfdrived/events.py:379
+#: selfdrive/selfdrived/events.py:382
 msgid "Enable Main Switch to Engage"
 msgstr "활성화하려면 메인 스위치를 켜세요"
 
-#: selfdrive/selfdrived/events.py:379
+#: selfdrive/selfdrived/events.py:382
 msgid "Enable Adaptive Cruise to Engage"
 msgstr "활성화하려면 어댑티브 크루즈를 켜세요"
 
-#: selfdrive/selfdrived/events.py:386
-#: selfdrive/selfdrived/events.py:430
+#: selfdrive/selfdrived/events.py:389
+#: selfdrive/selfdrived/events.py:433
 msgid "Joystick Mode"
 msgstr "조이스틱 모드"
 
-#: selfdrive/selfdrived/events.py:386
+#: selfdrive/selfdrived/events.py:389
 #, python-brace-format, drawn
 msgid "Gas: {}%, Steer: {}%"
 msgstr "가속: {}%, 조향: {}%"
 
-#: selfdrive/selfdrived/events.py:402
-#: selfdrive/selfdrived/events.py:404
+#: selfdrive/selfdrived/events.py:405
+#: selfdrive/selfdrived/events.py:407
 #, python-brace-format, drawn
 msgid "Driving Personality: {}"
 msgstr "주행 스타일: {}"
 
-#: selfdrive/selfdrived/events.py:415
-#: selfdrive/selfdrived/events.py:488
+#: selfdrive/selfdrived/events.py:418
+#: selfdrive/selfdrived/events.py:491
 msgid "Invalid LKAS setting"
 msgstr "LKAS 설정이 유효하지 않습니다"
 
-#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:418
 msgid "Enable your car's LKAS to engage"
 msgstr "활성화하려면 차량의 LKAS를 켜세요"
 
-#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:418
 msgid "Toggle stock LKAS on or off to engage"
 msgstr "활성화하려면 순정 LKAS를 켜거나 끄세요"
 
-#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:418
 msgid "Disable your car's stock LKAS to engage"
 msgstr "활성화하려면 차량의 순정 LKAS를 끄세요"
 
-#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:418
 msgid "Switch to Traffic-Aware Cruise Control to engage"
 msgstr "활성화하려면 교통 상황 인식 크루즈 컨트롤로 전환하세요"
 
-#: selfdrive/selfdrived/events.py:436
+#: selfdrive/selfdrived/events.py:439
 msgid "Ensure road ahead is clear"
 msgstr "전방 도로에 장애물이 없는지 확인하세요"
 
-#: selfdrive/selfdrived/events.py:440
+#: selfdrive/selfdrived/events.py:443
 msgid "Big Model Loading"
 msgstr "대형 모델 불러오는 중"
 
-#: selfdrive/selfdrived/events.py:444
+#: selfdrive/selfdrived/events.py:447
 msgid "Big Model Failed"
 msgstr "대형 모델 실패"
 
-#: selfdrive/selfdrived/events.py:445
+#: selfdrive/selfdrived/events.py:448
 msgid "Big Model Failed "
 msgstr "대형 모델 실패 "
 
-#: selfdrive/selfdrived/events.py:445
+#: selfdrive/selfdrived/events.py:448
 msgid "Restart the car to retry,\nsmall model is still available"
 msgstr "다시 시도하려면 차량을 재시동하세요,\n소형 모델은 계속 사용할 수 있습니다"
 
-#: selfdrive/selfdrived/events.py:454
-#: selfdrive/selfdrived/events.py:455
+#: selfdrive/selfdrived/events.py:457
+#: selfdrive/selfdrived/events.py:458
 msgid "System Initializing"
 msgstr "시스템 초기화 중"
 
-#: selfdrive/selfdrived/events.py:459
+#: selfdrive/selfdrived/events.py:462
 msgid "Be ready to take over at any time"
 msgstr "언제든 운전을 넘겨받을 준비를 하세요"
 
-#: selfdrive/selfdrived/events.py:467
-#: selfdrive/selfdrived/events.py:468
+#: selfdrive/selfdrived/events.py:470
+#: selfdrive/selfdrived/events.py:471
 msgid "Dashcam mode"
 msgstr "블랙박스 모드"
 
-#: selfdrive/selfdrived/events.py:472
+#: selfdrive/selfdrived/events.py:475
 msgid "Dashcam mode for unsupported car"
 msgstr "미지원 차량용 블랙박스 모드"
 
-#: selfdrive/selfdrived/events.py:476
-#: selfdrive/selfdrived/events.py:482
-#: selfdrive/selfdrived/events.py:499
+#: selfdrive/selfdrived/events.py:479
+#: selfdrive/selfdrived/events.py:485
+#: selfdrive/selfdrived/events.py:502
 msgid "Dashcam Mode"
 msgstr "블랙박스 모드"
 
-#: selfdrive/selfdrived/events.py:477
+#: selfdrive/selfdrived/events.py:480
 msgid "Security Key Not Available"
 msgstr "보안 키를 사용할 수 없습니다"
 
-#: selfdrive/selfdrived/events.py:500
+#: selfdrive/selfdrived/events.py:503
 msgid "Car Unrecognized"
 msgstr "차량을 인식하지 못했습니다"
 
-#: selfdrive/selfdrived/events.py:506
-#: selfdrive/selfdrived/events.py:515
-#: selfdrive/selfdrived/events.py:528
+#: selfdrive/selfdrived/events.py:509
+#: selfdrive/selfdrived/events.py:518
+#: selfdrive/selfdrived/events.py:531
 msgid "BRAKE!"
 msgstr "브레이크를 밟으세요!"
 
-#: selfdrive/selfdrived/events.py:507
+#: selfdrive/selfdrived/events.py:510
 msgid "Emergency Braking: Risk of Collision"
 msgstr "긴급 제동: 충돌 위험"
 
-#: selfdrive/selfdrived/events.py:510
+#: selfdrive/selfdrived/events.py:513
 msgid "AEB: Risk of Collision"
 msgstr "AEB: 충돌 위험"
 
-#: selfdrive/selfdrived/events.py:516
 #: selfdrive/selfdrived/events.py:519
+#: selfdrive/selfdrived/events.py:522
 msgid "Stock AEB: Risk of Collision"
 msgstr "순정 AEB: 충돌 위험"
 
-#: selfdrive/selfdrived/events.py:523
+#: selfdrive/selfdrived/events.py:526
 msgid "Stock LKAS: Lane Departure Detected"
 msgstr "순정 LKAS: 차로 이탈 감지"
 
-#: selfdrive/selfdrived/events.py:529
+#: selfdrive/selfdrived/events.py:532
 msgid "Risk of Collision"
 msgstr "충돌 위험"
 
-#: selfdrive/selfdrived/events.py:536
+#: selfdrive/selfdrived/events.py:539
 msgid "PAY ATTENTION"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:537
+#: selfdrive/selfdrived/events.py:540
 msgid "Sleep Detected"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:544
+#: selfdrive/selfdrived/events.py:547
 msgid "Lane Departure Detected"
 msgstr "차로 이탈 감지"
 
-#: selfdrive/selfdrived/events.py:558
-#: selfdrive/selfdrived/events.py:566
-#: selfdrive/selfdrived/events.py:1067
+#: selfdrive/selfdrived/events.py:561
+#: selfdrive/selfdrived/events.py:569
+#: selfdrive/selfdrived/events.py:1070
 msgid "Pay Attention"
 msgstr "전방에 주의하세요"
 
-#: selfdrive/selfdrived/events.py:567
-#: selfdrive/selfdrived/events.py:575
-#: selfdrive/selfdrived/events.py:1075
+#: selfdrive/selfdrived/events.py:570
+#: selfdrive/selfdrived/events.py:578
+#: selfdrive/selfdrived/events.py:1078
 msgid "Driver Distracted"
 msgstr "운전자 주의 분산"
 
-#: selfdrive/selfdrived/events.py:574
-#: selfdrive/selfdrived/events.py:598
+#: selfdrive/selfdrived/events.py:577
+#: selfdrive/selfdrived/events.py:601
 msgid "DISENGAGE IMMEDIATELY"
 msgstr "즉시 시스템을 해제하세요"
 
-#: selfdrive/selfdrived/events.py:582
+#: selfdrive/selfdrived/events.py:585
 msgid "Touch Steering Wheel: No Face Detected"
 msgstr "핸들을 만지세요: 얼굴이 감지되지 않음"
 
-#: selfdrive/selfdrived/events.py:590
+#: selfdrive/selfdrived/events.py:593
 msgid "Touch Steering Wheel"
 msgstr "핸들을 만지세요"
 
-#: selfdrive/selfdrived/events.py:591
-#: selfdrive/selfdrived/events.py:599
+#: selfdrive/selfdrived/events.py:594
+#: selfdrive/selfdrived/events.py:602
 msgid "Driver Unresponsive"
 msgstr "운전자가 반응하지 않습니다"
 
-#: selfdrive/selfdrived/events.py:606
+#: selfdrive/selfdrived/events.py:609
 msgid "TAKE CONTROL"
 msgstr "운전을 인계받으세요"
 
-#: selfdrive/selfdrived/events.py:607
+#: selfdrive/selfdrived/events.py:610
 msgid "Resume Driving Manually"
 msgstr "수동으로 주행을 재개하세요"
 
-#: selfdrive/selfdrived/events.py:614
+#: selfdrive/selfdrived/events.py:617
 msgid "Press Resume to Exit Standstill"
 msgstr "정지 상태에서 출발하려면 Resume을 누르세요"
 
-#: selfdrive/selfdrived/events.py:626
+#: selfdrive/selfdrived/events.py:629
 msgid "Steer Left to Start Lane Change Once Safe"
 msgstr "안전할 때 차로를 변경하려면 왼쪽으로 조향하세요"
 
-#: selfdrive/selfdrived/events.py:634
+#: selfdrive/selfdrived/events.py:637
 msgid "Steer Right to Start Lane Change Once Safe"
 msgstr "안전할 때 차로를 변경하려면 오른쪽으로 조향하세요"
 
-#: selfdrive/selfdrived/events.py:642
+#: selfdrive/selfdrived/events.py:645
 msgid "Car Detected in Blindspot"
 msgstr "사각지대에 차량 감지"
 
-#: selfdrive/selfdrived/events.py:650
+#: selfdrive/selfdrived/events.py:653
 msgid "Changing Lanes"
 msgstr "차로 변경 중"
 
-#: selfdrive/selfdrived/events.py:658
+#: selfdrive/selfdrived/events.py:661
 msgid "Take Control"
 msgstr "운전을 인계받으세요"
 
-#: selfdrive/selfdrived/events.py:659
+#: selfdrive/selfdrived/events.py:662
 msgid "Turn Exceeds Steering Limit"
 msgstr "커브가 조향 한계를 초과합니다"
 
-#: selfdrive/selfdrived/events.py:666
+#: selfdrive/selfdrived/events.py:669
 msgid "Fan Malfunction"
 msgstr "팬 고장"
 
-#: selfdrive/selfdrived/events.py:666
-#: selfdrive/selfdrived/events.py:829
-#: selfdrive/selfdrived/events.py:1021
+#: selfdrive/selfdrived/events.py:669
+#: selfdrive/selfdrived/events.py:832
+#: selfdrive/selfdrived/events.py:1024
 msgid "Contact comma.ai/support"
 msgstr "comma.ai/support에 문의하세요"
 
-#: selfdrive/selfdrived/events.py:673
+#: selfdrive/selfdrived/events.py:676
 msgid "Camera Malfunction: Reboot Your Device"
 msgstr "카메라 고장: 기기를 다시 시작하세요"
 
-#: selfdrive/selfdrived/events.py:677
-#: selfdrive/selfdrived/events.py:678
+#: selfdrive/selfdrived/events.py:680
+#: selfdrive/selfdrived/events.py:681
 msgid "Camera Frame Rate Low"
 msgstr "카메라 프레임 속도 낮음"
 
-#: selfdrive/selfdrived/events.py:677
+#: selfdrive/selfdrived/events.py:680
 msgid "Reboot your Device"
 msgstr "기기를 다시 시작하세요"
 
-#: selfdrive/selfdrived/events.py:679
+#: selfdrive/selfdrived/events.py:682
 msgid "Camera Frame Rate Low: Reboot Your Device"
 msgstr "카메라 프레임 속도 낮음: 기기를 다시 시작하세요"
 
-#: selfdrive/selfdrived/events.py:685
-#: selfdrive/selfdrived/events.py:686
+#: selfdrive/selfdrived/events.py:688
+#: selfdrive/selfdrived/events.py:689
 msgid "locationd Temporary Error"
 msgstr "locationd 일시적 오류"
 
-#: selfdrive/selfdrived/events.py:690
-#: selfdrive/selfdrived/events.py:691
-#: selfdrive/selfdrived/events.py:692
+#: selfdrive/selfdrived/events.py:693
+#: selfdrive/selfdrived/events.py:694
+#: selfdrive/selfdrived/events.py:695
 msgid "locationd Permanent Error"
 msgstr "locationd 영구적 오류"
 
-#: selfdrive/selfdrived/events.py:709
-#: selfdrive/selfdrived/events.py:710
-#: selfdrive/selfdrived/events.py:711
+#: selfdrive/selfdrived/events.py:712
+#: selfdrive/selfdrived/events.py:713
+#: selfdrive/selfdrived/events.py:714
 msgid "paramsd Permanent Error"
 msgstr "paramsd 영구적 오류"
 
-#: selfdrive/selfdrived/events.py:730
+#: selfdrive/selfdrived/events.py:733
 msgid "Cruise Canceled"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:731
+#: selfdrive/selfdrived/events.py:734
 msgid "Cruise was on at startup"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:738
+#: selfdrive/selfdrived/events.py:741
 msgid "Cancel Pressed"
 msgstr "취소 버튼이 눌렸습니다"
 
-#: selfdrive/selfdrived/events.py:743
+#: selfdrive/selfdrived/events.py:746
 msgid "Press Resume to Exit Brake Hold"
 msgstr "브레이크 홀드를 해제하려면 Resume을 누르세요"
 
-#: selfdrive/selfdrived/events.py:751
+#: selfdrive/selfdrived/events.py:754
 msgid "Parking Brake Engaged"
 msgstr "주차 브레이크가 작동 중입니다"
 
-#: selfdrive/selfdrived/events.py:756
+#: selfdrive/selfdrived/events.py:759
 msgid "Pedal Pressed"
 msgstr "페달이 눌렸습니다"
 
-#: selfdrive/selfdrived/events.py:762
+#: selfdrive/selfdrived/events.py:765
 msgid "Steering Pressed"
 msgstr "운전자가 조향 중입니다"
 
-#: selfdrive/selfdrived/events.py:767
+#: selfdrive/selfdrived/events.py:770
 msgid "Release Brake to Engage"
 msgstr "활성화하려면 브레이크를 놓으세요"
 
-#: selfdrive/selfdrived/events.py:795
+#: selfdrive/selfdrived/events.py:798
 msgid "Press Set to Engage"
 msgstr "활성화하려면 Set을 누르세요"
 
-#: selfdrive/selfdrived/events.py:799
+#: selfdrive/selfdrived/events.py:802
 msgid "Car Not Ready"
 msgstr "차량 준비 안 됨"
 
-#: selfdrive/selfdrived/events.py:804
+#: selfdrive/selfdrived/events.py:807
 msgid "Adaptive Cruise Disabled"
 msgstr "어댑티브 크루즈가 꺼져 있습니다"
 
-#: selfdrive/selfdrived/events.py:809
+#: selfdrive/selfdrived/events.py:812
 msgid "Steering Temporarily Unavailable"
 msgstr "조향을 일시적으로 사용할 수 없습니다"
 
-#: selfdrive/selfdrived/events.py:813
-#: selfdrive/selfdrived/events.py:814
+#: selfdrive/selfdrived/events.py:816
+#: selfdrive/selfdrived/events.py:817
 msgid "Vehicle Steering Time Limit"
 msgstr "차량 조향 시간 제한"
 
-#: selfdrive/selfdrived/events.py:828
-#: selfdrive/selfdrived/events.py:832
-#: selfdrive/selfdrived/events.py:833
+#: selfdrive/selfdrived/events.py:831
+#: selfdrive/selfdrived/events.py:835
+#: selfdrive/selfdrived/events.py:836
 msgid "Sensor Data Invalid"
 msgstr "센서 데이터가 유효하지 않습니다"
 
-#: selfdrive/selfdrived/events.py:841
-#: selfdrive/selfdrived/events.py:842
+#: selfdrive/selfdrived/events.py:844
+#: selfdrive/selfdrived/events.py:845
 msgid "Excessive Actuation"
 msgstr "과도한 작동"
 
-#: selfdrive/selfdrived/events.py:852
-#: selfdrive/selfdrived/events.py:853
+#: selfdrive/selfdrived/events.py:855
+#: selfdrive/selfdrived/events.py:856
 msgid "Gear not D"
 msgstr "기어가 D가 아닙니다"
 
-#: selfdrive/selfdrived/events.py:863
-#: selfdrive/selfdrived/events.py:864
+#: selfdrive/selfdrived/events.py:866
+#: selfdrive/selfdrived/events.py:867
 msgid "Calibration Invalid: Remount Device & Recalibrate"
 msgstr "보정이 유효하지 않습니다: 기기를 다시 장착하고 보정하세요"
 
-#: selfdrive/selfdrived/events.py:869
-#: selfdrive/selfdrived/events.py:1116
+#: selfdrive/selfdrived/events.py:872
+#: selfdrive/selfdrived/events.py:1119
 msgid "Calibration Incomplete"
 msgstr "보정 미완료"
 
-#: selfdrive/selfdrived/events.py:870
+#: selfdrive/selfdrived/events.py:873
 msgid "Calibration in Progress"
 msgstr "보정 진행 중"
 
-#: selfdrive/selfdrived/events.py:875
+#: selfdrive/selfdrived/events.py:878
 msgid "Device Remount Detected: Recalibrating"
 msgstr "기기 재장착 감지: 다시 보정 중"
 
-#: selfdrive/selfdrived/events.py:876
+#: selfdrive/selfdrived/events.py:879
 msgid "Remount Detected: Recalibrating"
 msgstr "재장착 감지: 다시 보정 중"
 
-#: selfdrive/selfdrived/events.py:880
-#: selfdrive/selfdrived/events.py:881
+#: selfdrive/selfdrived/events.py:883
+#: selfdrive/selfdrived/events.py:884
 msgid "Door Open"
 msgstr "문이 열려 있습니다"
 
-#: selfdrive/selfdrived/events.py:885
-#: selfdrive/selfdrived/events.py:886
+#: selfdrive/selfdrived/events.py:888
+#: selfdrive/selfdrived/events.py:889
 msgid "Seatbelt Unlatched"
 msgstr "안전벨트가 풀려 있습니다"
 
-#: selfdrive/selfdrived/events.py:890
-#: selfdrive/selfdrived/events.py:891
+#: selfdrive/selfdrived/events.py:893
+#: selfdrive/selfdrived/events.py:894
 msgid "Electronic Stability Control Disabled"
 msgstr "전자식 자세 제어가 꺼져 있습니다"
 
-#: selfdrive/selfdrived/events.py:903
-#: selfdrive/selfdrived/events.py:904
+#: selfdrive/selfdrived/events.py:906
+#: selfdrive/selfdrived/events.py:907
 msgid "Low Communication Rate Between Processes"
 msgstr "프로세스 간 통신 빈도 낮음"
 
-#: selfdrive/selfdrived/events.py:908
+#: selfdrive/selfdrived/events.py:911
 msgid "System Lagging"
 msgstr "시스템 지연"
 
-#: selfdrive/selfdrived/events.py:909
+#: selfdrive/selfdrived/events.py:912
 msgid "Selfdrive Process Lagging: Reboot Your Device"
 msgstr "Selfdrive 프로세스 지연: 기기를 다시 시작하세요"
 
-#: selfdrive/selfdrived/events.py:919
-#: selfdrive/selfdrived/events.py:920
+#: selfdrive/selfdrived/events.py:922
+#: selfdrive/selfdrived/events.py:923
 msgid "Radar Error: Restart the Car"
 msgstr "레이더 오류: 차량을 재시동하세요"
 
-#: selfdrive/selfdrived/events.py:924
-#: selfdrive/selfdrived/events.py:925
+#: selfdrive/selfdrived/events.py:927
+#: selfdrive/selfdrived/events.py:928
 msgid "Radar Temporarily Unavailable"
 msgstr "레이더를 일시적으로 사용할 수 없습니다"
 
-#: selfdrive/selfdrived/events.py:948
-#: selfdrive/selfdrived/events.py:950
+#: selfdrive/selfdrived/events.py:951
+#: selfdrive/selfdrived/events.py:953
 msgid "Low Memory: Reboot Your Device"
 msgstr "메모리 부족: 기기를 다시 시작하세요"
 
-#: selfdrive/selfdrived/events.py:954
-#: selfdrive/selfdrived/events.py:956
+#: selfdrive/selfdrived/events.py:957
+#: selfdrive/selfdrived/events.py:959
 msgid "Cruise Fault: Restart the Car"
 msgstr "크루즈 고장: 차량을 재시동하세요"
 
-#: selfdrive/selfdrived/events.py:955
+#: selfdrive/selfdrived/events.py:958
 msgid "Cruise Fault: Restart the car to engage"
 msgstr "크루즈 고장: 활성화하려면 차량을 재시동하세요"
 
-#: selfdrive/selfdrived/events.py:960
-#: selfdrive/selfdrived/events.py:961
+#: selfdrive/selfdrived/events.py:963
+#: selfdrive/selfdrived/events.py:964
 msgid "Electronic Stability Control Active"
 msgstr "전자식 자세 제어 작동 중"
 
-#: selfdrive/selfdrived/events.py:965
-#: selfdrive/selfdrived/events.py:966
+#: selfdrive/selfdrived/events.py:968
+#: selfdrive/selfdrived/events.py:969
 msgid "Controls Mismatch"
 msgstr "제어 불일치"
 
-#: selfdrive/selfdrived/events.py:974
-#: selfdrive/selfdrived/events.py:976
-#: selfdrive/selfdrived/events.py:980
+#: selfdrive/selfdrived/events.py:977
+#: selfdrive/selfdrived/events.py:979
+#: selfdrive/selfdrived/events.py:983
 msgid "Unknown Vehicle Variant"
 msgstr "알 수 없는 차량 변형"
 
-#: selfdrive/selfdrived/events.py:984
+#: selfdrive/selfdrived/events.py:987
 msgid "CAN Bus Disconnected"
 msgstr "CAN 버스 연결 끊김"
 
-#: selfdrive/selfdrived/events.py:986
+#: selfdrive/selfdrived/events.py:989
 msgid "CAN Bus Disconnected: Likely Faulty Cable"
 msgstr "CAN 버스 연결 끊김: 케이블 고장 가능성 높음"
 
-#: selfdrive/selfdrived/events.py:990
+#: selfdrive/selfdrived/events.py:993
 msgid "CAN Bus Disconnected: Check Connections"
 msgstr "CAN 버스 연결 끊김: 연결을 확인하세요"
 
-#: selfdrive/selfdrived/events.py:994
-#: selfdrive/selfdrived/events.py:996
+#: selfdrive/selfdrived/events.py:997
+#: selfdrive/selfdrived/events.py:999
 msgid "LKAS Fault: Restart the Car"
 msgstr "LKAS 고장: 차량을 재시동하세요"
 
-#: selfdrive/selfdrived/events.py:995
+#: selfdrive/selfdrived/events.py:998
 msgid "LKAS Fault: Restart the car to engage"
 msgstr "LKAS 고장: 활성화하려면 차량을 재시동하세요"
 
-#: selfdrive/selfdrived/events.py:1001
+#: selfdrive/selfdrived/events.py:1004
 msgid "Reverse\nGear"
 msgstr "후진\n기어"
 
-#: selfdrive/selfdrived/events.py:1005
-#: selfdrive/selfdrived/events.py:1006
+#: selfdrive/selfdrived/events.py:1008
+#: selfdrive/selfdrived/events.py:1009
 msgid "Reverse Gear"
 msgstr "후진 기어"
 
-#: selfdrive/selfdrived/events.py:1012
+#: selfdrive/selfdrived/events.py:1015
 msgid "Cruise Is Off"
 msgstr "크루즈가 꺼져 있습니다"
 
-#: selfdrive/selfdrived/events.py:1020
-#: selfdrive/selfdrived/events.py:1021
-#: selfdrive/selfdrived/events.py:1022
+#: selfdrive/selfdrived/events.py:1023
+#: selfdrive/selfdrived/events.py:1024
+#: selfdrive/selfdrived/events.py:1025
 msgid "Harness Relay Malfunction"
 msgstr "하네스 릴레이 고장"
 
-#: selfdrive/selfdrived/events.py:1027
+#: selfdrive/selfdrived/events.py:1030
 msgid "openpilot Canceled"
 msgstr "openpilot이 취소되었습니다"
 
-#: selfdrive/selfdrived/events.py:1028
+#: selfdrive/selfdrived/events.py:1031
 msgid "Speed too low"
 msgstr "속도가 너무 낮습니다"
 
-#: selfdrive/selfdrived/events.py:1036
+#: selfdrive/selfdrived/events.py:1039
 msgid "Speed Too High"
 msgstr "속도가 너무 높습니다"
 
-#: selfdrive/selfdrived/events.py:1037
+#: selfdrive/selfdrived/events.py:1040
 msgid "Model uncertain at this speed"
 msgstr "이 속도에서 모델이 불확실합니다"
 
-#: selfdrive/selfdrived/events.py:1040
+#: selfdrive/selfdrived/events.py:1043
 msgid "Slow down to engage"
 msgstr "활성화하려면 속도를 줄이세요"
 
-#: selfdrive/selfdrived/events.py:1044
+#: selfdrive/selfdrived/events.py:1047
 msgid "Vehicle Sensors Invalid"
 msgstr "차량 센서가 유효하지 않습니다"
 
-#: selfdrive/selfdrived/events.py:1045
-#: selfdrive/selfdrived/events.py:1046
+#: selfdrive/selfdrived/events.py:1048
+#: selfdrive/selfdrived/events.py:1049
 msgid "Vehicle Sensors Calibrating"
 msgstr "차량 센서 보정 중"
 
-#: selfdrive/selfdrived/events.py:1045
+#: selfdrive/selfdrived/events.py:1048
 msgid "Drive to Calibrate"
 msgstr "보정하려면 주행하세요"
 
-#: selfdrive/selfdrived/events.py:1054
-#: selfdrive/selfdrived/events.py:1058
+#: selfdrive/selfdrived/events.py:1057
+#: selfdrive/selfdrived/events.py:1061
 msgid "Bookmark Saved"
 msgstr "북마크 저장됨"
 
-#: selfdrive/selfdrived/events.py:1058
+#: selfdrive/selfdrived/events.py:1061
 msgid "pair to connect\nto view"
 msgstr "페어링해서\n보기"
 
-#: selfdrive/selfdrived/events.py:1081
+#: selfdrive/selfdrived/events.py:1084
 msgid "Press Resume"
 msgstr "Resume을 누르세요"
 
-#: selfdrive/selfdrived/events.py:1088
+#: selfdrive/selfdrived/events.py:1091
 msgid "Steer Left"
 msgstr "왼쪽으로 조향하세요"
 
-#: selfdrive/selfdrived/events.py:1089
-#: selfdrive/selfdrived/events.py:1096
+#: selfdrive/selfdrived/events.py:1092
+#: selfdrive/selfdrived/events.py:1099
 msgid "Confirm Lane Change"
 msgstr "차로 변경을 확인하세요"
 
-#: selfdrive/selfdrived/events.py:1095
+#: selfdrive/selfdrived/events.py:1098
 msgid "Steer Right"
 msgstr "오른쪽으로 조향하세요"
 
-#: selfdrive/selfdrived/events.py:1102
+#: selfdrive/selfdrived/events.py:1105
 msgid "Car in Blindspot"
 msgstr "사각지대에 차량 있음"
 
-#: selfdrive/selfdrived/events.py:1109
+#: selfdrive/selfdrived/events.py:1112
 msgid "take control"
 msgstr "운전을 인계받으세요"
 
-#: selfdrive/selfdrived/events.py:1110
+#: selfdrive/selfdrived/events.py:1113
 msgid "turn exceeds limit"
 msgstr "커브가 조향 한계를 초과합니다"
 
-#: selfdrive/selfdrived/events.py:1121
-#: selfdrive/selfdrived/events.py:1125
-#: selfdrive/selfdrived/events.py:1126
+#: selfdrive/selfdrived/events.py:1124
+#: selfdrive/selfdrived/events.py:1128
+#: selfdrive/selfdrived/events.py:1129
 msgid "Reverse"
 msgstr "후진"

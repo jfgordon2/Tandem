@@ -121,6 +121,42 @@ def test_with_offline_routing_off_starpilots_runtime_is_unchanged(monkeypatch: p
   assert N.runtime_class(RouteRuntime) is RouteRuntime
 
 
+def test_the_mapbox_limit_lookup_follows_navigations_fixes_and_never_stops_it(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+  from openpilot.starpilot.tandem import online_limits
+  monkeypatch.setenv("TANDEM_ROUTING_DIR", str(tmp_path / "routing"))
+  monkeypatch.setenv("TANDEM_PREFS_DIR", str(tmp_path))
+  monkeypatch.setenv("TANDEM_STATE_DIR", str(tmp_path / "state"))
+  monkeypatch.setattr(online_limits, "MapLimit", lambda: lambda: False)
+  owner = NavigationOwner(tmp_path / "navigation", transient_root=tmp_path / "transient")
+  owner._is_metric = lambda: False   # type: ignore[method-assign]
+  owner.configure({"token": "pk.test"}, owner.read()["revision"], True)
+  runtime = N.runtime_class(RouteRuntime)(owner, executor=Now())
+  seen: list[tuple] = []
+  second = 1_000_000_000
+
+  def step(at: int) -> str:
+    return runtime.update(at * second, (at * second, START, 10.0, 90.0), 1)["status"]
+  status = step(1)
+  assert runtime.limits is None   # off by default
+  online_limits.set_switch(True)
+  monkeypatch.setattr(online_limits.OnlineLimits, "update", lambda self, *args: seen.append(args))
+  assert step(2) == status
+  assert seen == [(2.0, ((START[1], START[0]), 10.0, 90.0), "pk.test", False, True)]
+  monkeypatch.setattr(N.C, "policy", lambda: (True, "offline"))
+  step(3)
+  assert seen[-1][2] == ""   # Offline maps only never asks online
+
+  def broken(self: Any, *args: Any) -> None:
+    raise RuntimeError("broken")
+  monkeypatch.setattr(online_limits.OnlineLimits, "update", broken)
+  assert step(4) == status
+  runtime.limits._cache.put((41.5, -90.5), 0, 72)
+  runtime.limits._cache.save()
+  online_limits.set_switch(False)
+  step(5)
+  assert runtime.limits is None and not online_limits.cache_path().exists()
+
+
 class Now:
   """Runs a fetch at once, as StarPilot's route thread would."""
 
