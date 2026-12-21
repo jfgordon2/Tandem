@@ -1,0 +1,131 @@
+"""Speed limit sources in the driver's order (starpilot/tandem/limit_sources.py), over StarPilot 7's own Runtime."""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from openpilot.starpilot.speed_limits import acceptance as acc, runtime as rt, selection as sel
+from openpilot.starpilot.speed_limits.runtime_settings import parse
+from openpilot.starpilot.tandem import limit_sources
+
+MPH = 0.44704
+UNKNOWN, ABSENT, STALE = acc.ObservationKind.UNKNOWN, acc.ObservationKind.ABSENT, acc.ObservationKind.STALE
+
+
+@pytest.fixture(autouse=True)
+def tandem_screens(monkeypatch: pytest.MonkeyPatch) -> None:
+  for name in ("STARPILOT_UI", *limit_sources.SCREENS):
+    monkeypatch.delenv(name, raising=False)
+
+
+class Drive:
+  """A runtime with sources in a given order, fed one frame of readings (mph, or an ObservationKind) at a time."""
+
+  def __init__(self, *order: str, base: bool = False) -> None:
+    slots = (*order, "Off", "Off")[:3]
+    settings = parse({"SpeedLimitController": True, **{f"SLCPriority{i + 1}": slot for i, slot in enumerate(slots)}})
+    kind = rt.Runtime if base else limit_sources.runtime_class(rt.Runtime)
+    self.runtime: Any = kind(settings, session_id="drive")
+
+  def at(self, seconds: float, **readings: float | acc.ObservationKind) -> tuple[str, int] | None:
+    """The source and limit offered at a time in the drive, or None when there's no reading to offer."""
+    observations = dict.fromkeys(sel.Source, acc.Observation(UNKNOWN))
+    for name, reading in readings.items():
+      if isinstance(reading, acc.ObservationKind):
+        observations[sel.Source(name)] = acc.Observation(reading)
+      else:
+        identity = acc.ObservationIdentity(acc.IdentityKind.PRODUCER_EPISODE, value=name)
+        observations[sel.Source(name)] = acc.Observation(acc.ObservationKind.VALID, acc.Candidate(name, identity, reading * MPH))
+    self.runtime._now_ns = int(seconds * 1e9) + 1
+    candidate = sel.select_limit(observations, self.runtime._offer_policy(observations)).observation.candidate
+    return None if candidate is None else (candidate.source, round(candidate.speed_mps / MPH))
+
+
+def test_a_misread_sign_never_replaces_the_map_limit() -> None:
+  # December 20: a blurry sign on a 45 mph road read as 70, and StarPilot's rule kept it for 97 seconds.
+  starpilot, tandem = Drive("Maps", "Vision", base=True), Drive("Maps", "Vision")
+  for drive in (starpilot, tandem):
+    assert drive.at(0, map=45, vision=65) == ("map", 45)
+  assert starpilot.at(1, map=45, vision=70) == ("vision", 70)
+  assert tandem.at(1, map=45, vision=70) == ("map", 45)
+  assert tandem.at(97, map=35, vision=70) == ("map", 35)
+
+
+def test_a_short_map_gap_does_not_bring_in_the_camera() -> None:
+  drive = Drive("Maps", "Vision")
+  assert drive.at(0, map=45, vision=70) == ("map", 45)
+  for seconds in (1, 5, 9.9):
+    assert drive.at(seconds, map=UNKNOWN, vision=25) is None   # the last accepted limit stays
+  assert drive.at(10, map=45, vision=25) == ("map", 45)
+
+
+def test_the_camera_fills_in_where_maps_has_no_limit() -> None:
+  drive = Drive("Maps", "Vision")
+  assert drive.at(0, map=45, vision=70) == ("map", 45)
+  assert drive.at(20, map=UNKNOWN, vision=70) is None   # read back where the map had a limit
+  assert drive.at(21, map=UNKNOWN, vision=55) == ("vision", 55)
+  assert drive.at(22, map=45, vision=55) == ("map", 45)   # the same number as before still takes over again
+  assert Drive("Maps", "Vision").at(0, vision=35) == ("vision", 35)
+
+
+def test_a_sign_read_during_a_gap_steps_in_once_the_gap_is_long() -> None:
+  drive = Drive("Maps", "Vision")
+  assert drive.at(0, map=45) == ("map", 45)
+  assert drive.at(4, map=UNKNOWN, vision=55) is None
+  assert drive.at(11, map=UNKNOWN, vision=55) == ("vision", 55)
+
+
+def test_the_cars_no_sign_is_not_a_gap() -> None:
+  drive = Drive("Dashboard", "Maps")
+  assert drive.at(0, dashboard=40, map=45) == ("dashboard", 40)
+  assert drive.at(1, dashboard=ABSENT, map=50) == ("map", 50)
+  assert drive.at(2, dashboard=40, map=50) == ("dashboard", 40)
+
+
+def test_a_camera_ranked_first_keeps_starpilots_rule() -> None:
+  drive = Drive("Vision", "Maps", "Dashboard")
+  assert drive.at(0, map=45, vision=35) == ("vision", 35)
+  assert drive.at(1, map=55, vision=35) == ("map", 55)   # an old sign can't hide the next road's limit
+  assert drive.at(2, map=55, vision=35, dashboard=30) == ("map", 55)   # Car is below Maps
+  assert drive.at(3, map=55, vision=40, dashboard=30) == ("vision", 40)
+
+
+@pytest.mark.parametrize("mode", ["Highest", "Lowest"])
+def test_highest_and_lowest_keep_starpilots_rule(mode: str) -> None:
+  drives = Drive(mode, "Vision", base=True), Drive(mode, "Vision")
+  assert drives[0].runtime.settings.selection.mode is not sel.SelectionMode.ORDERED
+  for step, readings in enumerate(({"map": 45}, {"map": 45, "vision": 70}, {"map": 35, "vision": 70}, {"map": STALE, "vision": 25})):
+    assert drives[0].at(step, **readings) == drives[1].at(step, **readings)   # type: ignore[arg-type]
+
+
+def test_a_new_session_forgets_the_last_drives_gap() -> None:
+  drive = Drive("Maps", "Vision")
+  assert drive.at(0, map=45) == ("map", 45)
+  drive.runtime.reset()
+  assert drive.at(1, map=UNKNOWN, vision=30) == ("vision", 30)
+
+
+@pytest.mark.parametrize("name,value", [("STARPILOT_UI", "upstream"), *((name, "0") for name in limit_sources.SCREENS)])
+def test_starpilots_screens_keep_its_runtime(monkeypatch: pytest.MonkeyPatch, name: str, value: str) -> None:
+  monkeypatch.setenv(name, value)
+  assert limit_sources.runtime_class(rt.Runtime) is rt.Runtime
+
+
+def test_the_small_screen_keeps_starpilots_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
+  from openpilot.common.hardware import HARDWARE
+  monkeypatch.setattr(HARDWARE, "get_device_type", lambda: "mici")
+  assert limit_sources.runtime_class(rt.Runtime) is rt.Runtime
+
+
+def test_the_planner_builds_the_wrapped_runtime() -> None:
+  source = (Path(rt.__file__).parent / "planner_host.py").read_text()
+  assert "SlcRuntime = runtime_class(SlcRuntime)" in source
+
+
+def test_the_frame_clock_reaches_the_gap_timer(monkeypatch: pytest.MonkeyPatch) -> None:
+  monkeypatch.setattr(rt.Runtime, "_observations", lambda *args: {})
+  runtime = Drive("Maps", "Vision").runtime
+  runtime._observations(None, None, 123, None)
+  assert runtime._now_ns == 123
