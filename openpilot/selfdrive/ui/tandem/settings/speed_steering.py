@@ -8,7 +8,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 from openpilot.selfdrive.ui.tandem import tokens as T
-from openpilot.selfdrive.ui.tandem.blocks import Label, Stack
+from openpilot.selfdrive.ui.tandem.blocks import Label, Scrolls, Stack
 from openpilot.selfdrive.ui.tandem.controls import Button, ButtonStyle, Segmented, Stepper, Switch, ValueButton
 from openpilot.selfdrive.ui.tandem.overlays import Sheet
 from openpilot.system.ui.widgets import Widget
@@ -16,6 +16,7 @@ from openpilot.selfdrive.ui.tandem.rows import ListPanel, SectionHeader, Setting
 from openpilot.selfdrive.ui.tandem.settings.store import SettingsStore
 from openpilot.selfdrive.ui.tandem.prefs import MAX_FOLLOWS_LIMIT, WEATHER_HEADS_UP
 from openpilot.selfdrive.ui.tandem.i18n import N_, t_, translate
+from openpilot.starpilot.tandem import online_limits
 
 if TYPE_CHECKING:
   from openpilot.selfdrive.ui.tandem.settings.live import Live
@@ -224,7 +225,10 @@ class SpeedSteering:
 
 
 def sources_sheet(model: SpeedSteering, window: SettingsWindow) -> Sheet:
-  """Speed limit sources (design/speedlimitsources.html): StarPilot's three sources, each one of the choices it offers."""
+  """Speed limit sources (design/speedlimitsources.html): StarPilot's three sources, each one of the choices it offers.
+
+  With a Mapbox key saved, a last row lets Mapbox fill in for Maps (design/speedlimitsources-mapbox.html).
+  """
   def source_row(index: int, title: str, subtitle: str) -> SettingRow:
     choices = model.source_choices(index)
 
@@ -243,9 +247,15 @@ def sources_sheet(model: SpeedSteering, window: SettingsWindow) -> Sheet:
     return line
 
   rows: list[Widget] = [source_row(i, title, subtitle) for i, (title, subtitle) in enumerate(SOURCE_ROWS)]
+  if online_limits.key_saved():
+    mapbox = SettingRow(N_("Fill gaps with Mapbox"), N_("When Maps has none. Sends your location to Mapbox."),
+                        Switch(online_limits.switch_on, online_limits.set_switch), height=T.px(66))
+    mapbox.set_enabled(lambda: "Maps" in (model.source(i) for i in range(len(SOURCE_KEYS))))
+    rows.append(mapbox)
   rows.append(Text(N_("Maps reads your offline maps. Camera reads signs as you pass them. Car uses its own sign reading."),
                    T.SIZE_SUBTITLE, T.TEXT_MUTED, padding=(T.px(8), T.px(10))))
-  return Sheet(N_("Speed limit sources"), Stack(rows, gap=0), subtitle=N_("When more than one has a limit, the first one wins"),
+  body = Stack(rows, gap=0)
+  return Sheet(N_("Speed limit sources"), Scrolls(body) if T.larger() else body, subtitle=N_("When more than one has a limit, the first one wins"),
                actions=[Button(N_("Done"), window.dismiss, ButtonStyle.PRIMARY)], on_dismiss=window.dismiss)
 
 

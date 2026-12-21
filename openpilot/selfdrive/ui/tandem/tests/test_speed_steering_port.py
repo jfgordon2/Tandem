@@ -198,3 +198,24 @@ def test_limit_sources_are_starpilots_three_in_plain_words(owner: Owner) -> None
 def test_starpilots_map_data_label_reads_as_maps(owner: Owner) -> None:
   _with_sources(owner, first="Map Data")
   assert SpeedSteering(Store(), owner.rows).source(0) == "Maps"
+
+
+def test_mapbox_can_fill_gaps_once_its_key_is_saved_and_maps_is_a_source(owner: Owner, monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
+  from openpilot.selfdrive.ui.tandem.rows import SettingRow
+  from openpilot.selfdrive.ui.tandem.settings.speed_steering import SOURCE_KEYS, sources_sheet
+  from openpilot.starpilot.tandem import online_limits
+  monkeypatch.setenv("TANDEM_PREFS_DIR", str(tmp_path))
+  _with_sources(owner)
+  model = SpeedSteering(Store(), owner.rows)
+  window: Any = type("Window", (), {"dismiss": lambda self: None})()
+
+  def setting_rows() -> list[SettingRow]:
+    return [w for w in sources_sheet(model, window)._body._children if isinstance(w, SettingRow)]
+  monkeypatch.setattr(online_limits, "key_saved", lambda: False)
+  assert len(setting_rows()) == 3
+  monkeypatch.setattr(online_limits, "key_saved", lambda: True)
+  mapbox = setting_rows()[3]
+  assert mapbox.enabled and not online_limits.switch_on()   # off until chosen
+  model.set_source(0, "Vision")
+  assert model.source(0) == "Vision" and not mapbox.enabled   # nothing to fill in for
+  assert SOURCE_KEYS[0] in page(owner, "slc")

@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from openpilot.starpilot.tandem import online_limits
 from openpilot.starpilot.tandem.routing import client, config as C
 from openpilot.starpilot.tandem.routing.bundles import capability
 from openpilot.starpilot.tandem.routing.normalize import normalize
@@ -147,6 +148,34 @@ def runtime_class(base: type) -> type:
     def __init__(self, *args: Any, **kwargs: Any) -> None:
       super().__init__(*args, **kwargs)
       self.local = LocalRouteEngine()
+      self.limits: online_limits.OnlineLimits | None = None   # made when its switch is first on
+
+    def update(self, now_ns: int, position: Any, drive_id: int) -> dict:
+      result = super().update(now_ns, position, drive_id)
+      try:
+        self._update_limits(now_ns, position, drive_id)
+      except Exception:   # a speed limit lookup must never stop navigation
+        from openpilot.common.swaglog import cloudlog
+        cloudlog.exception("Mapbox speed limit lookup failed")
+      return result
+
+    def _update_limits(self, now_ns: int, position: Any, drive_id: int) -> None:
+      """Mapbox's limits where Maps has none (online_limits.py), from the same fixes navigation follows."""
+      if not online_limits.switch_on():
+        if self.limits is not None or online_limits.cache_path().exists():
+          (self.limits or online_limits.OnlineLimits(lambda: True)).stop()
+          self.limits = None
+          online_limits.cache_path().unlink(missing_ok=True)
+        return
+      if self.limits is None:
+        self.limits = online_limits.OnlineLimits(online_limits.MapLimit())
+      fix = None
+      if position is not None:
+        stamp, (longitude, latitude), speed, bearing = position
+        if 0 <= now_ns - stamp <= online_limits.LIMIT_MAX_AGE_S * 1e9:
+          fix = ((latitude, longitude), speed, bearing)
+      token = "" if C.policy()[0] else self.owner.read_routing()["token"]   # Offline maps only never asks online
+      self.limits.update(now_ns / 1e9, fix, token, self.owner._is_metric(), drive_id > 0)
 
     def _can_route(self, settings: dict) -> bool:
       return can_route(settings)

@@ -97,13 +97,21 @@ def example_owner() -> Owner:
 
 def limit_sources_shots(window: SettingsWindow, owner: Any, shot: Callable[[str], None]) -> None:
   """Everyday with Limit sources (design/driving-limitsources.html), and its sheet (speedlimitsources.html), fully open."""
+  from unittest.mock import patch
   from openpilot.selfdrive.ui.tandem.settings.speed_steering import SpeedSteering, sources_sheet
+  from openpilot.starpilot.tandem import online_limits
   shot("driving-limitsources")
   sheet = sources_sheet(SpeedSteering(Store(), owner.rows), window)
   window.present(sheet)
   sheet._shown_at = None
   shot("speedlimitsources")
   window.dismiss()
+  with patch.multiple(online_limits, key_saved=lambda: True, switch_on=lambda: True):
+    sheet = sources_sheet(SpeedSteering(Store(), owner.rows), window)
+    window.present(sheet)
+    sheet._shown_at = None
+    shot("speedlimitsources-mapbox")
+    window.dismiss()
 
 
 def catalog_shot(window: SettingsWindow, shot: Callable[[str], None]) -> None:

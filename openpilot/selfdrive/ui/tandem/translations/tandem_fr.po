@@ -279,7 +279,7 @@ msgstr "Démarrage de la caméra…"
 
 #: forecast.py:38
 #: forecast.py:38
-#: onroad/status.py:299
+#: onroad/status.py:302
 msgid "Fog"
 msgstr "Brouillard"
 
@@ -300,13 +300,13 @@ msgid "Freezing drizzle"
 msgstr "Bruine verglaçante"
 
 #: forecast.py:41
-#: onroad/status.py:296
+#: onroad/status.py:299
 msgid "Rain"
 msgstr "Pluie"
 
 #: forecast.py:41
 #: forecast.py:44
-#: onroad/status.py:297
+#: onroad/status.py:300
 msgid "Heavy rain"
 msgstr "Pluie forte"
 
@@ -320,7 +320,7 @@ msgid "Light snow"
 msgstr "Neige faible"
 
 #: forecast.py:43
-#: onroad/status.py:298
+#: onroad/status.py:301
 msgid "Snow"
 msgstr "Neige"
 
@@ -350,53 +350,53 @@ msgstr "Orage"
 msgid "Storm with hail"
 msgstr "Orage avec grêle"
 
-#: forecast.py:51
+#: forecast.py:60
 msgid "Sunny"
 msgstr "Ensoleillé"
 
-#: forecast.py:51
+#: forecast.py:60
 msgid "Clear"
 msgstr "Ciel dégagé"
 
-#: forecast.py:51
+#: forecast.py:60
 msgid "Mostly sunny"
 msgstr "Plutôt ensoleillé"
 
-#: forecast.py:51
+#: forecast.py:60
 msgid "Mostly clear"
 msgstr "Plutôt dégagé"
 
-#: forecast.py:51
-#: forecast.py:51
+#: forecast.py:60
+#: forecast.py:60
 msgid "Partly cloudy"
 msgstr "Partiellement nuageux"
 
-#: forecast.py:52
-#: forecast.py:52
+#: forecast.py:61
+#: forecast.py:61
 msgid "Cloudy"
 msgstr "Nuageux"
 
-#: forecast.py:177
+#: forecast.py:186
 #, python-brace-format
 msgid "{} in {} min"
 msgstr "{} dans {} min"
 
-#: forecast.py:178
-#: forecast.py:354
+#: forecast.py:187
+#: forecast.py:363
 #, python-brace-format
 msgid "{} until {}"
 msgstr "{} jusqu'à {}"
 
-#: forecast.py:360
+#: forecast.py:369
 msgid "No rain or snow ahead"
 msgstr "Pas de pluie ni de neige en vue"
 
-#: forecast.py:356
+#: forecast.py:365
 #, python-brace-format
 msgid "{} from {}"
 msgstr "{} à partir de {}"
 
-#: forecast.py:356
+#: forecast.py:365
 #, python-brace-format
 msgid " to {}"
 msgstr " à {}"
@@ -539,7 +539,7 @@ msgid "openpilot may not start until these are sorted out"
 msgstr "openpilot peut rester indisponible tant que ces problèmes ne sont pas résolus"
 
 #: home_layout.py:22
-#: settings/speed_steering.py:28
+#: settings/speed_steering.py:29
 #: settings/tuner.py:63
 msgid "Sport"
 msgstr "Sport"
@@ -551,7 +551,7 @@ msgid "Standard"
 msgstr "Standard"
 
 #: home_layout.py:22
-#: settings/speed_steering.py:28
+#: settings/speed_steering.py:29
 #: settings/tuner.py:62
 msgid "Relaxed"
 msgstr "Détendu"
@@ -562,7 +562,7 @@ msgid "{} style"
 msgstr "Style {}"
 
 #: home_layout.py:30
-#: settings/speed_steering.py:223
+#: settings/speed_steering.py:224
 msgid "Matching speed limits"
 msgstr "Application des limitations"
 
@@ -572,22 +572,22 @@ msgid "{} style · {} · {}"
 msgstr "Style {} · {} · {}"
 
 #: home_layout.py:31
-#: settings/speed_steering.py:223
+#: settings/speed_steering.py:224
 msgid "Showing speed limits"
 msgstr "Affichage des limitations"
 
 #: home_layout.py:31
-#: settings/speed_steering.py:223
+#: settings/speed_steering.py:224
 msgid "Speed limits off"
 msgstr "Limitations désactivées"
 
 #: home_layout.py:35
-#: settings/speed_steering.py:219
+#: settings/speed_steering.py:220
 msgid "Auto lane change"
 msgstr "Changement de voie auto"
 
 #: home_layout.py:35
-#: settings/speed_steering.py:219
+#: settings/speed_steering.py:220
 msgid "Nudge to change lanes"
 msgstr "Impulsion au volant pour changer de voie"
 
@@ -947,7 +947,7 @@ msgid "From {} · ignored in {} s"
 msgstr "Source : {} · ignoré dans {} s"
 
 #: onroad/layers.py:617
-#: settings/speed_steering.py:29
+#: settings/speed_steering.py:30
 msgid "Match"
 msgstr "Appliquer"
 
@@ -979,14 +979,19 @@ msgstr "À l'arrêt"
 msgid "Stopping"
 msgstr "Arrêt en cours"
 
+#: onroad/status.py:162
+#, python-brace-format
+msgid "{} · longer gap"
+msgstr "{} · distance accrue"
+
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:216
-#: onroad/status.py:218
+#: onroad/status.py:219
+#: onroad/status.py:221
 msgid "Recalculating route"
 msgstr "Recalcul de l'itinéraire"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:216
+#: onroad/status.py:219
 msgid "Finding route"
 msgstr "Recherche d'itinéraire"
 
@@ -1004,7 +1009,7 @@ msgid "Lane change blocked"
 msgstr "Changement de voie bloqué"
 
 #: onroad/status.py:131
-#: onroad/status.py:162
+#: onroad/status.py:165
 msgid "Light is green"
 msgstr "Le feu est vert"
 
@@ -1033,30 +1038,25 @@ msgstr "Adaptation à la limite {}"
 msgid "Coasting"
 msgstr "Roue libre"
 
-#: onroad/status.py:160
-#, python-brace-format
-msgid "{} · longer gap"
-msgstr "{} · distance accrue"
-
-#: onroad/status.py:164
+#: onroad/status.py:167
 msgid "Car ahead moved"
 msgstr "Le véhicule devant avance"
 
-#: onroad/status.py:166
+#: onroad/status.py:169
 msgid "Ready · tap resume"
 msgstr "Prêt · appuyez sur reprise"
 
-#: onroad/status.py:168
+#: onroad/status.py:171
 msgid "Steering only"
 msgstr "Direction seule"
 
-#: onroad/status.py:174
+#: onroad/status.py:177
 #, python-brace-format
 msgid "Low on RAM · {}% used"
 msgstr "RAM faible · {} % utilisée"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:220
+#: onroad/status.py:223
 msgid "Waiting for GPS"
 msgstr "En attente du GPS"
 
@@ -1087,12 +1087,12 @@ msgid "Steering paused for signal"
 msgstr "Direction en pause pour clignotant"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:228
+#: onroad/status.py:231
 msgid "Using offline maps"
 msgstr "Cartes hors ligne utilisées"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:228
+#: onroad/status.py:231
 msgid "Using online maps"
 msgstr "Cartes en ligne utilisées"
 
@@ -1105,12 +1105,12 @@ msgid "Stopping ahead"
 msgstr "Arrêt à venir"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:232
+#: onroad/status.py:235
 msgid "Offline maps unavailable"
 msgstr "Cartes hors ligne indisponibles"
 
 #. English fallback for new navigation wording; translation pending, as permitted by AGENTS.md.
-#: onroad/status.py:232
+#: onroad/status.py:235
 #: routing_status.py:37
 msgid "Route unavailable"
 msgstr "Itinéraire indisponible"
@@ -2274,7 +2274,7 @@ msgid "The panel's device and controls sections show whenever the sidebar is on;
 msgstr "Les sections appareil et commandes s'affichent tant que le panneau est activé ; StarPilot 7 n'a pas d'interrupteur pour chacune."
 
 #: settings/bundle_overrides.py:91
-#: settings/speed_steering.py:132
+#: settings/speed_steering.py:133
 msgid "None"
 msgstr "Aucune"
 
@@ -2453,7 +2453,7 @@ msgid "Park the car to start a test."
 msgstr "Stationnez la voiture pour démarrer un test."
 
 #: settings/can_recorder.py:45
-#: settings/speed_steering.py:48
+#: settings/speed_steering.py:49
 msgid "Camera"
 msgstr "Caméra"
 
@@ -2672,7 +2672,7 @@ msgid "Calibrated"
 msgstr "Calibré"
 
 #: settings/device.py:47
-#: selfdrive/selfdrived/events.py:1117
+#: selfdrive/selfdrived/events.py:1120
 msgid "Calibrating"
 msgstr "Calibrage en cours"
 
@@ -2794,7 +2794,7 @@ msgstr "Vérifiez qu'elle voit votre visage. La voiture doit être éteinte."
 
 #: settings/device.py:41
 #: settings/search.py:144
-#: settings/speed_steering.py:422
+#: settings/speed_steering.py:432
 msgid "Driver Monitoring"
 msgstr "Surveillance du conducteur"
 
@@ -3275,7 +3275,7 @@ msgstr "Assistance"
 
 #: settings/driving_tab.py:161
 #: settings/search.py:28
-#: settings/speed_steering.py:293
+#: settings/speed_steering.py:303
 msgid "Everyday"
 msgstr "Quotidien"
 
@@ -4878,82 +4878,82 @@ msgid "Bundle Overrides"
 msgstr "Réglages des ensembles"
 
 #: settings/search.py:81
-#: settings/speed_steering.py:293
+#: settings/speed_steering.py:303
 msgid "Driving style, speed limits, lane changes and steering"
 msgstr "Style de conduite, limitations, changements de voie et direction"
 
 #: settings/search.py:82
-#: settings/speed_steering.py:254
+#: settings/speed_steering.py:264
 msgid "Driving Style"
 msgstr "Style de conduite"
 
 #: settings/search.py:82
-#: settings/speed_steering.py:255
+#: settings/speed_steering.py:265
 msgid "Sets following gap, acceleration and braking together"
 msgstr "Règle ensemble la distance de suivi, l'accélération et le freinage"
 
 #: settings/search.py:83
-#: settings/speed_steering.py:278
+#: settings/speed_steering.py:288
 msgid "Speed Limits"
 msgstr "Limitations de vitesse"
 
 #: settings/search.py:83
-#: settings/speed_steering.py:278
+#: settings/speed_steering.py:288
 msgid "Match sets cruise to the posted limit"
 msgstr "Appliquer règle le régulateur sur la limitation indiquée"
 
 #: settings/search.py:84
-#: settings/speed_steering.py:272
+#: settings/speed_steering.py:282
 msgid "Limit sources"
 msgstr "Sources des limitations"
 
 #: settings/search.py:84
-#: settings/speed_steering.py:272
+#: settings/speed_steering.py:282
 msgid "Where limits come from, in order"
 msgstr "D'où viennent les limitations, dans l'ordre"
 
 #: settings/search.py:85
-#: settings/speed_steering.py:257
+#: settings/speed_steering.py:267
 msgid "Offset"
 msgstr "Décalage"
 
 #: settings/search.py:85
-#: settings/speed_steering.py:257
+#: settings/speed_steering.py:267
 msgid "Added to every matched limit"
 msgstr "Ajouté à chaque limitation appliquée"
 
 #: settings/search.py:86
-#: settings/speed_steering.py:260
+#: settings/speed_steering.py:270
 msgid "Higher limits"
 msgstr "Limitations plus élevées"
 
 #: settings/search.py:86
-#: settings/speed_steering.py:260
+#: settings/speed_steering.py:270
 msgid "When a posted limit goes up"
 msgstr "Quand la limitation indiquée augmente"
 
 #: settings/search.py:87
-#: settings/speed_steering.py:263
+#: settings/speed_steering.py:273
 msgid "Lower limits"
 msgstr "Limitations plus basses"
 
 #: settings/search.py:87
-#: settings/speed_steering.py:263
+#: settings/speed_steering.py:273
 msgid "When a posted limit goes down"
 msgstr "Quand la limitation indiquée diminue"
 
 #: settings/search.py:88
-#: settings/speed_steering.py:266
+#: settings/speed_steering.py:276
 msgid "MAX follows limits"
 msgstr "MAX suit les limitations"
 
 #: settings/search.py:88
-#: settings/speed_steering.py:266
+#: settings/speed_steering.py:276
 msgid "Each new limit sets MAX, so it slows promptly for lower ones"
 msgstr "Chaque nouvelle limitation règle MAX pour ralentir rapidement si elle baisse"
 
 #: settings/search.py:90
-#: settings/speed_steering.py:285
+#: settings/speed_steering.py:295
 msgid "Lane Changes"
 msgstr "Changements de voie"
 
@@ -4962,17 +4962,17 @@ msgid "Nudge or Auto"
 msgstr "Impulsion ou Auto"
 
 #: settings/search.py:91
-#: settings/speed_steering.py:287
+#: settings/speed_steering.py:297
 msgid "Smart Slowdowns"
 msgstr "Ralentissements intelligents"
 
 #: settings/search.py:91
-#: settings/speed_steering.py:287
+#: settings/speed_steering.py:297
 msgid "Slows for curves, stop lights and stopped traffic on its own"
 msgstr "Ralentit seul pour les virages, feux et embouteillages"
 
 #: settings/search.py:92
-#: settings/speed_steering.py:289
+#: settings/speed_steering.py:299
 msgid "Always-On Steering"
 msgstr "Direction toujours active"
 
@@ -4981,12 +4981,12 @@ msgid "Keeps steering with cruise off"
 msgstr "Continue à diriger avec le régulateur désactivé"
 
 #: settings/search.py:93
-#: settings/speed_steering.py:316
+#: settings/speed_steering.py:326
 msgid "Rain, snow and storms ahead, from local weather"
 msgstr "Pluie, neige et orages à venir, selon la météo locale"
 
 #: settings/search.py:94
-#: settings/speed_steering.py:314
+#: settings/speed_steering.py:324
 msgid "Warns before rain, snow or storms start, and says when they should stop"
 msgstr "Prévient avant la pluie, la neige ou les orages et indique leur fin prévue"
 
@@ -5087,17 +5087,17 @@ msgid "Adaptive cruise and lane keeping"
 msgstr "Régulateur adaptatif et maintien dans la voie"
 
 #: settings/search.py:139
-#: settings/speed_steering.py:403
+#: settings/speed_steering.py:413
 msgid "Disengage on Gas Pedal"
 msgstr "Désactiver à l'accélérateur"
 
 #: settings/search.py:139
-#: settings/speed_steering.py:403
+#: settings/speed_steering.py:413
 msgid "Pressing the accelerator turns openpilot off"
 msgstr "Appuyer sur l'accélérateur désactive openpilot"
 
 #: settings/search.py:140
-#: settings/speed_steering.py:404
+#: settings/speed_steering.py:414
 msgid "Lane Departure Warnings"
 msgstr "Alertes de sortie de voie"
 
@@ -5106,7 +5106,7 @@ msgid "Alerts when you drift over a lane line without signaling"
 msgstr "Alerte si vous franchissez une ligne sans clignotant"
 
 #: settings/search.py:141
-#: settings/speed_steering.py:405
+#: settings/speed_steering.py:415
 msgid "Safe Mode"
 msgstr "Mode sûr"
 
@@ -5115,12 +5115,12 @@ msgid "Stock tuning, the default model and Relaxed"
 msgstr "Réglages d'origine, modèle par défaut et style Détendu"
 
 #: settings/search.py:142
-#: settings/speed_steering.py:413
+#: settings/speed_steering.py:423
 msgid "Always-On Driver Monitoring"
 msgstr "Surveillance conducteur permanente"
 
 #: settings/search.py:142
-#: settings/speed_steering.py:413
+#: settings/speed_steering.py:423
 msgid "Watches for distraction even when openpilot is off"
 msgstr "Surveille la distraction même avec openpilot désactivé"
 
@@ -5129,22 +5129,22 @@ msgid "Check that it can see your face"
 msgstr "Vérifiez que votre visage est visible"
 
 #: settings/search.py:145
-#: settings/speed_steering.py:417
+#: settings/speed_steering.py:427
 msgid "Sentry Mode"
 msgstr "Mode sentinelle"
 
 #: settings/search.py:145
-#: settings/speed_steering.py:417
+#: settings/speed_steering.py:427
 msgid "Pictures in Galaxy if the parked car is bumped"
 msgstr "Photos dans Galaxy si la voiture stationnée subit un choc"
 
 #: settings/search.py:146
-#: settings/speed_steering.py:419
+#: settings/speed_steering.py:429
 msgid "Sensitivity"
 msgstr "Sensibilité"
 
 #: settings/search.py:146
-#: settings/speed_steering.py:419
+#: settings/speed_steering.py:429
 msgid "High notices smaller bumps"
 msgstr "Élevée détecte les chocs plus faibles"
 
@@ -5598,191 +5598,199 @@ msgstr "Version {}"
 msgid "What's new"
 msgstr "Nouveautés"
 
-#: settings/speed_steering.py:29
+#: settings/speed_steering.py:30
 #: setup.py:48
 msgid "Show"
 msgstr "Afficher"
 
-#: settings/speed_steering.py:30
+#: settings/speed_steering.py:31
 msgid "Update automatically"
 msgstr "Mettre à jour automatiquement"
 
-#: settings/speed_steering.py:30
+#: settings/speed_steering.py:31
 msgid "Tap to confirm"
 msgstr "Toucher pour confirmer"
 
-#: settings/speed_steering.py:31
+#: settings/speed_steering.py:32
 msgid "Nudge"
 msgstr "Impulsion"
 
-#: settings/speed_steering.py:47
+#: settings/speed_steering.py:48
 #: settings/storage.py:25
 #: sidebar.py:167
 msgid "Maps"
 msgstr "Cartes"
 
-#: settings/speed_steering.py:47
+#: settings/speed_steering.py:48
 msgctxt "a speed limit source, after the first in a list"
 msgid "maps"
 msgstr "cartes"
 
-#: settings/speed_steering.py:48
+#: settings/speed_steering.py:49
 msgctxt "a speed limit source, after the first in a list"
 msgid "camera"
 msgstr "caméra"
 
-#: settings/speed_steering.py:49
+#: settings/speed_steering.py:50
 msgid "Car"
 msgstr "Voiture"
 
-#: settings/speed_steering.py:49
+#: settings/speed_steering.py:50
 msgctxt "a speed limit source, after the first in a list"
 msgid "car"
 msgstr "voiture"
 
-#: settings/speed_steering.py:51
+#: settings/speed_steering.py:52
 msgid "First"
 msgstr "Première"
 
-#: settings/speed_steering.py:51
+#: settings/speed_steering.py:52
 msgid "Used whenever it has a limit"
 msgstr "Utilisée dès qu'elle a une limitation"
 
-#: settings/speed_steering.py:51
+#: settings/speed_steering.py:52
 msgid "Second"
 msgstr "Deuxième"
 
-#: settings/speed_steering.py:51
+#: settings/speed_steering.py:52
 msgid "When the first has none"
 msgstr "Quand la première n'en a pas"
 
-#: settings/speed_steering.py:52
+#: settings/speed_steering.py:53
 msgid "Third"
 msgstr "Troisième"
 
-#: settings/speed_steering.py:52
+#: settings/speed_steering.py:53
 msgid "When neither has one"
 msgstr "Quand aucune n'en a"
 
-#: settings/speed_steering.py:138
+#: settings/speed_steering.py:139
 #, python-brace-format
 msgctxt "speed limit sources in order"
 msgid "{}, {}, then {}"
 msgstr "{}, {}, puis {}"
 
-#: settings/speed_steering.py:248
+#: settings/speed_steering.py:258
 msgid "Speed limit sources"
 msgstr "Sources des limitations de vitesse"
 
-#: settings/speed_steering.py:323
+#: settings/speed_steering.py:333
 msgid "Low"
 msgstr "Faible"
 
-#: settings/speed_steering.py:323
+#: settings/speed_steering.py:333
 msgid "High"
 msgstr "Élevée"
 
-#: settings/speed_steering.py:137
+#: settings/speed_steering.py:138
 #, python-brace-format
 msgctxt "speed limit sources in order"
 msgid "{}, then {}"
 msgstr "{}, puis {}"
 
-#: settings/speed_steering.py:199
+#: settings/speed_steering.py:200
 msgid "Starts one lane change per signal on its own."
 msgstr "Lance seul un changement de voie par clignotant."
 
-#: settings/speed_steering.py:199
+#: settings/speed_steering.py:200
 msgid "Changes lanes only when you nudge the wheel."
 msgstr "Change de voie seulement quand vous poussez le volant."
 
-#: settings/speed_steering.py:200
+#: settings/speed_steering.py:201
 msgid "Change lane changes?"
 msgstr "Modifier les changements de voie ?"
 
-#: settings/speed_steering.py:246
+#: settings/speed_steering.py:251
+msgid "Fill gaps with Mapbox"
+msgstr ""
+
+#: settings/speed_steering.py:251
+msgid "When Maps has none. Sends your location to Mapbox."
+msgstr ""
+
+#: settings/speed_steering.py:255
 msgid "Maps reads your offline maps. Camera reads signs as you pass them. Car uses its own sign reading."
 msgstr "Cartes lit vos cartes hors ligne. Caméra lit les panneaux au passage. Voiture utilise la lecture des panneaux de la voiture."
 
-#: settings/speed_steering.py:248
+#: settings/speed_steering.py:258
 msgid "When more than one has a limit, the first one wins"
 msgstr "Si plusieurs ont une limitation, la première l'emporte"
 
-#: settings/speed_steering.py:289
+#: settings/speed_steering.py:299
 msgid "Keeps steering with cruise off."
 msgstr "Continue à diriger avec le régulateur désactivé."
 
-#: settings/speed_steering.py:292
+#: settings/speed_steering.py:302
 #, python-brace-format
 msgid "{} settings"
 msgstr "{} réglages"
 
-#: settings/speed_steering.py:309
+#: settings/speed_steering.py:319
 msgid "Heads-up on"
 msgstr "Alerte activée"
 
-#: settings/speed_steering.py:317
+#: settings/speed_steering.py:327
 msgid "Needs an internet connection. Chips show it ahead and while it lasts."
 msgstr "Nécessite internet. Les pastilles l'annoncent à l'avance et pendant l'épisode."
 
-#: settings/speed_steering.py:362
+#: settings/speed_steering.py:372
 msgid "Gas pedal disengages"
 msgstr "L'accélérateur désactive"
 
-#: settings/speed_steering.py:362
+#: settings/speed_steering.py:372
 msgid "Gas pedal doesn't disengage"
 msgstr "L'accélérateur ne désactive pas"
 
-#: settings/speed_steering.py:388
+#: settings/speed_steering.py:398
 msgid "Driver monitoring always on"
 msgstr "Surveillance conducteur permanente"
 
-#: settings/speed_steering.py:388
+#: settings/speed_steering.py:398
 msgid "Driver monitoring while engaged"
 msgstr "Surveillance conducteur quand actif"
 
-#: settings/speed_steering.py:407
+#: settings/speed_steering.py:417
 msgid "openpilot's core switches"
 msgstr "Fonctions principales d'openpilot"
 
-#: settings/speed_steering.py:422
+#: settings/speed_steering.py:432
 msgid "Watches that you're paying attention"
 msgstr "Vérifie que vous restez attentif"
 
-#: settings/speed_steering.py:254
+#: settings/speed_steering.py:264
 msgid "Relaxed while Safe Mode is on"
 msgstr "Détendu tant que le mode sûr est actif"
 
-#: settings/speed_steering.py:267
+#: settings/speed_steering.py:277
 msgid "Your car's cruise sets MAX on this car; the limit still caps the speed"
 msgstr "Sur cette voiture, le régulateur règle le MAX ; la limite plafonne toujours la vitesse"
 
-#: settings/speed_steering.py:285
+#: settings/speed_steering.py:295
 #, python-brace-format
 msgid "Auto starts one change per signal, above {} {}"
 msgstr "Auto lance un changement par clignotant, au-dessus de {} {}"
 
-#: settings/speed_steering.py:401
+#: settings/speed_steering.py:411
 msgid "Adaptive cruise and lane keeping. Your attention is required at all times."
 msgstr "Régulateur adaptatif et maintien dans la voie. Votre attention est requise en permanence."
 
-#: settings/speed_steering.py:404
+#: settings/speed_steering.py:414
 msgid "Alerts when you drift over a lane line without signaling, above 31 mph (50 km/h)"
 msgstr "Alerte si vous franchissez une ligne sans clignotant, au-dessus de 31 mph (50 km/h)"
 
-#: settings/speed_steering.py:405
+#: settings/speed_steering.py:415
 msgid "Uses stock tuning, the default model and Relaxed until turned off."
 msgstr "Utilise les réglages d'origine, le modèle par défaut et Détendu jusqu'à désactivation."
 
-#: settings/speed_steering.py:416
+#: settings/speed_steering.py:426
 msgid "WHILE PARKED"
 msgstr "À L'ARRÊT"
 
-#: settings/speed_steering.py:394
+#: settings/speed_steering.py:404
 msgid " Restarts openpilot if the car is on."
 msgstr " Redémarre openpilot si la voiture est allumée."
 
-#: settings/speed_steering.py:418
+#: settings/speed_steering.py:428
 msgid "Turn off the car to change Sentry Mode"
 msgstr "Éteignez la voiture pour changer le mode sentinelle"
 
@@ -6581,12 +6589,12 @@ msgid "Enable SSH"
 msgstr "Activer SSH"
 
 #: selfdrive/ui/layouts/settings/developer.py:76
-#: selfdrive/selfdrived/events.py:435
+#: selfdrive/selfdrived/events.py:438
 msgid "Longitudinal Maneuver Mode"
 msgstr "Mode de manœuvre longitudinale"
 
 #: selfdrive/ui/layouts/settings/developer.py:83
-#: selfdrive/selfdrived/events.py:450
+#: selfdrive/selfdrived/events.py:453
 msgid "Lateral Maneuver Mode"
 msgstr "Mode de manœuvre latérale"
 
@@ -6607,7 +6615,7 @@ msgid "OPEN"
 msgstr "OUVRIR"
 
 #: selfdrive/ui/onroad/alert_renderer.py:54
-#: selfdrive/selfdrived/events.py:169
+#: selfdrive/selfdrived/events.py:172
 msgid "openpilot Unavailable"
 msgstr "openpilot indisponible"
 
@@ -6616,8 +6624,8 @@ msgid "Waiting to start"
 msgstr "En attente de démarrage"
 
 #: selfdrive/ui/onroad/alert_renderer.py:61
-#: selfdrive/selfdrived/events.py:181
-#: selfdrive/selfdrived/events.py:196
+#: selfdrive/selfdrived/events.py:184
+#: selfdrive/selfdrived/events.py:199
 msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "REPRENEZ IMMÉDIATEMENT LE CONTRÔLE"
 
@@ -6708,694 +6716,694 @@ msgstr "Sollicitation excessive de {} détectée au dernier trajet. Contactez l'
 msgid "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes."
 msgstr "Terminez la configuration. Associez votre appareil à comma connect pour voir les trajets récents et les itinéraires marqués."
 
-#: selfdrive/selfdrived/events.py:191
+#: selfdrive/selfdrived/events.py:194
 msgid "openpilot will disengage"
 msgstr "openpilot va se désactiver"
 
-#: selfdrive/selfdrived/events.py:218
+#: selfdrive/selfdrived/events.py:221
 msgid "Always keep hands on wheel and eyes on road"
 msgstr "Gardez toujours les mains sur le volant et les yeux sur la route"
 
-#: selfdrive/selfdrived/events.py:260
-#: selfdrive/selfdrived/events.py:808
+#: selfdrive/selfdrived/events.py:263
+#: selfdrive/selfdrived/events.py:811
 msgid "Steering Assist Temporarily Unavailable"
 msgstr "Assistance de direction temporairement indisponible"
 
-#: selfdrive/selfdrived/events.py:270
+#: selfdrive/selfdrived/events.py:273
 msgid "WARNING: This branch is not tested"
 msgstr "ATTENTION : Cette branche n'a pas été testée"
 
-#: selfdrive/selfdrived/events.py:273
+#: selfdrive/selfdrived/events.py:276
 #, python-brace-format, drawn
 msgid "Drive above {} to engage"
 msgstr "Roulez au-dessus de {} pour activer"
 
-#: selfdrive/selfdrived/events.py:278
+#: selfdrive/selfdrived/events.py:281
 #, python-brace-format, drawn
 msgid "Steer Assist Unavailable Below {}"
 msgstr "Aide à la direction indisponible sous {}"
 
-#: selfdrive/selfdrived/events.py:287
+#: selfdrive/selfdrived/events.py:290
 #, python-brace-format, drawn
 msgid "Calibrating: {}%"
 msgstr "Étalonnage : {}%"
 
-#: selfdrive/selfdrived/events.py:287
+#: selfdrive/selfdrived/events.py:290
 #, python-brace-format, drawn
 msgid "Recalibrating: {}%"
 msgstr "Nouvel étalonnage : {}%"
 
-#: selfdrive/selfdrived/events.py:288
+#: selfdrive/selfdrived/events.py:291
 #, python-brace-format, drawn
 msgid "Drive Above {}"
 msgstr "Roulez au-dessus de {}"
 
-#: selfdrive/selfdrived/events.py:296
-#: selfdrive/selfdrived/events.py:298
+#: selfdrive/selfdrived/events.py:299
+#: selfdrive/selfdrived/events.py:301
 msgid "Too Distracted"
 msgstr "Trop de distractions"
 
-#: selfdrive/selfdrived/events.py:296
+#: selfdrive/selfdrived/events.py:299
 msgid "Unavailable Until Restart"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:298
+#: selfdrive/selfdrived/events.py:301
 #, python-brace-format, drawn
 msgid "{} minute Left"
 msgid_plural "{} minutes Left"
 msgstr[0] "Encore {} minute"
 msgstr[1] "Encore {} minutes"
 
-#: selfdrive/selfdrived/events.py:299
+#: selfdrive/selfdrived/events.py:302
 msgid "Pay Attention to Engage"
 msgstr "Soyez attentif pour activer"
 
-#: selfdrive/selfdrived/events.py:306
-#: selfdrive/selfdrived/events.py:819
+#: selfdrive/selfdrived/events.py:309
+#: selfdrive/selfdrived/events.py:822
 msgid "Out of Storage"
 msgstr "Stockage plein"
 
-#: selfdrive/selfdrived/events.py:306
+#: selfdrive/selfdrived/events.py:309
 #, python-brace-format, drawn
 msgid "{}% full"
 msgstr "Rempli à {}%"
 
-#: selfdrive/selfdrived/events.py:313
+#: selfdrive/selfdrived/events.py:316
 #, python-brace-format, drawn
 msgid "Speed Error: {} m/s"
 msgstr "Erreur de vitesse : {} m/s"
 
-#: selfdrive/selfdrived/events.py:313
-#: selfdrive/selfdrived/events.py:943
+#: selfdrive/selfdrived/events.py:316
+#: selfdrive/selfdrived/events.py:946
 msgid "Posenet Speed Invalid"
 msgstr "Vitesse Posenet invalide"
 
-#: selfdrive/selfdrived/events.py:319
-#: selfdrive/selfdrived/events.py:915
+#: selfdrive/selfdrived/events.py:322
+#: selfdrive/selfdrived/events.py:918
 msgid "Process Not Running"
 msgstr "Processus arrêté"
 
-#: selfdrive/selfdrived/events.py:325
-#: selfdrive/selfdrived/events.py:899
+#: selfdrive/selfdrived/events.py:328
+#: selfdrive/selfdrived/events.py:902
 msgid "Communication Issue Between Processes"
 msgstr "Problème de communication entre processus"
 
-#: selfdrive/selfdrived/events.py:331
-#: selfdrive/selfdrived/events.py:672
+#: selfdrive/selfdrived/events.py:334
+#: selfdrive/selfdrived/events.py:675
 msgid "Camera Malfunction"
 msgstr "Défaillance de caméra"
 
-#: selfdrive/selfdrived/events.py:339
+#: selfdrive/selfdrived/events.py:342
 msgid "Calibration Invalid"
 msgstr "Étalonnage invalide"
 
-#: selfdrive/selfdrived/events.py:339
+#: selfdrive/selfdrived/events.py:342
 #, python-brace-format, drawn
 msgid "Remount Device (Pitch: {}°, Yaw: {}°)"
 msgstr "Remontez l'appareil (Tangage : {}°, Lacet : {}°)"
 
-#: selfdrive/selfdrived/events.py:356
-#: selfdrive/selfdrived/events.py:705
+#: selfdrive/selfdrived/events.py:359
+#: selfdrive/selfdrived/events.py:708
 msgid "paramsd Temporary Error"
 msgstr "Erreur temporaire de paramsd"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 msgid "Steer ratio mismatch"
 msgstr "Rapport de direction incohérent"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 msgid "Abnormal tire stiffness"
 msgstr "Rigidité des pneus anormale"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 msgid "Steering misalignment detected"
 msgstr "Désalignement de direction détecté"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 #, python-brace-format, drawn
 msgid "Angle offset too high (Offset: {}°)"
 msgstr "Décalage d'angle trop élevé (Décalage : {}°)"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 #, python-brace-format, drawn
 msgid "Steering rack geometry may be off (Ratio: {})"
 msgstr "Géométrie de crémaillère potentiellement incorrecte (Rapport : {})"
 
-#: selfdrive/selfdrived/events.py:358
+#: selfdrive/selfdrived/events.py:361
 #, python-brace-format, drawn
 msgid "Check tires, pressure, or alignment (Factor: {})"
 msgstr "Vérifiez pneus, pression ou géométrie (Facteur : {})"
 
-#: selfdrive/selfdrived/events.py:364
-#: selfdrive/selfdrived/events.py:847
-#: selfdrive/selfdrived/events.py:848
+#: selfdrive/selfdrived/events.py:367
+#: selfdrive/selfdrived/events.py:850
+#: selfdrive/selfdrived/events.py:851
 msgid "System Overheated"
 msgstr "Surchauffe du système"
 
 #. Preserve the standard unit and numeric value.
-#: selfdrive/selfdrived/events.py:364
+#: selfdrive/selfdrived/events.py:367
 #, python-brace-format, drawn
 msgid "{} °C"
 msgstr "{} °C"
 
-#: selfdrive/selfdrived/events.py:368
+#: selfdrive/selfdrived/events.py:371
 msgid "Low Memory"
 msgstr "Mémoire faible"
 
-#: selfdrive/selfdrived/events.py:368
+#: selfdrive/selfdrived/events.py:371
 #, python-brace-format, drawn
 msgid "{}% used"
 msgstr "{}% utilisés"
 
-#: selfdrive/selfdrived/events.py:372
-#: selfdrive/selfdrived/events.py:932
-#: selfdrive/selfdrived/events.py:933
+#: selfdrive/selfdrived/events.py:375
+#: selfdrive/selfdrived/events.py:935
+#: selfdrive/selfdrived/events.py:936
 msgid "Driving Model Lagging"
 msgstr "Modèle de conduite en retard"
 
-#: selfdrive/selfdrived/events.py:372
+#: selfdrive/selfdrived/events.py:375
 #, python-brace-format, drawn
 msgid "{}% frames dropped"
 msgstr "{}% des images perdues"
 
-#: selfdrive/selfdrived/events.py:379
+#: selfdrive/selfdrived/events.py:382
 msgid "Enable Main Switch to Engage"
 msgstr "Activez l'interrupteur principal pour activer"
 
-#: selfdrive/selfdrived/events.py:379
+#: selfdrive/selfdrived/events.py:382
 msgid "Enable Adaptive Cruise to Engage"
 msgstr "Activez le régulateur adaptatif pour activer"
 
-#: selfdrive/selfdrived/events.py:386
-#: selfdrive/selfdrived/events.py:430
+#: selfdrive/selfdrived/events.py:389
+#: selfdrive/selfdrived/events.py:433
 msgid "Joystick Mode"
 msgstr "Mode joystick"
 
-#: selfdrive/selfdrived/events.py:386
+#: selfdrive/selfdrived/events.py:389
 #, python-brace-format, drawn
 msgid "Gas: {}%, Steer: {}%"
 msgstr "Accélérateur : {}%, Direction : {}%"
 
-#: selfdrive/selfdrived/events.py:402
-#: selfdrive/selfdrived/events.py:404
+#: selfdrive/selfdrived/events.py:405
+#: selfdrive/selfdrived/events.py:407
 #, python-brace-format, drawn
 msgid "Driving Personality: {}"
 msgstr "Style de conduite : {}"
 
-#: selfdrive/selfdrived/events.py:415
-#: selfdrive/selfdrived/events.py:488
+#: selfdrive/selfdrived/events.py:418
+#: selfdrive/selfdrived/events.py:491
 msgid "Invalid LKAS setting"
 msgstr "Réglage LKAS invalide"
 
-#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:418
 msgid "Enable your car's LKAS to engage"
 msgstr "Activez le LKAS de la voiture pour activer"
 
-#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:418
 msgid "Toggle stock LKAS on or off to engage"
 msgstr "Basculez le LKAS d'origine pour activer"
 
-#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:418
 msgid "Disable your car's stock LKAS to engage"
 msgstr "Désactivez le LKAS d'origine de la voiture pour activer"
 
-#: selfdrive/selfdrived/events.py:415
+#: selfdrive/selfdrived/events.py:418
 msgid "Switch to Traffic-Aware Cruise Control to engage"
 msgstr "Passez au régulateur tenant compte du trafic pour activer"
 
-#: selfdrive/selfdrived/events.py:436
+#: selfdrive/selfdrived/events.py:439
 msgid "Ensure road ahead is clear"
 msgstr "Assurez-vous que la route devant est dégagée"
 
-#: selfdrive/selfdrived/events.py:440
+#: selfdrive/selfdrived/events.py:443
 msgid "Big Model Loading"
 msgstr "Chargement du grand modèle"
 
-#: selfdrive/selfdrived/events.py:444
+#: selfdrive/selfdrived/events.py:447
 msgid "Big Model Failed"
 msgstr "Échec du grand modèle"
 
-#: selfdrive/selfdrived/events.py:445
+#: selfdrive/selfdrived/events.py:448
 msgid "Big Model Failed "
 msgstr "Échec du grand modèle "
 
-#: selfdrive/selfdrived/events.py:445
+#: selfdrive/selfdrived/events.py:448
 msgid "Restart the car to retry,\nsmall model is still available"
 msgstr "Redémarrez la voiture pour réessayer,\nle petit modèle reste disponible"
 
-#: selfdrive/selfdrived/events.py:454
-#: selfdrive/selfdrived/events.py:455
+#: selfdrive/selfdrived/events.py:457
+#: selfdrive/selfdrived/events.py:458
 msgid "System Initializing"
 msgstr "Initialisation du système"
 
-#: selfdrive/selfdrived/events.py:459
+#: selfdrive/selfdrived/events.py:462
 msgid "Be ready to take over at any time"
 msgstr "Soyez prêt à reprendre le contrôle à tout moment"
 
-#: selfdrive/selfdrived/events.py:467
-#: selfdrive/selfdrived/events.py:468
+#: selfdrive/selfdrived/events.py:470
+#: selfdrive/selfdrived/events.py:471
 msgid "Dashcam mode"
 msgstr "Mode caméra de bord"
 
-#: selfdrive/selfdrived/events.py:472
+#: selfdrive/selfdrived/events.py:475
 msgid "Dashcam mode for unsupported car"
 msgstr "Mode caméra de bord pour voiture non prise en charge"
 
-#: selfdrive/selfdrived/events.py:476
-#: selfdrive/selfdrived/events.py:482
-#: selfdrive/selfdrived/events.py:499
+#: selfdrive/selfdrived/events.py:479
+#: selfdrive/selfdrived/events.py:485
+#: selfdrive/selfdrived/events.py:502
 msgid "Dashcam Mode"
 msgstr "Mode caméra de bord"
 
-#: selfdrive/selfdrived/events.py:477
+#: selfdrive/selfdrived/events.py:480
 msgid "Security Key Not Available"
 msgstr "Clé de sécurité indisponible"
 
-#: selfdrive/selfdrived/events.py:500
+#: selfdrive/selfdrived/events.py:503
 msgid "Car Unrecognized"
 msgstr "Voiture non reconnue"
 
-#: selfdrive/selfdrived/events.py:506
-#: selfdrive/selfdrived/events.py:515
-#: selfdrive/selfdrived/events.py:528
+#: selfdrive/selfdrived/events.py:509
+#: selfdrive/selfdrived/events.py:518
+#: selfdrive/selfdrived/events.py:531
 msgid "BRAKE!"
 msgstr "FREINEZ !"
 
-#: selfdrive/selfdrived/events.py:507
+#: selfdrive/selfdrived/events.py:510
 msgid "Emergency Braking: Risk of Collision"
 msgstr "Freinage d'urgence : Risque de collision"
 
-#: selfdrive/selfdrived/events.py:510
+#: selfdrive/selfdrived/events.py:513
 msgid "AEB: Risk of Collision"
 msgstr "AEB : Risque de collision"
 
-#: selfdrive/selfdrived/events.py:516
 #: selfdrive/selfdrived/events.py:519
+#: selfdrive/selfdrived/events.py:522
 msgid "Stock AEB: Risk of Collision"
 msgstr "AEB d'origine : Risque de collision"
 
-#: selfdrive/selfdrived/events.py:523
+#: selfdrive/selfdrived/events.py:526
 msgid "Stock LKAS: Lane Departure Detected"
 msgstr "LKAS d'origine : sortie de voie détectée"
 
-#: selfdrive/selfdrived/events.py:529
+#: selfdrive/selfdrived/events.py:532
 msgid "Risk of Collision"
 msgstr "Risque de collision"
 
-#: selfdrive/selfdrived/events.py:536
+#: selfdrive/selfdrived/events.py:539
 msgid "PAY ATTENTION"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:537
+#: selfdrive/selfdrived/events.py:540
 msgid "Sleep Detected"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:544
+#: selfdrive/selfdrived/events.py:547
 msgid "Lane Departure Detected"
 msgstr "Sortie de voie détectée"
 
-#: selfdrive/selfdrived/events.py:558
-#: selfdrive/selfdrived/events.py:566
-#: selfdrive/selfdrived/events.py:1067
+#: selfdrive/selfdrived/events.py:561
+#: selfdrive/selfdrived/events.py:569
+#: selfdrive/selfdrived/events.py:1070
 msgid "Pay Attention"
 msgstr "Soyez attentif"
 
-#: selfdrive/selfdrived/events.py:567
-#: selfdrive/selfdrived/events.py:575
-#: selfdrive/selfdrived/events.py:1075
+#: selfdrive/selfdrived/events.py:570
+#: selfdrive/selfdrived/events.py:578
+#: selfdrive/selfdrived/events.py:1078
 msgid "Driver Distracted"
 msgstr "Conducteur distrait"
 
-#: selfdrive/selfdrived/events.py:574
-#: selfdrive/selfdrived/events.py:598
+#: selfdrive/selfdrived/events.py:577
+#: selfdrive/selfdrived/events.py:601
 msgid "DISENGAGE IMMEDIATELY"
 msgstr "DÉSACTIVEZ IMMÉDIATEMENT"
 
-#: selfdrive/selfdrived/events.py:582
+#: selfdrive/selfdrived/events.py:585
 msgid "Touch Steering Wheel: No Face Detected"
 msgstr "Touchez le volant : Aucun visage détecté"
 
-#: selfdrive/selfdrived/events.py:590
+#: selfdrive/selfdrived/events.py:593
 msgid "Touch Steering Wheel"
 msgstr "Touchez le volant"
 
-#: selfdrive/selfdrived/events.py:591
-#: selfdrive/selfdrived/events.py:599
+#: selfdrive/selfdrived/events.py:594
+#: selfdrive/selfdrived/events.py:602
 msgid "Driver Unresponsive"
 msgstr "Conducteur sans réaction"
 
-#: selfdrive/selfdrived/events.py:606
+#: selfdrive/selfdrived/events.py:609
 msgid "TAKE CONTROL"
 msgstr "Reprenez le contrôle"
 
-#: selfdrive/selfdrived/events.py:607
+#: selfdrive/selfdrived/events.py:610
 msgid "Resume Driving Manually"
 msgstr "Reprenez la conduite manuellement"
 
-#: selfdrive/selfdrived/events.py:614
+#: selfdrive/selfdrived/events.py:617
 msgid "Press Resume to Exit Standstill"
 msgstr "Appuyez sur Resume pour repartir"
 
-#: selfdrive/selfdrived/events.py:626
+#: selfdrive/selfdrived/events.py:629
 msgid "Steer Left to Start Lane Change Once Safe"
 msgstr "Tournez à gauche pour changer de voie quand c'est sûr"
 
-#: selfdrive/selfdrived/events.py:634
+#: selfdrive/selfdrived/events.py:637
 msgid "Steer Right to Start Lane Change Once Safe"
 msgstr "Tournez à droite pour changer de voie quand c'est sûr"
 
-#: selfdrive/selfdrived/events.py:642
+#: selfdrive/selfdrived/events.py:645
 msgid "Car Detected in Blindspot"
 msgstr "Voiture détectée dans l'angle mort"
 
-#: selfdrive/selfdrived/events.py:650
+#: selfdrive/selfdrived/events.py:653
 msgid "Changing Lanes"
 msgstr "Changement de voie"
 
-#: selfdrive/selfdrived/events.py:658
+#: selfdrive/selfdrived/events.py:661
 msgid "Take Control"
 msgstr "Reprenez le contrôle"
 
-#: selfdrive/selfdrived/events.py:659
+#: selfdrive/selfdrived/events.py:662
 msgid "Turn Exceeds Steering Limit"
 msgstr "Le virage dépasse la capacité de direction"
 
-#: selfdrive/selfdrived/events.py:666
+#: selfdrive/selfdrived/events.py:669
 msgid "Fan Malfunction"
 msgstr "Défaillance du ventilateur"
 
-#: selfdrive/selfdrived/events.py:666
-#: selfdrive/selfdrived/events.py:829
-#: selfdrive/selfdrived/events.py:1021
+#: selfdrive/selfdrived/events.py:669
+#: selfdrive/selfdrived/events.py:832
+#: selfdrive/selfdrived/events.py:1024
 msgid "Contact comma.ai/support"
 msgstr "Contactez comma.ai/support"
 
-#: selfdrive/selfdrived/events.py:673
+#: selfdrive/selfdrived/events.py:676
 msgid "Camera Malfunction: Reboot Your Device"
 msgstr "Défaillance de caméra : Redémarrez l'appareil"
 
-#: selfdrive/selfdrived/events.py:677
-#: selfdrive/selfdrived/events.py:678
+#: selfdrive/selfdrived/events.py:680
+#: selfdrive/selfdrived/events.py:681
 msgid "Camera Frame Rate Low"
 msgstr "Fréquence d'images de caméra faible"
 
-#: selfdrive/selfdrived/events.py:677
+#: selfdrive/selfdrived/events.py:680
 msgid "Reboot your Device"
 msgstr "Redémarrez l'appareil"
 
-#: selfdrive/selfdrived/events.py:679
+#: selfdrive/selfdrived/events.py:682
 msgid "Camera Frame Rate Low: Reboot Your Device"
 msgstr "Fréquence d'images de caméra faible : Redémarrez l'appareil"
 
-#: selfdrive/selfdrived/events.py:685
-#: selfdrive/selfdrived/events.py:686
+#: selfdrive/selfdrived/events.py:688
+#: selfdrive/selfdrived/events.py:689
 msgid "locationd Temporary Error"
 msgstr "Erreur temporaire de locationd"
 
-#: selfdrive/selfdrived/events.py:690
-#: selfdrive/selfdrived/events.py:691
-#: selfdrive/selfdrived/events.py:692
+#: selfdrive/selfdrived/events.py:693
+#: selfdrive/selfdrived/events.py:694
+#: selfdrive/selfdrived/events.py:695
 msgid "locationd Permanent Error"
 msgstr "Erreur permanente de locationd"
 
-#: selfdrive/selfdrived/events.py:709
-#: selfdrive/selfdrived/events.py:710
-#: selfdrive/selfdrived/events.py:711
+#: selfdrive/selfdrived/events.py:712
+#: selfdrive/selfdrived/events.py:713
+#: selfdrive/selfdrived/events.py:714
 msgid "paramsd Permanent Error"
 msgstr "Erreur permanente de paramsd"
 
-#: selfdrive/selfdrived/events.py:730
+#: selfdrive/selfdrived/events.py:733
 msgid "Cruise Canceled"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:731
+#: selfdrive/selfdrived/events.py:734
 msgid "Cruise was on at startup"
 msgstr ""
 
-#: selfdrive/selfdrived/events.py:738
+#: selfdrive/selfdrived/events.py:741
 msgid "Cancel Pressed"
 msgstr "Bouton d'annulation pressé"
 
-#: selfdrive/selfdrived/events.py:743
+#: selfdrive/selfdrived/events.py:746
 msgid "Press Resume to Exit Brake Hold"
 msgstr "Appuyez sur Resume pour libérer le maintien du frein"
 
-#: selfdrive/selfdrived/events.py:751
+#: selfdrive/selfdrived/events.py:754
 msgid "Parking Brake Engaged"
 msgstr "Frein de stationnement serré"
 
-#: selfdrive/selfdrived/events.py:756
+#: selfdrive/selfdrived/events.py:759
 msgid "Pedal Pressed"
 msgstr "Pédale enfoncée"
 
-#: selfdrive/selfdrived/events.py:762
+#: selfdrive/selfdrived/events.py:765
 msgid "Steering Pressed"
 msgstr "Intervention sur le volant"
 
-#: selfdrive/selfdrived/events.py:767
+#: selfdrive/selfdrived/events.py:770
 msgid "Release Brake to Engage"
 msgstr "Relâchez le frein pour activer"
 
-#: selfdrive/selfdrived/events.py:795
+#: selfdrive/selfdrived/events.py:798
 msgid "Press Set to Engage"
 msgstr "Appuyez sur Set pour activer"
 
-#: selfdrive/selfdrived/events.py:799
+#: selfdrive/selfdrived/events.py:802
 msgid "Car Not Ready"
 msgstr "Voiture pas prête"
 
-#: selfdrive/selfdrived/events.py:804
+#: selfdrive/selfdrived/events.py:807
 msgid "Adaptive Cruise Disabled"
 msgstr "Régulateur adaptatif désactivé"
 
-#: selfdrive/selfdrived/events.py:809
+#: selfdrive/selfdrived/events.py:812
 msgid "Steering Temporarily Unavailable"
 msgstr "Direction temporairement indisponible"
 
-#: selfdrive/selfdrived/events.py:813
-#: selfdrive/selfdrived/events.py:814
+#: selfdrive/selfdrived/events.py:816
+#: selfdrive/selfdrived/events.py:817
 msgid "Vehicle Steering Time Limit"
 msgstr "Limite de durée de direction du véhicule"
 
-#: selfdrive/selfdrived/events.py:828
-#: selfdrive/selfdrived/events.py:832
-#: selfdrive/selfdrived/events.py:833
+#: selfdrive/selfdrived/events.py:831
+#: selfdrive/selfdrived/events.py:835
+#: selfdrive/selfdrived/events.py:836
 msgid "Sensor Data Invalid"
 msgstr "Données des capteurs invalides"
 
-#: selfdrive/selfdrived/events.py:841
-#: selfdrive/selfdrived/events.py:842
+#: selfdrive/selfdrived/events.py:844
+#: selfdrive/selfdrived/events.py:845
 msgid "Excessive Actuation"
 msgstr "Actionnement excessif"
 
-#: selfdrive/selfdrived/events.py:852
-#: selfdrive/selfdrived/events.py:853
+#: selfdrive/selfdrived/events.py:855
+#: selfdrive/selfdrived/events.py:856
 msgid "Gear not D"
 msgstr "Rapport différent de D"
 
-#: selfdrive/selfdrived/events.py:863
-#: selfdrive/selfdrived/events.py:864
+#: selfdrive/selfdrived/events.py:866
+#: selfdrive/selfdrived/events.py:867
 msgid "Calibration Invalid: Remount Device & Recalibrate"
 msgstr "Étalonnage invalide : Remontez et réétalonnez l'appareil"
 
-#: selfdrive/selfdrived/events.py:869
-#: selfdrive/selfdrived/events.py:1116
+#: selfdrive/selfdrived/events.py:872
+#: selfdrive/selfdrived/events.py:1119
 msgid "Calibration Incomplete"
 msgstr "Étalonnage incomplet"
 
-#: selfdrive/selfdrived/events.py:870
+#: selfdrive/selfdrived/events.py:873
 msgid "Calibration in Progress"
 msgstr "Étalonnage en cours"
 
-#: selfdrive/selfdrived/events.py:875
+#: selfdrive/selfdrived/events.py:878
 msgid "Device Remount Detected: Recalibrating"
 msgstr "Remontage de l'appareil détecté : Nouvel étalonnage"
 
-#: selfdrive/selfdrived/events.py:876
+#: selfdrive/selfdrived/events.py:879
 msgid "Remount Detected: Recalibrating"
 msgstr "Remontage détecté : Nouvel étalonnage"
 
-#: selfdrive/selfdrived/events.py:880
-#: selfdrive/selfdrived/events.py:881
+#: selfdrive/selfdrived/events.py:883
+#: selfdrive/selfdrived/events.py:884
 msgid "Door Open"
 msgstr "Porte ouverte"
 
-#: selfdrive/selfdrived/events.py:885
-#: selfdrive/selfdrived/events.py:886
+#: selfdrive/selfdrived/events.py:888
+#: selfdrive/selfdrived/events.py:889
 msgid "Seatbelt Unlatched"
 msgstr "Ceinture détachée"
 
-#: selfdrive/selfdrived/events.py:890
-#: selfdrive/selfdrived/events.py:891
+#: selfdrive/selfdrived/events.py:893
+#: selfdrive/selfdrived/events.py:894
 msgid "Electronic Stability Control Disabled"
 msgstr "Contrôle électronique de stabilité désactivé"
 
-#: selfdrive/selfdrived/events.py:903
-#: selfdrive/selfdrived/events.py:904
+#: selfdrive/selfdrived/events.py:906
+#: selfdrive/selfdrived/events.py:907
 msgid "Low Communication Rate Between Processes"
 msgstr "Faible fréquence de communication entre processus"
 
-#: selfdrive/selfdrived/events.py:908
+#: selfdrive/selfdrived/events.py:911
 msgid "System Lagging"
 msgstr "Système en retard"
 
-#: selfdrive/selfdrived/events.py:909
+#: selfdrive/selfdrived/events.py:912
 msgid "Selfdrive Process Lagging: Reboot Your Device"
 msgstr "Processus Selfdrive en retard : Redémarrez l'appareil"
 
-#: selfdrive/selfdrived/events.py:919
-#: selfdrive/selfdrived/events.py:920
+#: selfdrive/selfdrived/events.py:922
+#: selfdrive/selfdrived/events.py:923
 msgid "Radar Error: Restart the Car"
 msgstr "Erreur radar : Redémarrez la voiture"
 
-#: selfdrive/selfdrived/events.py:924
-#: selfdrive/selfdrived/events.py:925
+#: selfdrive/selfdrived/events.py:927
+#: selfdrive/selfdrived/events.py:928
 msgid "Radar Temporarily Unavailable"
 msgstr "Radar temporairement indisponible"
 
-#: selfdrive/selfdrived/events.py:948
-#: selfdrive/selfdrived/events.py:950
+#: selfdrive/selfdrived/events.py:951
+#: selfdrive/selfdrived/events.py:953
 msgid "Low Memory: Reboot Your Device"
 msgstr "Mémoire faible : Redémarrez l'appareil"
 
-#: selfdrive/selfdrived/events.py:954
-#: selfdrive/selfdrived/events.py:956
+#: selfdrive/selfdrived/events.py:957
+#: selfdrive/selfdrived/events.py:959
 msgid "Cruise Fault: Restart the Car"
 msgstr "Défaillance du régulateur : Redémarrez la voiture"
 
-#: selfdrive/selfdrived/events.py:955
+#: selfdrive/selfdrived/events.py:958
 msgid "Cruise Fault: Restart the car to engage"
 msgstr "Défaillance du régulateur : Redémarrez la voiture pour activer"
 
-#: selfdrive/selfdrived/events.py:960
-#: selfdrive/selfdrived/events.py:961
+#: selfdrive/selfdrived/events.py:963
+#: selfdrive/selfdrived/events.py:964
 msgid "Electronic Stability Control Active"
 msgstr "Contrôle électronique de stabilité actif"
 
-#: selfdrive/selfdrived/events.py:965
-#: selfdrive/selfdrived/events.py:966
+#: selfdrive/selfdrived/events.py:968
+#: selfdrive/selfdrived/events.py:969
 msgid "Controls Mismatch"
 msgstr "Commandes incohérentes"
 
-#: selfdrive/selfdrived/events.py:974
-#: selfdrive/selfdrived/events.py:976
-#: selfdrive/selfdrived/events.py:980
+#: selfdrive/selfdrived/events.py:977
+#: selfdrive/selfdrived/events.py:979
+#: selfdrive/selfdrived/events.py:983
 msgid "Unknown Vehicle Variant"
 msgstr "Variante de véhicule inconnue"
 
-#: selfdrive/selfdrived/events.py:984
+#: selfdrive/selfdrived/events.py:987
 msgid "CAN Bus Disconnected"
 msgstr "Bus CAN déconnecté"
 
-#: selfdrive/selfdrived/events.py:986
+#: selfdrive/selfdrived/events.py:989
 msgid "CAN Bus Disconnected: Likely Faulty Cable"
 msgstr "Bus CAN déconnecté : Câble probablement défectueux"
 
-#: selfdrive/selfdrived/events.py:990
+#: selfdrive/selfdrived/events.py:993
 msgid "CAN Bus Disconnected: Check Connections"
 msgstr "Bus CAN déconnecté : Vérifiez les connexions"
 
-#: selfdrive/selfdrived/events.py:994
-#: selfdrive/selfdrived/events.py:996
+#: selfdrive/selfdrived/events.py:997
+#: selfdrive/selfdrived/events.py:999
 msgid "LKAS Fault: Restart the Car"
 msgstr "Défaillance LKAS : Redémarrez la voiture"
 
-#: selfdrive/selfdrived/events.py:995
+#: selfdrive/selfdrived/events.py:998
 msgid "LKAS Fault: Restart the car to engage"
 msgstr "Défaillance LKAS : Redémarrez la voiture pour activer"
 
-#: selfdrive/selfdrived/events.py:1001
+#: selfdrive/selfdrived/events.py:1004
 msgid "Reverse\nGear"
 msgstr "Marche\narrière"
 
-#: selfdrive/selfdrived/events.py:1005
-#: selfdrive/selfdrived/events.py:1006
+#: selfdrive/selfdrived/events.py:1008
+#: selfdrive/selfdrived/events.py:1009
 msgid "Reverse Gear"
 msgstr "Marche arrière"
 
-#: selfdrive/selfdrived/events.py:1012
+#: selfdrive/selfdrived/events.py:1015
 msgid "Cruise Is Off"
 msgstr "Régulateur désactivé"
 
-#: selfdrive/selfdrived/events.py:1020
-#: selfdrive/selfdrived/events.py:1021
-#: selfdrive/selfdrived/events.py:1022
+#: selfdrive/selfdrived/events.py:1023
+#: selfdrive/selfdrived/events.py:1024
+#: selfdrive/selfdrived/events.py:1025
 msgid "Harness Relay Malfunction"
 msgstr "Défaillance du relais du faisceau"
 
-#: selfdrive/selfdrived/events.py:1027
+#: selfdrive/selfdrived/events.py:1030
 msgid "openpilot Canceled"
 msgstr "openpilot annulé"
 
-#: selfdrive/selfdrived/events.py:1028
+#: selfdrive/selfdrived/events.py:1031
 msgid "Speed too low"
 msgstr "Vitesse trop basse"
 
-#: selfdrive/selfdrived/events.py:1036
+#: selfdrive/selfdrived/events.py:1039
 msgid "Speed Too High"
 msgstr "Vitesse trop élevée"
 
-#: selfdrive/selfdrived/events.py:1037
+#: selfdrive/selfdrived/events.py:1040
 msgid "Model uncertain at this speed"
 msgstr "Modèle incertain à cette vitesse"
 
-#: selfdrive/selfdrived/events.py:1040
+#: selfdrive/selfdrived/events.py:1043
 msgid "Slow down to engage"
 msgstr "Ralentissez pour activer"
 
-#: selfdrive/selfdrived/events.py:1044
+#: selfdrive/selfdrived/events.py:1047
 msgid "Vehicle Sensors Invalid"
 msgstr "Capteurs du véhicule invalides"
 
-#: selfdrive/selfdrived/events.py:1045
-#: selfdrive/selfdrived/events.py:1046
+#: selfdrive/selfdrived/events.py:1048
+#: selfdrive/selfdrived/events.py:1049
 msgid "Vehicle Sensors Calibrating"
 msgstr "Étalonnage des capteurs du véhicule"
 
-#: selfdrive/selfdrived/events.py:1045
+#: selfdrive/selfdrived/events.py:1048
 msgid "Drive to Calibrate"
 msgstr "Roulez pour étalonner"
 
-#: selfdrive/selfdrived/events.py:1054
-#: selfdrive/selfdrived/events.py:1058
+#: selfdrive/selfdrived/events.py:1057
+#: selfdrive/selfdrived/events.py:1061
 msgid "Bookmark Saved"
 msgstr "Repère enregistré"
 
-#: selfdrive/selfdrived/events.py:1058
+#: selfdrive/selfdrived/events.py:1061
 msgid "pair to connect\nto view"
 msgstr "associez pour\nvoir"
 
-#: selfdrive/selfdrived/events.py:1081
+#: selfdrive/selfdrived/events.py:1084
 msgid "Press Resume"
 msgstr "Appuyez sur Resume"
 
-#: selfdrive/selfdrived/events.py:1088
+#: selfdrive/selfdrived/events.py:1091
 msgid "Steer Left"
 msgstr "Tournez à gauche"
 
-#: selfdrive/selfdrived/events.py:1089
-#: selfdrive/selfdrived/events.py:1096
+#: selfdrive/selfdrived/events.py:1092
+#: selfdrive/selfdrived/events.py:1099
 msgid "Confirm Lane Change"
 msgstr "Confirmez le changement de voie"
 
-#: selfdrive/selfdrived/events.py:1095
+#: selfdrive/selfdrived/events.py:1098
 msgid "Steer Right"
 msgstr "Tournez à droite"
 
-#: selfdrive/selfdrived/events.py:1102
+#: selfdrive/selfdrived/events.py:1105
 msgid "Car in Blindspot"
 msgstr "Voiture dans l'angle mort"
 
-#: selfdrive/selfdrived/events.py:1109
+#: selfdrive/selfdrived/events.py:1112
 msgid "take control"
 msgstr "Reprenez le contrôle"
 
-#: selfdrive/selfdrived/events.py:1110
+#: selfdrive/selfdrived/events.py:1113
 msgid "turn exceeds limit"
 msgstr "Le virage dépasse la capacité de direction"
 
-#: selfdrive/selfdrived/events.py:1121
-#: selfdrive/selfdrived/events.py:1125
-#: selfdrive/selfdrived/events.py:1126
+#: selfdrive/selfdrived/events.py:1124
+#: selfdrive/selfdrived/events.py:1128
+#: selfdrive/selfdrived/events.py:1129
 msgid "Reverse"
 msgstr "Marche arrière"

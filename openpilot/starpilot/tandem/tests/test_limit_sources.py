@@ -149,3 +149,45 @@ def test_distance_comes_from_the_cars_speed(monkeypatch: pytest.MonkeyPatch) -> 
   assert frame(100.20, float("nan")) == 1
   assert frame(100.25, 20, current=False) == 1
   assert frame(110.0, 20) == 1 + 20 * limit_sources.MAX_STEP_S   # a stall counts for half a second at most
+
+
+def test_mapbox_stands_in_for_maps_at_maps_rank() -> None:
+  drive = Drive("Maps", "Vision")
+  assert drive.at(0, map=45, vision=65, online=40) == ("map", 45)
+  assert drive.at(100, vision=65, online=40) == ("online", 40)    # at once, with no wait
+  assert drive.at(1000, vision=30, online=40) == ("online", 40)   # and the camera waits, as under Maps
+  assert drive.at(1100, vision=30) is None
+  assert drive.at(1500, vision=30) is None                        # read while Mapbox had the limit: spent
+  assert drive.at(1510, vision=35) == ("vision", 35)
+  assert drive.at(1600, vision=35, online=55) == ("online", 55)
+  assert drive.at(1610, map=45, vision=35, online=55) == ("map", 45)
+
+
+def test_mapbox_works_before_maps_has_ever_had_a_limit() -> None:
+  assert Drive("Maps", "Vision").at(0, online=40) == ("online", 40)
+
+
+def test_mapbox_never_outranks_a_source_above_maps_or_works_without_maps() -> None:
+  drive = Drive("Vision", "Maps")
+  assert drive.at(0, vision=65, online=40) == ("vision", 65)
+  car = Drive("Dashboard", "Maps")
+  assert car.at(0, dashboard=50, online=40) == ("dashboard", 50)
+  assert car.at(100, online=40) is None                           # the car's own gap
+  assert car.at(400, online=40) == ("online", 40)
+  assert Drive("Vision", "Off").at(0, online=40) is None
+  assert Drive("Highest", "Maps").at(0, online=40) is None
+
+
+def test_the_planner_reads_the_published_limit_twice_a_second(monkeypatch: pytest.MonkeyPatch) -> None:
+  monkeypatch.setattr(rt.Runtime, "_observations", lambda *args: dict.fromkeys(sel.Source, acc.Observation(UNKNOWN)))
+  reads: list[int] = []
+  monkeypatch.setattr(limit_sources.online_limits, "current", lambda: reads.append(1) or 20.0)
+  messages = Messages()
+  messages.valid = messages.alive = {}
+  runtime = Drive("Maps", "Vision").runtime
+  for frame in range(21):   # a second at 20 Hz
+    seen = runtime._observations(messages, None, 10**12 + frame * 50_000_000, None)
+  assert len(reads) == 3
+  assert acc.observation_is_valid(seen[sel.Source.ONLINE], session_id="drive") and seen[sel.Source.ONLINE].candidate.speed_mps == 20.0
+  without_maps = Drive("Vision", "Off").runtime
+  assert without_maps._observations(messages, None, 10**12, None)[sel.Source.ONLINE].kind is UNKNOWN
