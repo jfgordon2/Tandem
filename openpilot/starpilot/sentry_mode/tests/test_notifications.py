@@ -266,7 +266,7 @@ def test_unreadable_image_still_sends_text(tmp_path):
     owner.close()
 
 
-@pytest.mark.parametrize('name,kind', [('ntfy', 'warning'), ('discord', 'test'), ('webhook', 'test')])
+@pytest.mark.parametrize('name,kind', [('ntfy', 'test'), ('discord', 'test'), ('webhook', 'test')])
 def test_text_only_delivery_does_not_load_event_images(tmp_path, monkeypatch, name, kind):
   reads = []
   calls = []
