@@ -24,6 +24,7 @@ from openpilot.starpilot.storage import starpilot_storage_root
 from openpilot.starpilot.sentry_mode.storage import BATTERY_FIELDS, EventStore, valid_tenths, volts
 from openpilot.starpilot.sentry_mode import web_push, relay_enrollment
 from openpilot.starpilot.sentry_mode.relay_config import DEFAULT_RELAY_URL
+from openpilot.starpilot.tandem import ntfy_photo
 
 CHANNELS = ('webPush', 'discord', 'webhook', 'ntfy', 'appPush')
 ALERT_TYPES = ('motion', 'battery')
@@ -718,7 +719,7 @@ class NotificationOwner:
       else:
         headers.update({'Title': 'StarPilot Sentry Mode', 'Priority': 'high' if job['kind'] == 'battery' else 'urgent',
                         'Tags': 'battery,car' if job['kind'] == 'battery' else 'warning,car'})
-        response = requests.post(cfg['url'], data=message.encode(), headers=headers, timeout=(3, 10), allow_redirects=False, stream=True)
+        response = ntfy_photo.post(cfg['url'], message, headers, lambda: self._attachments(job), job.get('attempts', 0) >= MAX_ATTEMPTS)
     try:
       return response.status_code
     finally:
