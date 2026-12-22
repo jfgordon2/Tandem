@@ -719,7 +719,7 @@ class NotificationOwner:
       else:
         headers.update({'Title': 'StarPilot Sentry Mode', 'Priority': 'high' if job['kind'] == 'battery' else 'urgent',
                         'Tags': 'battery,car' if job['kind'] == 'battery' else 'warning,car'})
-        response = ntfy_photo.post(cfg['url'], message, headers, lambda: self._attachments(job), job.get('attempts', 0) >= MAX_ATTEMPTS)
+        response = ntfy_photo.post(cfg['url'], message, headers, lambda: self._attachments(job))
     try:
       return response.status_code
     finally:
