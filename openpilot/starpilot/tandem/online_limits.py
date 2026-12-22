@@ -11,6 +11,10 @@ road is unknown or unmatched there), and Mapbox's answer has none. The planner r
 (limit_sources.py ranks it), and never waits for the network.
 
 The saved places are on the device only, and turning the switch off deletes them. The Mapbox key is navigation's own.
+
+Where Maps and Mapbox both have a limit for the road and they differ, the place is written to a list on the device
+(disagreements_path(), a CSV file) with a link to the road on OpenStreetMap, to check there. Nothing is sent for it.
+The list stays when the switch goes off.
 """
 from __future__ import annotations
 
@@ -18,9 +22,13 @@ from collections import deque
 from collections.abc import Callable
 from concurrent.futures import Executor, Future, ThreadPoolExecutor
 from dataclasses import dataclass
+import csv
+import io
 import json
 import math
+import os
 from pathlib import Path
+import tempfile
 import time
 from typing import Any
 
@@ -53,6 +61,12 @@ SAVE_EVERY_S = 300.0
 
 KPH_TO_MPS = 1 / 3.6
 MPH_TO_KPH = 1.609344
+MPH_TO_MPS = 0.44704
+
+DISAGREE_FIXES = 3           # fixes in a row before a difference is written: one at a crossing may be the other road
+MAX_DISAGREEMENTS = 1_000    # places in the list; the ones seen longest ago go first
+DISAGREEMENT_FIELDS = ("last_seen_utc", "first_seen_utc", "drives", "latitude", "longitude", "heading", "road", "osm_way",
+                       "maps_limit", "mapbox_limit", "unit", "maps_condition", "openstreetmap")
 
 
 def switch_path() -> Path:
@@ -90,6 +104,10 @@ def key_saved() -> bool:
 
 def cache_path() -> Path:
   return C.root() / "mapbox-limits.json"
+
+
+def disagreements_path() -> Path:
+  return C.root() / "mapbox-disagreements.csv"
 
 
 def posted_mps(kph: int, metric: bool) -> float:
@@ -253,6 +271,103 @@ def fetch(token: str, trace: list[tuple[float, float]]) -> dict:
       "waypoints": f"0;{len(trace) - 1}", "radiuses": ";".join(["15"] * len(trace))})
 
 
+@dataclass(frozen=True)
+class Road:
+  """The road Maps has matched with a limit, from mapd's message."""
+  mps: float
+  way_id: int = 0
+  name: str = ""
+  condition: str = ""   # mapd's conditional limit, such as a school zone's, which can explain a difference
+
+
+class Disagreements:
+  """Places where Maps' and Mapbox's limits differ, one row per road, direction and pair of limits, in a CSV file.
+
+  Args:
+    path: The file; read once here, written by save().
+    clock: Wall time, for when each place was seen.
+  """
+
+  def __init__(self, path: Path, clock: Callable[[], float] = time.time):  # noqa: TID251 - the date a place was seen
+    self._path, self._clock = path, clock
+    self._rows: dict[str, dict[str, str]] = {}
+    self._this_drive: set[str] = set()   # rows already counted on this drive
+    self.dirty = False
+    try:
+      with path.open(newline="") as stream:
+        for row in csv.DictReader(stream):
+          if all(isinstance(row.get(name), str) for name in DISAGREEMENT_FIELDS):
+            self._rows[self._key(row)] = {name: row[name] for name in DISAGREEMENT_FIELDS}
+    except (OSError, ValueError, csv.Error):
+      self._rows = {}
+
+  def __len__(self) -> int:
+    return len(self._rows)
+
+  @staticmethod
+  def _key(row: dict[str, str]) -> str:
+    try:
+      eighth = round(float(row["heading"]) / 45) % 8
+      place = row["osm_way"] or f"{float(row['latitude']):.3f},{float(row['longitude']):.3f}"   # about 100 m without a way ID
+    except ValueError:
+      eighth, place = 0, row["osm_way"]
+    return f"{place},{eighth},{row['maps_limit']},{row['mapbox_limit']},{row['unit']}"
+
+  def new_drive(self) -> None:
+    self._this_drive = set()
+
+  def record(self, point: tuple[float, float], way: float, road: Road, maps: int, mapbox: int, unit: str) -> None:
+    """Notes one place, counted once a drive; the first place a road's difference was seen stays its place."""
+    seen = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(self._clock()))
+    row = {"last_seen_utc": seen, "first_seen_utc": seen, "drives": "1", "latitude": f"{point[0]:.6f}",
+           "longitude": f"{point[1]:.6f}", "heading": str(round(way) % 360), "road": " ".join(road.name.split())[:80],
+           "osm_way": str(road.way_id) if road.way_id > 0 else "", "maps_limit": str(maps), "mapbox_limit": str(mapbox),
+           "unit": unit, "maps_condition": " ".join(road.condition.split())[:80],
+           "openstreetmap": (f"https://www.openstreetmap.org/way/{road.way_id}" if road.way_id > 0 else
+                             f"https://www.openstreetmap.org/?mlat={point[0]:.6f}&mlon={point[1]:.6f}#map=19/{point[0]:.6f}/{point[1]:.6f}")}
+    key = self._key(row)
+    if key in self._this_drive:
+      return
+    self._this_drive.add(key)
+    old = self._rows.pop(key, None)
+    if old is not None:
+      row = {**old, "last_seen_utc": seen, "drives": str(int(old["drives"]) + 1 if old["drives"].isdigit() else 1)}
+    self._rows[key] = row
+    while len(self._rows) > MAX_DISAGREEMENTS:
+      del self._rows[next(iter(self._rows))]
+    self.dirty = True
+
+  def save(self) -> None:
+    """Writes the list, newest first. A full or read-only disk is ignored."""
+    self.dirty = False
+    text = io.StringIO()
+    writer = csv.DictWriter(text, DISAGREEMENT_FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(reversed(list(self._rows.values())))
+    temporary = None
+    try:
+      self._path.parent.mkdir(parents=True, exist_ok=True)
+      with tempfile.NamedTemporaryFile(mode="w", dir=self._path.parent, delete=False, newline="") as stream:
+        temporary = Path(stream.name)
+        stream.write(text.getvalue())
+        stream.flush()
+        os.fsync(stream.fileno())
+      temporary.replace(self._path)
+    except OSError:
+      pass
+    finally:
+      if temporary is not None:
+        try:
+          temporary.unlink(missing_ok=True)
+        except OSError:
+          pass
+
+
+def posted(mps: float, metric: bool) -> int:
+  """A limit as the sign shows it, in the driver's units."""
+  return round(mps / (KPH_TO_MPS if metric else MPH_TO_MPS))
+
+
 @dataclass
 class Fix:
   point: tuple[float, float]   # latitude, longitude
@@ -268,11 +383,17 @@ class OnlineLimits:
     cache: The saved limits.
     ask: The request, a stand-in in tests.
     executor: Runs the request off this thread.
+    map_road: The road Maps has a limit for now, or None; where it and a saved Mapbox limit differ, the place is listed.
+    disagreements: The list of those places.
   """
 
   def __init__(self, map_has_limit: Callable[[], bool], cache: LimitCache | None = None,
-               ask: Callable[[str, list[tuple[float, float]]], dict] = fetch, executor: Executor | None = None):
-    self._map_has_limit, self._ask = map_has_limit, ask
+               ask: Callable[[str, list[tuple[float, float]]], dict] = fetch, executor: Executor | None = None,
+               map_road: Callable[[], Road | None] | None = None, disagreements: Disagreements | None = None):
+    self._map_has_limit, self._ask, self._map_road = map_has_limit, ask, map_road
+    self._disagreements = (disagreements if disagreements is not None else
+                           Disagreements(disagreements_path()) if map_road is not None else None)
+    self._metric = False
     self._cache = cache if cache is not None else LimitCache(cache_path())
     self._executor = executor if executor is not None else ThreadPoolExecutor(max_workers=1, thread_name_prefix="online-limits")
     self._future: Future[dict] | None = None
@@ -282,6 +403,7 @@ class OnlineLimits:
     self._start_trace()
 
   def _start_trace(self) -> None:
+    self._differs: tuple[tuple[int, int, int], int] | None = None   # (way, Maps' limit, Mapbox's) and fixes in a row
     self._trace: deque[Fix] = deque()
     self._last: Fix | None = None
     self._last_at = 0.0
@@ -309,10 +431,15 @@ class OnlineLimits:
       driving: The car is on.
     """
     self._receive(now)
+    self._metric = metric
     if not driving:
       self._start_trace()
+      if self._disagreements is not None:
+        self._disagreements.new_drive()
       if self._cache.dirty or self._cache.used:
         self._cache.save()
+      if self._disagreements is not None and self._disagreements.dirty:
+        self._disagreements.save()
       self._publish(None)
       return
     if self._last is not None and now - self._last_at > MAX_FIX_GAP_S:
@@ -323,9 +450,12 @@ class OnlineLimits:
         self._follow(now, point, way, token)
       elif self._last is not None:
         self._last_at = now   # stopped or crawling: still the same place
-    if self._cache.dirty and now - self._saved_at >= SAVE_EVERY_S:
+    if now - self._saved_at >= SAVE_EVERY_S and (self._cache.dirty or self._disagreements is not None and self._disagreements.dirty):
       self._saved_at = now
-      self._cache.save()
+      if self._cache.dirty:
+        self._cache.save()
+      if self._disagreements is not None and self._disagreements.dirty:
+        self._disagreements.save()
     self._publish(None if self._held is None else posted_mps(self._held[0], metric))
 
   def _follow(self, now: float, point: tuple[float, float], way: float, token: str) -> None:
@@ -336,6 +466,7 @@ class OnlineLimits:
     while fix.traveled - self._trace[0].traveled > TRACE_M:
       self._trace.popleft()
     kph = self._cache.get(point, way)
+    self._compare(point, way, kph)
     if kph is not None:
       self._held = (kph, fix) if kph else None
     elif self._held is not None and (fix.traveled - self._held[1].traveled > HOLD_M or turned(way, self._held[1].way) > SAME_WAY_DEG):
@@ -346,6 +477,22 @@ class OnlineLimits:
         not self._map_has_limit() and self._cache.spend()):
       self._asked = self._trace[-1]
       self._future = self._executor.submit(self._ask, token, [f.point for f in self._trace])
+
+  def _compare(self, point: tuple[float, float], way: float, kph: int | None) -> None:
+    """Lists the place once Maps and Mapbox's saved limit for it have differed for DISAGREE_FIXES fixes in a row."""
+    road = self._map_road() if kph and self._map_road is not None and self._disagreements is not None else None
+    if road is None or self._disagreements is None:
+      self._differs = None
+      return
+    maps, mapbox = posted(road.mps, self._metric), posted(posted_mps(kph, self._metric), self._metric)
+    if maps == mapbox:
+      self._differs = None
+      return
+    pair = (road.way_id, maps, mapbox)
+    count = self._differs[1] + 1 if self._differs is not None and self._differs[0] == pair else 1
+    self._differs = (pair, count)
+    if count >= DISAGREE_FIXES:
+      self._disagreements.record(point, way, road, maps, mapbox, "km/h" if self._metric else "mph")
 
   def _receive(self, now: float) -> None:
     if self._future is None or not self._future.done():
@@ -384,7 +531,14 @@ class MapLimit:
     self._sm = messaging.SubMaster(["mapdOut"])
 
   def __call__(self) -> bool:
+    return self.road() is not None
+
+  def road(self) -> Road | None:
+    """The road mapd has matched with a limit now, or None."""
     self._sm.update(0)
     road = self._sm["mapdOut"]
-    return bool(self._sm.valid["mapdOut"] and self._sm.alive["mapdOut"] and str(road.waySelectionType) == "current" and
-                str(road.roadStatus) == "matchedLimit" and road.speedLimit > 0)
+    if not (self._sm.valid["mapdOut"] and self._sm.alive["mapdOut"] and str(road.waySelectionType) == "current" and
+            str(road.roadStatus) == "matchedLimit" and road.speedLimit > 0):
+      return None
+    name = str(road.roadName) or str(road.wayName) or str(road.wayRef)
+    return Road(float(road.speedLimit), int(road.wayId), name, str(road.conditionalSpeedLimit))
