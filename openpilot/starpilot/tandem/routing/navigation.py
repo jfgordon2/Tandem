@@ -169,7 +169,8 @@ def runtime_class(base: type) -> type:
         return
       self.limits_cleared = False
       if self.limits is None:
-        self.limits = online_limits.OnlineLimits(online_limits.MapLimit())
+        maps = online_limits.MapLimit()
+        self.limits = online_limits.OnlineLimits(maps, map_road=maps.road)
       fix = None
       if position is not None:
         stamp, (longitude, latitude), speed, bearing = position
