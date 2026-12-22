@@ -40,10 +40,10 @@ Tandem's screens are written in English, with the text a driver reads marked for
 ## Tests
 
 - Set up once with `uv sync --frozen --extra dev --extra testing`, then `uv pip install mypy fonttools uharfbuzz`. On a Mac, also build StarPilot 7's raylib extension for macOS (the committed `openpilot/starpilot/ui/native/_raylib_extra.so` is for the device) as `openpilot/starpilot/ui/native/_raylib_extra.cpython-312-darwin.so`, which Python loads first; leave it uncommitted.
-- Run the tests before pushing, and add tests for new behavior. `ruff check openpilot/selfdrive/ui/tandem` must pass.
+- Run the tests before pushing, and add tests for new behavior. `ruff check openpilot/selfdrive/ui/tandem` must pass. Keep the paths below absolute: on a Mac, raylib changes the working folder as it starts.
 
   ```
-  BIG=1 .venv/bin/python -m pytest -q -c /dev/null --confcutdir=openpilot/selfdrive/ui/tandem openpilot/selfdrive/ui/tandem/tests
+  BIG=1 .venv/bin/python -m pytest -q -c /dev/null --confcutdir=$PWD/openpilot/selfdrive/ui/tandem $PWD/openpilot/selfdrive/ui/tandem/tests
   ```
 - Annotate every function and write Google-format docstrings (README › Conventions). `.venv/bin/python openpilot/selfdrive/ui/tandem/tools/typecheck.py` must pass; it type-checks `openpilot/selfdrive/ui/tandem` and `openpilot/starpilot/tandem` with mypy.
 - Don't skip or weaken a test to get green. A `release` test whose code isn't ported yet waits in `PORTING.md`'s list until it is.
@@ -62,7 +62,7 @@ Check every visual change by looking at it, not just by tests. All paths below a
    ```
    mkdir -p openpilot/selfdrive/ui/tandem/tools/out/renders
    PYTHONPATH=$PWD BIG=1 .venv/bin/python openpilot/selfdrive/ui/tandem/tools/render/snap.py \
-     openpilot/selfdrive/ui/tandem/tools/render/scene_all.py openpilot/selfdrive/ui/tandem/tools/out/renders
+     $PWD/openpilot/selfdrive/ui/tandem/tools/render/scene_all.py $PWD/openpilot/selfdrive/ui/tandem/tools/out/renders
    ```
    `scene_all.py` runs every `scene_*.py`; pass one scene instead to render just its screens. A new screen gets a step in a scene (or a scene of its own), saved under its mock's name.
 3. **The comparison page.** Put each mock beside its render, with a note:
