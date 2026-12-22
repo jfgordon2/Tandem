@@ -13,7 +13,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from openpilot.starpilot.tandem import online_limits
+from openpilot.starpilot.tandem import guidance, online_limits
 from openpilot.starpilot.tandem.routing import client, config as C
 from openpilot.starpilot.tandem.routing.bundles import capability
 from openpilot.starpilot.tandem.routing.normalize import normalize
@@ -134,13 +134,15 @@ def fetch_by_policy(online: Callable[[], tuple[Fetch, Any]], local: LocalRouteEn
 
 
 def runtime_class(base: type) -> type:
-  """StarPilot's RouteRuntime with Valhalla as a provider, or base unchanged when offline routing is off.
+  """StarPilot's RouteRuntime with Tandem's guidance (guidance.py) and Valhalla as a provider, or base unchanged when offline routing
+  is off.
 
   Args:
     base: StarPilot's RouteRuntime (passed in, so this module doesn't import StarPilot's navigation process).
   """
   if not C.enabled():
     return base
+  base = guidance.runtime_class(base)
 
   class TandemRouteRuntime(base):  # type: ignore[valid-type, misc]
     """Routes by the driver's order of providers; the rest is StarPilot's."""

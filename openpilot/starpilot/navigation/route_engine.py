@@ -213,7 +213,7 @@ class MapboxRouteEngine:
     self.budget = budget  # MonthlyBudget for directions; None in tests
 
   def fetch(self, token: str, position, destination: dict, bearing: float | None = None,
-            exclusions: tuple[str, ...] = ()) -> NavigationRoute:
+            exclusions: tuple[str, ...] = (), bearing_range: int = 90) -> NavigationRoute:
     if self.budget is not None:
       self.budget.spend(enforce=False)  # upstream routing: counted for Setup, never refused
     url = ('https://api.mapbox.com/directions/v5/mapbox/driving-traffic/' +
@@ -222,7 +222,7 @@ class MapboxRouteEngine:
     if exclusions:
       params['exclude'] = ','.join(exclusions)
     if bearing is not None:
-      params['bearings'] = f'{int(bearing % 360)},90;'
+      params['bearings'] = f'{int(bearing % 360)},{bearing_range};'
     data = response_json(self.session, url, params)
     if data.get('code') != 'Ok' or not data.get('routes'):
       raise ValidationError('No driving route was found')
