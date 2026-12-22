@@ -38,6 +38,7 @@ from openpilot.selfdrive.ui.tandem.onroad.route_link import ROUTE
 from openpilot.selfdrive.ui.tandem.onroad.status import (ChipStack, LimitWatch, RamWatch, Snapshot, braking, chips_for, routing_chip,
                                                          routing_state, weather_group)
 from openpilot.selfdrive.ui.tandem.onroad.streets import StreetName, road_name
+from openpilot.selfdrive.ui.tandem.onroad.turn_distance import TurnDistance
 from openpilot.selfdrive.ui.tandem.onroad.turn_signals import GAP as SIGNAL_GAP, STANDARD, TurnSignalRenderer
 from openpilot.selfdrive.ui.tandem.places import StarPilotPlaces
 from openpilot.selfdrive.ui.tandem.ram import RamLog, shared_log
@@ -114,6 +115,8 @@ class EssentialsOnroad(AugmentedRoadView):
     self._routing_key: tuple[int, str] | None = None
     self._guided = False   # this drive had a route to this destination: a new request is a recalculation
     self._nav_status = ""   # StarPilot's published navigation status
+    self._nav_fix_ns = 0   # when the GPS fix its distances were measured at arrived, while guiding
+    self._turn_distance = TurnDistance()
     self._jetlink: Any = None   # StarPilot's Jetlink status feed, made when its widget is first placed
     self._model_chip = extras.ModelChip()
     self._announcer = Announcer()
@@ -277,6 +280,7 @@ class EssentialsOnroad(AugmentedRoadView):
     message = display_message(sm, "starpilotNavigation", now_ns, after_frame=after)
     state = navigation_state(message) if message is not None else None
     self._nav_status = str(state.status) if state is not None else ""
+    self._nav_fix_ns = int(state.locationMonoTime) if state is not None and self._nav_status == "guiding" else 0
     key = (after, str(state.destinationName) if state is not None else "")
     if key != self._routing_key:   # a new drive or destination starts with no route yet
       self._routing_key, self._guided = key, False
@@ -425,7 +429,7 @@ class EssentialsOnroad(AugmentedRoadView):
                                                 and "distract" in state.alert.alert_type.lower()),
       arc=arc, help_steer=help_steer, chips=tuple(chips), alert=visible_alert,
       proposal=limit_offer(state, allowed and not self._safe, now_ns),
-      turn=turn(state.navigation, bool(state.metric)),
+      turn=turn(self._turn_distance.update(state.navigation, self._nav_fix_ns, state.speed_mps, now_ns), bool(state.metric)),
       model=self._model(state),
     )
     self._safely("pedals and border", lambda: self._extras(state, car, now_ns))

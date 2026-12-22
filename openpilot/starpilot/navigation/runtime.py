@@ -332,6 +332,7 @@ def main():
   from openpilot.common.swaglog import cloudlog
   owner = NavigationOwner()
   from openpilot.starpilot.tandem.routing.navigation import runtime_class  # Tandem: offline routing
+  from openpilot.starpilot.tandem.guidance import current  # Tandem: the modem GPS's delay
   runtime = runtime_class(RouteRuntime)(owner)
   sm = messaging.SubMaster(['deviceState', *(service for service in GPS_SERVICES if service != 'starpilotNavigation')])
   pm = messaging.PubMaster(['starpilotNavigation'])
@@ -353,7 +354,7 @@ def main():
         if now >= next_update_ns or phone_stamp != last_phone_stamp:
           next_update_ns = now + 1_000_000_000
           last_phone_stamp = phone_stamp
-          value = runtime.update(now, location(sm, now, phone_fix), drive_id)
+          value = runtime.update(now, current(location(sm, now, phone_fix), sm), drive_id)
           publish_status(pm, value, phone_fix)
       except (ValidationError, OSError, ValueError):
         cloudlog.warning('navigation settings or route unavailable')
