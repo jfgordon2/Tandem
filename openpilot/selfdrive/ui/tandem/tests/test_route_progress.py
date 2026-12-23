@@ -4,9 +4,11 @@ from __future__ import annotations
 import dataclasses
 import datetime
 
+import pytest
+
 from openpilot.starpilot.ui.navigation_state import NavigationDisplay
 from openpilot.selfdrive.ui.tandem.onroad.state import route_progress, turn
-from openpilot.selfdrive.ui.tandem.onroad.turn_distance import TurnDistance
+from openpilot.selfdrive.ui.tandem.onroad.turn_distance import TURN_IN_M, TurnDistance
 
 NOW = datetime.datetime(2026, 11, 18, 16, 40)
 
@@ -34,7 +36,7 @@ def test_the_turn_card_reads_starpilots_next_turn() -> None:
 
 def test_the_turn_distance_counts_down_between_fixes_and_never_back_up() -> None:
   counter, second = TurnDistance(), 1_000_000_000
-  shown = guiding(720, 13_518.0)   # 120 m at the fix
+  shown = dataclasses.replace(guiding(720, 13_518.0), maneuver_type="fork")   # 120 m at the fix
 
   def meters(fix: float, now: float, distance: float = 120.0, speed: float = 15.0) -> float:
     result = counter.update(dataclasses.replace(shown, distance_m=distance), int(fix * second), speed, int(now * second))
@@ -51,3 +53,30 @@ def test_the_turn_distance_leaves_other_guidance_alone() -> None:
   counter, shown = TurnDistance(), guiding(720, 13_518.0)
   assert counter.update(None, 1, 15.0, 2) is None
   assert counter.update(shown, 0, 15.0, 2_000_000_000) is shown and counter.update(shown, 1, None, 2_000_000_000) is shown
+
+
+def test_a_corner_counts_down_to_where_the_car_starts_turning() -> None:
+  counter, second = TurnDistance(), 1_000_000_000
+
+  def meters(distance: float, steering: float | None = 0.0, **changes: str) -> float:
+    result = counter.update(dataclasses.replace(guiding(720, 13_518.0), distance_m=distance, **changes), second, 5.0, second, steering)
+    assert result is not None
+    return result.distance_m
+  assert meters(120) == 120 - TURN_IN_M and meters(24) == 24 - TURN_IN_M and meters(10) == 0
+  for kind, modifier in (("off ramp", "right"), ("fork", "left"), ("roundabout", "right"), ("turn", "slightLeft"), ("turn", "none")):
+    assert meters(24, 90.0, maneuver_type=kind, modifier=modifier) == 24   # these start where the route says
+
+
+@pytest.mark.parametrize(("modifier", "wheel"), [("left", 60.0), ("sharpLeft", 60.0), ("right", -60.0), ("sharpRight", -60.0)])
+def test_a_corner_reads_zero_once_the_wheel_is_turned_into_it(modifier: str, wheel: float) -> None:
+  counter, second = TurnDistance(), 1_000_000_000
+
+  def meters(distance: float, steering: float | None, text: str = "Oak Street") -> float:
+    shown = dataclasses.replace(guiding(720, 13_518.0), distance_m=distance, modifier=modifier, text=text)
+    result = counter.update(shown, second, 5.0, second, steering)
+    assert result is not None
+    return result.distance_m
+  assert meters(60, wheel) == 60 - TURN_IN_M   # a bend, well before the turn
+  assert meters(25, -wheel) == 25 - TURN_IN_M and meters(25, None) == 25 - TURN_IN_M
+  assert meters(24, wheel) == 0 and meters(23, 0.0) == 0   # and stays there as the wheel straightens
+  assert meters(200, 0.0, "Elm Street") == 200 - TURN_IN_M   # the next turn starts over

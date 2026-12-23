@@ -28,6 +28,7 @@ Fix = tuple[int, Point, float | None, float | None]   # StarPilot's: when it was
 
 GPS_DELAY_S = 0.6   # the modem GPS against the wheels (0.55 to 0.6 s) and against its own clock (0.62 to 0.64 s), two drives
 MOVING_MPS = 5.0    # slower than this, GPS headings and small offsets say little (StarPilot's own number)
+TURNING_MPS = 2.5   # at a corner, headings held up down to this on the December drives; turns are made slower than MOVING_MPS
 HEADING_RANGE = 45  # degrees either side of the car's heading a route may start
 FAR_START_M = 50.0  # the other reroutes on those drives started within 35 m of the car, the bad one 134 m away
 AWAY_DEG = 45.0     # pointing this far from the route's line isn't following it
@@ -76,14 +77,16 @@ class FollowedRoute(NavigationRoute):
   def progress(self, position: Point, speed: float | None, bearing: float | None = None) -> Progress:
     found = super().progress(position, speed, bearing)
     self.held = False
-    if speed is None or bearing is None or not math.isfinite(speed) or speed < MOVING_MPS:
+    if speed is None or bearing is None or not math.isfinite(speed) or speed < TURNING_MPS:
       return found
     along = self.steps[-1].end - found.instruction["remainingDistanceMeters"]
-    if angle(self._direction(along), bearing) <= AWAY_DEG:
-      return found
-    found = replace(found, off_route=found.off_route or found.separation > PASSED_M)
+    if speed >= MOVING_MPS and angle(self._direction(along), bearing) > AWAY_DEG:
+      found = replace(found, off_route=found.off_route or found.separation > PASSED_M)
     index = min(len(self.steps) - 1, max(0, bisect_right(self.starts, along + .001) - 1))
     if not 0 < index < len(self.steps) - 1 or along - self.steps[index].start > max(CORNER_M, found.separation):
+      return found
+    # The road after the corner: step lengths and the drawn line differ by a few meters, so the line here may still be the old road.
+    if angle(self._direction(max(along, min(self.steps[index].start + CORNER_M, self.steps[index].end))), bearing) <= AWAY_DEG:
       return found
     self.held = True
     passed, shown = self.steps[index - 1], found.instruction

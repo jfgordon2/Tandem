@@ -429,7 +429,8 @@ class EssentialsOnroad(AugmentedRoadView):
                                                 and "distract" in state.alert.alert_type.lower()),
       arc=arc, help_steer=help_steer, chips=tuple(chips), alert=visible_alert,
       proposal=limit_offer(state, allowed and not self._safe, now_ns),
-      turn=turn(self._turn_distance.update(state.navigation, self._nav_fix_ns, state.speed_mps, now_ns), bool(state.metric)),
+      turn=turn(self._turn_distance.update(state.navigation, self._nav_fix_ns, state.speed_mps, now_ns,
+                                           float(car.steeringAngleDeg) if car is not None and car.canValid else None), bool(state.metric)),
       model=self._model(state),
     )
     self._safely("pedals and border", lambda: self._extras(state, car, now_ns))
