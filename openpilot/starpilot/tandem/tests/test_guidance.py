@@ -5,6 +5,7 @@ The shapes are December 21, 2026's: south on a road, a reroute that started on a
 from __future__ import annotations
 
 from concurrent.futures import Future
+import dataclasses
 import math
 from pathlib import Path
 from types import SimpleNamespace
@@ -106,6 +107,28 @@ def test_a_turn_that_is_made_shows_the_next_one_and_never_reroutes(tmp_path: Pat
     last = drive.go(1, 7.0)[0]
   assert last["status"] == "guiding" and last["instruction"]["text"] == "Road 2" and last["controlValid"]
   assert all(row["status"] == "guiding" for row in drive.go(20)) and len(drive.executor.jobs) == 1
+
+
+def test_cutting_a_corner_slowly_keeps_its_turn_until_the_car_faces_the_new_road() -> None:
+  """December 22: a slow left was nearer the new road before the car had turned, and the card skipped ahead and back."""
+  followed = route((0, 0), (0, 300), (-600, 300), (-600, 900), turns=("left", "right"))
+  followed.__class__ = guidance.FollowedRoute
+  for speed in (4.2, 5.1):
+    slow = followed.progress(at(-6, 298), speed, 355.0)
+    assert slow.instruction["text"] == "Road 1" and slow.instruction["distanceMeters"] == 0 and not slow.off_route
+  assert followed.progress(at(-6, 298), 4.2, 280.0).instruction["text"] == "Road 2"
+  assert not followed.progress(at(-15, 326), 4.2, 0.0).off_route   # that slow, being off the line is StarPilot's to judge
+
+
+def test_a_step_that_ends_a_little_before_the_drawn_corner_keeps_its_turn() -> None:
+  followed = route((0, 0), (0, 300), (-600, 300), (-600, 900), turns=("left", "right"))
+  followed.steps[0] = dataclasses.replace(followed.steps[0], end=295.0)
+  followed.steps[1] = dataclasses.replace(followed.steps[1], start=295.0)
+  followed.starts[1] = 295.0
+  followed.__class__ = guidance.FollowedRoute
+  before = followed.progress(at(0, 297), 4.2, 0.0).instruction
+  assert before["text"] == "Road 1" and before["distanceMeters"] == 0
+  assert followed.progress(at(-6, 299), 4.2, 280.0).instruction["text"] == "Road 2"
 
 
 def cross_street(north: float) -> NavigationRoute:
