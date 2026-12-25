@@ -718,6 +718,10 @@ Help steer tests of `test_tandem.py`, the catalog-mechanics tests of `test_trans
   after it in the draw wrapper and in `measure_text_cached`. `ui.py` polls Home's ignition for StarPilot's own small UI
   and `navigation/runtime.py` adopts a route sent from the phone when the comma can't route; Tandem's lines in both merged
   cleanly. The five workflows that conflicted took upstream's files with their triggers cut again.
+- 2026-12-25 merge of `stable` at StarPilot 7.1.4 (`b30674c9`, 12 commits after `fe2b7d28`): no new AGNOS, and
+  `mapd_repo/`, the map provider and the workflows are unchanged. `card.py` merged cleanly around Tandem's
+  `engagement_target`; `prebuilt.json` was regenerated. StarPilot's new Reduce and Turn off border animations settings only
+  change its own screens' border, so Tandem's Display page leaves them out.
 
 ## Following `testing` (until 2026-11-23)
 
