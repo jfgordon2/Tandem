@@ -347,7 +347,9 @@ WarningImmediateVolume WarningSoftVolume
 - Automatic Updates is one switch, as on release: it turns StarPilot's automatic downloads and automatic installation
   on or off together, keeping the saved restart schedule and time zone (or the owner's default when none was saved).
   Its subtitle says "Download and install while parked", since StarPilot 7 installs at a restart while parked.
-- Release Channel shows the branch; choosing another opens in Tuner Mode, which isn't ported yet. Reset Settings is
+- Release Channel shows the branch. In Tuner Mode, while parked, it opens a picker of the updater's branches
+  (`UpdaterAvailableBranches`; Tandem's release, development and debug first). A choice selects the branch through
+  StarPilot's software owner and then checks it, as StarPilot's own chooser does, and Download fetches it. Reset Settings is
   inactive until the Essentials defaults port. Uninstall asks once and sets `DoUninstall`, as StarPilot 7's own panel
   does: StarPilot 7 has no factory-reset step, and clearing params wouldn't erase the settings it keeps elsewhere.
 

@@ -144,6 +144,8 @@ class SoftwareState:
   can_check: bool = False
   can_download: bool = False
   can_configure: bool = False
+  branches: tuple[str, ...] = ()
+  can_select: bool = False
 
 
 def update_stage(updater: Mapping[str, Any], operations: Mapping[str, Any], home: HomeSoftware) -> Stage:
@@ -208,6 +210,8 @@ def project(status: Mapping[str, Any], operations: Mapping[str, Any], read: Call
     operations.get("canCheck") is True and stage not in (Stage.CHECKING, Stage.DOWNLOADING, Stage.PREPARING),
     operations.get("canDownload") is True and stage in (Stage.AVAILABLE, Stage.DOWNLOAD_FAILED),
     operations.get("canConfigure") is True,
+    tuple(b for b in operations.get("availableBranches") or () if isinstance(b, str) and b),
+    operations.get("canSelect") is True and stage not in (Stage.CHECKING, Stage.DOWNLOADING, Stage.PREPARING, Stage.RESTARTING),
   )
 
 
@@ -288,6 +292,12 @@ class SoftwareWatch:
   def download(self) -> bool:
     """Download the selected branch, with the owner rechecking the target."""
     return self.state.can_download and bool(self.state.branch) and self._submit({"action": "download", "branch": self.state.branch})
+
+  def select(self, branch: str) -> bool:
+    """Make another of the updater's branches the one to download from, then check it, as StarPilot's own chooser does."""
+    if not self.state.can_select or branch not in self.state.branches or branch == self.state.branch:
+      return False
+    return self._submit({"action": "select", "branch": branch}, {"action": "check"})
 
   def can_install(self, shown: InstallTarget | None) -> bool:
     """Whether the update the driver is looking at can be installed now."""
