@@ -199,7 +199,7 @@ msgid "Work wasn't saved"
 msgstr ""
 
 #: destinations.py:364
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Try again"
 msgstr "重試"
 
@@ -417,7 +417,7 @@ msgid "Software"
 msgstr "軟體"
 
 #: home.py:160
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Restart to install"
 msgstr "重新啟動以安裝"
 
@@ -454,7 +454,7 @@ msgid "Up to date · {}"
 msgstr "已是最新 · {}"
 
 #: home.py:162
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Up to date"
 msgstr "已是最新"
 
@@ -2725,7 +2725,7 @@ msgstr "預覽"
 
 #: settings/device.py:35
 #: settings/device.py:36
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset"
 msgstr "重設"
 
@@ -5426,7 +5426,7 @@ msgid "Updates and the release notes"
 msgstr "更新與版本說明"
 
 #: settings/search.py:233
-#: settings/software.py:205
+#: settings/software.py:258
 #: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "自動更新"
@@ -5436,16 +5436,18 @@ msgid "Download while parked, install when you turn off the car"
 msgstr "停車時下載，關閉車輛時安裝"
 
 #: settings/search.py:234
-#: settings/software.py:202
+#: settings/software.py:256
+#: settings/software.py:221
 msgid "Release Channel"
 msgstr "更新頻道"
 
 #: settings/search.py:234
+#: settings/software.py:221
 msgid "The branch to download updates from"
 msgstr "下載更新所用的分支"
 
 #: settings/search.py:235
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Reset Settings"
 msgstr "重設設定"
 
@@ -5454,8 +5456,8 @@ msgid "Back to the Essentials defaults"
 msgstr "還原 Essentials 預設值"
 
 #: settings/search.py:236
-#: settings/software.py:183
-#: settings/software.py:215
+#: settings/software.py:237
+#: settings/software.py:268
 msgid "Uninstall"
 msgstr "解除安裝"
 
@@ -5495,146 +5497,158 @@ msgid "Updates are disabled"
 msgstr "更新已關閉"
 
 #: settings/software.py:29
+#: settings/software.py:29
+#: settings/software.py:29
+msgid "Stable"
+msgstr "穩定版"
+
+#: settings/software.py:29
+msgid "Beta"
+msgstr "測試版"
+
+#: settings/software.py:31
 msgid "Reading software status"
 msgstr "正在讀取軟體狀態"
 
-#: settings/software.py:29
+#: settings/software.py:31
 msgid "Checking for an update"
 msgstr "正在檢查更新"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Downloading the update"
 msgstr "正在下載更新"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Getting the update ready"
 msgstr "正在準備更新"
 
-#: settings/software.py:31
+#: settings/software.py:33
 msgid "Restart pending"
 msgstr "等待重新啟動"
 
-#: settings/software.py:105
+#: settings/software.py:107
 msgid "You have the latest version"
 msgstr "已是最新版本"
 
-#: settings/software.py:205
+#: settings/software.py:169
+msgid "Available when the update finishes"
+msgstr ""
+
+#: settings/software.py:258
 msgid "Download and install while parked"
 msgstr "停車時下載並安裝"
 
-#: settings/software.py:92
+#: settings/software.py:94
 msgid "Software change could not be saved"
 msgstr "軟體變更未能儲存"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #, python-brace-format
 msgid "{} is ready to install"
 msgstr "{}可以安裝了"
 
-#: settings/software.py:100
+#: settings/software.py:102
 msgid "Couldn't check for updates. Check the connection and try again."
 msgstr "無法檢查更新。請檢查連線後重試。"
 
-#: settings/software.py:102
+#: settings/software.py:104
 msgid "A new version is available to download"
 msgstr "有新版本可供下載"
 
-#: settings/software.py:104
+#: settings/software.py:106
 msgid "Software actions are available while parked"
 msgstr "停車時可進行軟體操作"
 
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Working…"
 msgstr "正在處理…"
 
-#: settings/software.py:109
+#: settings/software.py:111
 msgid "Check now"
 msgstr "立即檢查"
 
-#: settings/software.py:167
+#: settings/software.py:159
+msgid "Other branches are in Tuner Mode"
+msgstr "其他分支位於調校模式"
+
+#: settings/software.py:161
+msgid "Choose another branch"
+msgstr "選擇其他分支"
+
+#: settings/software.py:166
+msgid "Check for updates to list the branches"
+msgstr ""
+
+#: settings/software.py:168
+msgid "Park to choose another branch"
+msgstr ""
+
+#: settings/software.py:202
 #, python-brace-format
 msgid "What's new in {}"
 msgstr "{}的新功能"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "Uninstall openpilot?"
 msgstr "解除安裝 openpilot？"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "The device removes openpilot and starts its setup again."
 msgstr "裝置將移除 openpilot 並重新開始設定。"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset settings?"
 msgstr "重設設定？"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Every setting goes back to the Essentials default. Your backups are kept."
 msgstr "所有設定還原為 Essentials 預設值。備份會保留。"
 
-#: settings/software.py:64
+#: settings/software.py:66
 msgid "Unknown version"
 msgstr "未知版本"
 
-#: settings/software.py:95
+#: settings/software.py:97
 #, python-brace-format
 msgid "{}% downloaded"
 msgstr "已下載 {}%"
 
-#: settings/software.py:96
-#: settings/software.py:85
+#: settings/software.py:98
+#: settings/software.py:87
 msgid "Updating"
 msgstr "正在更新"
 
-#: settings/software.py:139
-#: settings/software.py:139
-#: settings/software.py:139
-msgid "Stable"
-msgstr "穩定版"
-
-#: settings/software.py:202
-msgid "Choose another branch"
-msgstr "選擇其他分支"
-
-#: settings/software.py:202
-msgid "Other branches are in Tuner Mode"
-msgstr "其他分支位於調校模式"
-
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Back to the Essentials defaults. Backups are kept."
 msgstr "還原 Essentials 預設值，備份會保留。"
 
-#: settings/software.py:212
+#: settings/software.py:265
 msgid "Park to reset settings"
 msgstr "停車後才能重設設定"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Ready to install"
 msgstr "可供安裝"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Check failed"
 msgstr "檢查失敗"
 
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Update available"
 msgstr "有可用更新"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #: software.py:78
 msgid "A new version"
 msgstr "新版本"
 
-#: settings/software.py:139
-msgid "Beta"
-msgstr "測試版"
-
-#: settings/software.py:194
+#: settings/software.py:248
 #, python-brace-format
 msgid "Version {}"
 msgstr "版本{}"
 
-#: settings/software.py:198
+#: settings/software.py:252
 msgid "What's new"
 msgstr "新功能"
 
