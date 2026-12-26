@@ -1,3 +1,15 @@
+Tandem 2026.12.25
+========================
+* StarPilot 7.1.4: always-on lateral stays on through a refreshed steering warning on Hyundai, Kia and Genesis cars, and GM cars keep their steering learning
+* Navigation: turn distances count down to where you start turning, and read 0 once you're turning
+* Navigation: drops a route that starts on another road, and reroutes sooner after a missed turn
+* Speed limits: Maps keeps its limit when the camera misreads a sign, and lower sources wait 300 meters before stepping in
+* Speed limits: Mapbox can fill in where Maps has none (Speed & Steering, off until you turn it on)
+* Engaging starts MAX at the limit of the road you're on, not the last road's
+* Stopping ahead works on more cars, and the traffic, departure and weather chips show with cruise off
+* Sentry's ntfy alerts include the photo again
+* Set Home and Set Work try a refused save again, then say why
+
 Tandem 2026.12.15
 ========================
 * Tandem now runs on StarPilot 7.1, with the latest StarPilot stable updates
