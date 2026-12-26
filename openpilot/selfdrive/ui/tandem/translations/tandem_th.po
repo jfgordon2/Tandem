@@ -199,7 +199,7 @@ msgid "Work wasn't saved"
 msgstr ""
 
 #: destinations.py:364
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
@@ -417,7 +417,7 @@ msgid "Software"
 msgstr "ซอฟต์แวร์"
 
 #: home.py:160
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Restart to install"
 msgstr "รีสตาร์ทเพื่อติดตั้ง"
 
@@ -454,7 +454,7 @@ msgid "Up to date · {}"
 msgstr "อัปเดต · {}"
 
 #: home.py:162
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Up to date"
 msgstr "เป็นเวอร์ชันล่าสุด"
 
@@ -2726,7 +2726,7 @@ msgstr "ดูตัวอย่าง"
 
 #: settings/device.py:35
 #: settings/device.py:36
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset"
 msgstr "รีเซ็ต"
 
@@ -5429,7 +5429,7 @@ msgid "Updates and the release notes"
 msgstr "การอัปเดต และบันทึกประจำรุ่น"
 
 #: settings/search.py:233
-#: settings/software.py:205
+#: settings/software.py:258
 #: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "อัพเดตอัตโนมัติ"
@@ -5439,16 +5439,18 @@ msgid "Download while parked, install when you turn off the car"
 msgstr "ดาวน์โหลดขณะจอด ติดตั้งเมื่อดับเครื่อง"
 
 #: settings/search.py:234
-#: settings/software.py:202
+#: settings/software.py:256
+#: settings/software.py:221
 msgid "Release Channel"
 msgstr "ช่องทางการวางจำหน่าย"
 
 #: settings/search.py:234
+#: settings/software.py:221
 msgid "The branch to download updates from"
 msgstr "สาขาสำหรับดาวน์โหลดอัพเดต"
 
 #: settings/search.py:235
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Reset Settings"
 msgstr "รีเซ็ตการตั้งค่า"
 
@@ -5457,8 +5459,8 @@ msgid "Back to the Essentials defaults"
 msgstr "กลับสู่ค่าเริ่มต้นของ Essentials"
 
 #: settings/search.py:236
-#: settings/software.py:183
-#: settings/software.py:215
+#: settings/software.py:237
+#: settings/software.py:268
 msgid "Uninstall"
 msgstr "ถอนการติดตั้ง"
 
@@ -5498,146 +5500,158 @@ msgid "Updates are disabled"
 msgstr "ปิดการอัปเดตอยู่"
 
 #: settings/software.py:29
+#: settings/software.py:29
+#: settings/software.py:29
+msgid "Stable"
+msgstr "เสถียร"
+
+#: settings/software.py:29
+msgid "Beta"
+msgstr "เบต้า"
+
+#: settings/software.py:31
 msgid "Reading software status"
 msgstr "กำลังอ่านสถานะซอฟต์แวร์"
 
-#: settings/software.py:29
+#: settings/software.py:31
 msgid "Checking for an update"
 msgstr "กำลังตรวจสอบการอัปเดต"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Downloading the update"
 msgstr "กำลังดาวน์โหลดอัพเดต"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Getting the update ready"
 msgstr "กำลังเตรียมการอัพเดตให้พร้อม"
 
-#: settings/software.py:31
+#: settings/software.py:33
 msgid "Restart pending"
 msgstr "รอรีสตาร์ต"
 
-#: settings/software.py:105
+#: settings/software.py:107
 msgid "You have the latest version"
 msgstr "คุณมีเวอร์ชันล่าสุด"
 
-#: settings/software.py:205
+#: settings/software.py:169
+msgid "Available when the update finishes"
+msgstr ""
+
+#: settings/software.py:258
 msgid "Download and install while parked"
 msgstr "ดาวน์โหลดและติดตั้งขณะจอดอยู่"
 
-#: settings/software.py:92
+#: settings/software.py:94
 msgid "Software change could not be saved"
 msgstr "บันทึกการเปลี่ยนซอฟต์แวร์ไม่ได้"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #, python-brace-format
 msgid "{} is ready to install"
 msgstr "{} พร้อมติดตั้งแล้ว"
 
-#: settings/software.py:100
+#: settings/software.py:102
 msgid "Couldn't check for updates. Check the connection and try again."
 msgstr "ไม่สามารถตรวจสอบการอัปเดตได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
 
-#: settings/software.py:102
+#: settings/software.py:104
 msgid "A new version is available to download"
 msgstr "มีเวอร์ชันใหม่ให้ดาวน์โหลดแล้ว"
 
-#: settings/software.py:104
+#: settings/software.py:106
 msgid "Software actions are available while parked"
 msgstr "ใช้งานซอฟต์แวร์ได้ขณะจอดอยู่"
 
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Working…"
 msgstr "ทำงาน..."
 
-#: settings/software.py:109
+#: settings/software.py:111
 msgid "Check now"
 msgstr "ตรวจสอบทันที"
 
-#: settings/software.py:167
+#: settings/software.py:159
+msgid "Other branches are in Tuner Mode"
+msgstr "สาขาอื่นๆ อยู่ในโหมดการปรับแต่งอย่างละเอียด"
+
+#: settings/software.py:161
+msgid "Choose another branch"
+msgstr "เลือกสาขาอื่น"
+
+#: settings/software.py:166
+msgid "Check for updates to list the branches"
+msgstr ""
+
+#: settings/software.py:168
+msgid "Park to choose another branch"
+msgstr ""
+
+#: settings/software.py:202
 #, python-brace-format
 msgid "What's new in {}"
 msgstr "มีอะไรใหม่ใน {}"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "Uninstall openpilot?"
 msgstr "ถอนการติดตั้ง openpilot หรือไม่"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "The device removes openpilot and starts its setup again."
 msgstr "อุปกรณ์ลบ openpilot และเริ่มการตั้งค่าอีกครั้ง"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset settings?"
 msgstr "รีเซ็ตการตั้งค่าหรือไม่"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Every setting goes back to the Essentials default. Your backups are kept."
 msgstr "ทุกการตั้งค่าจะกลับไปเป็นค่าเริ่มต้นของ Essentials ข้อมูลสำรองของคุณจะถูกเก็บไว้"
 
-#: settings/software.py:64
+#: settings/software.py:66
 msgid "Unknown version"
 msgstr "เวอร์ชันที่ไม่รู้จัก"
 
-#: settings/software.py:95
+#: settings/software.py:97
 #, python-brace-format
 msgid "{}% downloaded"
 msgstr "ดาวน์โหลดแล้ว {}%"
 
-#: settings/software.py:96
-#: settings/software.py:85
+#: settings/software.py:98
+#: settings/software.py:87
 msgid "Updating"
 msgstr "กำลังอัปเดต"
 
-#: settings/software.py:139
-#: settings/software.py:139
-#: settings/software.py:139
-msgid "Stable"
-msgstr "เสถียร"
-
-#: settings/software.py:202
-msgid "Choose another branch"
-msgstr "เลือกสาขาอื่น"
-
-#: settings/software.py:202
-msgid "Other branches are in Tuner Mode"
-msgstr "สาขาอื่นๆ อยู่ในโหมดการปรับแต่งอย่างละเอียด"
-
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Back to the Essentials defaults. Backups are kept."
 msgstr "กลับสู่ค่าเริ่มต้นของ Essentials ข้อมูลสำรองจะถูกเก็บไว้"
 
-#: settings/software.py:212
+#: settings/software.py:265
 msgid "Park to reset settings"
 msgstr "จอดรถเพื่อรีเซ็ตการตั้งค่า"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Ready to install"
 msgstr "พร้อมติดตั้ง"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Check failed"
 msgstr "การตรวจสอบ ล้มเหลว"
 
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Update available"
 msgstr "มีการอัปเดต แล้ว"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #: software.py:78
 msgid "A new version"
 msgstr "เวอร์ชันใหม่"
 
-#: settings/software.py:139
-msgid "Beta"
-msgstr "เบต้า"
-
-#: settings/software.py:194
+#: settings/software.py:248
 #, python-brace-format
 msgid "Version {}"
 msgstr "เวอร์ชัน {}"
 
-#: settings/software.py:198
+#: settings/software.py:252
 msgid "What's new"
 msgstr "มีอะไรใหม่"
 

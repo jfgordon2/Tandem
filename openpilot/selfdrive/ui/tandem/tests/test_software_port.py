@@ -9,6 +9,7 @@ from unittest.mock import Mock
 import pytest
 
 from openpilot.selfdrive.ui.tandem import screens
+from openpilot.selfdrive.ui.tandem.base import resolve
 from openpilot.selfdrive.ui.tandem.settings.software import Software
 from openpilot.selfdrive.ui.tandem.software import HomeSoftware, InstallPreference, InstallTarget, SoftwareState, SoftwareWatch, Stage, project
 from openpilot.starpilot.ui.brand import DISPLAY_VERSION
@@ -189,6 +190,67 @@ def test_release_tab_acts_on_exactly_what_it_shows() -> None:
     watch.state = SoftwareState(stage=Stage.CURRENT, can_check=True)
     model.act()
     watch.check.assert_called_once()
+  finally:
+    watch.close()
+
+
+def test_branches_come_from_starpilots_updater_list() -> None:
+  status, operations, params = fixtures()
+  operations.update(availableBranches=["release", "development", "debug"], canSelect=True)
+  state = project(status, operations, params.get)
+  assert state.branches == ("release", "development", "debug") and state.can_select
+  status["updater"].update(state="checking...")
+  assert not project(status, operations, params.get).can_select   # not while StarPilot is checking or downloading
+  assert not project(*fixtures()[:2], params.get).can_select     # no list, no picker
+
+
+def test_choosing_a_branch_selects_it_then_checks_it() -> None:
+  status, operations, params = fixtures()
+  operations.update(availableBranches=["release", "development", "debug"], canSelect=True)
+  owner = Mock()
+  owner.snapshot.return_value = operations
+  owner.status.snapshot.return_value = status
+  watch = SoftwareWatch(lambda: owner, params.get, lambda: True, Mock())
+  watch.state = project(status, operations, params.get)
+  try:
+    assert not watch.select("development")   # already the branch updates come from
+    assert not watch.select("missing")
+    assert watch.select("release")
+    assert watch._pending is not None
+    watch._pending.result(timeout=5)
+    assert [c.args for c in owner.action.call_args_list] == [("select", {"action": "select", "branch": "release"}),
+                                                             ("check", {"action": "check"})]
+  finally:
+    watch.close()
+
+
+def test_release_channel_lists_the_branches_in_tuner_mode(monkeypatch: pytest.MonkeyPatch) -> None:
+  from openpilot.selfdrive.ui.tandem.settings import software as tab
+  watch = SoftwareWatch(Mock, Mock(), lambda: True, Mock())
+  watch.select = Mock(return_value=True)   # type: ignore[method-assign]
+  try:
+    model = Software(watch, lambda key: None, Mock())
+    watch.state = SoftwareState(stage=Stage.CURRENT, branch="release", can_select=True,
+                                branches=("sync/b", "development", "Alpha", "release", "debug"))
+    monkeypatch.setattr(model, "tuner", lambda: False)
+    assert not model.can_choose_branch() and model.channel_line() == "Other branches are in Tuner Mode"
+    monkeypatch.setattr(model, "tuner", lambda: True)
+    assert model.can_choose_branch() and model.channel_line() == "Choose another branch"
+    assert model.channel() == "Stable"
+    assert model.branches() == ["release", "development", "debug", "Alpha", "sync/b"]
+
+    window = Mock()
+    tab.choose_branch(model, window)
+    sheet = window.present.call_args.args[0]
+    assert sheet._body._options[0] == ("release", "Stable") and resolve(sheet._body._selected) == 0
+    sheet._body._on_change(1)
+    window.dismiss.assert_called_once()
+    watch.select.assert_called_once_with("development")
+
+    watch.state = SoftwareState(stage=Stage.CURRENT, branch="release")
+    assert not model.can_choose_branch() and model.channel_line() == "Check for updates to list the branches"
+    watch.state = SoftwareState(stage=Stage.PARK, branch="release", branches=("release",))
+    assert model.channel_line() == "Park to choose another branch"
   finally:
     watch.close()
 
