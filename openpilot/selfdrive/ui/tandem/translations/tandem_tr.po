@@ -199,7 +199,7 @@ msgid "Work wasn't saved"
 msgstr ""
 
 #: destinations.py:364
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Try again"
 msgstr "Tekrar dene"
 
@@ -417,7 +417,7 @@ msgid "Software"
 msgstr "Yazılım"
 
 #: home.py:160
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Restart to install"
 msgstr "Yüklemek için yeniden başlat"
 
@@ -456,7 +456,7 @@ msgid "Up to date · {}"
 msgstr "Güncel · {}"
 
 #: home.py:162
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Up to date"
 msgstr "Güncel"
 
@@ -2735,7 +2735,7 @@ msgstr "Önizleme"
 
 #: settings/device.py:35
 #: settings/device.py:36
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset"
 msgstr "Sıfırla"
 
@@ -5438,7 +5438,7 @@ msgid "Updates and the release notes"
 msgstr "Güncellemeler ve sürüm notları"
 
 #: settings/search.py:233
-#: settings/software.py:205
+#: settings/software.py:258
 #: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "Otomatik güncellemeler"
@@ -5448,16 +5448,18 @@ msgid "Download while parked, install when you turn off the car"
 msgstr "Park halinde indir, aracı kapatınca yükle"
 
 #: settings/search.py:234
-#: settings/software.py:202
+#: settings/software.py:256
+#: settings/software.py:221
 msgid "Release Channel"
 msgstr "Sürüm kanalı"
 
 #: settings/search.py:234
+#: settings/software.py:221
 msgid "The branch to download updates from"
 msgstr "Güncellemelerin indirileceği dal"
 
 #: settings/search.py:235
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Reset Settings"
 msgstr "Ayarları sıfırla"
 
@@ -5466,8 +5468,8 @@ msgid "Back to the Essentials defaults"
 msgstr "Essentials varsayılanlarına dön"
 
 #: settings/search.py:236
-#: settings/software.py:183
-#: settings/software.py:215
+#: settings/software.py:237
+#: settings/software.py:268
 msgid "Uninstall"
 msgstr "Kaldır"
 
@@ -5507,146 +5509,158 @@ msgid "Updates are disabled"
 msgstr "Güncellemeler kapalı"
 
 #: settings/software.py:29
+#: settings/software.py:29
+#: settings/software.py:29
+msgid "Stable"
+msgstr "Kararlı"
+
+#: settings/software.py:29
+msgid "Beta"
+msgstr "Beta"
+
+#: settings/software.py:31
 msgid "Reading software status"
 msgstr "Yazılım durumu okunuyor"
 
-#: settings/software.py:29
+#: settings/software.py:31
 msgid "Checking for an update"
 msgstr "Güncelleme denetleniyor"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Downloading the update"
 msgstr "Güncelleme indiriliyor"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Getting the update ready"
 msgstr "Güncelleme hazırlanıyor"
 
-#: settings/software.py:31
+#: settings/software.py:33
 msgid "Restart pending"
 msgstr "Yeniden başlatma bekliyor"
 
-#: settings/software.py:105
+#: settings/software.py:107
 msgid "You have the latest version"
 msgstr "En son sürümdesiniz"
 
-#: settings/software.py:205
+#: settings/software.py:169
+msgid "Available when the update finishes"
+msgstr ""
+
+#: settings/software.py:258
 msgid "Download and install while parked"
 msgstr "Park halindeyken indir ve kur"
 
-#: settings/software.py:92
+#: settings/software.py:94
 msgid "Software change could not be saved"
 msgstr "Yazılım değişikliği kaydedilemedi"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #, python-brace-format
 msgid "{} is ready to install"
 msgstr "{} kurulmaya hazır"
 
-#: settings/software.py:100
+#: settings/software.py:102
 msgid "Couldn't check for updates. Check the connection and try again."
 msgstr "Güncellemeler denetlenemedi. Bağlantıyı kontrol edip tekrar deneyin."
 
-#: settings/software.py:102
+#: settings/software.py:104
 msgid "A new version is available to download"
 msgstr "İndirilebilecek yeni bir sürüm var"
 
-#: settings/software.py:104
+#: settings/software.py:106
 msgid "Software actions are available while parked"
 msgstr "Yazılım işlemleri park halindeyken kullanılabilir"
 
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Working…"
 msgstr "Çalışıyor…"
 
-#: settings/software.py:109
+#: settings/software.py:111
 msgid "Check now"
 msgstr "Şimdi denetle"
 
-#: settings/software.py:167
+#: settings/software.py:159
+msgid "Other branches are in Tuner Mode"
+msgstr "Diğer dallar İnce ayar modundadır"
+
+#: settings/software.py:161
+msgid "Choose another branch"
+msgstr "Başka dal seç"
+
+#: settings/software.py:166
+msgid "Check for updates to list the branches"
+msgstr ""
+
+#: settings/software.py:168
+msgid "Park to choose another branch"
+msgstr ""
+
+#: settings/software.py:202
 #, python-brace-format
 msgid "What's new in {}"
 msgstr "{} sürümündeki yenilikler"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "Uninstall openpilot?"
 msgstr "openpilot kaldırılsın mı?"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "The device removes openpilot and starts its setup again."
 msgstr "Cihaz openpilot'u kaldırır ve kurulumunu baştan başlatır."
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset settings?"
 msgstr "Ayarlar sıfırlansın mı?"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Every setting goes back to the Essentials default. Your backups are kept."
 msgstr "Her ayar Essentials varsayılanına döner. Yedekleriniz korunur."
 
-#: settings/software.py:64
+#: settings/software.py:66
 msgid "Unknown version"
 msgstr "Bilinmeyen sürüm"
 
-#: settings/software.py:95
+#: settings/software.py:97
 #, python-brace-format
 msgid "{}% downloaded"
 msgstr "%{} indirildi"
 
-#: settings/software.py:96
-#: settings/software.py:85
+#: settings/software.py:98
+#: settings/software.py:87
 msgid "Updating"
 msgstr "Güncelleniyor"
 
-#: settings/software.py:139
-#: settings/software.py:139
-#: settings/software.py:139
-msgid "Stable"
-msgstr "Kararlı"
-
-#: settings/software.py:202
-msgid "Choose another branch"
-msgstr "Başka dal seç"
-
-#: settings/software.py:202
-msgid "Other branches are in Tuner Mode"
-msgstr "Diğer dallar İnce ayar modundadır"
-
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Back to the Essentials defaults. Backups are kept."
 msgstr "Essentials varsayılanlarına döner. Yedekler korunur."
 
-#: settings/software.py:212
+#: settings/software.py:265
 msgid "Park to reset settings"
 msgstr "Ayarları sıfırlamak için park edin"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Ready to install"
 msgstr "Yüklemeye hazır"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Check failed"
 msgstr "Denetleme başarısız"
 
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Update available"
 msgstr "Güncelleme var"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #: software.py:78
 msgid "A new version"
 msgstr "Yeni bir sürüm"
 
-#: settings/software.py:139
-msgid "Beta"
-msgstr "Beta"
-
-#: settings/software.py:194
+#: settings/software.py:248
 #, python-brace-format
 msgid "Version {}"
 msgstr "Sürüm {}"
 
-#: settings/software.py:198
+#: settings/software.py:252
 msgid "What's new"
 msgstr "Yenilikler"
 

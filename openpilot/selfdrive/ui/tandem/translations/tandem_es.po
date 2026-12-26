@@ -199,7 +199,7 @@ msgid "Work wasn't saved"
 msgstr ""
 
 #: destinations.py:364
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Try again"
 msgstr "Reintentar"
 
@@ -417,7 +417,7 @@ msgid "Software"
 msgstr "Software"
 
 #: home.py:160
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Restart to install"
 msgstr "Reiniciar para instalar"
 
@@ -455,7 +455,7 @@ msgid "Up to date · {}"
 msgstr "Actualizado · {}"
 
 #: home.py:162
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Up to date"
 msgstr "Actualizado"
 
@@ -2731,7 +2731,7 @@ msgstr "Vista previa"
 
 #: settings/device.py:35
 #: settings/device.py:36
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset"
 msgstr "Restablecer"
 
@@ -5434,7 +5434,7 @@ msgid "Updates and the release notes"
 msgstr "Actualizaciones y notas de la versión"
 
 #: settings/search.py:233
-#: settings/software.py:205
+#: settings/software.py:258
 #: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "Actualizaciones automáticas"
@@ -5444,16 +5444,18 @@ msgid "Download while parked, install when you turn off the car"
 msgstr "Descarga aparcado, instala al apagar el coche"
 
 #: settings/search.py:234
-#: settings/software.py:202
+#: settings/software.py:256
+#: settings/software.py:221
 msgid "Release Channel"
 msgstr "Canal de versiones"
 
 #: settings/search.py:234
+#: settings/software.py:221
 msgid "The branch to download updates from"
 msgstr "La rama de la que se descargan las actualizaciones"
 
 #: settings/search.py:235
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Reset Settings"
 msgstr "Restablecer ajustes"
 
@@ -5462,8 +5464,8 @@ msgid "Back to the Essentials defaults"
 msgstr "Vuelve a los valores de Essentials"
 
 #: settings/search.py:236
-#: settings/software.py:183
-#: settings/software.py:215
+#: settings/software.py:237
+#: settings/software.py:268
 msgid "Uninstall"
 msgstr "Desinstalar"
 
@@ -5503,146 +5505,158 @@ msgid "Updates are disabled"
 msgstr "Las actualizaciones están desactivadas"
 
 #: settings/software.py:29
+#: settings/software.py:29
+#: settings/software.py:29
+msgid "Stable"
+msgstr "Estable"
+
+#: settings/software.py:29
+msgid "Beta"
+msgstr "Beta"
+
+#: settings/software.py:31
 msgid "Reading software status"
 msgstr "Leyendo el estado del software"
 
-#: settings/software.py:29
+#: settings/software.py:31
 msgid "Checking for an update"
 msgstr "Buscando una actualización"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Downloading the update"
 msgstr "Descargando la actualización"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Getting the update ready"
 msgstr "Preparando la actualización"
 
-#: settings/software.py:31
+#: settings/software.py:33
 msgid "Restart pending"
 msgstr "Reinicio pendiente"
 
-#: settings/software.py:105
+#: settings/software.py:107
 msgid "You have the latest version"
 msgstr "Tienes la última versión"
 
-#: settings/software.py:205
+#: settings/software.py:169
+msgid "Available when the update finishes"
+msgstr ""
+
+#: settings/software.py:258
 msgid "Download and install while parked"
 msgstr "Descargar e instalar con el coche aparcado"
 
-#: settings/software.py:92
+#: settings/software.py:94
 msgid "Software change could not be saved"
 msgstr "No se pudo guardar el cambio de software"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #, python-brace-format
 msgid "{} is ready to install"
 msgstr "{} está listo para instalar"
 
-#: settings/software.py:100
+#: settings/software.py:102
 msgid "Couldn't check for updates. Check the connection and try again."
 msgstr "No se pudo buscar actualizaciones. Revisa la conexión y vuelve a intentarlo."
 
-#: settings/software.py:102
+#: settings/software.py:104
 msgid "A new version is available to download"
 msgstr "Hay una nueva versión para descargar"
 
-#: settings/software.py:104
+#: settings/software.py:106
 msgid "Software actions are available while parked"
 msgstr "Las acciones de software están disponibles con el coche aparcado"
 
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Working…"
 msgstr "Trabajando…"
 
-#: settings/software.py:109
+#: settings/software.py:111
 msgid "Check now"
 msgstr "Buscar ahora"
 
-#: settings/software.py:167
+#: settings/software.py:159
+msgid "Other branches are in Tuner Mode"
+msgstr "Las otras ramas están en el Modo afinador"
+
+#: settings/software.py:161
+msgid "Choose another branch"
+msgstr "Elige otra rama"
+
+#: settings/software.py:166
+msgid "Check for updates to list the branches"
+msgstr ""
+
+#: settings/software.py:168
+msgid "Park to choose another branch"
+msgstr ""
+
+#: settings/software.py:202
 #, python-brace-format
 msgid "What's new in {}"
 msgstr "Novedades de {}"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "Uninstall openpilot?"
 msgstr "¿Desinstalar openpilot?"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "The device removes openpilot and starts its setup again."
 msgstr "El dispositivo quita openpilot y vuelve a empezar la configuración."
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset settings?"
 msgstr "¿Restablecer los ajustes?"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Every setting goes back to the Essentials default. Your backups are kept."
 msgstr "Todos los ajustes vuelven al valor de Essentials. Tus copias se conservan."
 
-#: settings/software.py:64
+#: settings/software.py:66
 msgid "Unknown version"
 msgstr "Versión desconocida"
 
-#: settings/software.py:95
+#: settings/software.py:97
 #, python-brace-format
 msgid "{}% downloaded"
 msgstr "{} % descargado"
 
-#: settings/software.py:96
-#: settings/software.py:85
+#: settings/software.py:98
+#: settings/software.py:87
 msgid "Updating"
 msgstr "Actualizando"
 
-#: settings/software.py:139
-#: settings/software.py:139
-#: settings/software.py:139
-msgid "Stable"
-msgstr "Estable"
-
-#: settings/software.py:202
-msgid "Choose another branch"
-msgstr "Elige otra rama"
-
-#: settings/software.py:202
-msgid "Other branches are in Tuner Mode"
-msgstr "Las otras ramas están en el Modo afinador"
-
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Back to the Essentials defaults. Backups are kept."
 msgstr "Vuelve a los valores de Essentials. Las copias se conservan."
 
-#: settings/software.py:212
+#: settings/software.py:265
 msgid "Park to reset settings"
 msgstr "Aparca para restablecer los ajustes"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Ready to install"
 msgstr "Lista para instalar"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Check failed"
 msgstr "Falló la comprobación"
 
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Update available"
 msgstr "Actualización disponible"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #: software.py:78
 msgid "A new version"
 msgstr "Una nueva versión"
 
-#: settings/software.py:139
-msgid "Beta"
-msgstr "Beta"
-
-#: settings/software.py:194
+#: settings/software.py:248
 #, python-brace-format
 msgid "Version {}"
 msgstr "Versión {}"
 
-#: settings/software.py:198
+#: settings/software.py:252
 msgid "What's new"
 msgstr "Novedades"
 
