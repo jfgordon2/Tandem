@@ -199,7 +199,7 @@ msgid "Work wasn't saved"
 msgstr ""
 
 #: destinations.py:364
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Try again"
 msgstr "もう一度試す"
 
@@ -417,7 +417,7 @@ msgid "Software"
 msgstr "ソフトウェア"
 
 #: home.py:160
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Restart to install"
 msgstr "再起動してインストール"
 
@@ -454,7 +454,7 @@ msgid "Up to date · {}"
 msgstr "最新 · {}"
 
 #: home.py:162
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Up to date"
 msgstr "最新"
 
@@ -2725,7 +2725,7 @@ msgstr "プレビュー"
 
 #: settings/device.py:35
 #: settings/device.py:36
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset"
 msgstr "リセット"
 
@@ -5426,7 +5426,7 @@ msgid "Updates and the release notes"
 msgstr "アップデートとリリースノート"
 
 #: settings/search.py:233
-#: settings/software.py:205
+#: settings/software.py:258
 #: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "自動アップデート"
@@ -5436,16 +5436,18 @@ msgid "Download while parked, install when you turn off the car"
 msgstr "駐車中にダウンロードし、車の電源を切るとインストール"
 
 #: settings/search.py:234
-#: settings/software.py:202
+#: settings/software.py:256
+#: settings/software.py:221
 msgid "Release Channel"
 msgstr "リリースチャンネル"
 
 #: settings/search.py:234
+#: settings/software.py:221
 msgid "The branch to download updates from"
 msgstr "アップデートをダウンロードするブランチ"
 
 #: settings/search.py:235
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Reset Settings"
 msgstr "設定をリセット"
 
@@ -5454,8 +5456,8 @@ msgid "Back to the Essentials defaults"
 msgstr "Essentials のデフォルトに戻す"
 
 #: settings/search.py:236
-#: settings/software.py:183
-#: settings/software.py:215
+#: settings/software.py:237
+#: settings/software.py:268
 msgid "Uninstall"
 msgstr "アンインストール"
 
@@ -5495,146 +5497,158 @@ msgid "Updates are disabled"
 msgstr "更新は無効です"
 
 #: settings/software.py:29
+#: settings/software.py:29
+#: settings/software.py:29
+msgid "Stable"
+msgstr "安定版"
+
+#: settings/software.py:29
+msgid "Beta"
+msgstr "ベータ"
+
+#: settings/software.py:31
 msgid "Reading software status"
 msgstr "ソフトウェアの状態を読み込み中"
 
-#: settings/software.py:29
+#: settings/software.py:31
 msgid "Checking for an update"
 msgstr "アップデートを確認中"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Downloading the update"
 msgstr "アップデートをダウンロード中"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Getting the update ready"
 msgstr "アップデートを準備中"
 
-#: settings/software.py:31
+#: settings/software.py:33
 msgid "Restart pending"
 msgstr "再起動待ち"
 
-#: settings/software.py:105
+#: settings/software.py:107
 msgid "You have the latest version"
 msgstr "最新バージョンです"
 
-#: settings/software.py:205
+#: settings/software.py:169
+msgid "Available when the update finishes"
+msgstr ""
+
+#: settings/software.py:258
 msgid "Download and install while parked"
 msgstr "駐車中にダウンロードしてインストール"
 
-#: settings/software.py:92
+#: settings/software.py:94
 msgid "Software change could not be saved"
 msgstr "ソフトウェアの変更を保存できませんでした"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #, python-brace-format
 msgid "{} is ready to install"
 msgstr "{}をインストールできます"
 
-#: settings/software.py:100
+#: settings/software.py:102
 msgid "Couldn't check for updates. Check the connection and try again."
 msgstr "アップデートを確認できませんでした。接続を確認してもう一度お試しください。"
 
-#: settings/software.py:102
+#: settings/software.py:104
 msgid "A new version is available to download"
 msgstr "新しいバージョンをダウンロードできます"
 
-#: settings/software.py:104
+#: settings/software.py:106
 msgid "Software actions are available while parked"
 msgstr "ソフトウェアの操作は駐車中に行えます"
 
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Working…"
 msgstr "処理中…"
 
-#: settings/software.py:109
+#: settings/software.py:111
 msgid "Check now"
 msgstr "今すぐ確認"
 
-#: settings/software.py:167
+#: settings/software.py:159
+msgid "Other branches are in Tuner Mode"
+msgstr "他のブランチはチューナーモードにあります"
+
+#: settings/software.py:161
+msgid "Choose another branch"
+msgstr "別のブランチを選ぶ"
+
+#: settings/software.py:166
+msgid "Check for updates to list the branches"
+msgstr ""
+
+#: settings/software.py:168
+msgid "Park to choose another branch"
+msgstr ""
+
+#: settings/software.py:202
 #, python-brace-format
 msgid "What's new in {}"
 msgstr "{} の新機能"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "Uninstall openpilot?"
 msgstr "openpilot をアンインストールしますか？"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "The device removes openpilot and starts its setup again."
 msgstr "デバイスから openpilot を削除し、セットアップをやり直します。"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset settings?"
 msgstr "設定をリセットしますか？"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Every setting goes back to the Essentials default. Your backups are kept."
 msgstr "すべての設定が Essentials のデフォルトに戻ります。バックアップは残ります。"
 
-#: settings/software.py:64
+#: settings/software.py:66
 msgid "Unknown version"
 msgstr "不明なバージョン"
 
-#: settings/software.py:95
+#: settings/software.py:97
 #, python-brace-format
 msgid "{}% downloaded"
 msgstr "{}% ダウンロード済み"
 
-#: settings/software.py:96
-#: settings/software.py:85
+#: settings/software.py:98
+#: settings/software.py:87
 msgid "Updating"
 msgstr "更新中"
 
-#: settings/software.py:139
-#: settings/software.py:139
-#: settings/software.py:139
-msgid "Stable"
-msgstr "安定版"
-
-#: settings/software.py:202
-msgid "Choose another branch"
-msgstr "別のブランチを選ぶ"
-
-#: settings/software.py:202
-msgid "Other branches are in Tuner Mode"
-msgstr "他のブランチはチューナーモードにあります"
-
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Back to the Essentials defaults. Backups are kept."
 msgstr "Essentials のデフォルトに戻します。バックアップは残ります。"
 
-#: settings/software.py:212
+#: settings/software.py:265
 msgid "Park to reset settings"
 msgstr "設定のリセットは駐車中に"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Ready to install"
 msgstr "インストールの準備完了"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Check failed"
 msgstr "確認に失敗"
 
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Update available"
 msgstr "アップデートあり"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #: software.py:78
 msgid "A new version"
 msgstr "新しいバージョン"
 
-#: settings/software.py:139
-msgid "Beta"
-msgstr "ベータ"
-
-#: settings/software.py:194
+#: settings/software.py:248
 #, python-brace-format
 msgid "Version {}"
 msgstr "バージョン {}"
 
-#: settings/software.py:198
+#: settings/software.py:252
 msgid "What's new"
 msgstr "新機能"
 

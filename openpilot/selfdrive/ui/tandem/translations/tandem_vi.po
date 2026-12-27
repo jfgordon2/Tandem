@@ -198,7 +198,7 @@ msgid "Work wasn't saved"
 msgstr ""
 
 #: destinations.py:364
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Try again"
 msgstr "Thử lại"
 
@@ -416,7 +416,7 @@ msgid "Software"
 msgstr "Phần mềm"
 
 #: home.py:160
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Restart to install"
 msgstr "Khởi động lại để cài đặt"
 
@@ -453,7 +453,7 @@ msgid "Up to date · {}"
 msgstr "Đã cập nhật · {}"
 
 #: home.py:162
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Up to date"
 msgstr "Đã cập nhật"
 
@@ -2635,7 +2635,7 @@ msgstr "Xem trước"
 
 #: settings/device.py:35
 #: settings/device.py:36
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset"
 msgstr "Đặt lại"
 
@@ -5250,7 +5250,7 @@ msgid "Updates and the release notes"
 msgstr "Cập nhật và ghi chú phát hành"
 
 #: settings/search.py:233
-#: settings/software.py:205
+#: settings/software.py:258
 #: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "Cập nhật tự động"
@@ -5260,16 +5260,18 @@ msgid "Download while parked, install when you turn off the car"
 msgstr "Tải khi đỗ xe, cài khi bạn tắt xe"
 
 #: settings/search.py:234
-#: settings/software.py:202
+#: settings/software.py:256
+#: settings/software.py:221
 msgid "Release Channel"
 msgstr "Kênh phát hành"
 
 #: settings/search.py:234
+#: settings/software.py:221
 msgid "The branch to download updates from"
 msgstr "Nhánh để tải bản cập nhật"
 
 #: settings/search.py:235
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Reset Settings"
 msgstr "Đặt lại cài đặt"
 
@@ -5278,8 +5280,8 @@ msgid "Back to the Essentials defaults"
 msgstr "Về mặc định của Essentials"
 
 #: settings/search.py:236
-#: settings/software.py:183
-#: settings/software.py:215
+#: settings/software.py:237
+#: settings/software.py:268
 msgid "Uninstall"
 msgstr "Gỡ cài đặt"
 
@@ -5319,146 +5321,158 @@ msgid "Updates are disabled"
 msgstr "Cập nhật đã bị tắt"
 
 #: settings/software.py:29
+#: settings/software.py:29
+#: settings/software.py:29
+msgid "Stable"
+msgstr "Ổn định"
+
+#: settings/software.py:29
+msgid "Beta"
+msgstr "Beta"
+
+#: settings/software.py:31
 msgid "Reading software status"
 msgstr "Đang đọc trạng thái phần mềm"
 
-#: settings/software.py:29
+#: settings/software.py:31
 msgid "Checking for an update"
 msgstr "Đang kiểm tra cập nhật"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Downloading the update"
 msgstr "Đang tải bản cập nhật"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Getting the update ready"
 msgstr "Đang chuẩn bị bản cập nhật"
 
-#: settings/software.py:31
+#: settings/software.py:33
 msgid "Restart pending"
 msgstr "Chờ khởi động lại"
 
-#: settings/software.py:105
+#: settings/software.py:107
 msgid "You have the latest version"
 msgstr "Bạn đang dùng phiên bản mới nhất"
 
-#: settings/software.py:205
+#: settings/software.py:169
+msgid "Available when the update finishes"
+msgstr ""
+
+#: settings/software.py:258
 msgid "Download and install while parked"
 msgstr "Tải và cài khi đỗ xe"
 
-#: settings/software.py:92
+#: settings/software.py:94
 msgid "Software change could not be saved"
 msgstr "Không thể lưu thay đổi phần mềm"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #, python-brace-format
 msgid "{} is ready to install"
 msgstr "{} đã sẵn sàng để cài"
 
-#: settings/software.py:100
+#: settings/software.py:102
 msgid "Couldn't check for updates. Check the connection and try again."
 msgstr "Không thể kiểm tra cập nhật. Hãy kiểm tra kết nối và thử lại."
 
-#: settings/software.py:102
+#: settings/software.py:104
 msgid "A new version is available to download"
 msgstr "Có phiên bản mới để tải"
 
-#: settings/software.py:104
+#: settings/software.py:106
 msgid "Software actions are available while parked"
 msgstr "Thao tác phần mềm có sẵn khi đỗ xe"
 
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Working…"
 msgstr "Đang xử lý…"
 
-#: settings/software.py:109
+#: settings/software.py:111
 msgid "Check now"
 msgstr "Kiểm tra ngay"
 
-#: settings/software.py:167
+#: settings/software.py:159
+msgid "Other branches are in Tuner Mode"
+msgstr "Các nhánh khác có trong Chế độ tinh chỉnh"
+
+#: settings/software.py:161
+msgid "Choose another branch"
+msgstr "Chọn nhánh khác"
+
+#: settings/software.py:166
+msgid "Check for updates to list the branches"
+msgstr ""
+
+#: settings/software.py:168
+msgid "Park to choose another branch"
+msgstr ""
+
+#: settings/software.py:202
 #, python-brace-format
 msgid "What's new in {}"
 msgstr "Có gì mới trong {}"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "Uninstall openpilot?"
 msgstr "Gỡ cài đặt openpilot?"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "The device removes openpilot and starts its setup again."
 msgstr "Thiết bị sẽ gỡ openpilot và bắt đầu thiết lập lại."
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset settings?"
 msgstr "Đặt lại cài đặt?"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Every setting goes back to the Essentials default. Your backups are kept."
 msgstr "Mọi cài đặt trở về mặc định của Essentials. Các bản sao lưu vẫn được giữ."
 
-#: settings/software.py:64
+#: settings/software.py:66
 msgid "Unknown version"
 msgstr "Phiên bản không xác định"
 
-#: settings/software.py:95
+#: settings/software.py:97
 #, python-brace-format
 msgid "{}% downloaded"
 msgstr "Đã tải {}%"
 
-#: settings/software.py:96
-#: settings/software.py:85
+#: settings/software.py:98
+#: settings/software.py:87
 msgid "Updating"
 msgstr "Đang cập nhật"
 
-#: settings/software.py:139
-#: settings/software.py:139
-#: settings/software.py:139
-msgid "Stable"
-msgstr "Ổn định"
-
-#: settings/software.py:202
-msgid "Choose another branch"
-msgstr "Chọn nhánh khác"
-
-#: settings/software.py:202
-msgid "Other branches are in Tuner Mode"
-msgstr "Các nhánh khác có trong Chế độ tinh chỉnh"
-
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Back to the Essentials defaults. Backups are kept."
 msgstr "Về mặc định của Essentials. Các bản sao lưu vẫn được giữ."
 
-#: settings/software.py:212
+#: settings/software.py:265
 msgid "Park to reset settings"
 msgstr "Đỗ xe để đặt lại cài đặt"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Ready to install"
 msgstr "Sẵn sàng để cài"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Check failed"
 msgstr "Kiểm tra thất bại"
 
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Update available"
 msgstr "Có bản cập nhật"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #: software.py:78
 msgid "A new version"
 msgstr "Phiên bản mới"
 
-#: settings/software.py:139
-msgid "Beta"
-msgstr "Beta"
-
-#: settings/software.py:194
+#: settings/software.py:248
 #, python-brace-format
 msgid "Version {}"
 msgstr "Phiên bản {}"
 
-#: settings/software.py:198
+#: settings/software.py:252
 msgid "What's new"
 msgstr "Có gì mới"
 

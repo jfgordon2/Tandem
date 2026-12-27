@@ -26,6 +26,8 @@ if TYPE_CHECKING:
 
 BUSY = (Stage.READING, Stage.CHECKING, Stage.DOWNLOADING, Stage.PREPARING, Stage.RESTARTING)
 WAITING = {Stage.UNAVAILABLE: N_("Updater unavailable"), Stage.PARK: N_("Park to update"), Stage.DISABLED: N_("Updates are disabled")}
+CHANNEL_NAMES = {"release": N_("Stable"), "release3": N_("Stable"), "master": N_("Stable"), "staging": N_("Beta")}
+FIRST_BRANCHES = ("release", "development", "debug")   # Tandem's own branches, listed first in the picker
 UPDATER_STATES = {Stage.READING: N_("Reading software status"), Stage.CHECKING: N_("Checking for an update"),
                   Stage.DOWNLOADING: N_("Downloading the update"), Stage.PREPARING: N_("Getting the update ready"),
                   Stage.RESTARTING: N_("Restart pending")}
@@ -136,7 +138,40 @@ class Software:
 
   def channel(self) -> str:
     branch = self.watch.state.branch or str(self._read("GitBranch") or "")
-    return {"release": N_("Stable"), "release3": N_("Stable"), "master": N_("Stable"), "staging": N_("Beta")}.get(branch, branch or N_("Stable"))
+    return CHANNEL_NAMES.get(branch, branch or N_("Stable"))
+
+  def branches(self) -> list[str]:
+    """The updater's branches: Tandem's own first, in a fixed order, then the rest alphabetically."""
+    available = self.watch.state.branches
+    first = [b for b in FIRST_BRANCHES if b in available]
+    return first + sorted((b for b in available if b not in first), key=lambda b: (b.casefold(), b))
+
+  def chosen_branch(self) -> str:
+    return self.watch.state.branch
+
+  def can_choose_branch(self) -> bool:
+    """Whether the branch picker opens: in Tuner Mode, while parked, once StarPilot's updater has listed the branches."""
+    return self.tuner() and self.watch.writable and self.watch.state.can_select and bool(self.watch.state.branches)
+
+  def channel_line(self) -> str:
+    """Release Channel's subtitle: why the picker is closed, or what tapping does."""
+    if not self.tuner():
+      return N_("Other branches are in Tuner Mode")
+    if self.can_choose_branch():
+      return N_("Choose another branch")
+    stage = self.watch.state.stage
+    if stage in WAITING and stage != Stage.PARK:
+      return WAITING[stage]
+    if stage != Stage.PARK and self.watch.writable and not self.watch.state.branches:
+      return N_("Check for updates to list the branches")
+    if stage == Stage.PARK or not self.watch.writable:
+      return N_("Park to choose another branch")
+    return N_("Available when the update finishes")
+
+  def choose_branch(self, branch: str) -> None:
+    """Download updates from another branch: StarPilot selects it, then checks it for a version to download."""
+    if self.can_choose_branch():
+      self.watch.select(branch)
 
   def can_reset(self) -> bool:
     return self._reset is not None and self._can_reset()
@@ -165,6 +200,25 @@ def show_notes(model: Software, window: SettingsWindow) -> None:
   from openpilot.selfdrive.ui.tandem.overlays import Sheet
   paragraphs = [Text(p, T.font_px(17), T.TEXT_SECONDARY) for p in model.release_notes().split("\n") if p.strip()]
   window.present(Sheet(t_("What's new in {}", model.version_parts()[0]), ListPanel(paragraphs, dividers=False, header_divider=False),
+                       on_dismiss=window.dismiss))
+
+
+def choose_branch(model: Software, window: SettingsWindow) -> None:
+  """Release Channel's picker, offered in Tuner Mode: the updater's branches, with the one updates come from checked."""
+  from openpilot.selfdrive.ui.tandem.overlays import Sheet
+  from openpilot.selfdrive.ui.tandem.rows import OptionList
+  branches = model.branches()
+  if not model.can_choose_branch() or not branches:
+    return
+
+  def pick(index: int) -> None:
+    window.dismiss()
+    if branches[index] != model.chosen_branch():
+      model.choose_branch(branches[index])
+
+  options = [(b, CHANNEL_NAMES.get(b, "")) for b in branches]
+  current = lambda: branches.index(model.chosen_branch()) if model.chosen_branch() in branches else -1  # noqa: E731
+  window.present(Sheet(N_("Release Channel"), OptionList(options, current, pick), subtitle=N_("The branch to download updates from"),
                        on_dismiss=window.dismiss))
 
 
@@ -199,9 +253,8 @@ def software_page(model: Software, window: SettingsWindow) -> Widget:
                             weight=T.FONT_BOLD)],
             gap=T.px(10)),
   ], gap=T.px(10), padding=(T.px(24), T.px(24)))
-  channel = SettingRow(N_("Release Channel"), lambda: N_("Choose another branch") if model.tuner() else N_("Other branches are in Tuner Mode"),
-                       ValueButton(model.channel))
-  channel.set_enabled(model.tuner)
+  channel = SettingRow(N_("Release Channel"), model.channel_line, ValueButton(model.channel, lambda: choose_branch(model, window)))
+  channel.set_enabled(model.can_choose_branch)
   automatic = SettingRow(N_("Automatic Updates"), N_("Download and install while parked"), Switch(lambda: model.automatic, model.set_automatic))
   automatic.set_enabled(model.can_set_automatic)
   def ask_reset() -> None:

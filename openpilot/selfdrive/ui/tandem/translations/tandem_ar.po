@@ -199,7 +199,7 @@ msgid "Work wasn't saved"
 msgstr ""
 
 #: destinations.py:364
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Try again"
 msgstr "حاول مرة أخرى"
 
@@ -417,7 +417,7 @@ msgid "Software"
 msgstr "البرمجيات"
 
 #: home.py:160
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Restart to install"
 msgstr "أعد التشغيل للتثبيت"
 
@@ -459,7 +459,7 @@ msgid "Up to date · {}"
 msgstr "محدث · {}"
 
 #: home.py:162
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Up to date"
 msgstr "محدث"
 
@@ -2755,7 +2755,7 @@ msgstr "معاينة"
 
 #: settings/device.py:35
 #: settings/device.py:36
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset"
 msgstr "إعادة ضبط"
 
@@ -5468,7 +5468,7 @@ msgid "Updates and the release notes"
 msgstr "تحديثات وملاحظات الإصدار"
 
 #: settings/search.py:233
-#: settings/software.py:205
+#: settings/software.py:258
 #: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "التحديثات التلقائية"
@@ -5478,16 +5478,18 @@ msgid "Download while parked, install when you turn off the car"
 msgstr "يتم التنزيل أثناء ركن السيارة، ويتم تثبيته عند إيقاف تشغيل السيارة"
 
 #: settings/search.py:234
-#: settings/software.py:202
+#: settings/software.py:256
+#: settings/software.py:221
 msgid "Release Channel"
 msgstr "قناة الإصدار"
 
 #: settings/search.py:234
+#: settings/software.py:221
 msgid "The branch to download updates from"
 msgstr "الفرع الذي سيتم تنزيل التحديثات منه"
 
 #: settings/search.py:235
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Reset Settings"
 msgstr "إعادة ضبط الإعدادات"
 
@@ -5496,8 +5498,8 @@ msgid "Back to the Essentials defaults"
 msgstr "العودة إلى الإعدادات الافتراضية للأساسيات"
 
 #: settings/search.py:236
-#: settings/software.py:183
-#: settings/software.py:215
+#: settings/software.py:237
+#: settings/software.py:268
 msgid "Uninstall"
 msgstr "إلغاء التثبيت"
 
@@ -5537,146 +5539,158 @@ msgid "Updates are disabled"
 msgstr "التحديثات معطّلة"
 
 #: settings/software.py:29
+#: settings/software.py:29
+#: settings/software.py:29
+msgid "Stable"
+msgstr "مستقر"
+
+#: settings/software.py:29
+msgid "Beta"
+msgstr "بيتا"
+
+#: settings/software.py:31
 msgid "Reading software status"
 msgstr "جارٍ قراءة حالة البرنامج"
 
-#: settings/software.py:29
+#: settings/software.py:31
 msgid "Checking for an update"
 msgstr "التحقق من وجود تحديث"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Downloading the update"
 msgstr "جاري تنزيل التحديث"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Getting the update ready"
 msgstr "جار تجهيز التحديث"
 
-#: settings/software.py:31
+#: settings/software.py:33
 msgid "Restart pending"
 msgstr "إعادة التشغيل معلّقة"
 
-#: settings/software.py:105
+#: settings/software.py:107
 msgid "You have the latest version"
 msgstr "لديك أحدث إصدار"
 
-#: settings/software.py:205
+#: settings/software.py:169
+msgid "Available when the update finishes"
+msgstr ""
+
+#: settings/software.py:258
 msgid "Download and install while parked"
 msgstr "التنزيل والتثبيت أثناء التوقف"
 
-#: settings/software.py:92
+#: settings/software.py:94
 msgid "Software change could not be saved"
 msgstr "تعذّر حفظ تغيير البرنامج"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #, python-brace-format
 msgid "{} is ready to install"
 msgstr "{} جاهز للتثبيت"
 
-#: settings/software.py:100
+#: settings/software.py:102
 msgid "Couldn't check for updates. Check the connection and try again."
 msgstr "تعذر التحقق من وجود تحديثات. تحقق من الاتصال وحاول مرة أخرى."
 
-#: settings/software.py:102
+#: settings/software.py:104
 msgid "A new version is available to download"
 msgstr "يتوفر إصدار جديد للتنزيل"
 
-#: settings/software.py:104
+#: settings/software.py:106
 msgid "Software actions are available while parked"
 msgstr "إجراءات البرنامج متاحة أثناء التوقف"
 
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Working…"
 msgstr "العمل…"
 
-#: settings/software.py:109
+#: settings/software.py:111
 msgid "Check now"
 msgstr "تحقق الآن"
 
-#: settings/software.py:167
+#: settings/software.py:159
+msgid "Other branches are in Tuner Mode"
+msgstr "الفروع الأخرى في وضع الضبط الدقيق"
+
+#: settings/software.py:161
+msgid "Choose another branch"
+msgstr "اختر فرعا آخر"
+
+#: settings/software.py:166
+msgid "Check for updates to list the branches"
+msgstr ""
+
+#: settings/software.py:168
+msgid "Park to choose another branch"
+msgstr ""
+
+#: settings/software.py:202
 #, python-brace-format
 msgid "What's new in {}"
 msgstr "ما الجديد في {}"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "Uninstall openpilot?"
 msgstr "إلغاء تثبيت openpilot؟"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "The device removes openpilot and starts its setup again."
 msgstr "يقوم الجهاز بإزالة openpilot ويبدأ إعداده مرة أخرى."
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset settings?"
 msgstr "إعادة ضبط الإعدادات؟"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Every setting goes back to the Essentials default. Your backups are kept."
 msgstr "يعود كل إعداد إلى الإعداد الافتراضي للأساسيات. يتم الاحتفاظ بالنسخ الاحتياطية الخاصة بك."
 
-#: settings/software.py:64
+#: settings/software.py:66
 msgid "Unknown version"
 msgstr "نسخة غير معروفة"
 
-#: settings/software.py:95
+#: settings/software.py:97
 #, python-brace-format
 msgid "{}% downloaded"
 msgstr "تم تنزيل {}%"
 
-#: settings/software.py:96
-#: settings/software.py:85
+#: settings/software.py:98
+#: settings/software.py:87
 msgid "Updating"
 msgstr "تحديث"
 
-#: settings/software.py:139
-#: settings/software.py:139
-#: settings/software.py:139
-msgid "Stable"
-msgstr "مستقر"
-
-#: settings/software.py:202
-msgid "Choose another branch"
-msgstr "اختر فرعا آخر"
-
-#: settings/software.py:202
-msgid "Other branches are in Tuner Mode"
-msgstr "الفروع الأخرى في وضع الضبط الدقيق"
-
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Back to the Essentials defaults. Backups are kept."
 msgstr "العودة إلى الإعدادات الافتراضية للأساسيات. يتم الاحتفاظ بالنسخ الاحتياطية."
 
-#: settings/software.py:212
+#: settings/software.py:265
 msgid "Park to reset settings"
 msgstr "توقّف لإعادة ضبط الإعدادات"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Ready to install"
 msgstr "جاهز للتثبيت"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Check failed"
 msgstr "فشل التحقق من"
 
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Update available"
 msgstr "يتوفر تحديث"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #: software.py:78
 msgid "A new version"
 msgstr "نسخة جديدة"
 
-#: settings/software.py:139
-msgid "Beta"
-msgstr "بيتا"
-
-#: settings/software.py:194
+#: settings/software.py:248
 #, python-brace-format
 msgid "Version {}"
 msgstr "الإصدار {}"
 
-#: settings/software.py:198
+#: settings/software.py:252
 msgid "What's new"
 msgstr "ما الجديد"
 
