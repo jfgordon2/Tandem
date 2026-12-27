@@ -199,7 +199,7 @@ msgid "Work wasn't saved"
 msgstr ""
 
 #: destinations.py:364
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Try again"
 msgstr "다시 시도"
 
@@ -417,7 +417,7 @@ msgid "Software"
 msgstr "소프트웨어"
 
 #: home.py:160
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Restart to install"
 msgstr "다시 시작하여 설치"
 
@@ -454,7 +454,7 @@ msgid "Up to date · {}"
 msgstr "최신 버전 · {}"
 
 #: home.py:162
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Up to date"
 msgstr "최신 버전"
 
@@ -2725,7 +2725,7 @@ msgstr "미리보기"
 
 #: settings/device.py:35
 #: settings/device.py:36
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset"
 msgstr "초기화"
 
@@ -5426,7 +5426,7 @@ msgid "Updates and the release notes"
 msgstr "업데이트와 출시 정보"
 
 #: settings/search.py:233
-#: settings/software.py:205
+#: settings/software.py:258
 #: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "자동 업데이트"
@@ -5436,16 +5436,18 @@ msgid "Download while parked, install when you turn off the car"
 msgstr "주차 중 다운로드하고 차량 시동을 끄면 설치합니다"
 
 #: settings/search.py:234
-#: settings/software.py:202
+#: settings/software.py:256
+#: settings/software.py:221
 msgid "Release Channel"
 msgstr "업데이트 채널"
 
 #: settings/search.py:234
+#: settings/software.py:221
 msgid "The branch to download updates from"
 msgstr "업데이트를 다운로드할 브랜치"
 
 #: settings/search.py:235
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Reset Settings"
 msgstr "설정 초기화"
 
@@ -5454,8 +5456,8 @@ msgid "Back to the Essentials defaults"
 msgstr "Essentials 기본값으로 복원"
 
 #: settings/search.py:236
-#: settings/software.py:183
-#: settings/software.py:215
+#: settings/software.py:237
+#: settings/software.py:268
 msgid "Uninstall"
 msgstr "제거"
 
@@ -5495,146 +5497,158 @@ msgid "Updates are disabled"
 msgstr "업데이트가 꺼져 있습니다"
 
 #: settings/software.py:29
+#: settings/software.py:29
+#: settings/software.py:29
+msgid "Stable"
+msgstr "안정"
+
+#: settings/software.py:29
+msgid "Beta"
+msgstr "베타"
+
+#: settings/software.py:31
 msgid "Reading software status"
 msgstr "소프트웨어 상태 읽는 중"
 
-#: settings/software.py:29
+#: settings/software.py:31
 msgid "Checking for an update"
 msgstr "업데이트 확인 중"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Downloading the update"
 msgstr "업데이트 다운로드 중"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Getting the update ready"
 msgstr "업데이트 준비 중"
 
-#: settings/software.py:31
+#: settings/software.py:33
 msgid "Restart pending"
 msgstr "재시작 대기 중"
 
-#: settings/software.py:105
+#: settings/software.py:107
 msgid "You have the latest version"
 msgstr "최신 버전입니다"
 
-#: settings/software.py:205
+#: settings/software.py:169
+msgid "Available when the update finishes"
+msgstr ""
+
+#: settings/software.py:258
 msgid "Download and install while parked"
 msgstr "주차 중에 다운로드하고 설치"
 
-#: settings/software.py:92
+#: settings/software.py:94
 msgid "Software change could not be saved"
 msgstr "소프트웨어 변경을 저장하지 못했습니다"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #, python-brace-format
 msgid "{} is ready to install"
 msgstr "{} 설치 준비 완료"
 
-#: settings/software.py:100
+#: settings/software.py:102
 msgid "Couldn't check for updates. Check the connection and try again."
 msgstr "업데이트를 확인하지 못했습니다. 연결을 확인한 뒤 다시 시도하세요."
 
-#: settings/software.py:102
+#: settings/software.py:104
 msgid "A new version is available to download"
 msgstr "새 버전을 다운로드할 수 있습니다"
 
-#: settings/software.py:104
+#: settings/software.py:106
 msgid "Software actions are available while parked"
 msgstr "소프트웨어 작업은 주차 중에 할 수 있습니다"
 
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Working…"
 msgstr "작업 중…"
 
-#: settings/software.py:109
+#: settings/software.py:111
 msgid "Check now"
 msgstr "지금 확인"
 
-#: settings/software.py:167
+#: settings/software.py:159
+msgid "Other branches are in Tuner Mode"
+msgstr "다른 브랜치는 튜닝 모드에 있습니다"
+
+#: settings/software.py:161
+msgid "Choose another branch"
+msgstr "다른 브랜치 선택"
+
+#: settings/software.py:166
+msgid "Check for updates to list the branches"
+msgstr ""
+
+#: settings/software.py:168
+msgid "Park to choose another branch"
+msgstr ""
+
+#: settings/software.py:202
 #, python-brace-format
 msgid "What's new in {}"
 msgstr "{}의 새로운 기능"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "Uninstall openpilot?"
 msgstr "openpilot을 제거할까요?"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "The device removes openpilot and starts its setup again."
 msgstr "기기에서 openpilot을 제거한 뒤 초기 설정을 다시 시작합니다."
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset settings?"
 msgstr "설정을 초기화할까요?"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Every setting goes back to the Essentials default. Your backups are kept."
 msgstr "모든 설정이 Essentials 기본값으로 돌아갑니다. 백업은 유지됩니다."
 
-#: settings/software.py:64
+#: settings/software.py:66
 msgid "Unknown version"
 msgstr "알 수 없는 버전"
 
-#: settings/software.py:95
+#: settings/software.py:97
 #, python-brace-format
 msgid "{}% downloaded"
 msgstr "{}% 다운로드됨"
 
-#: settings/software.py:96
-#: settings/software.py:85
+#: settings/software.py:98
+#: settings/software.py:87
 msgid "Updating"
 msgstr "업데이트 중"
 
-#: settings/software.py:139
-#: settings/software.py:139
-#: settings/software.py:139
-msgid "Stable"
-msgstr "안정"
-
-#: settings/software.py:202
-msgid "Choose another branch"
-msgstr "다른 브랜치 선택"
-
-#: settings/software.py:202
-msgid "Other branches are in Tuner Mode"
-msgstr "다른 브랜치는 튜닝 모드에 있습니다"
-
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Back to the Essentials defaults. Backups are kept."
 msgstr "Essentials 기본값으로 돌아갑니다. 백업은 유지됩니다."
 
-#: settings/software.py:212
+#: settings/software.py:265
 msgid "Park to reset settings"
 msgstr "설정을 초기화하려면 주차하세요"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Ready to install"
 msgstr "설치 준비됨"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Check failed"
 msgstr "확인 실패"
 
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Update available"
 msgstr "업데이트 있음"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #: software.py:78
 msgid "A new version"
 msgstr "새 버전"
 
-#: settings/software.py:139
-msgid "Beta"
-msgstr "베타"
-
-#: settings/software.py:194
+#: settings/software.py:248
 #, python-brace-format
 msgid "Version {}"
 msgstr "버전 {}"
 
-#: settings/software.py:198
+#: settings/software.py:252
 msgid "What's new"
 msgstr "새로운 기능"
 

@@ -5,7 +5,7 @@ from collections.abc import Callable
 from typing import Any
 from unittest.mock import Mock
 
-from openpilot.selfdrive.ui.tandem.settings.software import Software, SoftwarePage
+from openpilot.selfdrive.ui.tandem.settings.software import Software, SoftwarePage, choose_branch
 from openpilot.selfdrive.ui.tandem.settings.window import SettingsWindow, Tab
 from openpilot.selfdrive.ui.tandem.software import HomeSoftware, InstallPreference, InstallTarget, SoftwareState, SoftwareWatch, Stage
 from openpilot.starpilot.ui.raylib import rl
@@ -34,9 +34,8 @@ def main(frame: Callable, save: Callable, out: str, tap: Callable, gui_app: Any)
                                           "home": HomeSoftware(installed="7.0.0", version="7.0.1", target=target)}),
     "softwaretab-park": SoftwareState(**{**base.__dict__, "stage": Stage.PARK, "can_check": False, "can_configure": False}),
   }
-  window = SettingsWindow({Tab.SOFTWARE: lambda: SoftwarePage(Software(watch, lambda key: DESCRIPTION if key == "UpdaterCurrentDescription" else None,
-                                                                       lambda: None), window)},
-                          initial=Tab.SOFTWARE)
+  model = Software(watch, lambda key: DESCRIPTION if key == "UpdaterCurrentDescription" else None, lambda: None)
+  window = SettingsWindow({Tab.SOFTWARE: lambda: SoftwarePage(model, window)}, initial=Tab.SOFTWARE)
   window.show_event()
   rect = rl.Rectangle(0, 0, 2160, 1080)
   try:
@@ -45,5 +44,16 @@ def main(frame: Callable, save: Callable, out: str, tap: Callable, gui_app: Any)
       for _ in range(4):
         frame(lambda: window.render(rect))
       save(f"{out}/{name}.png")
+    # Release Channel's picker, in Tuner Mode, over the updater's branches
+    model.tuner = lambda: True   # type: ignore[method-assign]
+    watch.state = SoftwareState(**{**base.__dict__, "can_select": True,
+                                   "branches": ("release", "development", "debug", "sync/starpilot-stable-dev")})
+    for _ in range(4):
+      frame(lambda: window.render(rect))
+    save(f"{out}/softwaretab-channel.png")
+    choose_branch(model, window)
+    for _ in range(30):
+      frame(lambda: window.render(rect))
+    save(f"{out}/softwaretab-branches.png")
   finally:
     watch.close()

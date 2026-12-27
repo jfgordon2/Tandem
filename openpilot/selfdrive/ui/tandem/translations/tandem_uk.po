@@ -199,7 +199,7 @@ msgid "Work wasn't saved"
 msgstr ""
 
 #: destinations.py:364
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Try again"
 msgstr "Повторити"
 
@@ -417,7 +417,7 @@ msgid "Software"
 msgstr "Програмне забезпечення"
 
 #: home.py:160
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Restart to install"
 msgstr "Перезапустити для встановлення"
 
@@ -456,7 +456,7 @@ msgid "Up to date · {}"
 msgstr "Актуально · {}"
 
 #: home.py:162
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Up to date"
 msgstr "Актуально"
 
@@ -2737,7 +2737,7 @@ msgstr "Перегляд"
 
 #: settings/device.py:35
 #: settings/device.py:36
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset"
 msgstr "Скинути"
 
@@ -5442,7 +5442,7 @@ msgid "Updates and the release notes"
 msgstr "Оновлення й примітки до випуску"
 
 #: settings/search.py:233
-#: settings/software.py:205
+#: settings/software.py:258
 #: selfdrive/ui/layouts/settings/software.py:67
 msgid "Automatic Updates"
 msgstr "Автоматичні оновлення"
@@ -5452,16 +5452,18 @@ msgid "Download while parked, install when you turn off the car"
 msgstr "Завантаження на стоянці, встановлення після вимкнення авто"
 
 #: settings/search.py:234
-#: settings/software.py:202
+#: settings/software.py:256
+#: settings/software.py:221
 msgid "Release Channel"
 msgstr "Канал оновлень"
 
 #: settings/search.py:234
+#: settings/software.py:221
 msgid "The branch to download updates from"
 msgstr "Гілка для завантаження оновлень"
 
 #: settings/search.py:235
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Reset Settings"
 msgstr "Скинути налаштування"
 
@@ -5470,8 +5472,8 @@ msgid "Back to the Essentials defaults"
 msgstr "Повернути типові налаштування Essentials"
 
 #: settings/search.py:236
-#: settings/software.py:183
-#: settings/software.py:215
+#: settings/software.py:237
+#: settings/software.py:268
 msgid "Uninstall"
 msgstr "Видалити програму"
 
@@ -5511,146 +5513,158 @@ msgid "Updates are disabled"
 msgstr "Оновлення вимкнено"
 
 #: settings/software.py:29
+#: settings/software.py:29
+#: settings/software.py:29
+msgid "Stable"
+msgstr "Стабільний"
+
+#: settings/software.py:29
+msgid "Beta"
+msgstr "Бета"
+
+#: settings/software.py:31
 msgid "Reading software status"
 msgstr "Читання стану програм"
 
-#: settings/software.py:29
+#: settings/software.py:31
 msgid "Checking for an update"
 msgstr "Перевірка оновлень"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Downloading the update"
 msgstr "Завантаження оновлення"
 
-#: settings/software.py:30
+#: settings/software.py:32
 msgid "Getting the update ready"
 msgstr "Підготовка оновлення"
 
-#: settings/software.py:31
+#: settings/software.py:33
 msgid "Restart pending"
 msgstr "Очікує перезапуску"
 
-#: settings/software.py:105
+#: settings/software.py:107
 msgid "You have the latest version"
 msgstr "У вас найновіша версія"
 
-#: settings/software.py:205
+#: settings/software.py:169
+msgid "Available when the update finishes"
+msgstr ""
+
+#: settings/software.py:258
 msgid "Download and install while parked"
 msgstr "Завантажити й установити на стоянці"
 
-#: settings/software.py:92
+#: settings/software.py:94
 msgid "Software change could not be saved"
 msgstr "Не вдалося зберегти зміну програм"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #, python-brace-format
 msgid "{} is ready to install"
 msgstr "{} готово до встановлення"
 
-#: settings/software.py:100
+#: settings/software.py:102
 msgid "Couldn't check for updates. Check the connection and try again."
 msgstr "Не вдалося перевірити оновлення. Перевірте з'єднання й повторіть."
 
-#: settings/software.py:102
+#: settings/software.py:104
 msgid "A new version is available to download"
 msgstr "Доступна нова версія для завантаження"
 
-#: settings/software.py:104
+#: settings/software.py:106
 msgid "Software actions are available while parked"
 msgstr "Дії з програмами доступні на стоянці"
 
-#: settings/software.py:108
+#: settings/software.py:110
 msgid "Working…"
 msgstr "Триває…"
 
-#: settings/software.py:109
+#: settings/software.py:111
 msgid "Check now"
 msgstr "Перевірити зараз"
 
-#: settings/software.py:167
+#: settings/software.py:159
+msgid "Other branches are in Tuner Mode"
+msgstr "Інші гілки є в режимі тюнінгу"
+
+#: settings/software.py:161
+msgid "Choose another branch"
+msgstr "Вибрати іншу гілку"
+
+#: settings/software.py:166
+msgid "Check for updates to list the branches"
+msgstr ""
+
+#: settings/software.py:168
+msgid "Park to choose another branch"
+msgstr ""
+
+#: settings/software.py:202
 #, python-brace-format
 msgid "What's new in {}"
 msgstr "Що нового в {}"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "Uninstall openpilot?"
 msgstr "Видалити openpilot?"
 
-#: settings/software.py:183
+#: settings/software.py:237
 msgid "The device removes openpilot and starts its setup again."
 msgstr "Пристрій видалить openpilot і почне його налаштування заново."
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Reset settings?"
 msgstr "Скинути налаштування?"
 
-#: settings/software.py:209
+#: settings/software.py:262
 msgid "Every setting goes back to the Essentials default. Your backups are kept."
 msgstr "Усі налаштування повернуться до типових Essentials. Резервні копії зберігаються."
 
-#: settings/software.py:64
+#: settings/software.py:66
 msgid "Unknown version"
 msgstr "Невідома версія"
 
-#: settings/software.py:95
+#: settings/software.py:97
 #, python-brace-format
 msgid "{}% downloaded"
 msgstr "Завантажено {}%"
 
-#: settings/software.py:96
-#: settings/software.py:85
+#: settings/software.py:98
+#: settings/software.py:87
 msgid "Updating"
 msgstr "Оновлення"
 
-#: settings/software.py:139
-#: settings/software.py:139
-#: settings/software.py:139
-msgid "Stable"
-msgstr "Стабільний"
-
-#: settings/software.py:202
-msgid "Choose another branch"
-msgstr "Вибрати іншу гілку"
-
-#: settings/software.py:202
-msgid "Other branches are in Tuner Mode"
-msgstr "Інші гілки є в режимі тюнінгу"
-
-#: settings/software.py:211
+#: settings/software.py:264
 msgid "Back to the Essentials defaults. Backups are kept."
 msgstr "Повернення до типових налаштувань Essentials. Копії зберігаються."
 
-#: settings/software.py:212
+#: settings/software.py:265
 msgid "Park to reset settings"
 msgstr "Припаркуйтеся, щоб скинути налаштування"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Ready to install"
 msgstr "Готово до встановлення"
 
-#: settings/software.py:85
+#: settings/software.py:87
 msgid "Check failed"
 msgstr "Не вдалося перевірити"
 
-#: settings/software.py:86
+#: settings/software.py:88
 msgid "Update available"
 msgstr "Доступне оновлення"
 
-#: settings/software.py:98
+#: settings/software.py:100
 #: software.py:78
 msgid "A new version"
 msgstr "Нова версія"
 
-#: settings/software.py:139
-msgid "Beta"
-msgstr "Бета"
-
-#: settings/software.py:194
+#: settings/software.py:248
 #, python-brace-format
 msgid "Version {}"
 msgstr "Версія {}"
 
-#: settings/software.py:198
+#: settings/software.py:252
 msgid "What's new"
 msgstr "Що нового"
 
