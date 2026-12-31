@@ -67,7 +67,10 @@ class Car:
     self.new_drive()
 
   def new_drive(self) -> None:
-    self.limits = O.OnlineLimits(lambda: self.map_limit, O.LimitCache(self.path, lambda: 100 * DAY), self.ask, self.later)  # type: ignore[arg-type]
+    self.road: O.Road | None = None   # what Maps has for the road, for the list of differences
+    self.disagreements = O.Disagreements(self.path.parent / "differences.csv", lambda: 100 * DAY + self.now)
+    self.limits = O.OnlineLimits(lambda: self.map_limit or self.road is not None, O.LimitCache(self.path, lambda: 100 * DAY), self.ask,
+                                 self.later, map_road=lambda: self.road, disagreements=self.disagreements)  # type: ignore[arg-type]
 
   def ask(self, token: str, trace: list[tuple[float, float]]) -> dict:
     self.asked.append(trace)
@@ -250,3 +253,74 @@ def test_an_old_or_malformed_offer_isnt_used() -> None:
   for value in ({"mps": -1}, {"mps": "x"}, [], None):
     O.LIMIT.write(value)
     assert O.current() is None
+
+
+def rows(path: Path) -> list[dict[str, str]]:
+  import csv
+  with (path.parent / "differences.csv").open(newline="") as stream:
+    return list(csv.DictReader(stream))
+
+
+def known_road(tmp_path: Path) -> Car:
+  """A car that has driven north through a 45 mph stretch Mapbox knows, then starts a new drive there."""
+  car = Car(tmp_path, answer((3000, 72)))
+  car.drive(6)
+  car.drive(1, driving=False)
+  car.new_drive()
+  car.at = 0.0
+  return car
+
+
+def test_a_road_where_maps_and_mapbox_differ_is_listed_with_a_link_to_check(tmp_path: Path) -> None:
+  car = known_road(tmp_path)
+  asked = len(car.asked)
+  car.road = O.Road(40 * 0.44704, 123456, "Main Street", "")
+  car.drive(10)
+  car.drive(1, driving=False)   # the end of the drive saves the list
+  [row] = rows(car.path)
+  assert (row["maps_limit"], row["mapbox_limit"], row["unit"], row["osm_way"], row["road"], row["drives"]) == ("40", "45", "mph", "123456", "Main Street", "1")
+  assert row["openstreetmap"] == "https://www.openstreetmap.org/way/123456"
+  assert abs(float(row["latitude"]) - north(60)[0]) < 1e-6 and row["heading"] == "0"   # where it had differed for 3 fixes
+  assert len(car.asked) == asked   # nothing is asked or sent for it
+  car.new_drive()
+  car.at = 0.0
+  car.road = O.Road(40 * 0.44704, 123456, "Main Street", "")
+  car.drive(10)
+  car.drive(1, driving=False)
+  [row] = rows(car.path)
+  assert row["drives"] == "2" and abs(float(row["latitude"]) - north(60)[0]) < 1e-6   # counted again, at its first place
+
+
+def test_a_brief_or_no_difference_isnt_listed(tmp_path: Path) -> None:
+  car = known_road(tmp_path)
+  car.road = O.Road(45 * 0.44704, 1, "", "")
+  car.drive(5)                  # the same limit
+  car.road = O.Road(30 * 0.44704, 2, "Cross Street", "")
+  car.drive(2)                  # a crossing road for two fixes
+  car.road = None
+  car.drive(5)
+  car.drive(1, driving=False)
+  assert not (car.path.parent / "differences.csv").exists()
+
+
+def test_without_a_way_id_the_link_goes_to_the_place_and_metric_drivers_see_kmh(tmp_path: Path) -> None:
+  car = known_road(tmp_path)
+  car.road = O.Road(60 / 3.6)
+  for _ in range(4):
+    car.now += 1
+    car.at += 20
+    car.limits.update(car.now, (north(car.at), 20.0, 0.0), "key", True, True)
+  car.limits.update(car.now + 1, None, "key", True, False)
+  [row] = rows(car.path)
+  assert (row["maps_limit"], row["mapbox_limit"], row["unit"], row["osm_way"]) == ("60", "72", "km/h", "")
+  assert row["openstreetmap"].startswith(f"https://www.openstreetmap.org/?mlat={float(row['latitude']):.6f}&mlon=")
+
+
+def test_the_list_keeps_the_places_seen_most_recently(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+  monkeypatch.setattr(O, "MAX_DISAGREEMENTS", 3)
+  listed = O.Disagreements(tmp_path / "differences.csv", lambda: DAY)
+  for way in range(1, 6):
+    listed.record(HERE, 0.0, O.Road(40 * 0.44704, way), 40, 45, "mph")
+  listed.save()
+  assert [row["osm_way"] for row in rows(tmp_path / "x")] == ["5", "4", "3"]
+  assert len(O.Disagreements(tmp_path / "differences.csv")) == 3   # read back
