@@ -126,7 +126,7 @@ def test_the_mapbox_limit_lookup_follows_navigations_fixes_and_never_stops_it(mo
   monkeypatch.setenv("TANDEM_ROUTING_DIR", str(tmp_path / "routing"))
   monkeypatch.setenv("TANDEM_PREFS_DIR", str(tmp_path))
   monkeypatch.setenv("TANDEM_STATE_DIR", str(tmp_path / "state"))
-  monkeypatch.setattr(online_limits, "MapLimit", lambda: lambda: False)
+  monkeypatch.setattr(online_limits, "MapLimit", NoMapLimit)
   owner = NavigationOwner(tmp_path / "navigation", transient_root=tmp_path / "transient")
   owner._is_metric = lambda: False   # type: ignore[method-assign]
   owner.configure({"token": "pk.test"}, owner.read()["revision"], True)
@@ -157,6 +157,16 @@ def test_the_mapbox_limit_lookup_follows_navigations_fixes_and_never_stops_it(mo
   step(5)
   saved = json.loads(online_limits.cache_path().read_text())
   assert runtime.limits is None and saved["cells"] == {} and saved["requests"] == 1   # switching off and on doesn't renew the count
+
+
+class NoMapLimit:
+  """mapd with no limit for the road."""
+
+  def __call__(self) -> bool:
+    return False
+
+  def road(self) -> None:
+    return None
 
 
 class Now:
